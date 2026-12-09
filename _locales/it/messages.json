@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Shadeflip - Modalità scura e modalità chiara"
+  },
+  "extDescription": {
+    "message": "Modalità scura o chiara per i siti web che scegli. Usa il tema scuro del sito quando esiste e ricorda la scelta per ogni sito."
+  },
+  "actionTitle": {
+    "message": "Shadeflip: imposta questo sito su Chiaro, Scuro o Disattivato"
+  },
+  "commandDescription": {
+    "message": "Passa il sito corrente tra Chiaro, Scuro e Disattivato"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Shadeflip - ダークモードとライトモード"
+  },
+  "extDescription": {
+    "message": "選んだサイトだけをダークモードまたはライトモードにします。サイト独自のダークテーマがあればそれを使い、サイトごとに設定を記憶します。"
+  },
+  "actionTitle": {
+    "message": "Shadeflip: このサイトをライト、ダーク、オフのいずれかに設定"
+  },
+  "commandDescription": {
+    "message": "現在のサイトをライト、ダーク、オフの順に切り替える"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Shadeflip - Tryb ciemny i tryb jasny"
+  },
+  "extDescription": {
+    "message": "Tryb ciemny lub jasny dla wybranych stron. Używa własnego ciemnego motywu strony, jeśli go ma, i zapamiętuje każdą stronę."
+  },
+  "actionTitle": {
+    "message": "Shadeflip: ustaw dla tej strony Jasny, Ciemny lub Wyłączony"
+  },
+  "commandDescription": {
+    "message": "Przełącz bieżącą stronę między Jasny, Ciemny i Wyłączony"
+  }
+}

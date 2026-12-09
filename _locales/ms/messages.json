@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Shadeflip - Mod Gelap & Mod Cerah"
+  },
+  "extDescription": {
+    "message": "Mod gelap atau cerah untuk laman web pilihan anda. Menggunakan tema gelap laman itu sendiri jika ada, dan mengingati setiap laman."
+  },
+  "actionTitle": {
+    "message": "Shadeflip: tetapkan laman ini kepada Cerah, Gelap atau Mati"
+  },
+  "commandDescription": {
+    "message": "Tukar laman semasa antara Cerah, Gelap dan Mati"
+  }
+}

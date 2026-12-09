@@ -1,7 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://shadeflip.com/</loc></url>
-  <url><loc>https://shadeflip.com/how-it-works.html</loc></url>
-  <url><loc>https://shadeflip.com/privacy.html</loc></url>
-  <url><loc>https://shadeflip.com/support.html</loc></url>
+  <url><loc>https://shadeflip.com/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://shadeflip.com/how-it-works.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://shadeflip.com/privacy.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://shadeflip.com/support.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://shadeflip.com/dark-reader-alternative.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://shadeflip.com/light-mode.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://shadeflip.com/dark-mode-chrome-firefox.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://shadeflip.com/shortcut.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://shadeflip.com/accessibility.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://shadeflip.com/changelog.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://shadeflip.com/press.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://shadeflip.com/translate.html</loc><lastmod>2026-12-09</lastmod></url>
 </urlset>

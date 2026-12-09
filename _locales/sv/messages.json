@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Shadeflip - Mörkt läge och ljust läge"
+  },
+  "extDescription": {
+    "message": "Mörkt eller ljust läge för de webbplatser du väljer. Använder webbplatsens eget mörka tema när det finns och minns varje webbplats."
+  },
+  "actionTitle": {
+    "message": "Shadeflip: ställ in den här webbplatsen på Ljust, Mörkt eller Av"
+  },
+  "commandDescription": {
+    "message": "Växla den aktuella webbplatsen mellan Ljust, Mörkt och Av"
+  }
+}

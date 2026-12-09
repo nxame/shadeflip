@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Shadeflip - Tmavý a světlý režim"
+  },
+  "extDescription": {
+    "message": "Tmavý nebo světlý režim pro weby, které si vyberete. Použije vlastní tmavý motiv webu, pokud ho má, a pamatuje si každý web."
+  },
+  "actionTitle": {
+    "message": "Shadeflip: nastavit tento web na Světlý, Tmavý nebo Vypnuto"
+  },
+  "commandDescription": {
+    "message": "Přepnout aktuální web mezi Světlý, Tmavý a Vypnuto"
+  }
+}

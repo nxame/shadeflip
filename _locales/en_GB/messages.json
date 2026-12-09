@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Shadeflip - Dark Mode & Light Mode"
+  },
+  "extDescription": {
+    "message": "Dark mode or light mode for the websites you choose. Uses a site's own dark theme when it has one, and remembers each site."
+  },
+  "actionTitle": {
+    "message": "Shadeflip: set this site to Light, Dark or Off"
+  },
+  "commandDescription": {
+    "message": "Step the current site through Light, Dark and Off"
+  }
+}

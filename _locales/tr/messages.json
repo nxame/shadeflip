@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Shadeflip - Koyu Mod ve Açık Mod"
+  },
+  "extDescription": {
+    "message": "Seçtiğiniz web siteleri için koyu mod veya açık mod. Sitenin kendi koyu teması varsa onu kullanır ve her siteyi hatırlar."
+  },
+  "actionTitle": {
+    "message": "Shadeflip: bu siteyi Açık, Koyu veya Kapalı olarak ayarlayın"
+  },
+  "commandDescription": {
+    "message": "Geçerli siteyi Açık, Koyu ve Kapalı arasında değiştir"
+  }
+}

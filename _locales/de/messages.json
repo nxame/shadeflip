@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Shadeflip - Dunkelmodus & Hellmodus"
+  },
+  "extDescription": {
+    "message": "Dunkelmodus oder Hellmodus für Websites deiner Wahl. Nutzt das eigene dunkle Design der Website und merkt sich jede Website."
+  },
+  "actionTitle": {
+    "message": "Shadeflip: diese Website auf Hell, Dunkel oder Aus stellen"
+  },
+  "commandDescription": {
+    "message": "Aktuelle Website zwischen Hell, Dunkel und Aus umschalten"
+  }
+}

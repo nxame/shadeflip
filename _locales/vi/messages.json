@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Shadeflip - Chế độ tối và chế độ sáng"
+  },
+  "extDescription": {
+    "message": "Chế độ tối hoặc sáng cho những trang web bạn chọn. Dùng giao diện tối sẵn có của trang nếu có và ghi nhớ từng trang."
+  },
+  "actionTitle": {
+    "message": "Shadeflip: đặt trang này thành Sáng, Tối hoặc Tắt"
+  },
+  "commandDescription": {
+    "message": "Chuyển trang hiện tại giữa Sáng, Tối và Tắt"
+  }
+}

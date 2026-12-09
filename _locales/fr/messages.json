@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Shadeflip - Mode sombre et mode clair"
+  },
+  "extDescription": {
+    "message": "Mode sombre ou mode clair pour les sites de votre choix. Utilise le thème sombre du site quand il existe et mémorise chaque site."
+  },
+  "actionTitle": {
+    "message": "Shadeflip: régler ce site sur Clair, Sombre ou Désactivé"
+  },
+  "commandDescription": {
+    "message": "Faire passer le site actuel entre Clair, Sombre et Désactivé"
+  }
+}

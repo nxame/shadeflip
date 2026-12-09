@@ -1,0 +1,38 @@
+# Shadeflip - Dark Mode & Light Mode
+
+> Shadeflip is a free, open source browser extension for Firefox and Chrome (and Edge, Brave and other Chromium browsers). It sets each site you choose to dark, light or off, and remembers the choice per site.
+
+Facts:
+
+- Name: Shadeflip - Dark Mode & Light Mode. Short name: Shadeflip.
+- Current version: 1.0.4 (December 2026).
+- Price: free. License: BSD 3-Clause. Author: Adrian Noel (@theadriannoel).
+- One click on the toolbar button, or Alt+Shift+D (Option+Shift+D on a Mac), steps the current site through Light, Dark and Off. The toolbar icon shows the setting.
+- If a site has its own dark or light theme, Shadeflip switches to it. If the site has only one look, Shadeflip inverts the page's colors and keeps photos and video in their real colors.
+- Each exact hostname has its own setting. A default for all other sites can be Off, Dark everywhere or Light everywhere.
+- Using a site's own light or dark switch sets that site to Off in Shadeflip.
+- No account, no analytics, no network requests. Settings stay in the browser's extension storage. Sites that are only visited are never recorded.
+- Compared with Dark Reader: Shadeflip uses a site's own dark or light theme first and is set per site. Dark Reader recolors every site with its own engine and has brightness, contrast and font controls.
+- The store name and summary are translated into more than 40 languages.
+- Requires Firefox 140 or newer (Firefox for Android 142 or newer) or a Chromium browser.
+
+## Pages
+
+- [Home](https://shadeflip.com/): what it does and where to get it
+- [How it works and why it's safe](https://shadeflip.com/how-it-works.html): what it changes on a page, what it stores, what each permission is for
+- [Privacy policy](https://shadeflip.com/privacy.html)
+- [Help](https://shadeflip.com/support.html): common problems, fixes and a guide to the settings page
+- [Shadeflip and Dark Reader](https://shadeflip.com/dark-reader-alternative.html): a fair comparison and who each one suits
+- [Light mode for dark websites](https://shadeflip.com/light-mode.html): force light mode on one site, or turn off dark mode for one site
+- [Dark mode in Chrome and Firefox: the options](https://shadeflip.com/dark-mode-chrome-firefox.html): system theme, browser settings, Chrome's flag, site switches and extensions
+- [The keyboard shortcut](https://shadeflip.com/shortcut.html): what Alt+Shift+D does and how to change it
+- [Accessibility](https://shadeflip.com/accessibility.html): what it changes for readers and what it doesn't
+- [Changelog](https://shadeflip.com/changelog.html): every version with its date
+- [Press kit](https://shadeflip.com/press.html): logo, icons, screenshots and facts
+- [Help translate](https://shadeflip.com/translate.html): report or fix a translation
+
+## Install
+
+- [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/shadeflip/)
+- [Chrome Web Store](https://chromewebstore.google.com/detail/shadeflip/nbdfmpknchaboakjefemnlkfffjohkjk)
+- [Source code on GitHub](https://github.com/nxame/shadeflip)

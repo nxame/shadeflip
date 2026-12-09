@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Shadeflip - Dark Mode at Light Mode"
+  },
+  "extDescription": {
+    "message": "Dark mode o light mode para sa mga website na pipiliin mo. Ginagamit ang sariling dark theme ng site kung mayroon."
+  },
+  "actionTitle": {
+    "message": "Shadeflip: itakda ang site na ito sa Light, Dark o Off"
+  },
+  "commandDescription": {
+    "message": "Ilipat ang kasalukuyang site sa Light, Dark at Off"
+  }
+}

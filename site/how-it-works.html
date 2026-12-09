@@ -3,22 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How it works and why it's safe · Shadeflip</title>
-<meta name="description" content="How Shadeflip turns a site dark, what it stores, what each permission is for, and why it can't track you. Under 20 KB of open source code you can read in one sitting.">
+<title>How it works and why it's safe · Shadeflip - Dark Mode &amp; Light Mode</title>
+<meta name="description" content="How Shadeflip sets a site to dark or light, what it stores, what each permission is for, and why it can't track you. Open source code you can read in one sitting.">
+<meta name="author" content="Adrian Noel">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Shadeflip - Dark Mode &amp; Light Mode">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="How it works and why it's safe · Shadeflip - Dark Mode &amp; Light Mode">
+<meta property="og:description" content="How Shadeflip sets a site to dark or light, what it stores, what each permission is for, and why it can't track you. Open source code you can read in one sitting.">
+<meta property="og:url" content="https://shadeflip.com/how-it-works.html">
+<meta property="og:image" content="https://shadeflip.com/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Shadeflip - Dark Mode &amp; Light Mode. Alt or Option + Shift + D steps a site through Light, Dark and Off. The same example.com page is shown in light and in dark.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How it works and why it's safe · Shadeflip - Dark Mode &amp; Light Mode">
+<meta name="twitter:description" content="How Shadeflip sets a site to dark or light, what it stores, what each permission is for, and why it can't track you. Open source code you can read in one sitting.">
+<meta name="twitter:image" content="https://shadeflip.com/og.png">
+<meta name="twitter:image:alt" content="Shadeflip - Dark Mode &amp; Light Mode. Alt or Option + Shift + D steps a site through Light, Dark and Off. The same example.com page is shown in light and in dark.">
+<meta name="twitter:creator" content="@theadriannoel">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://shadeflip.com/how-it-works.html#page","url":"https://shadeflip.com/how-it-works.html","name":"How it works and why it's safe","description":"How Shadeflip sets a site to dark or light, what it stores, what each permission is for, and why it can't track you. Open source code you can read in one sitting.","inLanguage":"en","dateModified":"2026-12-09","isPartOf":{"@id":"https://shadeflip.com/#website"},"about":{"@id":"https://shadeflip.com/#app"},"author":{"@id":"https://shadeflip.com/#author"},"headline":"How it works and why it's safe","image":"https://shadeflip.com/og.png","datePublished":"2026-09-28"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Shadeflip","item":"https://shadeflip.com/"},{"@type":"ListItem","position":2,"name":"How it works","item":"https://shadeflip.com/how-it-works.html"}]},{"@type":"WebSite","@id":"https://shadeflip.com/#website","url":"https://shadeflip.com/","name":"Shadeflip - Dark Mode & Light Mode","alternateName":"Shadeflip","inLanguage":"en","publisher":{"@id":"https://shadeflip.com/#author"}},{"@type":"Person","@id":"https://shadeflip.com/#author","name":"Adrian Noel","url":"https://nxa.me","sameAs":["https://x.com/theadriannoel","https://github.com/nxame"]}]}
+</script>
 <link rel="canonical" href="https://shadeflip.com/how-it-works.html">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Shadeflip">
-<meta property="og:title" content="How it works and why it's safe · Shadeflip">
-<meta property="og:description" content="How Shadeflip turns a site dark, what it stores, what each permission is for, and why it can't track you. Under 20 KB of open source code you can read in one sitting.">
-<meta property="og:url" content="https://shadeflip.com/how-it-works.html">
-<meta property="og:image" content="https://shadeflip.com/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Shadeflip showing the same example.com page in light and dark.">
-<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -72,7 +83,7 @@
 <p>It doesn't ask for your history, tabs list, downloads, cookies or network traffic.</p>
 
 <h2>Check it yourself</h2>
-<p>The whole extension is six small files and its icons: <code>manifest.json</code>, <code>content.js</code>, <code>background.js</code>, <code>flip.css</code>, <code>options.html</code> and <code>options.js</code>. Read them on <a href="https://github.com/nxame/shadeflip" rel="noopener noreferrer">GitHub</a>, or compare them with the files your browser installed. If you find a problem, <a href="https://github.com/nxame/shadeflip/issues" rel="noopener noreferrer">open an issue</a>. See also the <a href="/privacy.html">privacy policy</a>.</p>
+<p>The whole extension is six small files, its icons and a folder of translated names: <code>manifest.json</code>, <code>content.js</code>, <code>background.js</code>, <code>flip.css</code>, <code>options.html</code>, <code>options.js</code> and <code>_locales</code>. Read them on <a href="https://github.com/nxame/shadeflip" rel="noopener noreferrer">GitHub</a>, or compare them with the files your browser installed. If you find a problem, <a href="https://github.com/nxame/shadeflip/issues" rel="noopener noreferrer">open an issue</a>. See also the <a href="/privacy.html">privacy policy</a>.</p>
 
 <h2>Further reading</h2>
 <p>I also wrote about why Shadeflip exists and how it <a href="https://expiredqueues.com/shadeflip-dark-reader-firefox-chrome-extension/" rel="noopener noreferrer">compares with Dark Reader</a>.</p>
@@ -84,6 +95,16 @@
     <li><a href="/privacy.html">Privacy</a></li>
     <li><a href="/support.html">Support</a></li>
     <li><a href="https://github.com/nxame/shadeflip" rel="noopener noreferrer">Source</a></li>
+  </ul>
+  <ul>
+    <li><a href="/dark-reader-alternative.html">Shadeflip and Dark Reader</a></li>
+    <li><a href="/light-mode.html">Light mode</a></li>
+    <li><a href="/dark-mode-chrome-firefox.html">Dark mode in Chrome and Firefox</a></li>
+    <li><a href="/shortcut.html">Shortcut</a></li>
+    <li><a href="/accessibility.html">Accessibility</a></li>
+    <li><a href="/changelog.html">Changelog</a></li>
+    <li><a href="/press.html">Press kit</a></li>
+    <li><a href="/translate.html">Translate</a></li>
   </ul>
   <p>A project by <a href="https://x.com/theadriannoel" rel="nofollow noopener noreferrer">@theadriannoel</a>. © 2026 <a href="https://nxa.me" rel="noopener noreferrer">Adrian Noel</a>. Open source under the <a href="https://github.com/nxame/shadeflip/blob/main/LICENSE" rel="noopener noreferrer">BSD 3-Clause License</a>.</p>
 </footer>

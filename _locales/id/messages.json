@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Shadeflip - Mode Gelap & Mode Terang"
+  },
+  "extDescription": {
+    "message": "Mode gelap atau mode terang untuk situs web pilihan Anda. Memakai tema gelap bawaan situs jika ada, dan mengingat setiap situs."
+  },
+  "actionTitle": {
+    "message": "Shadeflip: setel situs ini ke Terang, Gelap, atau Nonaktif"
+  },
+  "commandDescription": {
+    "message": "Ganti situs saat ini antara Terang, Gelap, dan Nonaktif"
+  }
+}

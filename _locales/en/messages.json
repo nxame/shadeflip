@@ -1,0 +1,18 @@
+{
+  "extName": {
+    "message": "Shadeflip - Dark Mode & Light Mode",
+    "description": "Name in the store. Max 75 characters."
+  },
+  "extDescription": {
+    "message": "Dark mode or light mode for the websites you choose. Uses a site's own dark theme when it has one, and remembers each site.",
+    "description": "Store summary. Max 132 characters."
+  },
+  "actionTitle": {
+    "message": "Shadeflip: set this site to Light, Dark or Off",
+    "description": "Toolbar button tooltip."
+  },
+  "commandDescription": {
+    "message": "Step the current site through Light, Dark and Off",
+    "description": "Label of the keyboard shortcut."
+  }
+}
