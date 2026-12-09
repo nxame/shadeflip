@@ -9,7 +9,7 @@
   --line: #e4e2dc;
   --accent: #3b5bdb;
   --brand: #132a6e; /* cobalt, from the cover image */
-  --visited: #5b3fa8;
+  --visited: #7b2fbe;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -20,7 +20,7 @@
     --line: #2a2a30;
     --accent: #8ea4ff;
     --brand: #9db2ff; /* cobalt, lightened to read on dark */
-    --visited: #c3adff;
+    --visited: #d6a4ff;
   }
 }
 * { box-sizing: border-box; }
