@@ -9,6 +9,7 @@
   --line: #e4e2dc;
   --accent: #3b5bdb;
   --brand: #132a6e; /* cobalt, from the cover image */
+  --visited: #5b3fa8;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -19,6 +20,7 @@
     --line: #2a2a30;
     --accent: #8ea4ff;
     --brand: #9db2ff; /* cobalt, lightened to read on dark */
+    --visited: #c3adff;
   }
 }
 * { box-sizing: border-box; }
@@ -58,7 +60,20 @@ th { font-size: .82rem; }
 code { font: .85em ui-monospace, SFMono-Regular, Menlo, monospace; }
 p, li { color: var(--fg); }
 .lede { font-size: 1.2rem; color: var(--muted); margin-top: 0; }
-a { color: var(--accent); }
+/* Links: normal, visited, hover, keyboard focus, pressed. */
+a { color: var(--accent); text-underline-offset: .15em; text-decoration-thickness: 1px; border-radius: 3px; transition: color .12s; }
+a:visited { color: var(--visited); }
+a:hover { color: var(--brand); text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; text-decoration: none; }
+a:active { color: var(--fg); }
+/* Menu, footer and logo links don't show visited. */
+header a.brand:visited { color: var(--brand); }
+nav a:visited, footer a:visited { color: var(--muted); }
+nav a:hover, footer a:hover { color: var(--brand); text-decoration: underline; text-decoration-thickness: 2px; }
+header a.brand:hover { text-decoration: none; opacity: .85; }
+nav a[aria-current="page"]:visited, footer ul a[aria-current="page"]:visited { color: var(--brand); }
+.stores a:hover { opacity: .85; }
+@media (prefers-reduced-motion: reduce) { a { transition: none; } }
 kbd {
   display: inline-block;
   font: 600 .72em/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
