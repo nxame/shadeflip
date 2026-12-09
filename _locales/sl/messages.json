@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Shadeflip - Temni in svetli način"
+  },
+  "extDescription": {
+    "message": "Temni ali svetli način za spletna mesta, ki jih izberete. Uporabi lastno temno temo mesta, če jo ima, in si zapomni vsako mesto."
+  },
+  "actionTitle": {
+    "message": "Shadeflip: nastavite to spletno mesto na Svetlo, Temno ali Izklopljeno"
+  },
+  "commandDescription": {
+    "message": "Preklopi trenutno spletno mesto med Svetlo, Temno in Izklopljeno"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Shadeflip - Tamsus ir šviesus režimas"
+  },
+  "extDescription": {
+    "message": "Tamsus arba šviesus režimas jūsų pasirinktoms svetainėms. Naudoja pačios svetainės tamsią temą, jei ji yra, ir įsimena kiekvieną."
+  },
+  "actionTitle": {
+    "message": "Shadeflip: nustatykite šiai svetainei Šviesus, Tamsus arba Išjungta"
+  },
+  "commandDescription": {
+    "message": "Perjungti dabartinę svetainę: Šviesus, Tamsus, Išjungta"
+  }
+}

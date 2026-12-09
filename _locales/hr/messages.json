@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Shadeflip - Tamni i svijetli način rada"
+  },
+  "extDescription": {
+    "message": "Tamni ili svijetli način za web-stranice koje odaberete. Koristi vlastitu tamnu temu stranice kad je ima i pamti svaku stranicu."
+  },
+  "actionTitle": {
+    "message": "Shadeflip: postavite ovu stranicu na Svijetlo, Tamno ili Isključeno"
+  },
+  "commandDescription": {
+    "message": "Prebaci trenutnu stranicu između Svijetlo, Tamno i Isključeno"
+  }
+}

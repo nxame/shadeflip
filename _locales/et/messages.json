@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Shadeflip - Tume režiim ja hele režiim"
+  },
+  "extDescription": {
+    "message": "Tume või hele režiim sinu valitud veebisaitidel. Kasutab saidi enda tumedat teemat, kui see on olemas, ja jätab iga saidi meelde."
+  },
+  "actionTitle": {
+    "message": "Shadeflip: määra selle saidi olekuks Hele, Tume või Väljas"
+  },
+  "commandDescription": {
+    "message": "Lülita praegune sait olekute Hele, Tume ja Väljas vahel"
+  }
+}

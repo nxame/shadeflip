@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Shadeflip - Mod întunecat și mod luminos"
+  },
+  "extDescription": {
+    "message": "Mod întunecat sau luminos pentru site-urile alese de tine. Folosește tema întunecată a site-ului când există și reține fiecare site."
+  },
+  "actionTitle": {
+    "message": "Shadeflip: setează acest site pe Luminos, Întunecat sau Oprit"
+  },
+  "commandDescription": {
+    "message": "Comută site-ul curent între Luminos, Întunecat și Oprit"
+  }
+}

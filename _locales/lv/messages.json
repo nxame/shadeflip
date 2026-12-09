@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Shadeflip - Tumšais un gaišais režīms"
+  },
+  "extDescription": {
+    "message": "Tumšais vai gaišais režīms jūsu izvēlētajām vietnēm. Izmanto pašas vietnes tumšo motīvu, ja tāds ir, un atceras katru vietni."
+  },
+  "actionTitle": {
+    "message": "Shadeflip: iestatiet šai vietnei Gaišs, Tumšs vai Izslēgts"
+  },
+  "commandDescription": {
+    "message": "Pārslēgt pašreizējo vietni: Gaišs, Tumšs, Izslēgts"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Shadeflip - Donkere modus en lichte modus"
+  },
+  "extDescription": {
+    "message": "Donkere of lichte modus voor de websites die je kiest. Gebruikt het eigen donkere thema van een site en onthoudt elke site."
+  },
+  "actionTitle": {
+    "message": "Shadeflip: zet deze site op Licht, Donker of Uit"
+  },
+  "commandDescription": {
+    "message": "De huidige site wisselen tussen Licht, Donker en Uit"
+  }
+}

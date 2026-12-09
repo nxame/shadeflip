@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Shadeflip - Mode fosc i mode clar"
+  },
+  "extDescription": {
+    "message": "Mode fosc o mode clar per als llocs web que trieu. Fa servir el tema fosc del lloc quan en té, i recorda cada lloc."
+  },
+  "actionTitle": {
+    "message": "Shadeflip: posa aquest lloc en Clar, Fosc o Desactivat"
+  },
+  "commandDescription": {
+    "message": "Canvia el lloc actual entre Clar, Fosc i Desactivat"
+  }
+}

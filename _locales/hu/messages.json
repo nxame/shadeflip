@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Shadeflip - Sötét mód és világos mód"
+  },
+  "extDescription": {
+    "message": "Sötét vagy világos mód a kiválasztott webhelyeken. A webhely saját sötét témáját használja, ha van, és megjegyzi a választást."
+  },
+  "actionTitle": {
+    "message": "Shadeflip: állítsa ezt a webhelyet Világos, Sötét vagy Ki állásba"
+  },
+  "commandDescription": {
+    "message": "Az aktuális webhely váltása: Világos, Sötét, Ki"
+  }
+}

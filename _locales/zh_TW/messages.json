@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Shadeflip - 深色模式與淺色模式"
+  },
+  "extDescription": {
+    "message": "為你選擇的網站開啟深色模式或淺色模式。網站有內建深色主題時優先使用，並記住每個網站的設定。"
+  },
+  "actionTitle": {
+    "message": "Shadeflip: 將此網站設為淺色、深色或關閉"
+  },
+  "commandDescription": {
+    "message": "在淺色、深色和關閉之間切換目前的網站"
+  }
+}

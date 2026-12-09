@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Shadeflip - Mørk tilstand og lys tilstand"
+  },
+  "extDescription": {
+    "message": "Mørk eller lys tilstand på de websteder, du vælger. Bruger webstedets eget mørke tema, når det har et, og husker hvert websted."
+  },
+  "actionTitle": {
+    "message": "Shadeflip: sæt dette websted til Lys, Mørk eller Fra"
+  },
+  "commandDescription": {
+    "message": "Skift det aktuelle websted mellem Lys, Mørk og Fra"
+  }
+}

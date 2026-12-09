@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Shadeflip - Modo oscuro y modo claro"
+  },
+  "extDescription": {
+    "message": "Modo oscuro o modo claro para los sitios web que elijas. Usa el tema oscuro del propio sitio cuando lo tiene y recuerda cada sitio."
+  },
+  "actionTitle": {
+    "message": "Shadeflip: pon este sitio en Claro, Oscuro o Desactivado"
+  },
+  "commandDescription": {
+    "message": "Cambiar el sitio actual entre Claro, Oscuro y Desactivado"
+  }
+}

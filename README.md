@@ -1,6 +1,17 @@
-# Shadeflip
+# Shadeflip - Dark Mode & Light Mode
 
-Dark or Light, remembered per site. Click the toolbar button (or press
+[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/nbdfmpknchaboakjefemnlkfffjohkjk?label=Chrome%20Web%20Store)](https://chromewebstore.google.com/detail/shadeflip/nbdfmpknchaboakjefemnlkfffjohkjk)
+[![Firefox Add-ons](https://img.shields.io/amo/v/shadeflip?label=Firefox%20Add-ons)](https://addons.mozilla.org/en-US/firefox/addon/shadeflip/)
+[![License: BSD 3-Clause](https://img.shields.io/badge/license-BSD%203--Clause-blue)](LICENSE)
+
+Dark mode or light mode for the websites you choose. Shadeflip is a free
+browser extension for Chrome, Firefox, Edge, Brave and other Chromium
+browsers. It uses a site's own dark theme when it has one, and remembers each
+site.
+
+![The same example.com article in light and in dark, with the shortcut Alt or Option + Shift + D](site/screenshot-1280x800.jpg)
+
+Click the toolbar button (or press
 <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>, <kbd>⌥⇧D</kbd> on a Mac) and the
 current site steps through Light, Dark and Off. Every other site stays exactly
 as it was.
@@ -9,12 +20,29 @@ as it was.
   `news.example.com` are separate).
 - **Uses the site's own theme.** If a site has a dark or a light theme,
   Shadeflip switches to it. Colours are inverted only when the site has none.
+- **Light mode for dark sites.** Set a dark site to Light and it gets the
+  same treatment the other way round.
 - **Leaves matching sites alone.** If a site is already dark and you asked for
   Dark, nothing happens.
 - **Shows the state.** The toolbar icon tells you whether the site is set to
   Light, Dark or Off.
 - **Small.** Plain JavaScript, no dependencies, no build step, no tracking, no
   popups, no nagging.
+
+Website: [shadeflip.com](https://shadeflip.com) ·
+[How it works and why it's safe](https://shadeflip.com/how-it-works.html) ·
+[Shadeflip and Dark Reader compared](https://shadeflip.com/dark-reader-alternative.html) ·
+[Changelog](https://shadeflip.com/changelog.html)
+
+## Install
+
+- **Chrome, Edge, Brave and other Chromium browsers:** from the
+  [Chrome Web Store](https://chromewebstore.google.com/detail/shadeflip/nbdfmpknchaboakjefemnlkfffjohkjk).
+- **Firefox (desktop and Android):** from
+  [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/shadeflip/).
+- **Any browser, manually:** download `shadeflip-<version>.zip` from
+  [Releases](https://github.com/nxame/shadeflip/releases), unzip it, and follow
+  the steps under [Try it locally](#try-it-locally).
 
 ## How it works
 
@@ -46,26 +74,24 @@ Right-click the toolbar button and choose **Options** (Chrome) or
 - **Shortcut:** a link to change it. Dark Reader uses the same default
   shortcut, so turn Dark Reader off or rebind one of them.
 
-## Install
-
-- **Chrome, Edge, Brave and other Chromium browsers:** from the
-  [Chrome Web Store](https://chromewebstore.google.com/detail/shadeflip/nbdfmpknchaboakjefemnlkfffjohkjk).
-- **Firefox (desktop and Android):** from
-  [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/shadeflip/).
-- **Any browser, manually:** download `shadeflip-<version>.zip` from
-  [Releases](https://github.com/nxame/shadeflip/releases), unzip it, and follow
-  the steps below.
-
 ## Releasing
 
-Bump `version` in `manifest.json`, merge to `main`, then push a matching tag:
+Bump `version` in `manifest.json` and merge to `main`. Then either:
 
-```sh
-git tag v1.0.3 && git push origin v1.0.3
-```
+- on GitHub, open **Actions**, choose **Release**, click **Run workflow** and
+  run it on `main`, or
+- push a matching tag: `git tag v1.0.4 && git push origin v1.0.4`.
 
 The Release workflow lints the extension, builds `shadeflip-<version>.zip` and
-publishes a GitHub Release with it. Upload the same zip to Firefox Add-ons and the Chrome Web Store.
+publishes a GitHub Release with it (it creates the tag when you use the
+button). Upload the same zip to Firefox Add-ons and the Chrome Web Store.
+Don't create the release by hand on the Releases page first, or the workflow
+stops because the release already exists.
+
+## Translations
+
+The store name, summary, button tooltip and shortcut description are
+translated in `_locales/`. See [CONTRIBUTING.md](CONTRIBUTING.md) to fix one.
 
 ## Try it locally
 
@@ -100,6 +126,7 @@ tab page), so the button does nothing there.
 | `background.js` | Toolbar click and shortcut, toolbar icon and tooltip, adds `flip.css` to pages being flipped |
 | `options.html`, `options.js` | Settings page |
 | `icons/` | Store icons, and a toolbar icon for each state (`off`, `light`, `dark`) |
+| `_locales/` | The name, summary, tooltip and shortcut description in each language |
 
 Settings live in `storage.sync` (one key per site, `s:<hostname>`, plus
 `mode`); for sites with their own setting, what worked last time is

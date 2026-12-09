@@ -64,5 +64,10 @@ api.commands.getAll().then((cmds) => {
   $('shortcut').textContent = key ? keys(key) : 'not set';
 });
 
+// The rating link goes to the store this copy came from.
+if (api.runtime.getURL('').startsWith('moz-extension:')) {
+  $('rate').href = 'https://addons.mozilla.org/firefox/addon/shadeflip/reviews/';
+}
+
 api.storage.onChanged.addListener((_, area) => area === 'sync' && render());
 render();

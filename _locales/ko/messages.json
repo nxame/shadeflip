@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Shadeflip - 다크 모드와 라이트 모드"
+  },
+  "extDescription": {
+    "message": "선택한 웹사이트에만 다크 모드 또는 라이트 모드를 적용합니다. 사이트 자체 다크 테마가 있으면 그것을 사용하고 사이트별 설정을 기억합니다."
+  },
+  "actionTitle": {
+    "message": "Shadeflip: 이 사이트를 라이트, 다크 또는 끔으로 설정"
+  },
+  "commandDescription": {
+    "message": "현재 사이트를 라이트, 다크, 끔 순서로 전환"
+  }
+}

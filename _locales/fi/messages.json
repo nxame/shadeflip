@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Shadeflip - Tumma tila ja vaalea tila"
+  },
+  "extDescription": {
+    "message": "Tumma tai vaalea tila valitsemillesi sivustoille. Käyttää sivuston omaa tummaa teemaa, jos sellainen on, ja muistaa joka sivuston."
+  },
+  "actionTitle": {
+    "message": "Shadeflip: aseta tämä sivusto tilaan Vaalea, Tumma tai Pois"
+  },
+  "commandDescription": {
+    "message": "Vaihda nykyisen sivuston tilaa: Vaalea, Tumma, Pois"
+  }
+}
