@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shadeflip settings</title>
+<title data-i18n="optTitle">Shadeflip settings</title>
 <style>
   :root { color-scheme: light dark; font: 15px/1.5 system-ui, sans-serif; }
   body { max-width: 34rem; margin: 2rem auto; padding: 0 1rem; }
@@ -23,30 +23,30 @@
 <body>
 <h1>Shadeflip</h1>
 
-<h2>Everywhere else</h2>
-<p class="muted">For sites that aren't in the list below.</p>
-<label><input type="radio" name="mode" value="off"> Off: leave sites as they are</label>
-<label><input type="radio" name="mode" value="dark"> Dark everywhere</label>
-<label><input type="radio" name="mode" value="light"> Light everywhere</label>
+<h2 data-i18n="optElsewhere">Everywhere else</h2>
+<p class="muted" data-i18n="optElsewhereHelp">For sites that aren't in the list below.</p>
+<label><input type="radio" name="mode" value="off"> <span data-i18n="optModeOff">Off: leave sites as they are</span></label>
+<label><input type="radio" name="mode" value="dark"> <span data-i18n="optModeDark">Dark everywhere</span></label>
+<label><input type="radio" name="mode" value="light"> <span data-i18n="optModeLight">Light everywhere</span></label>
 
-<h2>Sites</h2>
-<p class="muted">A site's own choice always wins. Click the toolbar button on a site to add it. Using a site's own light or dark switch sets it to Off here.</p>
+<h2 data-i18n="optSites">Sites</h2>
+<p class="muted" data-i18n="optSitesHelp">A site's own setting always wins. Click the toolbar button on a site to add it. Using a site's own light or dark switch sets it to Off here.</p>
 <table><tbody id="sites"></tbody>
   <tfoot><tr>
     <td><input type="text" id="new-host" placeholder="example.com" spellcheck="false"></td>
-    <td><select id="new-want"><option value="dark">Dark</option><option value="light">Light</option><option value="off">Off</option></select></td>
-    <td><button id="add">Add</button></td>
+    <td><select id="new-want"><option value="dark" data-i18n="stateDark">Dark</option><option value="light" data-i18n="stateLight">Light</option><option value="off" data-i18n="stateOff">Off</option></select></td>
+    <td><button id="add" data-i18n="optAdd">Add</button></td>
   </tr></tfoot>
 </table>
-<p class="muted" id="add-error" hidden>Couldn't save. The list may be full (512 sites); try removing some.</p>
+<p class="muted" id="add-error" data-i18n="optSaveError" hidden>Couldn't save. The list may be full (512 sites); try removing some.</p>
 
-<h2>Shortcut</h2>
-<p><kbd id="shortcut">Alt+Shift+D</kbd> steps the current site through Light, Dark and Off. <a href="#" id="shortcuts">Change shortcut</a></p>
+<h2 data-i18n="optShortcut">Shortcut</h2>
+<p><span id="shortcut-text"><kbd id="shortcut">Alt+Shift+D</kbd> steps the current site through Light, Dark and Off.</span> <a href="#" id="shortcuts" data-i18n="optChangeShortcut">Change shortcut</a></p>
 <p class="muted" id="shortcut-help" hidden></p>
 
-<h2>About</h2>
-<p>If Shadeflip is useful to you, a rating helps other people find it. <a id="rate" href="https://chromewebstore.google.com/detail/shadeflip/nbdfmpknchaboakjefemnlkfffjohkjk/reviews" target="_blank" rel="noopener noreferrer">Rate Shadeflip</a></p>
-<p class="muted"><a href="https://shadeflip.com/support.html" target="_blank" rel="noopener noreferrer">Help</a> · <a href="https://shadeflip.com/changelog.html" target="_blank" rel="noopener noreferrer">What's new</a> · <a href="https://shadeflip.com/translate.html" target="_blank" rel="noopener noreferrer">Fix a translation</a></p>
+<h2 data-i18n="optAbout">About</h2>
+<p><span data-i18n="optRateText">If Shadeflip is useful to you, a rating helps other people find it.</span> <a id="rate" data-i18n="optRateLink" href="https://chromewebstore.google.com/detail/shadeflip/nbdfmpknchaboakjefemnlkfffjohkjk/reviews" target="_blank" rel="noopener noreferrer">Rate Shadeflip</a></p>
+<p class="muted"><a href="https://shadeflip.com/support.html" target="_blank" rel="noopener noreferrer" data-i18n="optHelp">Help</a> · <a href="https://shadeflip.com/changelog.html" target="_blank" rel="noopener noreferrer" data-i18n="optWhatsNew">What's new</a> · <a href="https://shadeflip.com/translate.html" target="_blank" rel="noopener noreferrer" data-i18n="optFixTranslation">Fix a translation</a></p>
 
 <script src="options.js"></script>
 </body>

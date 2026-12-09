@@ -76,12 +76,14 @@ Right-click the toolbar button and choose **Options** (Chrome) or
 
 ## Releasing
 
-Bump `version` in `manifest.json`, update the version line under the logo
-(`nav::before` in `site/style.css`) and merge to `main`. Then either:
+Bump `version` in `manifest.json`. On the site, update the version line under
+the logo (`nav::before` in `site/style.css`), add an entry to
+`site/changelog.html`, and set the version in `site/llms.txt` and in
+`softwareVersion` in `site/index.html`. Merge to `main`. Then either:
 
 - on GitHub, open **Actions**, choose **Release**, click **Run workflow** and
   run it on `main`, or
-- push a matching tag: `git tag v1.0.4 && git push origin v1.0.4`.
+- push a matching tag: `git tag v1.1.0 && git push origin v1.1.0`.
 
 The Release workflow lints the extension, builds `shadeflip-<version>.zip` and
 publishes a GitHub Release with it (it creates the tag when you use the
@@ -91,8 +93,8 @@ stops because the release already exists.
 
 ## Translations
 
-The store name, summary, button tooltip and shortcut description are
-translated in `_locales/`. See [CONTRIBUTING.md](CONTRIBUTING.md) to fix one.
+The store name, summary, tooltips and the settings page are translated in
+`_locales/`. The extension follows the browser's language. See [CONTRIBUTING.md](CONTRIBUTING.md) to fix one.
 
 ## Try it locally
 
@@ -127,7 +129,7 @@ tab page), so the button does nothing there.
 | `background.js` | Toolbar click and shortcut, toolbar icon and tooltip, adds `flip.css` to pages being flipped |
 | `options.html`, `options.js` | Settings page |
 | `icons/` | Store icons, and a toolbar icon for each state (`off`, `light`, `dark`) |
-| `_locales/` | The name, summary, tooltip and shortcut description in each language |
+| `_locales/` | The name, summary, tooltips and settings page text in each language |
 
 Settings live in `storage.sync` (one key per site, `s:<hostname>`, plus
 `mode`); for sites with their own setting, what worked last time is

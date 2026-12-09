@@ -10,5 +10,89 @@
   },
   "commandDescription": {
     "message": "Ganti situs saat ini antara Terang, Gelap, dan Nonaktif"
+  },
+  "optTitle": {
+    "message": "Pengaturan Shadeflip"
+  },
+  "optElsewhere": {
+    "message": "Di tempat lain"
+  },
+  "optElsewhereHelp": {
+    "message": "Untuk situs yang tidak ada dalam daftar di bawah."
+  },
+  "optModeOff": {
+    "message": "Nonaktif: biarkan situs apa adanya"
+  },
+  "optModeDark": {
+    "message": "Gelap di mana saja"
+  },
+  "optModeLight": {
+    "message": "Terang di mana saja"
+  },
+  "optSites": {
+    "message": "Situs"
+  },
+  "optSitesHelp": {
+    "message": "Pengaturan sebuah situs selalu diutamakan. Klik tombol di bilah alat saat berada di situs untuk menambahkannya. Jika Anda memakai tombol terang/gelap milik situs itu sendiri, di sini situs tersebut menjadi Nonaktif."
+  },
+  "stateDark": {
+    "message": "Gelap"
+  },
+  "stateLight": {
+    "message": "Terang"
+  },
+  "stateOff": {
+    "message": "Nonaktif"
+  },
+  "optAdd": {
+    "message": "Tambah"
+  },
+  "optRemove": {
+    "message": "Hapus"
+  },
+  "optSaveError": {
+    "message": "Tidak dapat menyimpan. Daftar mungkin penuh (512 situs); coba hapus beberapa."
+  },
+  "optShortcut": {
+    "message": "Pintasan"
+  },
+  "optShortcutText": {
+    "message": "$1 mengganti situs saat ini antara Terang, Gelap, dan Nonaktif."
+  },
+  "optChangeShortcut": {
+    "message": "Ubah pintasan"
+  },
+  "optShortcutNotSet": {
+    "message": "belum diatur"
+  },
+  "optShortcutHelp": {
+    "message": "Buka about:addons, klik ikon roda gigi, lalu \"Kelola Pintasan Ekstensi\"."
+  },
+  "optAbout": {
+    "message": "Tentang"
+  },
+  "optRateText": {
+    "message": "Jika Shadeflip berguna bagi Anda, penilaian membantu orang lain menemukannya."
+  },
+  "optRateLink": {
+    "message": "Beri nilai Shadeflip"
+  },
+  "optHelp": {
+    "message": "Bantuan"
+  },
+  "optWhatsNew": {
+    "message": "Yang baru"
+  },
+  "optFixTranslation": {
+    "message": "Perbaiki terjemahan"
+  },
+  "tipState": {
+    "message": "Shadeflip: $1 diatur ke $2. Klik untuk $3."
+  },
+  "tipUnsaved": {
+    "message": "Shadeflip: situs ini tidak dapat disimpan. Daftar mungkin penuh (512 situs)."
+  },
+  "lang": {
+    "message": "id"
   }
 }

@@ -10,5 +10,89 @@
   },
   "commandDescription": {
     "message": "Пребаци тренутни сајт између Светло, Тамно и Искључено"
+  },
+  "optTitle": {
+    "message": "Shadeflip подешавања"
+  },
+  "optElsewhere": {
+    "message": "Свуда другде"
+  },
+  "optElsewhereHelp": {
+    "message": "За сајтове који нису на листи испод."
+  },
+  "optModeOff": {
+    "message": "Искључено: остави сајтове какви јесу"
+  },
+  "optModeDark": {
+    "message": "Тамно свуда"
+  },
+  "optModeLight": {
+    "message": "Светло свуда"
+  },
+  "optSites": {
+    "message": "Сајтови"
+  },
+  "optSitesHelp": {
+    "message": "Подешавање сајта увек има предност. Кликните на дугме на траци са алаткама док сте на сајту да бисте га додали. Ако користите сопствени прекидач светло/тамно на сајту, овде прелази на Искључено."
+  },
+  "stateDark": {
+    "message": "Тамно"
+  },
+  "stateLight": {
+    "message": "Светло"
+  },
+  "stateOff": {
+    "message": "Искључено"
+  },
+  "optAdd": {
+    "message": "Додај"
+  },
+  "optRemove": {
+    "message": "Уклони"
+  },
+  "optSaveError": {
+    "message": "Чување није успело. Листа је можда пуна (512 сајтова); покушајте да уклоните неке."
+  },
+  "optShortcut": {
+    "message": "Пречица"
+  },
+  "optShortcutText": {
+    "message": "$1 пребацује тренутни сајт између Светло, Тамно и Искључено."
+  },
+  "optChangeShortcut": {
+    "message": "Промени пречицу"
+  },
+  "optShortcutNotSet": {
+    "message": "није подешено"
+  },
+  "optShortcutHelp": {
+    "message": "Отворите about:addons, кликните на зупчаник, па на „Управљај пречицама додатака“."
+  },
+  "optAbout": {
+    "message": "О додатку"
+  },
+  "optRateText": {
+    "message": "Ако вам је Shadeflip користан, оцена помаже другима да га пронађу."
+  },
+  "optRateLink": {
+    "message": "Оцените Shadeflip"
+  },
+  "optHelp": {
+    "message": "Помоћ"
+  },
+  "optWhatsNew": {
+    "message": "Шта је ново"
+  },
+  "optFixTranslation": {
+    "message": "Исправите превод"
+  },
+  "tipState": {
+    "message": "Shadeflip: $1 је на $2. Кликните за $3."
+  },
+  "tipUnsaved": {
+    "message": "Shadeflip: овај сајт није могао да се сачува. Листа је можда пуна (512 сајтова)."
+  },
+  "lang": {
+    "message": "sr"
   }
 }

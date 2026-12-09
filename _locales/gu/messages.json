@@ -10,5 +10,89 @@
   },
   "commandDescription": {
     "message": "વર્તમાન સાઇટને લાઇટ, ડાર્ક અને બંધ વચ્ચે બદલો"
+  },
+  "optTitle": {
+    "message": "Shadeflip સેટિંગ્સ"
+  },
+  "optElsewhere": {
+    "message": "બાકીની બધી સાઇટ"
+  },
+  "optElsewhereHelp": {
+    "message": "નીચેની યાદીમાં ન હોય તેવી સાઇટ માટે."
+  },
+  "optModeOff": {
+    "message": "બંધ: સાઇટને જેમ છે તેમ રહેવા દો"
+  },
+  "optModeDark": {
+    "message": "બધે ડાર્ક"
+  },
+  "optModeLight": {
+    "message": "બધે લાઇટ"
+  },
+  "optSites": {
+    "message": "સાઇટ"
+  },
+  "optSitesHelp": {
+    "message": "સાઇટની પોતાની સેટિંગને હંમેશા પ્રાથમિકતા મળે છે. સાઇટ ઉમેરવા માટે તે સાઇટ પર ટૂલબાર બટન પર ક્લિક કરો. જો તમે સાઇટની પોતાની લાઇટ/ડાર્ક સ્વિચ વાપરો, તો અહીં તે બંધ પર સેટ થાય છે."
+  },
+  "stateDark": {
+    "message": "ડાર્ક"
+  },
+  "stateLight": {
+    "message": "લાઇટ"
+  },
+  "stateOff": {
+    "message": "બંધ"
+  },
+  "optAdd": {
+    "message": "ઉમેરો"
+  },
+  "optRemove": {
+    "message": "દૂર કરો"
+  },
+  "optSaveError": {
+    "message": "સેવ થઈ શક્યું નહીં. યાદી ભરાઈ ગઈ હોઈ શકે (512 સાઇટ); થોડી દૂર કરી જુઓ."
+  },
+  "optShortcut": {
+    "message": "શૉર્ટકટ"
+  },
+  "optShortcutText": {
+    "message": "$1 હાલની સાઇટને લાઇટ, ડાર્ક અને બંધ વચ્ચે બદલે છે."
+  },
+  "optChangeShortcut": {
+    "message": "શૉર્ટકટ બદલો"
+  },
+  "optShortcutNotSet": {
+    "message": "સેટ નથી"
+  },
+  "optShortcutHelp": {
+    "message": "about:addons ખોલો, ગિયર આઇકન પર ક્લિક કરો, પછી \"એક્સ્ટેંશન શૉર્ટકટ મેનેજ કરો\" પસંદ કરો."
+  },
+  "optAbout": {
+    "message": "વિશે"
+  },
+  "optRateText": {
+    "message": "જો Shadeflip તમને ઉપયોગી લાગે, તો રેટિંગ બીજા લોકોને તે શોધવામાં મદદ કરે છે."
+  },
+  "optRateLink": {
+    "message": "Shadeflip ને રેટ કરો"
+  },
+  "optHelp": {
+    "message": "મદદ"
+  },
+  "optWhatsNew": {
+    "message": "નવું શું છે"
+  },
+  "optFixTranslation": {
+    "message": "અનુવાદ સુધારો"
+  },
+  "tipState": {
+    "message": "Shadeflip: $1 હાલ $2 પર છે. $3 માટે ક્લિક કરો."
+  },
+  "tipUnsaved": {
+    "message": "Shadeflip: આ સાઇટ સેવ થઈ શકી નહીં. યાદી ભરાઈ ગઈ હોઈ શકે (512 સાઇટ)."
+  },
+  "lang": {
+    "message": "gu"
   }
 }

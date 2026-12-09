@@ -10,5 +10,89 @@
   },
   "commandDescription": {
     "message": "Comută site-ul curent între Luminos, Întunecat și Oprit"
+  },
+  "optTitle": {
+    "message": "Setări Shadeflip"
+  },
+  "optElsewhere": {
+    "message": "Peste tot în rest"
+  },
+  "optElsewhereHelp": {
+    "message": "Pentru site-urile care nu sunt în lista de mai jos."
+  },
+  "optModeOff": {
+    "message": "Oprit: lasă site-urile așa cum sunt"
+  },
+  "optModeDark": {
+    "message": "Întunecat peste tot"
+  },
+  "optModeLight": {
+    "message": "Luminos peste tot"
+  },
+  "optSites": {
+    "message": "Site-uri"
+  },
+  "optSitesHelp": {
+    "message": "Setarea unui site are întotdeauna prioritate. Dă clic pe butonul din bara de instrumente pe un site ca să îl adaugi. Dacă folosești comutatorul luminos/întunecat al site-ului, aici trece pe Oprit."
+  },
+  "stateDark": {
+    "message": "Întunecat"
+  },
+  "stateLight": {
+    "message": "Luminos"
+  },
+  "stateOff": {
+    "message": "Oprit"
+  },
+  "optAdd": {
+    "message": "Adaugă"
+  },
+  "optRemove": {
+    "message": "Elimină"
+  },
+  "optSaveError": {
+    "message": "Nu s-a putut salva. Lista poate fi plină (512 site-uri); încearcă să elimini câteva."
+  },
+  "optShortcut": {
+    "message": "Scurtătură"
+  },
+  "optShortcutText": {
+    "message": "$1 trece site-ul curent prin Luminos, Întunecat și Oprit."
+  },
+  "optChangeShortcut": {
+    "message": "Schimbă scurtătura"
+  },
+  "optShortcutNotSet": {
+    "message": "nesetată"
+  },
+  "optShortcutHelp": {
+    "message": "Deschide about:addons, dă clic pe roata dințată, apoi pe „Gestionează comenzile rapide ale extensiilor”."
+  },
+  "optAbout": {
+    "message": "Despre"
+  },
+  "optRateText": {
+    "message": "Dacă Shadeflip îți este util, o evaluare îi ajută pe alții să îl găsească."
+  },
+  "optRateLink": {
+    "message": "Evaluează Shadeflip"
+  },
+  "optHelp": {
+    "message": "Ajutor"
+  },
+  "optWhatsNew": {
+    "message": "Noutăți"
+  },
+  "optFixTranslation": {
+    "message": "Corectează o traducere"
+  },
+  "tipState": {
+    "message": "Shadeflip: $1 este pe $2. Clic pentru $3."
+  },
+  "tipUnsaved": {
+    "message": "Shadeflip: acest site nu a putut fi salvat. Lista poate fi plină (512 site-uri)."
+  },
+  "lang": {
+    "message": "ro"
   }
 }

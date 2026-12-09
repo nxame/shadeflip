@@ -10,5 +10,89 @@
   },
   "commandDescription": {
     "message": "在浅色、深色和关闭之间切换当前网站"
+  },
+  "optTitle": {
+    "message": "Shadeflip 设置"
+  },
+  "optElsewhere": {
+    "message": "其他所有网站"
+  },
+  "optElsewhereHelp": {
+    "message": "适用于不在下方列表中的网站。"
+  },
+  "optModeOff": {
+    "message": "关闭：保持网站原样"
+  },
+  "optModeDark": {
+    "message": "全部深色"
+  },
+  "optModeLight": {
+    "message": "全部浅色"
+  },
+  "optSites": {
+    "message": "网站"
+  },
+  "optSitesHelp": {
+    "message": "网站自己的设置始终优先。在某个网站上点击工具栏按钮即可添加该网站。如果使用网站自带的浅色/深色开关，这里会将其设为关闭。"
+  },
+  "stateDark": {
+    "message": "深色"
+  },
+  "stateLight": {
+    "message": "浅色"
+  },
+  "stateOff": {
+    "message": "关闭"
+  },
+  "optAdd": {
+    "message": "添加"
+  },
+  "optRemove": {
+    "message": "移除"
+  },
+  "optSaveError": {
+    "message": "无法保存。列表可能已满（512 个网站），请尝试移除一些。"
+  },
+  "optShortcut": {
+    "message": "快捷键"
+  },
+  "optShortcutText": {
+    "message": "$1 可让当前网站在浅色、深色和关闭之间切换。"
+  },
+  "optChangeShortcut": {
+    "message": "更改快捷键"
+  },
+  "optShortcutNotSet": {
+    "message": "未设置"
+  },
+  "optShortcutHelp": {
+    "message": "打开 about:addons，点击齿轮图标，然后选择“管理扩展快捷键”。"
+  },
+  "optAbout": {
+    "message": "关于"
+  },
+  "optRateText": {
+    "message": "如果 Shadeflip 对你有用，评分可以帮助其他人找到它。"
+  },
+  "optRateLink": {
+    "message": "为 Shadeflip 评分"
+  },
+  "optHelp": {
+    "message": "帮助"
+  },
+  "optWhatsNew": {
+    "message": "新变化"
+  },
+  "optFixTranslation": {
+    "message": "修正翻译"
+  },
+  "tipState": {
+    "message": "Shadeflip：$1 当前为$2。点击切换为$3。"
+  },
+  "tipUnsaved": {
+    "message": "Shadeflip：无法保存此网站。列表可能已满（512 个网站）。"
+  },
+  "lang": {
+    "message": "zh-CN"
   }
 }

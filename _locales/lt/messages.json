@@ -10,5 +10,89 @@
   },
   "commandDescription": {
     "message": "Perjungti dabartinę svetainę: Šviesus, Tamsus, Išjungta"
+  },
+  "optTitle": {
+    "message": "Shadeflip nustatymai"
+  },
+  "optElsewhere": {
+    "message": "Visur kitur"
+  },
+  "optElsewhereHelp": {
+    "message": "Svetainėms, kurių nėra toliau pateiktame sąraše."
+  },
+  "optModeOff": {
+    "message": "Išjungta: palikti svetaines tokias, kokios yra"
+  },
+  "optModeDark": {
+    "message": "Tamsus visur"
+  },
+  "optModeLight": {
+    "message": "Šviesus visur"
+  },
+  "optSites": {
+    "message": "Svetainės"
+  },
+  "optSitesHelp": {
+    "message": "Svetainės nustatymas visada turi pirmenybę. Norėdami pridėti svetainę, joje spustelėkite įrankių juostos mygtuką. Jei naudojate pačios svetainės šviesaus ir tamsaus režimo jungiklį, čia ji nustatoma į Išjungta."
+  },
+  "stateDark": {
+    "message": "Tamsus"
+  },
+  "stateLight": {
+    "message": "Šviesus"
+  },
+  "stateOff": {
+    "message": "Išjungta"
+  },
+  "optAdd": {
+    "message": "Pridėti"
+  },
+  "optRemove": {
+    "message": "Šalinti"
+  },
+  "optSaveError": {
+    "message": "Nepavyko išsaugoti. Sąrašas gali būti pilnas (512 svetainių); pabandykite kelias pašalinti."
+  },
+  "optShortcut": {
+    "message": "Spartusis klavišas"
+  },
+  "optShortcutText": {
+    "message": "$1 perjungia dabartinę svetainę tarp Šviesus, Tamsus ir Išjungta."
+  },
+  "optChangeShortcut": {
+    "message": "Keisti spartųjį klavišą"
+  },
+  "optShortcutNotSet": {
+    "message": "nenustatyta"
+  },
+  "optShortcutHelp": {
+    "message": "Atverkite about:addons, spustelėkite krumpliaratį, tada „Tvarkyti priedų sparčiuosius klavišus“."
+  },
+  "optAbout": {
+    "message": "Apie"
+  },
+  "optRateText": {
+    "message": "Jei Shadeflip jums naudingas, įvertinimas padeda kitiems jį rasti."
+  },
+  "optRateLink": {
+    "message": "Įvertinti Shadeflip"
+  },
+  "optHelp": {
+    "message": "Pagalba"
+  },
+  "optWhatsNew": {
+    "message": "Kas naujo"
+  },
+  "optFixTranslation": {
+    "message": "Pataisyti vertimą"
+  },
+  "tipState": {
+    "message": "Shadeflip: $1 nustatyta $2. Spustelėkite, kad būtų $3."
+  },
+  "tipUnsaved": {
+    "message": "Shadeflip: šios svetainės išsaugoti nepavyko. Sąrašas gali būti pilnas (512 svetainių)."
+  },
+  "lang": {
+    "message": "lt"
   }
 }

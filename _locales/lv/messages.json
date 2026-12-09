@@ -10,5 +10,89 @@
   },
   "commandDescription": {
     "message": "Pārslēgt pašreizējo vietni: Gaišs, Tumšs, Izslēgts"
+  },
+  "optTitle": {
+    "message": "Shadeflip iestatījumi"
+  },
+  "optElsewhere": {
+    "message": "Visur citur"
+  },
+  "optElsewhereHelp": {
+    "message": "Vietnēm, kuru nav zemāk esošajā sarakstā."
+  },
+  "optModeOff": {
+    "message": "Izslēgts: atstāt vietnes, kādas tās ir"
+  },
+  "optModeDark": {
+    "message": "Tumšs visur"
+  },
+  "optModeLight": {
+    "message": "Gaišs visur"
+  },
+  "optSites": {
+    "message": "Vietnes"
+  },
+  "optSitesHelp": {
+    "message": "Vietnes iestatījumam vienmēr ir priekšroka. Lai pievienotu vietni, tajā noklikšķiniet uz rīkjoslas pogas. Ja izmantojat pašas vietnes gaišā un tumšā režīma slēdzi, šeit tā tiek iestatīta uz Izslēgts."
+  },
+  "stateDark": {
+    "message": "Tumšs"
+  },
+  "stateLight": {
+    "message": "Gaišs"
+  },
+  "stateOff": {
+    "message": "Izslēgts"
+  },
+  "optAdd": {
+    "message": "Pievienot"
+  },
+  "optRemove": {
+    "message": "Noņemt"
+  },
+  "optSaveError": {
+    "message": "Neizdevās saglabāt. Saraksts var būt pilns (512 vietnes); mēģiniet dažas noņemt."
+  },
+  "optShortcut": {
+    "message": "Īsinājumtaustiņš"
+  },
+  "optShortcutText": {
+    "message": "$1 pārslēdz pašreizējo vietni starp Gaišs, Tumšs un Izslēgts."
+  },
+  "optChangeShortcut": {
+    "message": "Mainīt īsinājumtaustiņu"
+  },
+  "optShortcutNotSet": {
+    "message": "nav iestatīts"
+  },
+  "optShortcutHelp": {
+    "message": "Atveriet about:addons, noklikšķiniet uz zobrata un pēc tam uz “Pārvaldīt paplašinājumu īsinājumtaustiņus”."
+  },
+  "optAbout": {
+    "message": "Par"
+  },
+  "optRateText": {
+    "message": "Ja Shadeflip jums noder, vērtējums palīdz citiem to atrast."
+  },
+  "optRateLink": {
+    "message": "Novērtēt Shadeflip"
+  },
+  "optHelp": {
+    "message": "Palīdzība"
+  },
+  "optWhatsNew": {
+    "message": "Kas jauns"
+  },
+  "optFixTranslation": {
+    "message": "Labot tulkojumu"
+  },
+  "tipState": {
+    "message": "Shadeflip: $1 ir iestatīts uz $2. Noklikšķiniet, lai izvēlētos $3."
+  },
+  "tipUnsaved": {
+    "message": "Shadeflip: šo vietni neizdevās saglabāt. Saraksts var būt pilns (512 vietnes)."
+  },
+  "lang": {
+    "message": "lv"
   }
 }

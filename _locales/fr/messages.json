@@ -10,5 +10,89 @@
   },
   "commandDescription": {
     "message": "Faire passer le site actuel entre Clair, Sombre et Désactivé"
+  },
+  "optTitle": {
+    "message": "Paramètres de Shadeflip"
+  },
+  "optElsewhere": {
+    "message": "Partout ailleurs"
+  },
+  "optElsewhereHelp": {
+    "message": "Pour les sites qui ne sont pas dans la liste ci-dessous."
+  },
+  "optModeOff": {
+    "message": "Désactivé : laisser les sites tels quels"
+  },
+  "optModeDark": {
+    "message": "Sombre partout"
+  },
+  "optModeLight": {
+    "message": "Clair partout"
+  },
+  "optSites": {
+    "message": "Sites"
+  },
+  "optSitesHelp": {
+    "message": "Le réglage d'un site l'emporte toujours. Cliquez sur le bouton de la barre d'outils sur un site pour l'ajouter. Si vous utilisez le bouton clair/sombre d'un site, il passe ici sur Désactivé."
+  },
+  "stateDark": {
+    "message": "Sombre"
+  },
+  "stateLight": {
+    "message": "Clair"
+  },
+  "stateOff": {
+    "message": "Désactivé"
+  },
+  "optAdd": {
+    "message": "Ajouter"
+  },
+  "optRemove": {
+    "message": "Supprimer"
+  },
+  "optSaveError": {
+    "message": "Enregistrement impossible. La liste est peut-être pleine (512 sites) ; essayez d'en supprimer."
+  },
+  "optShortcut": {
+    "message": "Raccourci"
+  },
+  "optShortcutText": {
+    "message": "$1 fait passer le site actuel entre Clair, Sombre et Désactivé."
+  },
+  "optChangeShortcut": {
+    "message": "Modifier le raccourci"
+  },
+  "optShortcutNotSet": {
+    "message": "non défini"
+  },
+  "optShortcutHelp": {
+    "message": "Ouvrez about:addons, cliquez sur la roue dentée, puis sur « Gérer les raccourcis d'extensions »."
+  },
+  "optAbout": {
+    "message": "À propos"
+  },
+  "optRateText": {
+    "message": "Si Shadeflip vous est utile, une note aide d'autres personnes à le trouver."
+  },
+  "optRateLink": {
+    "message": "Noter Shadeflip"
+  },
+  "optHelp": {
+    "message": "Aide"
+  },
+  "optWhatsNew": {
+    "message": "Nouveautés"
+  },
+  "optFixTranslation": {
+    "message": "Corriger une traduction"
+  },
+  "tipState": {
+    "message": "Shadeflip: $1 est sur $2. Cliquez pour $3."
+  },
+  "tipUnsaved": {
+    "message": "Shadeflip: impossible d'enregistrer ce site. La liste est peut-être pleine (512 sites)."
+  },
+  "lang": {
+    "message": "fr"
   }
 }

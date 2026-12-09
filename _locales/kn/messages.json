@@ -10,5 +10,89 @@
   },
   "commandDescription": {
     "message": "ಪ್ರಸ್ತುತ ಸೈಟ್ ಅನ್ನು ಲೈಟ್, ಡಾರ್ಕ್, ಆಫ್ ನಡುವೆ ಬದಲಿಸಿ"
+  },
+  "optTitle": {
+    "message": "Shadeflip ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
+  },
+  "optElsewhere": {
+    "message": "ಉಳಿದ ಎಲ್ಲಾ ಸೈಟ್‌ಗಳು"
+  },
+  "optElsewhereHelp": {
+    "message": "ಕೆಳಗಿನ ಪಟ್ಟಿಯಲ್ಲಿ ಇಲ್ಲದ ಸೈಟ್‌ಗಳಿಗಾಗಿ."
+  },
+  "optModeOff": {
+    "message": "ಆಫ್: ಸೈಟ್‌ಗಳನ್ನು ಇದ್ದಂತೆಯೇ ಬಿಡಿ"
+  },
+  "optModeDark": {
+    "message": "ಎಲ್ಲೆಡೆ ಡಾರ್ಕ್"
+  },
+  "optModeLight": {
+    "message": "ಎಲ್ಲೆಡೆ ಲೈಟ್"
+  },
+  "optSites": {
+    "message": "ಸೈಟ್‌ಗಳು"
+  },
+  "optSitesHelp": {
+    "message": "ಸೈಟ್‌ನ ಸ್ವಂತ ಸೆಟ್ಟಿಂಗ್‌ಗೆ ಯಾವಾಗಲೂ ಆದ್ಯತೆ. ಸೈಟ್ ಸೇರಿಸಲು ಆ ಸೈಟ್‌ನಲ್ಲಿ ಟೂಲ್‌ಬಾರ್ ಬಟನ್ ಕ್ಲಿಕ್ ಮಾಡಿ. ಸೈಟ್‌ನ ಸ್ವಂತ ಲೈಟ್/ಡಾರ್ಕ್ ಸ್ವಿಚ್ ಬಳಸಿದರೆ, ಇಲ್ಲಿ ಅದು ಆಫ್ ಎಂದು ಸೆಟ್ ಆಗುತ್ತದೆ."
+  },
+  "stateDark": {
+    "message": "ಡಾರ್ಕ್"
+  },
+  "stateLight": {
+    "message": "ಲೈಟ್"
+  },
+  "stateOff": {
+    "message": "ಆಫ್"
+  },
+  "optAdd": {
+    "message": "ಸೇರಿಸಿ"
+  },
+  "optRemove": {
+    "message": "ತೆಗೆದುಹಾಕಿ"
+  },
+  "optSaveError": {
+    "message": "ಉಳಿಸಲು ಆಗಲಿಲ್ಲ. ಪಟ್ಟಿ ತುಂಬಿರಬಹುದು (512 ಸೈಟ್‌ಗಳು); ಕೆಲವನ್ನು ತೆಗೆದುಹಾಕಿ ನೋಡಿ."
+  },
+  "optShortcut": {
+    "message": "ಶಾರ್ಟ್‌ಕಟ್"
+  },
+  "optShortcutText": {
+    "message": "$1 ಪ್ರಸ್ತುತ ಸೈಟ್ ಅನ್ನು ಲೈಟ್, ಡಾರ್ಕ್ ಮತ್ತು ಆಫ್ ನಡುವೆ ಬದಲಿಸುತ್ತದೆ."
+  },
+  "optChangeShortcut": {
+    "message": "ಶಾರ್ಟ್‌ಕಟ್ ಬದಲಿಸಿ"
+  },
+  "optShortcutNotSet": {
+    "message": "ಸೆಟ್ ಮಾಡಿಲ್ಲ"
+  },
+  "optShortcutHelp": {
+    "message": "about:addons ತೆರೆಯಿರಿ, ಗೇರ್ ಐಕಾನ್ ಕ್ಲಿಕ್ ಮಾಡಿ, ನಂತರ \"ವಿಸ್ತರಣೆ ಶಾರ್ಟ್‌ಕಟ್‌ಗಳನ್ನು ನಿರ್ವಹಿಸಿ\" ಆಯ್ಕೆಮಾಡಿ."
+  },
+  "optAbout": {
+    "message": "ಕುರಿತು"
+  },
+  "optRateText": {
+    "message": "Shadeflip ನಿಮಗೆ ಉಪಯುಕ್ತವಾಗಿದ್ದರೆ, ರೇಟಿಂಗ್ ಇತರರು ಇದನ್ನು ಹುಡುಕಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ."
+  },
+  "optRateLink": {
+    "message": "Shadeflip ಗೆ ರೇಟಿಂಗ್ ನೀಡಿ"
+  },
+  "optHelp": {
+    "message": "ಸಹಾಯ"
+  },
+  "optWhatsNew": {
+    "message": "ಹೊಸದೇನಿದೆ"
+  },
+  "optFixTranslation": {
+    "message": "ಅನುವಾದ ಸರಿಪಡಿಸಿ"
+  },
+  "tipState": {
+    "message": "Shadeflip: $1 ಈಗ $2 ನಲ್ಲಿದೆ. $3 ಗಾಗಿ ಕ್ಲಿಕ್ ಮಾಡಿ."
+  },
+  "tipUnsaved": {
+    "message": "Shadeflip: ಈ ಸೈಟ್ ಉಳಿಸಲು ಆಗಲಿಲ್ಲ. ಪಟ್ಟಿ ತುಂಬಿರಬಹುದು (512 ಸೈಟ್‌ಗಳು)."
+  },
+  "lang": {
+    "message": "kn"
   }
 }

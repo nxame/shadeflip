@@ -10,5 +10,89 @@
   },
   "commandDescription": {
     "message": "Skift det aktuelle websted mellem Lys, Mørk og Fra"
+  },
+  "optTitle": {
+    "message": "Indstillinger for Shadeflip"
+  },
+  "optElsewhere": {
+    "message": "Alle andre steder"
+  },
+  "optElsewhereHelp": {
+    "message": "For websteder, der ikke står på listen nedenfor."
+  },
+  "optModeOff": {
+    "message": "Fra: lad websteder være, som de er"
+  },
+  "optModeDark": {
+    "message": "Mørk overalt"
+  },
+  "optModeLight": {
+    "message": "Lys overalt"
+  },
+  "optSites": {
+    "message": "Websteder"
+  },
+  "optSitesHelp": {
+    "message": "Et websteds egen indstilling gælder altid først. Klik på knappen i værktøjslinjen på et websted for at tilføje det. Hvis du bruger webstedets egen lys/mørk-knap, sættes det til Fra her."
+  },
+  "stateDark": {
+    "message": "Mørk"
+  },
+  "stateLight": {
+    "message": "Lys"
+  },
+  "stateOff": {
+    "message": "Fra"
+  },
+  "optAdd": {
+    "message": "Tilføj"
+  },
+  "optRemove": {
+    "message": "Fjern"
+  },
+  "optSaveError": {
+    "message": "Kunne ikke gemme. Listen er måske fuld (512 websteder); prøv at fjerne nogle."
+  },
+  "optShortcut": {
+    "message": "Genvej"
+  },
+  "optShortcutText": {
+    "message": "$1 skifter det aktuelle websted mellem Lys, Mørk og Fra."
+  },
+  "optChangeShortcut": {
+    "message": "Skift genvej"
+  },
+  "optShortcutNotSet": {
+    "message": "ikke angivet"
+  },
+  "optShortcutHelp": {
+    "message": "Åbn about:addons, klik på tandhjulet og derefter på \"Administrer genveje til udvidelser\"."
+  },
+  "optAbout": {
+    "message": "Om"
+  },
+  "optRateText": {
+    "message": "Hvis du har glæde af Shadeflip, hjælper en bedømmelse andre med at finde det."
+  },
+  "optRateLink": {
+    "message": "Bedøm Shadeflip"
+  },
+  "optHelp": {
+    "message": "Hjælp"
+  },
+  "optWhatsNew": {
+    "message": "Nyheder"
+  },
+  "optFixTranslation": {
+    "message": "Ret en oversættelse"
+  },
+  "tipState": {
+    "message": "Shadeflip: $1 er sat til $2. Klik for $3."
+  },
+  "tipUnsaved": {
+    "message": "Shadeflip: dette websted kunne ikke gemmes. Listen er måske fuld (512 websteder)."
+  },
+  "lang": {
+    "message": "da"
   }
 }

@@ -37,13 +37,17 @@ api.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 
   // Show what the site is set to on the toolbar button and in its tooltip.
   if (msg?.type !== 'state') return;
-  const name = { off: 'Off', dark: 'Dark', light: 'Light' };
+  const t = (key, subs) => api.i18n.getMessage(key, subs);
+  const name = { off: t('stateOff') || 'Off', dark: t('stateDark') || 'Dark', light: t('stateLight') || 'Light' };
   if (!(msg.want in name)) return;
   const tabId = sender.tab.id;
   api.action.setIcon({ tabId, path: { 16: `icons/${msg.want}-16.png`, 32: `icons/${msg.want}-32.png` } });
   api.action.setTitle({
     tabId,
-    title: msg.unsaved ? "Shadeflip: couldn't save this site. The list may be full (512 sites)." : `Shadeflip: ${msg.host} is ${name[msg.want]}. Click for ${name[msg.next] ?? 'Light'}.`,
+    title: msg.unsaved
+      ? t('tipUnsaved') || "Shadeflip: couldn't save this site. The list may be full (512 sites)."
+      : t('tipState', [String(msg.host), name[msg.want], name[msg.next] ?? name.light])
+        || `Shadeflip for: ${msg.host} is ${name[msg.want]}. Click for ${name[msg.next] ?? name.light}.`,
   });
 });
 
@@ -54,10 +58,21 @@ api.runtime.onInstalled.addListener(async () => {
   const stale = Object.keys(local).filter((k) => k.startsWith('c:') && !(('s:' + k.slice(2)) in sync));
   api.storage.local.remove([...stale, 'attr']); // attr: a 1.0.2 test build's name
 
-  // Settings item on the toolbar button's menu (Firefox has none of its own).
-  await api.contextMenus.removeAll();
-  api.contextMenus.create({ id: 'options', title: 'Shadeflip settings', contexts: ['action'] });
+  menu();
 });
-api.contextMenus.onClicked.addListener((info) => {
+
+// Settings item on the toolbar button's menu (Firefox has none of its own).
+// Made again at each browser start so it follows a change of browser language.
+let menuJob = Promise.resolve();
+function menu() {
+  if (!api.contextMenus) return; // Firefox for Android has no menus
+  // One at a time: install and startup can both fire.
+  menuJob = menuJob.then(async () => {
+    await api.contextMenus.removeAll();
+    api.contextMenus.create({ id: 'options', title: api.i18n.getMessage('optTitle') || 'Shadeflip settings', contexts: ['action'] });
+  }).catch(() => {});
+}
+api.runtime.onStartup.addListener(menu);
+api.contextMenus?.onClicked.addListener((info) => {
   if (info.menuItemId === 'options') api.runtime.openOptionsPage();
 });

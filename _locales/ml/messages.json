@@ -10,5 +10,89 @@
   },
   "commandDescription": {
     "message": "നിലവിലെ സൈറ്റ് ലൈറ്റ്, ഡാർക്ക്, ഓഫ് എന്നിവയ്ക്കിടയിൽ മാറ്റുക"
+  },
+  "optTitle": {
+    "message": "Shadeflip ക്രമീകരണങ്ങൾ"
+  },
+  "optElsewhere": {
+    "message": "മറ്റെല്ലാ സൈറ്റുകളും"
+  },
+  "optElsewhereHelp": {
+    "message": "താഴെയുള്ള പട്ടികയിൽ ഇല്ലാത്ത സൈറ്റുകൾക്ക്."
+  },
+  "optModeOff": {
+    "message": "ഓഫ്: സൈറ്റുകൾ ഉള്ളതുപോലെ വിടുക"
+  },
+  "optModeDark": {
+    "message": "എല്ലായിടത്തും ഡാർക്ക്"
+  },
+  "optModeLight": {
+    "message": "എല്ലായിടത്തും ലൈറ്റ്"
+  },
+  "optSites": {
+    "message": "സൈറ്റുകൾ"
+  },
+  "optSitesHelp": {
+    "message": "ഒരു സൈറ്റിന്റെ സ്വന്തം ക്രമീകരണത്തിനാണ് എപ്പോഴും മുൻഗണന. ഒരു സൈറ്റ് ചേർക്കാൻ ആ സൈറ്റിൽ ടൂൾബാർ ബട്ടൺ ക്ലിക്ക് ചെയ്യുക. സൈറ്റിന്റെ സ്വന്തം ലൈറ്റ്/ഡാർക്ക് സ്വിച്ച് ഉപയോഗിച്ചാൽ ഇവിടെ അത് ഓഫ് ആയി സജ്ജമാകും."
+  },
+  "stateDark": {
+    "message": "ഡാർക്ക്"
+  },
+  "stateLight": {
+    "message": "ലൈറ്റ്"
+  },
+  "stateOff": {
+    "message": "ഓഫ്"
+  },
+  "optAdd": {
+    "message": "ചേർക്കുക"
+  },
+  "optRemove": {
+    "message": "നീക്കുക"
+  },
+  "optSaveError": {
+    "message": "സേവ് ചെയ്യാനായില്ല. പട്ടിക നിറഞ്ഞിരിക്കാം (512 സൈറ്റുകൾ); ചിലത് നീക്കി നോക്കുക."
+  },
+  "optShortcut": {
+    "message": "കുറുക്കുവഴി"
+  },
+  "optShortcutText": {
+    "message": "$1 നിലവിലെ സൈറ്റിനെ ലൈറ്റ്, ഡാർക്ക്, ഓഫ് എന്നിവയ്ക്കിടയിൽ മാറ്റുന്നു."
+  },
+  "optChangeShortcut": {
+    "message": "കുറുക്കുവഴി മാറ്റുക"
+  },
+  "optShortcutNotSet": {
+    "message": "സജ്ജമാക്കിയിട്ടില്ല"
+  },
+  "optShortcutHelp": {
+    "message": "about:addons തുറന്ന് ഗിയർ ഐക്കൺ ക്ലിക്ക് ചെയ്യുക, തുടർന്ന് \"എക്സ്റ്റൻഷൻ കുറുക്കുവഴികൾ നിയന്ത്രിക്കുക\" തിരഞ്ഞെടുക്കുക."
+  },
+  "optAbout": {
+    "message": "വിവരം"
+  },
+  "optRateText": {
+    "message": "Shadeflip നിങ്ങൾക്ക് ഉപകാരപ്പെടുന്നുണ്ടെങ്കിൽ, ഒരു റേറ്റിംഗ് മറ്റുള്ളവർക്ക് ഇത് കണ്ടെത്താൻ സഹായിക്കും."
+  },
+  "optRateLink": {
+    "message": "Shadeflip റേറ്റ് ചെയ്യുക"
+  },
+  "optHelp": {
+    "message": "സഹായം"
+  },
+  "optWhatsNew": {
+    "message": "പുതിയതെന്ത്"
+  },
+  "optFixTranslation": {
+    "message": "വിവർത്തനം തിരുത്തുക"
+  },
+  "tipState": {
+    "message": "Shadeflip: $1 ഇപ്പോൾ $2 ആണ്. $3 ആക്കാൻ ക്ലിക്ക് ചെയ്യുക."
+  },
+  "tipUnsaved": {
+    "message": "Shadeflip: ഈ സൈറ്റ് സേവ് ചെയ്യാനായില്ല. പട്ടിക നിറഞ്ഞിരിക്കാം (512 സൈറ്റുകൾ)."
+  },
+  "lang": {
+    "message": "ml"
   }
 }

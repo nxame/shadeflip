@@ -10,5 +10,89 @@
   },
   "commandDescription": {
     "message": "सध्याची साइट लाइट, डार्क आणि बंद यांमध्ये बदला"
+  },
+  "optTitle": {
+    "message": "Shadeflip सेटिंग्ज"
+  },
+  "optElsewhere": {
+    "message": "इतर सर्व साइट"
+  },
+  "optElsewhereHelp": {
+    "message": "खालील यादीत नसलेल्या साइटसाठी."
+  },
+  "optModeOff": {
+    "message": "बंद: साइट जशा आहेत तशाच ठेवा"
+  },
+  "optModeDark": {
+    "message": "सगळीकडे डार्क"
+  },
+  "optModeLight": {
+    "message": "सगळीकडे लाइट"
+  },
+  "optSites": {
+    "message": "साइट"
+  },
+  "optSitesHelp": {
+    "message": "साइटच्या स्वतःच्या सेटिंगला नेहमी प्राधान्य मिळते. साइट जोडण्यासाठी त्या साइटवर टूलबार बटणावर क्लिक करा. साइटचा स्वतःचा लाइट/डार्क स्विच वापरल्यास इथे ती बंद वर सेट होते."
+  },
+  "stateDark": {
+    "message": "डार्क"
+  },
+  "stateLight": {
+    "message": "लाइट"
+  },
+  "stateOff": {
+    "message": "बंद"
+  },
+  "optAdd": {
+    "message": "जोडा"
+  },
+  "optRemove": {
+    "message": "काढा"
+  },
+  "optSaveError": {
+    "message": "सेव्ह करता आले नाही. यादी भरलेली असू शकते (512 साइट); काही काढून पाहा."
+  },
+  "optShortcut": {
+    "message": "शॉर्टकट"
+  },
+  "optShortcutText": {
+    "message": "$1 सध्याची साइट लाइट, डार्क आणि बंद यांमध्ये बदलते."
+  },
+  "optChangeShortcut": {
+    "message": "शॉर्टकट बदला"
+  },
+  "optShortcutNotSet": {
+    "message": "सेट केलेला नाही"
+  },
+  "optShortcutHelp": {
+    "message": "about:addons उघडा, गिअर चिन्हावर क्लिक करा, नंतर \"एक्स्टेंशन शॉर्टकट व्यवस्थापित करा\" निवडा."
+  },
+  "optAbout": {
+    "message": "माहिती"
+  },
+  "optRateText": {
+    "message": "Shadeflip तुम्हाला उपयोगी वाटत असल्यास, रेटिंगमुळे इतरांना ते शोधायला मदत होते."
+  },
+  "optRateLink": {
+    "message": "Shadeflip ला रेट करा"
+  },
+  "optHelp": {
+    "message": "मदत"
+  },
+  "optWhatsNew": {
+    "message": "नवीन काय आहे"
+  },
+  "optFixTranslation": {
+    "message": "भाषांतर दुरुस्त करा"
+  },
+  "tipState": {
+    "message": "Shadeflip: $1 सध्या $2 वर आहे. $3 साठी क्लिक करा."
+  },
+  "tipUnsaved": {
+    "message": "Shadeflip: ही साइट सेव्ह करता आली नाही. यादी भरलेली असू शकते (512 साइट)."
+  },
+  "lang": {
+    "message": "mr"
   }
 }
