@@ -1,4 +1,5 @@
-// Shadeflip background: toolbar click / Alt+Shift+D -> flip the current site.
+// Shadeflip background: toolbar click / Alt+Shift+D -> step the current site
+// through Light, Dark, Off.
 const api = globalThis.browser ?? globalThis.chrome;
 
 // flip.css, with data-shadeflip swapped for the page's own random attribute.
@@ -34,12 +35,15 @@ api.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     return true; // async response
   }
 
-  // Show what the site is set to in the toolbar tooltip.
+  // Show what the site is set to on the toolbar button and in its tooltip.
   if (msg?.type !== 'state') return;
-  const set = msg.want === 'off' ? 'left as is' : msg.want === 'dark' ? 'Dark' : 'Light';
+  const name = { off: 'Off', dark: 'Dark', light: 'Light' };
+  if (!(msg.want in name)) return;
+  const tabId = sender.tab.id;
+  api.action.setIcon({ tabId, path: { 16: `icons/${msg.want}-16.png`, 32: `icons/${msg.want}-32.png` } });
   api.action.setTitle({
-    tabId: sender.tab.id,
-    title: msg.unsaved ? "Shadeflip: couldn't save this site. The list may be full (512 sites)." : `Shadeflip: ${msg.host} (${set}). Click for ${msg.look === 'dark' ? 'Light' : 'Dark'}.`,
+    tabId,
+    title: msg.unsaved ? "Shadeflip: couldn't save this site. The list may be full (512 sites)." : `Shadeflip: ${msg.host} is ${name[msg.want]}. Click for ${name[msg.next] ?? 'Light'}.`,
   });
 });
 

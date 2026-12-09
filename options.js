@@ -55,9 +55,13 @@ $('shortcuts').onclick = async (e) => {
   $('shortcut-help').hidden = false;
 };
 
+// Browsers report Mac shortcuts with other platforms' key names.
+const mac = /^(Mac|iP)/.test(navigator.userAgentData?.platform ?? navigator.platform);
+const keys = (s) => (mac ? s.replace('MacCtrl', 'Control').replace('Alt', 'Option') : s);
+$('shortcut').textContent = keys($('shortcut').textContent);
 api.commands.getAll().then((cmds) => {
   const key = cmds.find((c) => c.name === '_execute_action')?.shortcut;
-  $('shortcut').textContent = key || 'not set';
+  $('shortcut').textContent = key ? keys(key) : 'not set';
 });
 
 api.storage.onChanged.addListener((_, area) => area === 'sync' && render());
