@@ -1,4 +1,6 @@
-// Shadeflip content script: decide whether this page should be flipped.
+// Shadeflip content script: bring this page to the look its site is set to.
+// A site's own dark or light theme is used when it has one; the invert
+// filter is the fallback.
 (() => {
   if (globalThis.__shadeflip) return; // already injected
   globalThis.__shadeflip = true;
@@ -9,18 +11,28 @@
   if (!host || !root) return;
 
   const SITE = 's:' + host;   // storage.sync: "dark" | "light" | "off"
-  const CACHE = 'c:' + host;  // storage.local: last detected natural look, kept
-                              // only for sites with their own setting
+  const CACHE = 'c:' + host;  // storage.local: how the site was last brought to
+                              // its setting, kept only for sites with their own
 
-  // Private window: flips last for the tab, nothing is saved.
+  // Private window: changes last for the tab, nothing is saved.
   const isPrivate = !!api.extension?.inIncognitoContext;
 
-  let want = 'off';     // what the user asked for on this site
-  let held = false;     // flipped in a private window: ignore saved settings
+  let want = 'off';       // what the user asked for on this site
+  let mode = 'off';       // the setting for sites without their own
+  let held = false;       // changed in a private window: ignore saved settings
   let ownSetting = false; // this site has its own entry, not just the default
-  let natural = null;   // how the page looks on its own: "dark" | "light"
+  let how = '';           // what worked last: "" nothing needed or not known,
+                          // "x" invert, "os" or an attribute change (JSON)
+  let done = '';          // the change to the page's own theme in place now
+  let undo = [];          // ...and how to take it back
+  let forced = '';        // "dark" | "light" while the page is told the OS prefers it
+  let fights = 0;         // times the page put its own theme back
+  let last = null;        // the page's look at the last check, filter aside
   let canvasOnly = false;
-  let flipped = false;
+  let flipped = false;    // invert filter on
+  let mine = 0;           // when we last changed the page ourselves
+  let userAt = -1e9;      // when the page last changed its root during a user action
+  let cached;             // last value written to CACHE
 
   // Flip rules key on an attribute name made up fresh for each page load and
   // are added only to flipped pages, so a page can't probe for Shadeflip with a
@@ -29,35 +41,9 @@
   let css = '';         // flip rules: "" | "asked" | "in"
   let standing = false;
   const opposite = (look) => (look === 'dark' ? 'light' : 'dark');
+  const quiet = () => watch.takeRecords(); // our change, not the page's
 
-  // Until the rules are in, an inline filter stands in so the page never
-  // shows the wrong color (photos stay inverted for that moment).
-  function standIn(on) {
-    if (on === standing) return;
-    standing = on;
-    root.style.setProperty('filter', on ? 'invert(1) hue-rotate(180deg)' : '', on ? 'important' : '');
-    if (!on && !root.style.length) root.removeAttribute('style');
-    watch.takeRecords(); // our change, not the page switching theme
-  }
-
-  function apply() {
-    const guess = natural ?? 'light';
-    flipped = want !== 'off' && guess !== want;
-    if (flipped) root.setAttribute(attr, canvasOnly ? 'canvas' : '');
-    else root.removeAttribute(attr);
-    if (flipped && !css) {
-      css = 'asked';
-      api.runtime.sendMessage({ type: 'css', attr }).catch(() => false).then((ok) => {
-        css = ok ? 'in' : ''; // failed: the inline filter stays, next flip asks again
-        standIn(flipped && !ok);
-      });
-    }
-    standIn(flipped && css !== 'in');
-    const look = flipped ? opposite(guess) : guess;
-    api.runtime.sendMessage({ type: 'state', host, look, want }).catch(() => {});
-  }
-
-  // --- brightness detection ------------------------------------------------
+  // --- the page's look -------------------------------------------------------
 
   let ctx;
   function rgba(color) {
@@ -81,47 +67,315 @@
     const c = getComputedStyle(el).backgroundColor;
     return rgba(c)[3] > 127 ? c : null;
   };
+  // The background the page gives <html>, not the one flip.css paints there.
+  const rootBg = () => (flipped && canvasOnly ? null : bg(root));
 
   // Colour of the page itself when nothing paints a background.
   function canvasIsDark() {
     const scheme = (document.querySelector('meta[name="color-scheme"]')?.content || '') + ' ' +
       getComputedStyle(root).colorScheme;
     if (!/dark/.test(scheme)) return false;
-    return !/light/.test(scheme) || matchMedia('(prefers-color-scheme: dark)').matches;
+    return !/light/.test(scheme) || forced === 'dark' || (!forced && matchMedia('(prefers-color-scheme: dark)').matches);
   }
 
-  // Background behind one element, walking up to the page canvas.
-  function backgroundAt(el) {
-    for (; el && el !== root && el !== document.body; el = el.parentElement) {
-      const c = bg(el);
-      if (c) return c;
-    }
-    return (document.body && bg(document.body)) || bg(root);
-  }
-
-  function detect() {
+  // "dark" | "light": the background of the page as a whole. Only boxes about
+  // as tall as the page count, so a dark banner, video player or footer under
+  // a sample point doesn't decide it.
+  const points = [[.5, .5], [.25, .25], [.75, .25], [.25, .75], [.75, .75]];
+  function look() {
     const body = document.body;
-    if (!body) return;
     const w = innerWidth, h = innerHeight;
-    const points = [[.5, .5], [.25, .25], [.75, .25], [.25, .75], [.75, .75]];
+    const tall = Math.max(root.scrollHeight, h) * 0.9;
+    const page = (body && bg(body)) || rootBg();
     let dark = 0;
     for (const [x, y] of points) {
-      const c = backgroundAt(document.elementFromPoint(w * x, h * y) ?? body);
+      let c = null;
+      for (let el = document.elementFromPoint(w * x, h * y); el && el !== root && el !== body; el = el.parentElement) {
+        const r = el.getBoundingClientRect();
+        if (r.width >= w / 2 && r.height >= tall && (c = bg(el))) break;
+      }
+      c ||= page;
       dark += c ? isDark(c) : canvasIsDark();
     }
-    canvasOnly = !bg(root) && !bg(body);
-    const look = dark * 2 > points.length ? 'dark' : 'light';
-    if (look !== natural) {
-      natural = look;
-      if (ownSetting && !isPrivate) api.storage.local.set({ [CACHE]: look });
-    }
-    apply();
+    return dark * 2 > points.length ? 'dark' : 'light';
   }
 
-  // --- wiring --------------------------------------------------------------
+  // Text must not have ended up the same shade as the background.
+  function readable() {
+    let bad = 0;
+    for (const [x, y] of points) {
+      const el = document.elementFromPoint(innerWidth * x, innerHeight * y) ?? document.body;
+      bad += isDark(getComputedStyle(el).color) === (want === 'dark');
+    }
+    return bad * 2 < points.length;
+  }
 
-  let timer;
-  const later = (ms = 250) => { clearTimeout(timer); timer = setTimeout(detect, ms); };
+  // A change we just made counts once the page's colour fades have ended.
+  function skipFades() {
+    getComputedStyle(root).color; // starts them
+    for (const a of document.getAnimations?.() ?? []) if (a.transitionProperty) a.finish();
+  }
+
+  // --- the site's own theme --------------------------------------------------
+
+  // Tell the page the OS prefers `forced`: color-scheme for light-dark() and
+  // default colours, and its prefers-color-scheme rules switched by hand.
+  const QUERY = /\(\s*prefers-color-scheme\s*:\s*(dark|light)\s*\)/gi;
+  const media = new Map(); // MediaList -> its own text
+  function rewrite() {
+    each((x) => {
+      const m = x.media;
+      if (!m) return;
+      const own = media.get(m) ?? m.mediaText;
+      const now = own.replace(QUERY, (_, s) => (s.toLowerCase() === forced ? '(min-width:0)' : '(max-width:0)'));
+      if (now === own) return;
+      media.set(m, own);
+      if (m.mediaText !== now) m.mediaText = now;
+    });
+  }
+
+  // Every stylesheet and rule the page lets us read.
+  function each(fn) {
+    const walk = (x) => {
+      try {
+        fn(x);
+        for (const r of x.cssRules ?? []) walk(r.styleSheet ?? r); // throws for a stylesheet from another site
+      } catch {}
+    };
+    try {
+      for (const s of [...document.styleSheets, ...(document.adoptedStyleSheets ?? [])]) walk(s);
+    } catch {}
+  }
+
+  // What the page's own CSS keys the wanted look on, e.g. html.night or
+  // [data-appearance="dark"], as changes for use().
+  function named() {
+    const is = new RegExp('(^|[^a-z])(' + (want === 'dark' ? 'dark|night' : 'light|day') + ')(?![a-z])', 'i');
+    const first = /(?:^|,)\s*(html|:root|body)?(?:\[([\w-]+)(?:[~|^$*]?=["']?([\w-]*)["']?)?\]|\.([\w-]+))/gi;
+    const firm = [], loose = [];
+    each((r) => {
+      const sel = r.selectorText;
+      if (!sel || !is.test(sel)) return;
+      for (const [, on, name, value, cls] of sel.matchAll(first)) {
+        const i = /body/i.test(on) ? 1 : 0;
+        const id = cls ? is.test(cls) && [i, 'class', [[], [cls]]]
+          : is.test(value ?? name) && [i, name, value ?? ''];
+        if (id) (on ? firm : loose).push(JSON.stringify(id));
+      }
+    });
+    return [...new Set([...firm, ...loose])].slice(0, 8);
+  }
+
+  function os() {
+    const s = root.style;
+    const old = s.getPropertyValue('color-scheme'), pri = s.getPropertyPriority('color-scheme');
+    s.setProperty('color-scheme', want, 'important');
+    forced = want;
+    rewrite();
+    undo.push(() => {
+      forced = '';
+      for (const [m, own] of media) try { m.mediaText = own; } catch {}
+      media.clear();
+      if (old) s.setProperty('color-scheme', old, pri);
+      else s.removeProperty('color-scheme');
+      if (!s.length) root.removeAttribute('style');
+    });
+  }
+
+  // One change to the page's own theme. `id` is "os" or JSON [body?, name,
+  // value]: an attribute on <html> or <body> to set (null: remove), or for
+  // "class" the [names to drop, names to add].
+  function use(id) {
+    try {
+      if (id === 'os') return os();
+      const [i, name, value] = JSON.parse(id);
+      const el = i ? document.body : root;
+      if (!el) return false;
+      if (name === 'class') {
+        const gone = value[0].filter((t) => el.classList.contains(t));
+        const put = value[1].filter((t) => !el.classList.contains(t));
+        el.classList.remove(...gone);
+        el.classList.add(...put);
+        undo.push(() => { el.classList.remove(...put); el.classList.add(...gone); });
+      } else {
+        const old = el.getAttribute(name);
+        if (value === null) el.removeAttribute(name);
+        else el.setAttribute(name, value);
+        undo.push(() => {
+          if (el.getAttribute(name) !== value) return; // the page moved on
+          if (old === null) el.removeAttribute(name);
+          else el.setAttribute(name, old);
+        });
+      }
+    } catch {
+      return false;
+    } finally {
+      mine = performance.now();
+      quiet();
+    }
+  }
+
+  function revert() {
+    if (undo.length) mine = performance.now();
+    for (const f of undo.splice(0).reverse()) try { f(); } catch {}
+    done = '';
+    quiet();
+  }
+
+  // Changes worth trying, the one that worked last time first: what the page
+  // already says about itself with the other look's name swapped in, then
+  // the names its CSS uses, then the usual names sites key their themes on.
+  function tricks() {
+    const o = opposite(want);
+    const has = new RegExp('(^|[^a-z])' + o + '(?![a-z])', 'i');
+    const ids = new Set(how && how !== 'x' ? [how] : []);
+    const add = (...t) => ids.add(JSON.stringify(t));
+    ids.add('os');
+    for (const [i, el] of [root, document.body].entries()) {
+      for (const { name, value } of el?.attributes ?? []) {
+        if (name === 'style' || name === attr) continue;
+        if (name === o) add(i, name, null);
+        if (name === 'class') {
+          const hit = [...el.classList].filter((t) => has.test(t));
+          if (hit.length) {
+            add(i, name, [hit, hit.map((t) => t.replace(has, '$1' + want))]);
+            add(i, name, [hit, []]);
+          }
+        } else if (has.test(value)) {
+          add(i, name, value.replace(has, '$1' + want));
+        }
+      }
+    }
+    for (const id of named()) ids.add(id);
+    add(0, 'class', [[o], [want]]);
+    for (const name of ['data-theme', 'data-bs-theme', 'data-color-mode', 'data-color-scheme', 'data-mode']) add(0, name, want);
+    if (want === 'dark') add(0, 'dark', '');
+    add(1, 'class', [[o], [want]]);
+    return ids;
+  }
+
+  // --- the invert filter -----------------------------------------------------
+
+  // Until the rules are in, an inline filter stands in so the page never
+  // shows the wrong color (photos stay inverted for that moment).
+  function standIn(on) {
+    if (on === standing) return;
+    standing = on;
+    root.style.setProperty('filter', on ? 'invert(1) hue-rotate(180deg)' : '', on ? 'important' : '');
+    if (!on && !root.style.length) root.removeAttribute('style');
+    quiet();
+  }
+
+  function invert(on) {
+    // A page with no background of its own needs one painted to flip. Ask
+    // once per flip: afterwards flip.css's own paint would be in the way.
+    if (!(on && flipped && canvasOnly)) canvasOnly = on && !!document.body && !bg(root) && !bg(document.body);
+    flipped = on;
+    if (on) root.setAttribute(attr, canvasOnly ? 'canvas' : '');
+    else root.removeAttribute(attr);
+    if (on && !css) {
+      css = 'asked';
+      api.runtime.sendMessage({ type: 'css', attr }).catch(() => false).then((ok) => {
+        css = ok ? 'in' : ''; // failed: the inline filter stays, next flip asks again
+        standIn(flipped && !ok);
+      });
+    }
+    standIn(on && css !== 'in');
+    quiet();
+  }
+
+  // --- deciding --------------------------------------------------------------
+
+  // What the next press of the button gives: Light, Dark, Off, in that order,
+  // skipping a Light that would change nothing on a page that is light as is.
+  const next = (shown) => (want === 'light' ? 'dark' : want === 'dark' ? 'off' : shown === 'light' ? 'dark' : 'light');
+
+  function report(shown) {
+    api.runtime.sendMessage({ type: 'state', host, want, next: next(shown) }).catch(() => {});
+  }
+
+  function remember() {
+    if (isPrivate || held) return;
+    const value = ownSetting && want !== 'off' && how ? want + ':' + how : undefined;
+    if (value === cached) return;
+    cached = value;
+    if (value) api.storage.local.set({ [CACHE]: value });
+    else api.storage.local.remove(CACHE);
+  }
+
+  function save() {
+    if (isPrivate) return (held = true);
+    ownSetting = want !== 'off' || mode !== 'off';
+    // Off needs an entry only to hold out against "Dark/Light everywhere".
+    (ownSetting ? api.storage.sync.set({ [SITE]: want }) : api.storage.sync.remove(SITE)).catch(() => {
+      // Full list (512 items) or too many changes a minute.
+      api.runtime.sendMessage({ type: 'state', host, want, unsaved: true }).catch(() => {});
+    });
+  }
+
+  function settle() {
+    if (!document.body) return;
+    const byUser = userAt > mine + 1000 && performance.now() - userAt < 2500;
+    if (forced) rewrite();
+    let l = look();
+
+    // The site's own theme switch was used and took the page away from the
+    // setting: the visitor chose, so this site is Off from here on.
+    if (want !== 'off' && byUser && last && l !== last && l !== want) {
+      want = 'off';
+      how = '';
+      save();
+    }
+    if (want === 'off') {
+      revert();
+      invert(false);
+      last = look();
+      remember();
+      return report(last);
+    }
+
+    if (l !== want && done) {
+      // The page put its own theme back.
+      revert();
+      l = look();
+      if (++fights > 3) how = 'x';
+    }
+    if (l === want && !done) how = '';
+    if (l !== want && how !== 'x') {
+      // Guess only once everything has loaded; before that, what worked last.
+      const full = document.readyState === 'complete';
+      for (const id of full ? tricks() : how ? [how] : []) {
+        if (use(id) === false) continue;
+        skipFades();
+        if (look() === want && readable()) {
+          done = how = id;
+          l = want;
+          break;
+        }
+        revert();
+        skipFades();
+      }
+      if (l !== want && full) how = 'x';
+    }
+    invert(l !== want);
+    last = l;
+    remember();
+    report(want);
+  }
+
+  // A new setting: start over from the page as the site gives it.
+  function reset() {
+    how = '';
+    fights = 0;
+    last = null;
+    revert();
+    settle();
+  }
+
+  // --- wiring ----------------------------------------------------------------
+
+  let timer, timer2;
+  const later = (ms = 250) => { clearTimeout(timer); timer = setTimeout(settle, ms); };
 
   const ready = (async () => {
     const [sync, local] = await Promise.all([
@@ -129,57 +383,68 @@
       api.storage.local.get(CACHE),
     ]);
     ownSetting = SITE in sync;
-    want = sync[SITE] ?? sync.mode ?? 'off';
-    natural = local[CACHE] ?? null;
-    apply(); // early, from cache, to avoid a flash before the page renders
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', () => detect(), { once: true });
-    } else {
-      detect();
+    mode = sync.mode ?? 'off';
+    want = sync[SITE] ?? mode;
+    // Early, from what worked last time, to avoid a flash before the page renders.
+    cached = local[CACHE];
+    const [w, ...rest] = (cached ?? '').split(':');
+    if (want !== 'off') {
+      if (rest.length && w === want) how = rest.join(':');
+      if (how === 'x' || (!rest.length && w && w !== want)) invert(true); // 1.0.2 kept the page's look
+      else if (how && use(how) !== false) done = how;
     }
-    addEventListener('load', () => later(100), { once: true });
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', settle, { once: true });
+    } else {
+      settle();
+    }
+    if (document.readyState !== 'complete') addEventListener('load', () => later(100), { once: true });
   })();
 
-  // Pages that switch their own theme (class/style changes on html or body).
-  const watch = new MutationObserver(() => later());
-  const opts = { attributes: true, attributeFilter: ['class', 'style', 'data-theme'] };
+  // Pages that switch their own theme (attribute changes on html or body).
+  const watch = new MutationObserver(() => {
+    if (navigator.userActivation?.isActive) userAt = performance.now();
+    later();
+    // Once more after any colour transition has run.
+    clearTimeout(timer2);
+    timer2 = setTimeout(settle, 1200);
+  });
+  const opts = { attributes: true };
   watch.observe(root, opts);
   if (document.body) watch.observe(document.body, opts);
   else document.addEventListener('DOMContentLoaded', () => document.body && watch.observe(document.body, opts), { once: true });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => later(0));
+  // A stylesheet arrived while the page is told what the OS prefers.
+  document.addEventListener('load', (e) => {
+    if (forced && e.target?.sheet) { rewrite(); later(50); }
+  }, true);
 
   // Someone else removed our attribute (e.g. a framework rewrote <html>).
   new MutationObserver(() => {
-    if (flipped && !root.hasAttribute(attr)) apply();
+    if (flipped && !root.hasAttribute(attr)) invert(true);
   }).observe(root, { attributes: true, attributeFilter: [attr] });
 
   api.storage.onChanged.addListener((changes, area) => {
     if (area !== 'sync' || !(SITE in changes || 'mode' in changes)) return;
     api.storage.sync.get([SITE, 'mode']).then((s) => {
-      ownSetting = SITE in s;
-      if (!ownSetting) api.storage.local.remove(CACHE);
-      else if (natural && !isPrivate) api.storage.local.set({ [CACHE]: natural });
+      mode = s.mode ?? 'off';
       if (held) return;
-      want = s[SITE] ?? s.mode ?? 'off';
-      apply();
+      ownSetting = SITE in s;
+      const now = s[SITE] ?? mode;
+      if (now === want) return remember();
+      want = now;
+      reset();
     });
   });
 
-  // Toolbar click / shortcut: flip whatever the page looks like right now.
+  // Toolbar click / shortcut: step this site to its next setting.
   api.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
     if (msg?.type !== 'toggle') return;
     ready.then(() => {
-      if (document.body) detect();
-      const look = flipped ? opposite(natural ?? 'light') : (natural ?? 'light');
-      want = opposite(look);
-      apply();
-      held = isPrivate;
-      if (!isPrivate) {
-        api.storage.sync.set({ [SITE]: want }).catch(() => {
-          // Full list (512 items) or too many changes a minute.
-          api.runtime.sendMessage({ type: 'state', host, want, unsaved: true }).catch(() => {});
-        });
-      }
+      const l = document.body ? look() : 'light';
+      want = next(want === 'off' ? l : want);
+      save();
+      reset();
       sendResponse(want);
     });
     return true; // async response

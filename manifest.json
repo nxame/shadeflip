@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Shadeflip",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "description": "Remember Dark or Light per site. One click flips the current site; everything else stays as it is.",
   "icons": {
     "16": "icons/16.png",
@@ -10,7 +10,7 @@
     "128": "icons/128.png"
   },
   "action": {
-    "default_title": "Shadeflip: flip this site",
+    "default_title": "Shadeflip: set this site to Light, Dark or Off",
     "default_icon": {
       "16": "icons/16.png",
       "32": "icons/32.png"
@@ -21,7 +21,7 @@
       "suggested_key": {
         "default": "Alt+Shift+D"
       },
-      "description": "Flip the current site between Dark and Light"
+      "description": "Step the current site through Light, Dark and Off"
     }
   },
   "background": {
