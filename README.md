@@ -76,7 +76,8 @@ Right-click the toolbar button and choose **Options** (Chrome) or
 
 ## Releasing
 
-Bump `version` in `manifest.json` and merge to `main`. Then either:
+Bump `version` in `manifest.json`, update the version line under the logo
+(`nav::before` in `site/style.css`) and merge to `main`. Then either:
 
 - on GitHub, open **Actions**, choose **Release**, click **Run workflow** and
   run it on `main`, or
