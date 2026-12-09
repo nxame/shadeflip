@@ -51,7 +51,7 @@ nav ol { display: flex; flex-wrap: wrap; justify-content: center; align-items: c
 nav li { display: flex; align-items: center; }
 nav li + li::before { content: ""; height: 1.15em; border-left: 2px dotted var(--muted); transform: rotate(20deg); margin: 0 .95rem; opacity: .7; }
 nav a[aria-current="page"], footer ul a[aria-current="page"] { color: var(--brand); font-family: var(--head); font-weight: 700; font-size: .88em; }
-@media (max-width: 440px) { nav li + li::before { margin: 0 .6rem; } }
+@media (max-width: 440px) { nav ol { font-size: .85rem; } nav li + li::before { margin: 0 .45rem; } }
 h1 { font-size: 2.3rem; line-height: 1.2; margin: 6rem 0 .75rem; letter-spacing: -.02em; }
 h2 { font-size: 1.2rem; margin: 2.25rem 0 .5rem; }
 h3 { font-size: 1rem; margin: 1.5rem 0 .25rem; }
@@ -97,7 +97,7 @@ kbd {
 .flip {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  border: 1px solid var(--line);
+  border: 1px solid #1d1d1f; /* same as the dark card */
   border-radius: 12px;
   overflow: hidden;
   margin: 2rem 0;
