@@ -65,7 +65,9 @@ p, li { color: var(--fg); }
 a { color: var(--accent); text-decoration: none; border-bottom: 1px dotted; padding-bottom: 2px; transition: color .12s; }
 a:visited { color: var(--visited); }
 a:hover { color: var(--brand); border-bottom-style: solid; }
-a:focus-visible { outline: 1px solid var(--brand); outline-offset: 5px; border-radius: 2px; border-bottom-color: transparent; }
+/* On focus the underline and its gap go, so the outline sits evenly round the text. */
+a:focus-visible { outline: 1px solid var(--brand); outline-offset: 4px; border-radius: 2px; border-bottom-width: 0; padding-bottom: 0; margin-bottom: 3px; }
+footer ul + ul a:focus-visible { line-height: 1; }
 a:active { color: var(--fg); }
 /* Menu, footer list, logo and image links have no line until hover, and don't show visited. */
 nav a, footer ul a, header a.brand, a:has(img) { border-bottom-color: transparent; }
