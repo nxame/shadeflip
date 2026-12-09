@@ -5,7 +5,7 @@
 Facts:
 
 - Name: Shadeflip - Dark Mode & Light Mode. Short name: Shadeflip.
-- Current version: 1.0.4 (December 2026).
+- Current version: 1.1.0 (10 December 2026).
 - Price: free. License: BSD 3-Clause. Author: Adrian Noel (@theadriannoel).
 - One click on the toolbar button, or Alt+Shift+D (Option+Shift+D on a Mac), steps the current site through Light, Dark and Off. The toolbar icon shows the setting.
 - If a site has its own dark or light theme, Shadeflip switches to it. If the site has only one look, Shadeflip inverts the page's colors and keeps photos and video in their real colors.
@@ -13,7 +13,7 @@ Facts:
 - Using a site's own light or dark switch sets that site to Off in Shadeflip.
 - No account, no analytics, no network requests. Settings stay in the browser's extension storage. Sites that are only visited are never recorded.
 - Compared with Dark Reader: Shadeflip uses a site's own dark or light theme first and is set per site. Dark Reader recolors every site with its own engine and has brightness, contrast and font controls.
-- The store name and summary are translated into more than 40 languages.
+- The name, summary, tooltips and settings page are translated into more than 40 languages. It follows the browser's language.
 - Requires Firefox 140 or newer (Firefox for Android 142 or newer) or a Chromium browser.
 
 ## Pages
