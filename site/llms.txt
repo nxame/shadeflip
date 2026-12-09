@@ -1,0 +1,28 @@
+# Shadeflip - Dark & Light Mode
+
+> Shadeflip is a free, open source browser extension for Firefox and Chrome (and Edge, Brave and other Chromium browsers). It sets each site you choose to dark, light or off, and remembers the choice per site.
+
+Facts:
+
+- Name: Shadeflip - Dark & Light Mode. Short name: Shadeflip.
+- Current version: 1.0.3 (December 2026).
+- Price: free. License: BSD 3-Clause. Author: Adrian Noel (@theadriannoel).
+- One click on the toolbar button, or Alt+Shift+D (Option+Shift+D on a Mac), steps the current site through Light, Dark and Off. The toolbar icon shows the setting.
+- If a site has its own dark or light theme, Shadeflip switches to it. If the site has only one look, Shadeflip inverts the page's colors and keeps photos and video in their real colors.
+- Each exact hostname has its own setting. A default for all other sites can be Off, Dark everywhere or Light everywhere.
+- Using a site's own light or dark switch sets that site to Off in Shadeflip.
+- No account, no analytics, no network requests. Settings stay in the browser's extension storage. Sites that are only visited are never recorded.
+- Requires Firefox 140 or newer (Firefox for Android 142 or newer) or a Chromium browser.
+
+## Pages
+
+- [Home](https://shadeflip.com/): what it does and where to get it
+- [How it works and why it's safe](https://shadeflip.com/how-it-works.html): what it changes on a page, what it stores, what each permission is for
+- [Privacy policy](https://shadeflip.com/privacy.html)
+- [Help and support](https://shadeflip.com/support.html): common problems and fixes
+
+## Install
+
+- [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/shadeflip/)
+- [Chrome Web Store](https://chromewebstore.google.com/detail/shadeflip/nbdfmpknchaboakjefemnlkfffjohkjk)
+- [Source code on GitHub](https://github.com/nxame/shadeflip)
