@@ -2,21 +2,37 @@
 
 Dark or Light, remembered per site. Click the toolbar button (or press
 <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>, <kbd>⌥⇧D</kbd> on a Mac) and the
-current site flips. Every other site stays exactly as it was.
+current site steps through Light, Dark and Off. Every other site stays exactly
+as it was.
 
 - **Per site.** Each exact hostname keeps its own choice (`mail.example.com` and
   `news.example.com` are separate).
+- **Uses the site's own theme.** If a site has a dark or a light theme,
+  Shadeflip switches to it. Colours are inverted only when the site has none.
 - **Leaves matching sites alone.** If a site is already dark and you asked for
   Dark, nothing happens.
-- **Tiny.** Under 20 KB, plain JavaScript, no dependencies, no build step, no
-  tracking, no popups, no nagging.
+- **Shows the state.** The toolbar icon tells you whether the site is set to
+  Light, Dark or Off.
+- **Small.** Plain JavaScript, no dependencies, no build step, no tracking, no
+  popups, no nagging.
 
 ## How it works
 
-Pages are flipped with a CSS filter (`invert(1) hue-rotate(180deg)`) on the
-page, and images, video, canvases and iframes are flipped back so they look
-normal. On load, Shadeflip measures the page's real background colour; if it
-already matches your choice for that site, the page is left untouched.
+On load, Shadeflip measures the page's background colour. If it already
+matches your choice for the site, the page is left untouched.
+
+If it doesn't match, Shadeflip tries the site's own theme first. It switches
+the page's `prefers-color-scheme` rules to the look you asked for, and tries
+the attributes and classes sites use for themes (`data-theme`, a `dark` class,
+names found in the page's CSS). After each try it measures the page again and
+keeps the change only if the page shows the look you asked for.
+
+If none of that works, the page is flipped with a CSS filter
+(`invert(1) hue-rotate(180deg)`), and images, video, canvases and iframes are
+flipped back so they look normal.
+
+If you use a site's own light or dark switch and it moves the page away from
+your Shadeflip choice, Shadeflip sets that site to Off.
 
 ## Settings
 
@@ -45,7 +61,7 @@ Right-click the toolbar button and choose **Options** (Chrome) or
 Bump `version` in `manifest.json`, merge to `main`, then push a matching tag:
 
 ```sh
-git tag v1.0.2 && git push origin v1.0.2
+git tag v1.0.3 && git push origin v1.0.3
 ```
 
 The Release workflow lints the extension, builds `shadeflip-<version>.zip` and
@@ -79,15 +95,15 @@ tab page), so the button does nothing there.
 | File | What it does |
 |---|---|
 | `manifest.json` | Manifest V3, shared by Firefox and Chromium browsers |
-| `content.js` | Detects page brightness, applies the saved choice, handles flips |
+| `content.js` | Measures the page, switches the site's own theme or asks for the filter, handles button presses |
 | `flip.css` | The invert filter, active only while `<html data-shadeflip>` is set (the attribute name is swapped for a random one on each page load) |
-| `background.js` | Toolbar click and shortcut, toolbar tooltip, adds `flip.css` to pages being flipped |
+| `background.js` | Toolbar click and shortcut, toolbar icon and tooltip, adds `flip.css` to pages being flipped |
 | `options.html`, `options.js` | Settings page |
-| `icons/` | Toolbar and store icons (`icon.svg` is the source) |
+| `icons/` | Store icons, and a toolbar icon for each state (`off`, `light`, `dark`) |
 
 Settings live in `storage.sync` (one key per site, `s:<hostname>`, plus
-`mode`); for sites with their own setting, the last detected brightness is
-cached in `storage.local` so the flip can be applied before the page finishes
+`mode`); for sites with their own setting, what worked last time is
+cached in `storage.local` so it can be applied before the page finishes
 loading. Sites without a setting leave nothing behind. Flips made in
 private windows last for the tab and are never saved.
 
