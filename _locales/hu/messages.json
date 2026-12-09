@@ -10,5 +10,86 @@
   },
   "commandDescription": {
     "message": "Az aktuális webhely váltása: Világos, Sötét, Ki"
+  },
+  "optTitle": {
+    "message": "Shadeflip beállítások"
+  },
+  "optElsewhere": {
+    "message": "Minden más webhelyen"
+  },
+  "optElsewhereHelp": {
+    "message": "Azokra a webhelyekre, amelyek nincsenek az alábbi listán."
+  },
+  "optModeOff": {
+    "message": "Ki: a webhelyek maradjanak, ahogy vannak"
+  },
+  "optModeDark": {
+    "message": "Mindenhol sötét"
+  },
+  "optModeLight": {
+    "message": "Mindenhol világos"
+  },
+  "optSites": {
+    "message": "Webhelyek"
+  },
+  "optSitesHelp": {
+    "message": "A webhely saját beállítása mindig elsőbbséget élvez. Webhely hozzáadásához kattints rajta az eszköztár gombjára. Ha a webhely saját világos/sötét kapcsolóját használod, itt Ki állapotba kerül."
+  },
+  "stateDark": {
+    "message": "Sötét"
+  },
+  "stateLight": {
+    "message": "Világos"
+  },
+  "stateOff": {
+    "message": "Ki"
+  },
+  "optAdd": {
+    "message": "Hozzáadás"
+  },
+  "optRemove": {
+    "message": "Eltávolítás"
+  },
+  "optSaveError": {
+    "message": "Nem sikerült menteni. Lehet, hogy a lista megtelt (512 webhely); próbálj eltávolítani néhányat."
+  },
+  "optShortcut": {
+    "message": "Gyorsbillentyű"
+  },
+  "optShortcutText": {
+    "message": "$1 az aktuális webhelyet váltja a Világos, Sötét és Ki között."
+  },
+  "optChangeShortcut": {
+    "message": "Gyorsbillentyű módosítása"
+  },
+  "optShortcutNotSet": {
+    "message": "nincs beállítva"
+  },
+  "optShortcutHelp": {
+    "message": "Nyisd meg az about:addons oldalt, kattints a fogaskerékre, majd a „Kiegészítők gyorsbillentyűinek kezelése” pontra."
+  },
+  "optAbout": {
+    "message": "Névjegy"
+  },
+  "optRateText": {
+    "message": "Ha hasznos számodra a Shadeflip, egy értékelés segít másoknak megtalálni."
+  },
+  "optRateLink": {
+    "message": "Shadeflip értékelése"
+  },
+  "optHelp": {
+    "message": "Súgó"
+  },
+  "optWhatsNew": {
+    "message": "Újdonságok"
+  },
+  "optFixTranslation": {
+    "message": "Fordítás javítása"
+  },
+  "tipState": {
+    "message": "Shadeflip: $1 beállítása $2. Kattints ehhez: $3."
+  },
+  "tipUnsaved": {
+    "message": "Shadeflip: ezt a webhelyet nem sikerült menteni. Lehet, hogy a lista megtelt (512 webhely)."
   }
 }

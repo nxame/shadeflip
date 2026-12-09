@@ -10,5 +10,86 @@
   },
   "commandDescription": {
     "message": "Geçerli siteyi Açık, Koyu ve Kapalı arasında değiştir"
+  },
+  "optTitle": {
+    "message": "Shadeflip ayarları"
+  },
+  "optElsewhere": {
+    "message": "Diğer her yerde"
+  },
+  "optElsewhereHelp": {
+    "message": "Aşağıdaki listede olmayan siteler için."
+  },
+  "optModeOff": {
+    "message": "Kapalı: siteleri olduğu gibi bırak"
+  },
+  "optModeDark": {
+    "message": "Her yerde koyu"
+  },
+  "optModeLight": {
+    "message": "Her yerde açık"
+  },
+  "optSites": {
+    "message": "Siteler"
+  },
+  "optSitesHelp": {
+    "message": "Bir sitenin kendi ayarı her zaman önceliklidir. Eklemek için sitedeyken araç çubuğundaki düğmeye tıklayın. Sitenin kendi açık/koyu düğmesini kullanırsanız burada Kapalı olarak ayarlanır."
+  },
+  "stateDark": {
+    "message": "Koyu"
+  },
+  "stateLight": {
+    "message": "Açık"
+  },
+  "stateOff": {
+    "message": "Kapalı"
+  },
+  "optAdd": {
+    "message": "Ekle"
+  },
+  "optRemove": {
+    "message": "Kaldır"
+  },
+  "optSaveError": {
+    "message": "Kaydedilemedi. Liste dolmuş olabilir (512 site); birkaçını kaldırmayı deneyin."
+  },
+  "optShortcut": {
+    "message": "Kısayol"
+  },
+  "optShortcutText": {
+    "message": "$1 geçerli siteyi Açık, Koyu ve Kapalı arasında değiştirir."
+  },
+  "optChangeShortcut": {
+    "message": "Kısayolu değiştir"
+  },
+  "optShortcutNotSet": {
+    "message": "ayarlanmadı"
+  },
+  "optShortcutHelp": {
+    "message": "about:addons sayfasını açın, dişli simgesine, ardından \"Uzantı kısayollarını yönet\" seçeneğine tıklayın."
+  },
+  "optAbout": {
+    "message": "Hakkında"
+  },
+  "optRateText": {
+    "message": "Shadeflip işinize yarıyorsa bir puan başkalarının onu bulmasına yardımcı olur."
+  },
+  "optRateLink": {
+    "message": "Shadeflip'i puanla"
+  },
+  "optHelp": {
+    "message": "Yardım"
+  },
+  "optWhatsNew": {
+    "message": "Yenilikler"
+  },
+  "optFixTranslation": {
+    "message": "Bir çeviriyi düzelt"
+  },
+  "tipState": {
+    "message": "Shadeflip: $1 şu an $2. $3 için tıklayın."
+  },
+  "tipUnsaved": {
+    "message": "Shadeflip: bu site kaydedilemedi. Liste dolmuş olabilir (512 site)."
   }
 }

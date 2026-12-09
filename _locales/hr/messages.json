@@ -10,5 +10,86 @@
   },
   "commandDescription": {
     "message": "Prebaci trenutnu stranicu između Svijetlo, Tamno i Isključeno"
+  },
+  "optTitle": {
+    "message": "Postavke za Shadeflip"
+  },
+  "optElsewhere": {
+    "message": "Svugdje drugdje"
+  },
+  "optElsewhereHelp": {
+    "message": "Za web-mjesta koja nisu na popisu u nastavku."
+  },
+  "optModeOff": {
+    "message": "Isključeno: ostavi web-mjesta kakva jesu"
+  },
+  "optModeDark": {
+    "message": "Tamno svugdje"
+  },
+  "optModeLight": {
+    "message": "Svijetlo svugdje"
+  },
+  "optSites": {
+    "message": "Web-mjesta"
+  },
+  "optSitesHelp": {
+    "message": "Postavka web-mjesta uvijek ima prednost. Kliknite gumb na alatnoj traci dok ste na web-mjestu da biste ga dodali. Ako koristite vlastiti prekidač svijetlo/tamno na web-mjestu, ovdje prelazi na Isključeno."
+  },
+  "stateDark": {
+    "message": "Tamno"
+  },
+  "stateLight": {
+    "message": "Svijetlo"
+  },
+  "stateOff": {
+    "message": "Isključeno"
+  },
+  "optAdd": {
+    "message": "Dodaj"
+  },
+  "optRemove": {
+    "message": "Ukloni"
+  },
+  "optSaveError": {
+    "message": "Spremanje nije uspjelo. Popis je možda pun (512 web-mjesta); pokušajte ukloniti neka."
+  },
+  "optShortcut": {
+    "message": "Prečac"
+  },
+  "optShortcutText": {
+    "message": "$1 prebacuje trenutačno web-mjesto između Svijetlo, Tamno i Isključeno."
+  },
+  "optChangeShortcut": {
+    "message": "Promijeni prečac"
+  },
+  "optShortcutNotSet": {
+    "message": "nije postavljeno"
+  },
+  "optShortcutHelp": {
+    "message": "Otvorite about:addons, kliknite zupčanik, zatim „Upravljanje prečacima proširenja“."
+  },
+  "optAbout": {
+    "message": "O proširenju"
+  },
+  "optRateText": {
+    "message": "Ako vam je Shadeflip koristan, ocjena pomaže drugima da ga pronađu."
+  },
+  "optRateLink": {
+    "message": "Ocijenite Shadeflip"
+  },
+  "optHelp": {
+    "message": "Pomoć"
+  },
+  "optWhatsNew": {
+    "message": "Što je novo"
+  },
+  "optFixTranslation": {
+    "message": "Ispravite prijevod"
+  },
+  "tipState": {
+    "message": "Shadeflip: $1 je na $2. Kliknite za $3."
+  },
+  "tipUnsaved": {
+    "message": "Shadeflip: ovo web-mjesto nije se moglo spremiti. Popis je možda pun (512 web-mjesta)."
   }
 }

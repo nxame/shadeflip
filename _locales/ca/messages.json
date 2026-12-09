@@ -10,5 +10,86 @@
   },
   "commandDescription": {
     "message": "Canvia el lloc actual entre Clar, Fosc i Desactivat"
+  },
+  "optTitle": {
+    "message": "Configuració de Shadeflip"
+  },
+  "optElsewhere": {
+    "message": "A la resta de llocs"
+  },
+  "optElsewhereHelp": {
+    "message": "Per als llocs que no són a la llista de sota."
+  },
+  "optModeOff": {
+    "message": "Desactivat: deixa els llocs tal com són"
+  },
+  "optModeDark": {
+    "message": "Fosc a tot arreu"
+  },
+  "optModeLight": {
+    "message": "Clar a tot arreu"
+  },
+  "optSites": {
+    "message": "Llocs"
+  },
+  "optSitesHelp": {
+    "message": "La configuració d'un lloc sempre té prioritat. Fes clic al botó de la barra d'eines en un lloc per afegir-lo. Si fas servir l'interruptor clar/fosc del mateix lloc, aquí passa a Desactivat."
+  },
+  "stateDark": {
+    "message": "Fosc"
+  },
+  "stateLight": {
+    "message": "Clar"
+  },
+  "stateOff": {
+    "message": "Desactivat"
+  },
+  "optAdd": {
+    "message": "Afegeix"
+  },
+  "optRemove": {
+    "message": "Treu"
+  },
+  "optSaveError": {
+    "message": "No s'ha pogut desar. Pot ser que la llista sigui plena (512 llocs); prova de treure'n alguns."
+  },
+  "optShortcut": {
+    "message": "Drecera"
+  },
+  "optShortcutText": {
+    "message": "$1 canvia el lloc actual entre Clar, Fosc i Desactivat."
+  },
+  "optChangeShortcut": {
+    "message": "Canvia la drecera"
+  },
+  "optShortcutNotSet": {
+    "message": "sense definir"
+  },
+  "optShortcutHelp": {
+    "message": "Obre about:addons, fes clic a l'engranatge i després a «Gestiona les dreceres de les extensions»."
+  },
+  "optAbout": {
+    "message": "Quant a"
+  },
+  "optRateText": {
+    "message": "Si Shadeflip et resulta útil, una valoració ajuda altres persones a trobar-lo."
+  },
+  "optRateLink": {
+    "message": "Valora Shadeflip"
+  },
+  "optHelp": {
+    "message": "Ajuda"
+  },
+  "optWhatsNew": {
+    "message": "Novetats"
+  },
+  "optFixTranslation": {
+    "message": "Corregeix una traducció"
+  },
+  "tipState": {
+    "message": "Shadeflip: $1 està en $2. Fes clic per a $3."
+  },
+  "tipUnsaved": {
+    "message": "Shadeflip: no s'ha pogut desar aquest lloc. Pot ser que la llista sigui plena (512 llocs)."
   }
 }

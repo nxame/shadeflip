@@ -10,5 +10,86 @@
   },
   "commandDescription": {
     "message": "Alternar o site atual entre Claro, Escuro e Desativado"
+  },
+  "optTitle": {
+    "message": "Definições do Shadeflip"
+  },
+  "optElsewhere": {
+    "message": "Nos restantes sites"
+  },
+  "optElsewhereHelp": {
+    "message": "Para sites que não estão na lista abaixo."
+  },
+  "optModeOff": {
+    "message": "Desativado: deixar os sites como estão"
+  },
+  "optModeDark": {
+    "message": "Escuro em todos"
+  },
+  "optModeLight": {
+    "message": "Claro em todos"
+  },
+  "optSites": {
+    "message": "Sites"
+  },
+  "optSitesHelp": {
+    "message": "A definição de um site tem sempre prioridade. Clique no botão da barra de ferramentas num site para o adicionar. Se usar o botão claro/escuro do próprio site, ele passa aqui para Desativado."
+  },
+  "stateDark": {
+    "message": "Escuro"
+  },
+  "stateLight": {
+    "message": "Claro"
+  },
+  "stateOff": {
+    "message": "Desativado"
+  },
+  "optAdd": {
+    "message": "Adicionar"
+  },
+  "optRemove": {
+    "message": "Remover"
+  },
+  "optSaveError": {
+    "message": "Não foi possível guardar. A lista pode estar cheia (512 sites); experimente remover alguns."
+  },
+  "optShortcut": {
+    "message": "Atalho"
+  },
+  "optShortcutText": {
+    "message": "$1 alterna o site atual entre Claro, Escuro e Desativado."
+  },
+  "optChangeShortcut": {
+    "message": "Alterar atalho"
+  },
+  "optShortcutNotSet": {
+    "message": "não definido"
+  },
+  "optShortcutHelp": {
+    "message": "Abra about:addons, clique na roda dentada e depois em \"Gerir atalhos de extensões\"."
+  },
+  "optAbout": {
+    "message": "Acerca"
+  },
+  "optRateText": {
+    "message": "Se o Shadeflip lhe for útil, uma avaliação ajuda outras pessoas a encontrá-lo."
+  },
+  "optRateLink": {
+    "message": "Avaliar o Shadeflip"
+  },
+  "optHelp": {
+    "message": "Ajuda"
+  },
+  "optWhatsNew": {
+    "message": "Novidades"
+  },
+  "optFixTranslation": {
+    "message": "Corrigir uma tradução"
+  },
+  "tipState": {
+    "message": "Shadeflip: $1 está em $2. Clique para $3."
+  },
+  "tipUnsaved": {
+    "message": "Shadeflip: não foi possível guardar este site. A lista pode estar cheia (512 sites)."
   }
 }

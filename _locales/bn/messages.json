@@ -10,5 +10,86 @@
   },
   "commandDescription": {
     "message": "বর্তমান সাইটটি লাইট, ডার্ক ও বন্ধের মধ্যে বদলান"
+  },
+  "optTitle": {
+    "message": "Shadeflip সেটিংস"
+  },
+  "optElsewhere": {
+    "message": "বাকি সব সাইট"
+  },
+  "optElsewhereHelp": {
+    "message": "যেসব সাইট নিচের তালিকায় নেই সেগুলোর জন্য।"
+  },
+  "optModeOff": {
+    "message": "বন্ধ: সাইট যেমন আছে তেমনই থাকুক"
+  },
+  "optModeDark": {
+    "message": "সব জায়গায় ডার্ক"
+  },
+  "optModeLight": {
+    "message": "সব জায়গায় লাইট"
+  },
+  "optSites": {
+    "message": "সাইট"
+  },
+  "optSitesHelp": {
+    "message": "কোনো সাইটের নিজস্ব সেটিং সবসময় অগ্রাধিকার পায়। কোনো সাইট যোগ করতে সেই সাইটে টুলবার বোতামে ক্লিক করুন। সাইটের নিজস্ব লাইট/ডার্ক সুইচ ব্যবহার করলে এখানে সেটি বন্ধ হিসেবে সেট হয়।"
+  },
+  "stateDark": {
+    "message": "ডার্ক"
+  },
+  "stateLight": {
+    "message": "লাইট"
+  },
+  "stateOff": {
+    "message": "বন্ধ"
+  },
+  "optAdd": {
+    "message": "যোগ করুন"
+  },
+  "optRemove": {
+    "message": "সরান"
+  },
+  "optSaveError": {
+    "message": "সেভ করা যায়নি। তালিকা পূর্ণ হয়ে থাকতে পারে (512টি সাইট); কয়েকটি সরিয়ে দেখুন।"
+  },
+  "optShortcut": {
+    "message": "শর্টকাট"
+  },
+  "optShortcutText": {
+    "message": "$1 বর্তমান সাইটকে লাইট, ডার্ক ও বন্ধের মধ্যে বদলায়।"
+  },
+  "optChangeShortcut": {
+    "message": "শর্টকাট বদলান"
+  },
+  "optShortcutNotSet": {
+    "message": "সেট করা নেই"
+  },
+  "optShortcutHelp": {
+    "message": "about:addons খুলুন, গিয়ার আইকনে ক্লিক করুন, তারপর \"এক্সটেনশন শর্টকাট পরিচালনা করুন\" বেছে নিন।"
+  },
+  "optAbout": {
+    "message": "পরিচিতি"
+  },
+  "optRateText": {
+    "message": "Shadeflip আপনার কাজে লাগলে একটি রেটিং অন্যদের এটি খুঁজে পেতে সাহায্য করে।"
+  },
+  "optRateLink": {
+    "message": "Shadeflip রেট করুন"
+  },
+  "optHelp": {
+    "message": "সহায়তা"
+  },
+  "optWhatsNew": {
+    "message": "নতুন কী"
+  },
+  "optFixTranslation": {
+    "message": "অনুবাদ ঠিক করুন"
+  },
+  "tipState": {
+    "message": "Shadeflip: $1 এখন $2। $3-এর জন্য ক্লিক করুন।"
+  },
+  "tipUnsaved": {
+    "message": "Shadeflip: এই সাইটটি সেভ করা যায়নি। তালিকা পূর্ণ হয়ে থাকতে পারে (512টি সাইট)।"
   }
 }

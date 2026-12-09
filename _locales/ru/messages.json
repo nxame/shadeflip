@@ -10,5 +10,86 @@
   },
   "commandDescription": {
     "message": "Переключить текущий сайт: Светлый, Тёмный, Выкл."
+  },
+  "optTitle": {
+    "message": "Настройки Shadeflip"
+  },
+  "optElsewhere": {
+    "message": "На остальных сайтах"
+  },
+  "optElsewhereHelp": {
+    "message": "Для сайтов, которых нет в списке ниже."
+  },
+  "optModeOff": {
+    "message": "Выкл.: оставлять сайты как есть"
+  },
+  "optModeDark": {
+    "message": "Тёмная везде"
+  },
+  "optModeLight": {
+    "message": "Светлая везде"
+  },
+  "optSites": {
+    "message": "Сайты"
+  },
+  "optSitesHelp": {
+    "message": "Настройка сайта всегда важнее. Чтобы добавить сайт, нажмите на нём кнопку на панели инструментов. Если вы пользуетесь собственным переключателем светлой и тёмной темы на сайте, здесь он получает значение Выкл."
+  },
+  "stateDark": {
+    "message": "Тёмная"
+  },
+  "stateLight": {
+    "message": "Светлая"
+  },
+  "stateOff": {
+    "message": "Выкл."
+  },
+  "optAdd": {
+    "message": "Добавить"
+  },
+  "optRemove": {
+    "message": "Удалить"
+  },
+  "optSaveError": {
+    "message": "Не удалось сохранить. Возможно, список заполнен (512 сайтов); попробуйте удалить несколько."
+  },
+  "optShortcut": {
+    "message": "Сочетание клавиш"
+  },
+  "optShortcutText": {
+    "message": "$1 переключает текущий сайт между Светлая, Тёмная и Выкл."
+  },
+  "optChangeShortcut": {
+    "message": "Изменить сочетание"
+  },
+  "optShortcutNotSet": {
+    "message": "не задано"
+  },
+  "optShortcutHelp": {
+    "message": "Откройте about:addons, нажмите на шестерёнку, затем «Управление горячими клавишами расширений»."
+  },
+  "optAbout": {
+    "message": "О расширении"
+  },
+  "optRateText": {
+    "message": "Если Shadeflip вам полезен, оценка поможет другим его найти."
+  },
+  "optRateLink": {
+    "message": "Оценить Shadeflip"
+  },
+  "optHelp": {
+    "message": "Справка"
+  },
+  "optWhatsNew": {
+    "message": "Что нового"
+  },
+  "optFixTranslation": {
+    "message": "Исправить перевод"
+  },
+  "tipState": {
+    "message": "Shadeflip: для $1 выбрано $2. Нажмите, чтобы выбрать $3."
+  },
+  "tipUnsaved": {
+    "message": "Shadeflip: не удалось сохранить этот сайт. Возможно, список заполнен (512 сайтов)."
   }
 }

@@ -91,8 +91,8 @@ stops because the release already exists.
 
 ## Translations
 
-The store name, summary, button tooltip and shortcut description are
-translated in `_locales/`. See [CONTRIBUTING.md](CONTRIBUTING.md) to fix one.
+The store name, summary, tooltips and the settings page are translated in
+`_locales/`. The extension follows the browser's language. See [CONTRIBUTING.md](CONTRIBUTING.md) to fix one.
 
 ## Try it locally
 
@@ -127,7 +127,7 @@ tab page), so the button does nothing there.
 | `background.js` | Toolbar click and shortcut, toolbar icon and tooltip, adds `flip.css` to pages being flipped |
 | `options.html`, `options.js` | Settings page |
 | `icons/` | Store icons, and a toolbar icon for each state (`off`, `light`, `dark`) |
-| `_locales/` | The name, summary, tooltip and shortcut description in each language |
+| `_locales/` | The name, summary, tooltips and settings page text in each language |
 
 Settings live in `storage.sync` (one key per site, `s:<hostname>`, plus
 `mode`); for sites with their own setting, what worked last time is

@@ -10,5 +10,86 @@
   },
   "commandDescription": {
     "message": "현재 사이트를 라이트, 다크, 끔 순서로 전환"
+  },
+  "optTitle": {
+    "message": "Shadeflip 설정"
+  },
+  "optElsewhere": {
+    "message": "그 밖의 모든 사이트"
+  },
+  "optElsewhereHelp": {
+    "message": "아래 목록에 없는 사이트에 적용됩니다."
+  },
+  "optModeOff": {
+    "message": "끔: 사이트를 그대로 두기"
+  },
+  "optModeDark": {
+    "message": "모두 다크"
+  },
+  "optModeLight": {
+    "message": "모두 라이트"
+  },
+  "optSites": {
+    "message": "사이트"
+  },
+  "optSitesHelp": {
+    "message": "사이트별 설정이 항상 우선합니다. 추가하려면 해당 사이트에서 도구 모음 버튼을 클릭하세요. 사이트 자체의 라이트/다크 스위치를 사용하면 여기서는 끔으로 설정됩니다."
+  },
+  "stateDark": {
+    "message": "다크"
+  },
+  "stateLight": {
+    "message": "라이트"
+  },
+  "stateOff": {
+    "message": "끔"
+  },
+  "optAdd": {
+    "message": "추가"
+  },
+  "optRemove": {
+    "message": "삭제"
+  },
+  "optSaveError": {
+    "message": "저장하지 못했습니다. 목록이 가득 찼을 수 있습니다(512개 사이트). 일부를 삭제해 보세요."
+  },
+  "optShortcut": {
+    "message": "단축키"
+  },
+  "optShortcutText": {
+    "message": "$1 키로 현재 사이트를 라이트, 다크, 끔 순서로 전환합니다."
+  },
+  "optChangeShortcut": {
+    "message": "단축키 변경"
+  },
+  "optShortcutNotSet": {
+    "message": "설정 안 됨"
+  },
+  "optShortcutHelp": {
+    "message": "about:addons를 열고 톱니바퀴 아이콘을 클릭한 다음 \"확장 기능 단축키 관리\"를 선택하세요."
+  },
+  "optAbout": {
+    "message": "정보"
+  },
+  "optRateText": {
+    "message": "Shadeflip이 유용하다면 평점을 남겨 주세요. 다른 사람들이 찾는 데 도움이 됩니다."
+  },
+  "optRateLink": {
+    "message": "Shadeflip 평가하기"
+  },
+  "optHelp": {
+    "message": "도움말"
+  },
+  "optWhatsNew": {
+    "message": "새로운 기능"
+  },
+  "optFixTranslation": {
+    "message": "번역 수정"
+  },
+  "tipState": {
+    "message": "Shadeflip: $1은(는) $2 상태입니다. 클릭하면 $3(으)로 바뀝니다."
+  },
+  "tipUnsaved": {
+    "message": "Shadeflip: 이 사이트를 저장하지 못했습니다. 목록이 가득 찼을 수 있습니다(512개 사이트)."
   }
 }

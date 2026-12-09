@@ -10,5 +10,86 @@
   },
   "commandDescription": {
     "message": "Tukar laman semasa antara Cerah, Gelap dan Mati"
+  },
+  "optTitle": {
+    "message": "Tetapan Shadeflip"
+  },
+  "optElsewhere": {
+    "message": "Di tempat lain"
+  },
+  "optElsewhereHelp": {
+    "message": "Untuk laman yang tiada dalam senarai di bawah."
+  },
+  "optModeOff": {
+    "message": "Mati: biarkan laman seperti sedia ada"
+  },
+  "optModeDark": {
+    "message": "Gelap di semua tempat"
+  },
+  "optModeLight": {
+    "message": "Cerah di semua tempat"
+  },
+  "optSites": {
+    "message": "Laman"
+  },
+  "optSitesHelp": {
+    "message": "Tetapan sesebuah laman sentiasa diutamakan. Klik butang bar alat semasa berada di laman untuk menambahnya. Jika anda menggunakan suis cerah/gelap laman itu sendiri, di sini ia ditetapkan kepada Mati."
+  },
+  "stateDark": {
+    "message": "Gelap"
+  },
+  "stateLight": {
+    "message": "Cerah"
+  },
+  "stateOff": {
+    "message": "Mati"
+  },
+  "optAdd": {
+    "message": "Tambah"
+  },
+  "optRemove": {
+    "message": "Buang"
+  },
+  "optSaveError": {
+    "message": "Tidak dapat disimpan. Senarai mungkin penuh (512 laman); cuba buang beberapa."
+  },
+  "optShortcut": {
+    "message": "Pintasan"
+  },
+  "optShortcutText": {
+    "message": "$1 menukar laman semasa antara Cerah, Gelap dan Mati."
+  },
+  "optChangeShortcut": {
+    "message": "Tukar pintasan"
+  },
+  "optShortcutNotSet": {
+    "message": "belum ditetapkan"
+  },
+  "optShortcutHelp": {
+    "message": "Buka about:addons, klik ikon gear, kemudian \"Urus Pintasan Sambungan\"."
+  },
+  "optAbout": {
+    "message": "Perihal"
+  },
+  "optRateText": {
+    "message": "Jika Shadeflip berguna kepada anda, penilaian membantu orang lain menemuinya."
+  },
+  "optRateLink": {
+    "message": "Nilaikan Shadeflip"
+  },
+  "optHelp": {
+    "message": "Bantuan"
+  },
+  "optWhatsNew": {
+    "message": "Apa yang baharu"
+  },
+  "optFixTranslation": {
+    "message": "Betulkan terjemahan"
+  },
+  "tipState": {
+    "message": "Shadeflip: $1 ditetapkan kepada $2. Klik untuk $3."
+  },
+  "tipUnsaved": {
+    "message": "Shadeflip: laman ini tidak dapat disimpan. Senarai mungkin penuh (512 laman)."
   }
 }

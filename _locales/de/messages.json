@@ -10,5 +10,86 @@
   },
   "commandDescription": {
     "message": "Aktuelle Website zwischen Hell, Dunkel und Aus umschalten"
+  },
+  "optTitle": {
+    "message": "Shadeflip-Einstellungen"
+  },
+  "optElsewhere": {
+    "message": "Überall sonst"
+  },
+  "optElsewhereHelp": {
+    "message": "Für Websites, die nicht in der Liste unten stehen."
+  },
+  "optModeOff": {
+    "message": "Aus: Websites unverändert lassen"
+  },
+  "optModeDark": {
+    "message": "Überall dunkel"
+  },
+  "optModeLight": {
+    "message": "Überall hell"
+  },
+  "optSites": {
+    "message": "Websites"
+  },
+  "optSitesHelp": {
+    "message": "Die Einstellung einer Website hat immer Vorrang. Klicke auf einer Website auf die Schaltfläche in der Symbolleiste, um sie hinzuzufügen. Wenn du den eigenen Hell-Dunkel-Schalter einer Website benutzt, wird sie hier auf Aus gestellt."
+  },
+  "stateDark": {
+    "message": "Dunkel"
+  },
+  "stateLight": {
+    "message": "Hell"
+  },
+  "stateOff": {
+    "message": "Aus"
+  },
+  "optAdd": {
+    "message": "Hinzufügen"
+  },
+  "optRemove": {
+    "message": "Entfernen"
+  },
+  "optSaveError": {
+    "message": "Speichern nicht möglich. Die Liste ist vielleicht voll (512 Websites). Entferne einige Einträge."
+  },
+  "optShortcut": {
+    "message": "Tastenkürzel"
+  },
+  "optShortcutText": {
+    "message": "$1 schaltet die aktuelle Website zwischen Hell, Dunkel und Aus um."
+  },
+  "optChangeShortcut": {
+    "message": "Tastenkürzel ändern"
+  },
+  "optShortcutNotSet": {
+    "message": "nicht festgelegt"
+  },
+  "optShortcutHelp": {
+    "message": "Öffne about:addons, klicke auf das Zahnrad und dann auf „Tastenkürzel für Erweiterungen verwalten“."
+  },
+  "optAbout": {
+    "message": "Über"
+  },
+  "optRateText": {
+    "message": "Wenn dir Shadeflip nützt, hilft eine Bewertung anderen, es zu finden."
+  },
+  "optRateLink": {
+    "message": "Shadeflip bewerten"
+  },
+  "optHelp": {
+    "message": "Hilfe"
+  },
+  "optWhatsNew": {
+    "message": "Neuigkeiten"
+  },
+  "optFixTranslation": {
+    "message": "Übersetzung korrigieren"
+  },
+  "tipState": {
+    "message": "Shadeflip: $1 ist auf $2 gestellt. Klicken für $3."
+  },
+  "tipUnsaved": {
+    "message": "Shadeflip: Diese Website konnte nicht gespeichert werden. Die Liste ist vielleicht voll (512 Websites)."
   }
 }

@@ -10,5 +10,86 @@
   },
   "commandDescription": {
     "message": "De huidige site wisselen tussen Licht, Donker en Uit"
+  },
+  "optTitle": {
+    "message": "Shadeflip-instellingen"
+  },
+  "optElsewhere": {
+    "message": "Overal elders"
+  },
+  "optElsewhereHelp": {
+    "message": "Voor sites die niet in de lijst hieronder staan."
+  },
+  "optModeOff": {
+    "message": "Uit: sites laten zoals ze zijn"
+  },
+  "optModeDark": {
+    "message": "Overal donker"
+  },
+  "optModeLight": {
+    "message": "Overal licht"
+  },
+  "optSites": {
+    "message": "Sites"
+  },
+  "optSitesHelp": {
+    "message": "De instelling van een site gaat altijd voor. Klik op een site op de werkbalkknop om die toe te voegen. Als je de eigen licht/donker-schakelaar van een site gebruikt, staat die hier op Uit."
+  },
+  "stateDark": {
+    "message": "Donker"
+  },
+  "stateLight": {
+    "message": "Licht"
+  },
+  "stateOff": {
+    "message": "Uit"
+  },
+  "optAdd": {
+    "message": "Toevoegen"
+  },
+  "optRemove": {
+    "message": "Verwijderen"
+  },
+  "optSaveError": {
+    "message": "Opslaan is mislukt. De lijst is misschien vol (512 sites); verwijder er een paar."
+  },
+  "optShortcut": {
+    "message": "Sneltoets"
+  },
+  "optShortcutText": {
+    "message": "$1 schakelt de huidige site tussen Licht, Donker en Uit."
+  },
+  "optChangeShortcut": {
+    "message": "Sneltoets wijzigen"
+  },
+  "optShortcutNotSet": {
+    "message": "niet ingesteld"
+  },
+  "optShortcutHelp": {
+    "message": "Open about:addons, klik op het tandwiel en daarna op \"Sneltoetsen voor extensies beheren\"."
+  },
+  "optAbout": {
+    "message": "Over"
+  },
+  "optRateText": {
+    "message": "Als je iets aan Shadeflip hebt, helpt een beoordeling anderen om het te vinden."
+  },
+  "optRateLink": {
+    "message": "Shadeflip beoordelen"
+  },
+  "optHelp": {
+    "message": "Hulp"
+  },
+  "optWhatsNew": {
+    "message": "Wat is er nieuw"
+  },
+  "optFixTranslation": {
+    "message": "Een vertaling verbeteren"
+  },
+  "tipState": {
+    "message": "Shadeflip: $1 staat op $2. Klik voor $3."
+  },
+  "tipUnsaved": {
+    "message": "Shadeflip: deze site kon niet worden opgeslagen. De lijst is misschien vol (512 sites)."
   }
 }

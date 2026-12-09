@@ -10,5 +10,86 @@
   },
   "commandDescription": {
     "message": "現在のサイトをライト、ダーク、オフの順に切り替える"
+  },
+  "optTitle": {
+    "message": "Shadeflip の設定"
+  },
+  "optElsewhere": {
+    "message": "その他すべてのサイト"
+  },
+  "optElsewhereHelp": {
+    "message": "下のリストにないサイトに適用されます。"
+  },
+  "optModeOff": {
+    "message": "オフ: サイトをそのままにする"
+  },
+  "optModeDark": {
+    "message": "すべてダーク"
+  },
+  "optModeLight": {
+    "message": "すべてライト"
+  },
+  "optSites": {
+    "message": "サイト"
+  },
+  "optSitesHelp": {
+    "message": "サイトごとの設定が常に優先されます。追加するには、そのサイトでツールバーのボタンをクリックします。サイト自身のライト/ダーク切り替えを使うと、ここではオフになります。"
+  },
+  "stateDark": {
+    "message": "ダーク"
+  },
+  "stateLight": {
+    "message": "ライト"
+  },
+  "stateOff": {
+    "message": "オフ"
+  },
+  "optAdd": {
+    "message": "追加"
+  },
+  "optRemove": {
+    "message": "削除"
+  },
+  "optSaveError": {
+    "message": "保存できませんでした。リストがいっぱいの可能性があります (512 サイト)。いくつか削除してみてください。"
+  },
+  "optShortcut": {
+    "message": "ショートカット"
+  },
+  "optShortcutText": {
+    "message": "$1 で現在のサイトをライト、ダーク、オフの順に切り替えます。"
+  },
+  "optChangeShortcut": {
+    "message": "ショートカットを変更"
+  },
+  "optShortcutNotSet": {
+    "message": "未設定"
+  },
+  "optShortcutHelp": {
+    "message": "about:addons を開き、歯車アイコンをクリックして「拡張機能のショートカットキーの管理」を選びます。"
+  },
+  "optAbout": {
+    "message": "情報"
+  },
+  "optRateText": {
+    "message": "Shadeflip が役に立ったら、評価をいただけるとほかの人が見つけやすくなります。"
+  },
+  "optRateLink": {
+    "message": "Shadeflip を評価"
+  },
+  "optHelp": {
+    "message": "ヘルプ"
+  },
+  "optWhatsNew": {
+    "message": "新着情報"
+  },
+  "optFixTranslation": {
+    "message": "翻訳を修正"
+  },
+  "tipState": {
+    "message": "Shadeflip: $1 は$2です。クリックで$3に切り替え。"
+  },
+  "tipUnsaved": {
+    "message": "Shadeflip: このサイトを保存できませんでした。リストがいっぱいの可能性があります (512 サイト)。"
   }
 }

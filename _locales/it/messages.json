@@ -10,5 +10,86 @@
   },
   "commandDescription": {
     "message": "Passa il sito corrente tra Chiaro, Scuro e Disattivato"
+  },
+  "optTitle": {
+    "message": "Impostazioni di Shadeflip"
+  },
+  "optElsewhere": {
+    "message": "Tutti gli altri siti"
+  },
+  "optElsewhereHelp": {
+    "message": "Per i siti che non sono nell'elenco qui sotto."
+  },
+  "optModeOff": {
+    "message": "Disattivato: lascia i siti come sono"
+  },
+  "optModeDark": {
+    "message": "Scuro ovunque"
+  },
+  "optModeLight": {
+    "message": "Chiaro ovunque"
+  },
+  "optSites": {
+    "message": "Siti"
+  },
+  "optSitesHelp": {
+    "message": "L'impostazione di un sito ha sempre la precedenza. Fai clic sul pulsante nella barra degli strumenti su un sito per aggiungerlo. Se usi l'interruttore chiaro/scuro del sito, qui passa a Disattivato."
+  },
+  "stateDark": {
+    "message": "Scuro"
+  },
+  "stateLight": {
+    "message": "Chiaro"
+  },
+  "stateOff": {
+    "message": "Disattivato"
+  },
+  "optAdd": {
+    "message": "Aggiungi"
+  },
+  "optRemove": {
+    "message": "Rimuovi"
+  },
+  "optSaveError": {
+    "message": "Impossibile salvare. L'elenco potrebbe essere pieno (512 siti); prova a rimuoverne alcuni."
+  },
+  "optShortcut": {
+    "message": "Scorciatoia"
+  },
+  "optShortcutText": {
+    "message": "$1 fa passare il sito attuale tra Chiaro, Scuro e Disattivato."
+  },
+  "optChangeShortcut": {
+    "message": "Cambia scorciatoia"
+  },
+  "optShortcutNotSet": {
+    "message": "non impostata"
+  },
+  "optShortcutHelp": {
+    "message": "Apri about:addons, fai clic sull'ingranaggio, poi su «Gestisci scorciatoie delle estensioni»."
+  },
+  "optAbout": {
+    "message": "Informazioni"
+  },
+  "optRateText": {
+    "message": "Se Shadeflip ti è utile, una valutazione aiuta altre persone a trovarlo."
+  },
+  "optRateLink": {
+    "message": "Valuta Shadeflip"
+  },
+  "optHelp": {
+    "message": "Aiuto"
+  },
+  "optWhatsNew": {
+    "message": "Novità"
+  },
+  "optFixTranslation": {
+    "message": "Correggi una traduzione"
+  },
+  "tipState": {
+    "message": "Shadeflip: $1 è su $2. Fai clic per $3."
+  },
+  "tipUnsaved": {
+    "message": "Shadeflip: impossibile salvare questo sito. L'elenco potrebbe essere pieno (512 siti)."
   }
 }

@@ -10,5 +10,86 @@
   },
   "commandDescription": {
     "message": "Превключване на текущия сайт между Светъл, Тъмен и Изключено"
+  },
+  "optTitle": {
+    "message": "Настройки на Shadeflip"
+  },
+  "optElsewhere": {
+    "message": "Навсякъде другаде"
+  },
+  "optElsewhereHelp": {
+    "message": "За сайтове, които не са в списъка по-долу."
+  },
+  "optModeOff": {
+    "message": "Изключено: оставя сайтовете както са"
+  },
+  "optModeDark": {
+    "message": "Тъмно навсякъде"
+  },
+  "optModeLight": {
+    "message": "Светло навсякъде"
+  },
+  "optSites": {
+    "message": "Сайтове"
+  },
+  "optSitesHelp": {
+    "message": "Настройката на даден сайт винаги е с предимство. Щракнете върху бутона в лентата с инструменти, докато сте на сайт, за да го добавите. Ако използвате собствения превключвател светло/тъмно на сайта, тук той става Изключено."
+  },
+  "stateDark": {
+    "message": "Тъмно"
+  },
+  "stateLight": {
+    "message": "Светло"
+  },
+  "stateOff": {
+    "message": "Изключено"
+  },
+  "optAdd": {
+    "message": "Добавяне"
+  },
+  "optRemove": {
+    "message": "Премахване"
+  },
+  "optSaveError": {
+    "message": "Записването не бе успешно. Списъкът може да е пълен (512 сайта); опитайте да премахнете някои."
+  },
+  "optShortcut": {
+    "message": "Клавишна комбинация"
+  },
+  "optShortcutText": {
+    "message": "$1 превключва текущия сайт между Светло, Тъмно и Изключено."
+  },
+  "optChangeShortcut": {
+    "message": "Промяна на комбинацията"
+  },
+  "optShortcutNotSet": {
+    "message": "не е зададена"
+  },
+  "optShortcutHelp": {
+    "message": "Отворете about:addons, щракнете върху зъбното колело и след това върху „Управление на клавишните комбинации на разширенията“."
+  },
+  "optAbout": {
+    "message": "Относно"
+  },
+  "optRateText": {
+    "message": "Ако Shadeflip ви е полезен, една оценка помага на други хора да го намерят."
+  },
+  "optRateLink": {
+    "message": "Оценете Shadeflip"
+  },
+  "optHelp": {
+    "message": "Помощ"
+  },
+  "optWhatsNew": {
+    "message": "Какво ново"
+  },
+  "optFixTranslation": {
+    "message": "Поправете превод"
+  },
+  "tipState": {
+    "message": "Shadeflip: $1 е на $2. Щракнете за $3."
+  },
+  "tipUnsaved": {
+    "message": "Shadeflip: този сайт не можа да бъде записан. Списъкът може да е пълен (512 сайта)."
   }
 }

@@ -1,6 +1,19 @@
 const api = globalThis.browser ?? globalThis.chrome;
 const $ = (id) => document.getElementById(id);
-const LABELS = { dark: 'Dark', light: 'Light', off: 'Off' };
+// Text comes from _locales in the browser's language; the English in
+// options.html stays if a string is missing.
+const t = (key, subs) => api.i18n.getMessage(key, subs);
+document.documentElement.lang = api.i18n.getUILanguage();
+for (const el of document.querySelectorAll('[data-i18n]')) {
+  const text = t(el.dataset.i18n);
+  if (text) el.textContent = text;
+}
+{
+  // The sentence around the key combination; the keys go where $1 is.
+  const [before, after] = (t('optShortcutText', '\u0001') || '').split('\u0001');
+  if (after !== undefined) $('shortcut-text').replaceChildren(before, $('shortcut'), after);
+}
+const LABELS = { dark: t('stateDark') || 'Dark', light: t('stateLight') || 'Light', off: t('stateOff') || 'Off' };
 
 function select(value, onChange) {
   const s = document.createElement('select');
@@ -15,7 +28,7 @@ async function render() {
 
   const rows = Object.keys(all).filter((k) => k.startsWith('s:')).sort().map((key) => {
     const tr = document.createElement('tr');
-    const remove = Object.assign(document.createElement('button'), { textContent: 'Remove' });
+    const remove = Object.assign(document.createElement('button'), { textContent: t('optRemove') || 'Remove' });
     remove.onclick = () => {
       api.storage.sync.remove(key);
       api.storage.local.remove('c:' + key.slice(2));
@@ -50,8 +63,8 @@ $('shortcuts').onclick = async (e) => {
   e.preventDefault();
   if (api.commands.openShortcutSettings) return api.commands.openShortcutSettings();
   if (!globalThis.browser) return api.tabs.create({ url: 'chrome://extensions/shortcuts' });
-  $('shortcut-help').textContent =
-    'Open about:addons, click the gear icon, then "Manage Extension Shortcuts".';
+  $('shortcut-help').textContent = t('optShortcutHelp')
+    || 'Open about:addons, click the gear icon, then "Manage Extension Shortcuts".';
   $('shortcut-help').hidden = false;
 };
 
@@ -61,7 +74,7 @@ const keys = (s) => (mac ? s.replace('MacCtrl', 'Control').replace('Alt', 'Optio
 $('shortcut').textContent = keys($('shortcut').textContent);
 api.commands.getAll().then((cmds) => {
   const key = cmds.find((c) => c.name === '_execute_action')?.shortcut;
-  $('shortcut').textContent = key ? keys(key) : 'not set';
+  $('shortcut').textContent = key ? keys(key) : (t('optShortcutNotSet') || 'not set');
 });
 
 // The rating link goes to the store this copy came from.

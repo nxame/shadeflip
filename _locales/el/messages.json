@@ -10,5 +10,86 @@
   },
   "commandDescription": {
     "message": "Εναλλαγή του τρέχοντος ιστότοπου μεταξύ Φωτεινό, Σκούρο και Ανενεργό"
+  },
+  "optTitle": {
+    "message": "Ρυθμίσεις Shadeflip"
+  },
+  "optElsewhere": {
+    "message": "Παντού αλλού"
+  },
+  "optElsewhereHelp": {
+    "message": "Για ιστότοπους που δεν είναι στην παρακάτω λίστα."
+  },
+  "optModeOff": {
+    "message": "Ανενεργό: άφησε τους ιστότοπους όπως είναι"
+  },
+  "optModeDark": {
+    "message": "Σκούρο παντού"
+  },
+  "optModeLight": {
+    "message": "Φωτεινό παντού"
+  },
+  "optSites": {
+    "message": "Ιστότοποι"
+  },
+  "optSitesHelp": {
+    "message": "Η ρύθμιση ενός ιστότοπου έχει πάντα προτεραιότητα. Κάντε κλικ στο κουμπί της γραμμής εργαλείων σε έναν ιστότοπο για να τον προσθέσετε. Αν χρησιμοποιήσετε τον διακόπτη φωτεινό/σκούρο του ίδιου του ιστότοπου, εδώ γίνεται Ανενεργό."
+  },
+  "stateDark": {
+    "message": "Σκούρο"
+  },
+  "stateLight": {
+    "message": "Φωτεινό"
+  },
+  "stateOff": {
+    "message": "Ανενεργό"
+  },
+  "optAdd": {
+    "message": "Προσθήκη"
+  },
+  "optRemove": {
+    "message": "Αφαίρεση"
+  },
+  "optSaveError": {
+    "message": "Η αποθήκευση απέτυχε. Η λίστα ίσως είναι γεμάτη (512 ιστότοποι). Δοκιμάστε να αφαιρέσετε μερικούς."
+  },
+  "optShortcut": {
+    "message": "Συντόμευση"
+  },
+  "optShortcutText": {
+    "message": "$1 αλλάζει τον τρέχοντα ιστότοπο μεταξύ Φωτεινό, Σκούρο και Ανενεργό."
+  },
+  "optChangeShortcut": {
+    "message": "Αλλαγή συντόμευσης"
+  },
+  "optShortcutNotSet": {
+    "message": "δεν έχει οριστεί"
+  },
+  "optShortcutHelp": {
+    "message": "Ανοίξτε το about:addons, κάντε κλικ στο γρανάζι και μετά «Διαχείριση συντομεύσεων επεκτάσεων»."
+  },
+  "optAbout": {
+    "message": "Σχετικά"
+  },
+  "optRateText": {
+    "message": "Αν το Shadeflip σάς είναι χρήσιμο, μια βαθμολογία βοηθά άλλους να το βρουν."
+  },
+  "optRateLink": {
+    "message": "Βαθμολογήστε το Shadeflip"
+  },
+  "optHelp": {
+    "message": "Βοήθεια"
+  },
+  "optWhatsNew": {
+    "message": "Τι νέο υπάρχει"
+  },
+  "optFixTranslation": {
+    "message": "Διορθώστε μια μετάφραση"
+  },
+  "tipState": {
+    "message": "Shadeflip: το $1 είναι σε $2. Κάντε κλικ για $3."
+  },
+  "tipUnsaved": {
+    "message": "Shadeflip: δεν ήταν δυνατή η αποθήκευση αυτού του ιστότοπου. Η λίστα ίσως είναι γεμάτη (512 ιστότοποι)."
   }
 }

@@ -10,5 +10,86 @@
   },
   "commandDescription": {
     "message": "Vaihda nykyisen sivuston tilaa: Vaalea, Tumma, Pois"
+  },
+  "optTitle": {
+    "message": "Shadeflipin asetukset"
+  },
+  "optElsewhere": {
+    "message": "Kaikki muut sivustot"
+  },
+  "optElsewhereHelp": {
+    "message": "Sivustoille, jotka eivät ole alla olevassa luettelossa."
+  },
+  "optModeOff": {
+    "message": "Pois: jätä sivustot ennalleen"
+  },
+  "optModeDark": {
+    "message": "Tumma kaikkialla"
+  },
+  "optModeLight": {
+    "message": "Vaalea kaikkialla"
+  },
+  "optSites": {
+    "message": "Sivustot"
+  },
+  "optSitesHelp": {
+    "message": "Sivuston oma asetus on aina etusijalla. Lisää sivusto napsauttamalla sillä työkalupalkin painiketta. Jos käytät sivuston omaa vaalea/tumma-kytkintä, sivusto asetetaan täällä tilaan Pois."
+  },
+  "stateDark": {
+    "message": "Tumma"
+  },
+  "stateLight": {
+    "message": "Vaalea"
+  },
+  "stateOff": {
+    "message": "Pois"
+  },
+  "optAdd": {
+    "message": "Lisää"
+  },
+  "optRemove": {
+    "message": "Poista"
+  },
+  "optSaveError": {
+    "message": "Tallennus ei onnistunut. Luettelo voi olla täynnä (512 sivustoa); kokeile poistaa joitakin."
+  },
+  "optShortcut": {
+    "message": "Pikanäppäin"
+  },
+  "optShortcutText": {
+    "message": "$1 vaihtaa nykyisen sivuston tilojen Vaalea, Tumma ja Pois välillä."
+  },
+  "optChangeShortcut": {
+    "message": "Vaihda pikanäppäin"
+  },
+  "optShortcutNotSet": {
+    "message": "ei asetettu"
+  },
+  "optShortcutHelp": {
+    "message": "Avaa about:addons, napsauta hammasratasta ja valitse sitten ”Hallitse laajennusten pikanäppäimiä”."
+  },
+  "optAbout": {
+    "message": "Tietoja"
+  },
+  "optRateText": {
+    "message": "Jos Shadeflipistä on sinulle hyötyä, arvio auttaa muita löytämään sen."
+  },
+  "optRateLink": {
+    "message": "Arvioi Shadeflip"
+  },
+  "optHelp": {
+    "message": "Ohje"
+  },
+  "optWhatsNew": {
+    "message": "Uutta"
+  },
+  "optFixTranslation": {
+    "message": "Korjaa käännös"
+  },
+  "tipState": {
+    "message": "Shadeflip: $1 on tilassa $2. Napsauta: $3."
+  },
+  "tipUnsaved": {
+    "message": "Shadeflip: tätä sivustoa ei voitu tallentaa. Luettelo voi olla täynnä (512 sivustoa)."
   }
 }

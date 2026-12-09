@@ -10,5 +10,86 @@
   },
   "commandDescription": {
     "message": "Cambiar el sitio actual entre Claro, Oscuro y Desactivado"
+  },
+  "optTitle": {
+    "message": "Configuración de Shadeflip"
+  },
+  "optElsewhere": {
+    "message": "En el resto de los sitios"
+  },
+  "optElsewhereHelp": {
+    "message": "Para los sitios que no están en la lista de abajo."
+  },
+  "optModeOff": {
+    "message": "Desactivado: dejar los sitios como están"
+  },
+  "optModeDark": {
+    "message": "Oscuro en todas partes"
+  },
+  "optModeLight": {
+    "message": "Claro en todas partes"
+  },
+  "optSites": {
+    "message": "Sitios"
+  },
+  "optSitesHelp": {
+    "message": "La configuración de un sitio siempre tiene prioridad. Haz clic en el botón de la barra de herramientas en un sitio para agregarlo. Si usas el interruptor claro/oscuro del propio sitio, aquí pasa a Desactivado."
+  },
+  "stateDark": {
+    "message": "Oscuro"
+  },
+  "stateLight": {
+    "message": "Claro"
+  },
+  "stateOff": {
+    "message": "Desactivado"
+  },
+  "optAdd": {
+    "message": "Agregar"
+  },
+  "optRemove": {
+    "message": "Quitar"
+  },
+  "optSaveError": {
+    "message": "No se pudo guardar. Es posible que la lista esté llena (512 sitios); intenta quitar algunos."
+  },
+  "optShortcut": {
+    "message": "Atajo"
+  },
+  "optShortcutText": {
+    "message": "$1 cambia el sitio actual entre Claro, Oscuro y Desactivado."
+  },
+  "optChangeShortcut": {
+    "message": "Cambiar atajo"
+  },
+  "optShortcutNotSet": {
+    "message": "sin definir"
+  },
+  "optShortcutHelp": {
+    "message": "Abre about:addons, haz clic en el engranaje y luego en «Administrar atajos de extensiones»."
+  },
+  "optAbout": {
+    "message": "Acerca de"
+  },
+  "optRateText": {
+    "message": "Si Shadeflip te resulta útil, una calificación ayuda a que otras personas lo encuentren."
+  },
+  "optRateLink": {
+    "message": "Calificar Shadeflip"
+  },
+  "optHelp": {
+    "message": "Ayuda"
+  },
+  "optWhatsNew": {
+    "message": "Novedades"
+  },
+  "optFixTranslation": {
+    "message": "Corregir una traducción"
+  },
+  "tipState": {
+    "message": "Shadeflip: $1 está en $2. Haz clic para $3."
+  },
+  "tipUnsaved": {
+    "message": "Shadeflip: no se pudo guardar este sitio. Es posible que la lista esté llena (512 sitios)."
   }
 }

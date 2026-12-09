@@ -18,7 +18,8 @@ Each language has one file: `_locales/<code>/messages.json`, where `<code>` is
 the language code, such as `de` for German or `pt_BR` for Portuguese (Brazil).
 `_locales/en/messages.json` is the original.
 
-A file has four entries. Change only the text in `"message"`:
+Change only the text in `"message"`. The first four entries are what the
+stores and the browser show:
 
 | Entry | Where it shows | Limit |
 |---|---|---|
@@ -26,6 +27,11 @@ A file has four entries. Change only the text in `"message"`:
 | `extDescription` | The one-line summary in the store | 132 characters |
 | `actionTitle` | The toolbar button's tooltip before a site is set | Keep it short |
 | `commandDescription` | The shortcut's label on the browser's shortcuts page | Keep it short |
+
+The rest is the settings page (entries starting with `opt`), the three state
+names (`stateDark`, `stateLight`, `stateOff`) and the tooltip once a site is
+set (`tipState`, `tipUnsaved`). Keep `$1`, `$2` and `$3` in the text as they
+are. The extension puts the shortcut keys, the site or a state name there.
 
 Use the words your language's browsers use for "dark mode" and "light mode".
 You can edit the file on GitHub with the pencil icon and propose the change

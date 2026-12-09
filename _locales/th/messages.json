@@ -10,5 +10,86 @@
   },
   "commandDescription": {
     "message": "สลับเว็บไซต์ปัจจุบันระหว่าง สว่าง มืด และ ปิด"
+  },
+  "optTitle": {
+    "message": "การตั้งค่า Shadeflip"
+  },
+  "optElsewhere": {
+    "message": "ที่อื่นทั้งหมด"
+  },
+  "optElsewhereHelp": {
+    "message": "สำหรับเว็บไซต์ที่ไม่อยู่ในรายการด้านล่าง"
+  },
+  "optModeOff": {
+    "message": "ปิด: ปล่อยเว็บไซต์ไว้ตามเดิม"
+  },
+  "optModeDark": {
+    "message": "มืดทุกที่"
+  },
+  "optModeLight": {
+    "message": "สว่างทุกที่"
+  },
+  "optSites": {
+    "message": "เว็บไซต์"
+  },
+  "optSitesHelp": {
+    "message": "การตั้งค่าของเว็บไซต์มีความสำคัญก่อนเสมอ คลิกปุ่มบนแถบเครื่องมือขณะอยู่ในเว็บไซต์เพื่อเพิ่มเว็บไซต์นั้น หากคุณใช้สวิตช์สว่าง/มืดของเว็บไซต์เอง ที่นี่จะถูกตั้งเป็น ปิด"
+  },
+  "stateDark": {
+    "message": "มืด"
+  },
+  "stateLight": {
+    "message": "สว่าง"
+  },
+  "stateOff": {
+    "message": "ปิด"
+  },
+  "optAdd": {
+    "message": "เพิ่ม"
+  },
+  "optRemove": {
+    "message": "ลบ"
+  },
+  "optSaveError": {
+    "message": "บันทึกไม่ได้ รายการอาจเต็มแล้ว (512 เว็บไซต์) ลองลบบางรายการ"
+  },
+  "optShortcut": {
+    "message": "ปุ่มลัด"
+  },
+  "optShortcutText": {
+    "message": "$1 สลับเว็บไซต์ปัจจุบันระหว่าง สว่าง มืด และ ปิด"
+  },
+  "optChangeShortcut": {
+    "message": "เปลี่ยนปุ่มลัด"
+  },
+  "optShortcutNotSet": {
+    "message": "ยังไม่ได้ตั้ง"
+  },
+  "optShortcutHelp": {
+    "message": "เปิด about:addons คลิกไอคอนรูปเฟือง แล้วเลือก \"จัดการทางลัดส่วนขยาย\""
+  },
+  "optAbout": {
+    "message": "เกี่ยวกับ"
+  },
+  "optRateText": {
+    "message": "หาก Shadeflip มีประโยชน์กับคุณ การให้คะแนนช่วยให้คนอื่นค้นพบได้"
+  },
+  "optRateLink": {
+    "message": "ให้คะแนน Shadeflip"
+  },
+  "optHelp": {
+    "message": "ความช่วยเหลือ"
+  },
+  "optWhatsNew": {
+    "message": "มีอะไรใหม่"
+  },
+  "optFixTranslation": {
+    "message": "แก้ไขคำแปล"
+  },
+  "tipState": {
+    "message": "Shadeflip: $1 ตั้งเป็น $2 คลิกเพื่อเปลี่ยนเป็น $3"
+  },
+  "tipUnsaved": {
+    "message": "Shadeflip: บันทึกเว็บไซต์นี้ไม่ได้ รายการอาจเต็มแล้ว (512 เว็บไซต์)"
   }
 }

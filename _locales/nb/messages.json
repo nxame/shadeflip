@@ -10,5 +10,86 @@
   },
   "commandDescription": {
     "message": "Bytt det gjeldende nettstedet mellom Lys, Mørk og Av"
+  },
+  "optTitle": {
+    "message": "Innstillinger for Shadeflip"
+  },
+  "optElsewhere": {
+    "message": "Alle andre steder"
+  },
+  "optElsewhereHelp": {
+    "message": "For nettsteder som ikke står i listen nedenfor."
+  },
+  "optModeOff": {
+    "message": "Av: la nettsteder være som de er"
+  },
+  "optModeDark": {
+    "message": "Mørk overalt"
+  },
+  "optModeLight": {
+    "message": "Lys overalt"
+  },
+  "optSites": {
+    "message": "Nettsteder"
+  },
+  "optSitesHelp": {
+    "message": "Et nettsteds egen innstilling gjelder alltid først. Klikk på knappen i verktøylinjen på et nettsted for å legge det til. Hvis du bruker nettstedets egen lys/mørk-bryter, settes det til Av her."
+  },
+  "stateDark": {
+    "message": "Mørk"
+  },
+  "stateLight": {
+    "message": "Lys"
+  },
+  "stateOff": {
+    "message": "Av"
+  },
+  "optAdd": {
+    "message": "Legg til"
+  },
+  "optRemove": {
+    "message": "Fjern"
+  },
+  "optSaveError": {
+    "message": "Kunne ikke lagre. Listen kan være full (512 nettsteder); prøv å fjerne noen."
+  },
+  "optShortcut": {
+    "message": "Hurtigtast"
+  },
+  "optShortcutText": {
+    "message": "$1 bytter det gjeldende nettstedet mellom Lys, Mørk og Av."
+  },
+  "optChangeShortcut": {
+    "message": "Endre hurtigtast"
+  },
+  "optShortcutNotSet": {
+    "message": "ikke angitt"
+  },
+  "optShortcutHelp": {
+    "message": "Åpne about:addons, klikk på tannhjulet og deretter på «Behandle snarveier for utvidelser»."
+  },
+  "optAbout": {
+    "message": "Om"
+  },
+  "optRateText": {
+    "message": "Hvis du har nytte av Shadeflip, hjelper en vurdering andre med å finne det."
+  },
+  "optRateLink": {
+    "message": "Vurder Shadeflip"
+  },
+  "optHelp": {
+    "message": "Hjelp"
+  },
+  "optWhatsNew": {
+    "message": "Nyheter"
+  },
+  "optFixTranslation": {
+    "message": "Rett en oversettelse"
+  },
+  "tipState": {
+    "message": "Shadeflip: $1 er satt til $2. Klikk for $3."
+  },
+  "tipUnsaved": {
+    "message": "Shadeflip: kunne ikke lagre dette nettstedet. Listen kan være full (512 nettsteder)."
   }
 }

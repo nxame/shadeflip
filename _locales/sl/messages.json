@@ -10,5 +10,86 @@
   },
   "commandDescription": {
     "message": "Preklopi trenutno spletno mesto med Svetlo, Temno in Izklopljeno"
+  },
+  "optTitle": {
+    "message": "Nastavitve za Shadeflip"
+  },
+  "optElsewhere": {
+    "message": "Povsod drugod"
+  },
+  "optElsewhereHelp": {
+    "message": "Za spletna mesta, ki niso na spodnjem seznamu."
+  },
+  "optModeOff": {
+    "message": "Izklopljeno: pusti spletna mesta, kot so"
+  },
+  "optModeDark": {
+    "message": "Temno povsod"
+  },
+  "optModeLight": {
+    "message": "Svetlo povsod"
+  },
+  "optSites": {
+    "message": "Spletna mesta"
+  },
+  "optSitesHelp": {
+    "message": "Nastavitev spletnega mesta ima vedno prednost. Na spletnem mestu kliknite gumb v orodni vrstici, da ga dodate. Če uporabite lastno stikalo svetlo/temno na spletnem mestu, se tukaj nastavi na Izklopljeno."
+  },
+  "stateDark": {
+    "message": "Temno"
+  },
+  "stateLight": {
+    "message": "Svetlo"
+  },
+  "stateOff": {
+    "message": "Izklopljeno"
+  },
+  "optAdd": {
+    "message": "Dodaj"
+  },
+  "optRemove": {
+    "message": "Odstrani"
+  },
+  "optSaveError": {
+    "message": "Shranjevanje ni uspelo. Seznam je morda poln (512 spletnih mest); poskusite jih nekaj odstraniti."
+  },
+  "optShortcut": {
+    "message": "Bližnjica"
+  },
+  "optShortcutText": {
+    "message": "$1 preklaplja trenutno spletno mesto med Svetlo, Temno in Izklopljeno."
+  },
+  "optChangeShortcut": {
+    "message": "Spremeni bližnjico"
+  },
+  "optShortcutNotSet": {
+    "message": "ni nastavljeno"
+  },
+  "optShortcutHelp": {
+    "message": "Odprite about:addons, kliknite zobnik in nato »Upravljanje bližnjic razširitev«."
+  },
+  "optAbout": {
+    "message": "O razširitvi"
+  },
+  "optRateText": {
+    "message": "Če vam Shadeflip koristi, ocena pomaga drugim, da ga najdejo."
+  },
+  "optRateLink": {
+    "message": "Ocenite Shadeflip"
+  },
+  "optHelp": {
+    "message": "Pomoč"
+  },
+  "optWhatsNew": {
+    "message": "Kaj je novega"
+  },
+  "optFixTranslation": {
+    "message": "Popravite prevod"
+  },
+  "tipState": {
+    "message": "Shadeflip: $1 je nastavljeno na $2. Kliknite za $3."
+  },
+  "tipUnsaved": {
+    "message": "Shadeflip: tega spletnega mesta ni bilo mogoče shraniti. Seznam je morda poln (512 spletnih mest)."
   }
 }

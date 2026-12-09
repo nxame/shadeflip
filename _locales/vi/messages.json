@@ -10,5 +10,86 @@
   },
   "commandDescription": {
     "message": "Chuyển trang hiện tại giữa Sáng, Tối và Tắt"
+  },
+  "optTitle": {
+    "message": "Cài đặt Shadeflip"
+  },
+  "optElsewhere": {
+    "message": "Mọi nơi khác"
+  },
+  "optElsewhereHelp": {
+    "message": "Dành cho các trang không có trong danh sách bên dưới."
+  },
+  "optModeOff": {
+    "message": "Tắt: để nguyên các trang"
+  },
+  "optModeDark": {
+    "message": "Tối ở mọi nơi"
+  },
+  "optModeLight": {
+    "message": "Sáng ở mọi nơi"
+  },
+  "optSites": {
+    "message": "Trang web"
+  },
+  "optSitesHelp": {
+    "message": "Cài đặt riêng của một trang luôn được ưu tiên. Nhấp vào nút trên thanh công cụ khi đang ở một trang để thêm trang đó. Nếu bạn dùng nút sáng/tối của chính trang đó, ở đây trang sẽ chuyển thành Tắt."
+  },
+  "stateDark": {
+    "message": "Tối"
+  },
+  "stateLight": {
+    "message": "Sáng"
+  },
+  "stateOff": {
+    "message": "Tắt"
+  },
+  "optAdd": {
+    "message": "Thêm"
+  },
+  "optRemove": {
+    "message": "Xóa"
+  },
+  "optSaveError": {
+    "message": "Không lưu được. Danh sách có thể đã đầy (512 trang); hãy thử xóa bớt."
+  },
+  "optShortcut": {
+    "message": "Phím tắt"
+  },
+  "optShortcutText": {
+    "message": "$1 chuyển trang hiện tại qua Sáng, Tối và Tắt."
+  },
+  "optChangeShortcut": {
+    "message": "Đổi phím tắt"
+  },
+  "optShortcutNotSet": {
+    "message": "chưa đặt"
+  },
+  "optShortcutHelp": {
+    "message": "Mở about:addons, nhấp vào biểu tượng bánh răng, rồi chọn \"Quản lý phím tắt của tiện ích\"."
+  },
+  "optAbout": {
+    "message": "Giới thiệu"
+  },
+  "optRateText": {
+    "message": "Nếu Shadeflip hữu ích với bạn, một đánh giá sẽ giúp người khác tìm thấy nó."
+  },
+  "optRateLink": {
+    "message": "Đánh giá Shadeflip"
+  },
+  "optHelp": {
+    "message": "Trợ giúp"
+  },
+  "optWhatsNew": {
+    "message": "Có gì mới"
+  },
+  "optFixTranslation": {
+    "message": "Sửa bản dịch"
+  },
+  "tipState": {
+    "message": "Shadeflip: $1 đang là $2. Nhấp để chuyển sang $3."
+  },
+  "tipUnsaved": {
+    "message": "Shadeflip: không lưu được trang này. Danh sách có thể đã đầy (512 trang)."
   }
 }

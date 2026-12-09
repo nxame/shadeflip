@@ -10,5 +10,86 @@
   },
   "commandDescription": {
     "message": "मौजूदा साइट को लाइट, डार्क और बंद के बीच बदलें"
+  },
+  "optTitle": {
+    "message": "Shadeflip सेटिंग"
+  },
+  "optElsewhere": {
+    "message": "बाकी सभी साइटें"
+  },
+  "optElsewhereHelp": {
+    "message": "उन साइटों के लिए जो नीचे की सूची में नहीं हैं।"
+  },
+  "optModeOff": {
+    "message": "बंद: साइटों को जैसी हैं वैसी रहने दें"
+  },
+  "optModeDark": {
+    "message": "हर जगह डार्क"
+  },
+  "optModeLight": {
+    "message": "हर जगह लाइट"
+  },
+  "optSites": {
+    "message": "साइटें"
+  },
+  "optSitesHelp": {
+    "message": "किसी साइट की अपनी सेटिंग को हमेशा प्राथमिकता मिलती है। किसी साइट को जोड़ने के लिए उस पर टूलबार बटन पर क्लिक करें। अगर आप साइट का अपना लाइट/डार्क स्विच इस्तेमाल करते हैं, तो यहाँ वह बंद पर सेट हो जाती है।"
+  },
+  "stateDark": {
+    "message": "डार्क"
+  },
+  "stateLight": {
+    "message": "लाइट"
+  },
+  "stateOff": {
+    "message": "बंद"
+  },
+  "optAdd": {
+    "message": "जोड़ें"
+  },
+  "optRemove": {
+    "message": "हटाएँ"
+  },
+  "optSaveError": {
+    "message": "सेव नहीं हो सका। सूची भर गई हो सकती है (512 साइटें); कुछ हटाकर देखें।"
+  },
+  "optShortcut": {
+    "message": "शॉर्टकट"
+  },
+  "optShortcutText": {
+    "message": "$1 मौजूदा साइट को लाइट, डार्क और बंद के बीच बदलता है।"
+  },
+  "optChangeShortcut": {
+    "message": "शॉर्टकट बदलें"
+  },
+  "optShortcutNotSet": {
+    "message": "सेट नहीं है"
+  },
+  "optShortcutHelp": {
+    "message": "about:addons खोलें, गियर आइकन पर क्लिक करें, फिर \"एक्सटेंशन शॉर्टकट प्रबंधित करें\" चुनें।"
+  },
+  "optAbout": {
+    "message": "जानकारी"
+  },
+  "optRateText": {
+    "message": "अगर Shadeflip आपके काम आता है, तो रेटिंग से दूसरे लोगों को इसे खोजने में मदद मिलती है।"
+  },
+  "optRateLink": {
+    "message": "Shadeflip को रेट करें"
+  },
+  "optHelp": {
+    "message": "सहायता"
+  },
+  "optWhatsNew": {
+    "message": "नया क्या है"
+  },
+  "optFixTranslation": {
+    "message": "अनुवाद ठीक करें"
+  },
+  "tipState": {
+    "message": "Shadeflip: $1 अभी $2 पर है। $3 के लिए क्लिक करें।"
+  },
+  "tipUnsaved": {
+    "message": "Shadeflip: यह साइट सेव नहीं हो सकी। सूची भर गई हो सकती है (512 साइटें)।"
   }
 }

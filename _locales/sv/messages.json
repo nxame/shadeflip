@@ -10,5 +10,86 @@
   },
   "commandDescription": {
     "message": "Växla den aktuella webbplatsen mellan Ljust, Mörkt och Av"
+  },
+  "optTitle": {
+    "message": "Inställningar för Shadeflip"
+  },
+  "optElsewhere": {
+    "message": "Alla andra webbplatser"
+  },
+  "optElsewhereHelp": {
+    "message": "För webbplatser som inte finns i listan nedan."
+  },
+  "optModeOff": {
+    "message": "Av: lämna webbplatser som de är"
+  },
+  "optModeDark": {
+    "message": "Mörkt överallt"
+  },
+  "optModeLight": {
+    "message": "Ljust överallt"
+  },
+  "optSites": {
+    "message": "Webbplatser"
+  },
+  "optSitesHelp": {
+    "message": "En webbplats egen inställning gäller alltid först. Klicka på knappen i verktygsfältet på en webbplats för att lägga till den. Om du använder webbplatsens egen ljus/mörk-knapp ställs den in på Av här."
+  },
+  "stateDark": {
+    "message": "Mörkt"
+  },
+  "stateLight": {
+    "message": "Ljust"
+  },
+  "stateOff": {
+    "message": "Av"
+  },
+  "optAdd": {
+    "message": "Lägg till"
+  },
+  "optRemove": {
+    "message": "Ta bort"
+  },
+  "optSaveError": {
+    "message": "Det gick inte att spara. Listan kan vara full (512 webbplatser); prova att ta bort några."
+  },
+  "optShortcut": {
+    "message": "Kortkommando"
+  },
+  "optShortcutText": {
+    "message": "$1 växlar den aktuella webbplatsen mellan Ljust, Mörkt och Av."
+  },
+  "optChangeShortcut": {
+    "message": "Ändra kortkommando"
+  },
+  "optShortcutNotSet": {
+    "message": "inte inställt"
+  },
+  "optShortcutHelp": {
+    "message": "Öppna about:addons, klicka på kugghjulet och sedan på \"Hantera kortkommandon för tillägg\"."
+  },
+  "optAbout": {
+    "message": "Om"
+  },
+  "optRateText": {
+    "message": "Om du har nytta av Shadeflip hjälper ett betyg andra att hitta det."
+  },
+  "optRateLink": {
+    "message": "Betygsätt Shadeflip"
+  },
+  "optHelp": {
+    "message": "Hjälp"
+  },
+  "optWhatsNew": {
+    "message": "Nyheter"
+  },
+  "optFixTranslation": {
+    "message": "Rätta en översättning"
+  },
+  "tipState": {
+    "message": "Shadeflip: $1 är inställd på $2. Klicka för $3."
+  },
+  "tipUnsaved": {
+    "message": "Shadeflip: det gick inte att spara den här webbplatsen. Listan kan vara full (512 webbplatser)."
   }
 }

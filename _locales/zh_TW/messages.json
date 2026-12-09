@@ -10,5 +10,86 @@
   },
   "commandDescription": {
     "message": "在淺色、深色和關閉之間切換目前的網站"
+  },
+  "optTitle": {
+    "message": "Shadeflip 設定"
+  },
+  "optElsewhere": {
+    "message": "其他所有網站"
+  },
+  "optElsewhereHelp": {
+    "message": "適用於不在下方清單中的網站。"
+  },
+  "optModeOff": {
+    "message": "關閉：讓網站維持原樣"
+  },
+  "optModeDark": {
+    "message": "全部深色"
+  },
+  "optModeLight": {
+    "message": "全部淺色"
+  },
+  "optSites": {
+    "message": "網站"
+  },
+  "optSitesHelp": {
+    "message": "網站自己的設定一律優先。在某個網站上點選工具列按鈕即可新增該網站。如果使用網站內建的淺色/深色開關，這裡會將它設為關閉。"
+  },
+  "stateDark": {
+    "message": "深色"
+  },
+  "stateLight": {
+    "message": "淺色"
+  },
+  "stateOff": {
+    "message": "關閉"
+  },
+  "optAdd": {
+    "message": "新增"
+  },
+  "optRemove": {
+    "message": "移除"
+  },
+  "optSaveError": {
+    "message": "無法儲存。清單可能已滿（512 個網站），請試著移除一些。"
+  },
+  "optShortcut": {
+    "message": "快速鍵"
+  },
+  "optShortcutText": {
+    "message": "$1 可讓目前的網站在淺色、深色和關閉之間切換。"
+  },
+  "optChangeShortcut": {
+    "message": "變更快速鍵"
+  },
+  "optShortcutNotSet": {
+    "message": "未設定"
+  },
+  "optShortcutHelp": {
+    "message": "開啟 about:addons，點選齒輪圖示，然後選擇「管理擴充套件快速鍵」。"
+  },
+  "optAbout": {
+    "message": "關於"
+  },
+  "optRateText": {
+    "message": "如果 Shadeflip 對你有幫助，評分可以讓其他人更容易找到它。"
+  },
+  "optRateLink": {
+    "message": "為 Shadeflip 評分"
+  },
+  "optHelp": {
+    "message": "說明"
+  },
+  "optWhatsNew": {
+    "message": "新功能"
+  },
+  "optFixTranslation": {
+    "message": "修正翻譯"
+  },
+  "tipState": {
+    "message": "Shadeflip：$1 目前為$2。點選即可切換為$3。"
+  },
+  "tipUnsaved": {
+    "message": "Shadeflip：無法儲存此網站。清單可能已滿（512 個網站）。"
   }
 }

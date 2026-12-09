@@ -10,5 +10,86 @@
   },
   "commandDescription": {
     "message": "Przełącz bieżącą stronę między Jasny, Ciemny i Wyłączony"
+  },
+  "optTitle": {
+    "message": "Ustawienia Shadeflip"
+  },
+  "optElsewhere": {
+    "message": "Wszędzie indziej"
+  },
+  "optElsewhereHelp": {
+    "message": "Dla witryn, których nie ma na liście poniżej."
+  },
+  "optModeOff": {
+    "message": "Wyłączony: zostaw witryny bez zmian"
+  },
+  "optModeDark": {
+    "message": "Ciemny wszędzie"
+  },
+  "optModeLight": {
+    "message": "Jasny wszędzie"
+  },
+  "optSites": {
+    "message": "Witryny"
+  },
+  "optSitesHelp": {
+    "message": "Ustawienie witryny zawsze ma pierwszeństwo. Kliknij przycisk na pasku narzędzi na witrynie, aby ją dodać. Jeśli użyjesz własnego przełącznika jasny/ciemny witryny, tutaj zostanie ustawiona na Wyłączony."
+  },
+  "stateDark": {
+    "message": "Ciemny"
+  },
+  "stateLight": {
+    "message": "Jasny"
+  },
+  "stateOff": {
+    "message": "Wyłączony"
+  },
+  "optAdd": {
+    "message": "Dodaj"
+  },
+  "optRemove": {
+    "message": "Usuń"
+  },
+  "optSaveError": {
+    "message": "Nie udało się zapisać. Lista może być pełna (512 witryn); spróbuj usunąć kilka."
+  },
+  "optShortcut": {
+    "message": "Skrót"
+  },
+  "optShortcutText": {
+    "message": "$1 przełącza bieżącą witrynę między Jasny, Ciemny i Wyłączony."
+  },
+  "optChangeShortcut": {
+    "message": "Zmień skrót"
+  },
+  "optShortcutNotSet": {
+    "message": "nie ustawiono"
+  },
+  "optShortcutHelp": {
+    "message": "Otwórz about:addons, kliknij koło zębate, a potem „Zarządzaj skrótami rozszerzeń”."
+  },
+  "optAbout": {
+    "message": "Informacje"
+  },
+  "optRateText": {
+    "message": "Jeśli Shadeflip Ci się przydaje, ocena pomoże innym go znaleźć."
+  },
+  "optRateLink": {
+    "message": "Oceń Shadeflip"
+  },
+  "optHelp": {
+    "message": "Pomoc"
+  },
+  "optWhatsNew": {
+    "message": "Co nowego"
+  },
+  "optFixTranslation": {
+    "message": "Popraw tłumaczenie"
+  },
+  "tipState": {
+    "message": "Shadeflip: $1 ma ustawienie $2. Kliknij, aby wybrać $3."
+  },
+  "tipUnsaved": {
+    "message": "Shadeflip: nie udało się zapisać tej witryny. Lista może być pełna (512 witryn)."
   }
 }

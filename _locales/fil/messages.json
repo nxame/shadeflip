@@ -10,5 +10,86 @@
   },
   "commandDescription": {
     "message": "Ilipat ang kasalukuyang site sa Light, Dark at Off"
+  },
+  "optTitle": {
+    "message": "Mga setting ng Shadeflip"
+  },
+  "optElsewhere": {
+    "message": "Sa lahat ng iba pa"
+  },
+  "optElsewhereHelp": {
+    "message": "Para sa mga site na wala sa listahan sa ibaba."
+  },
+  "optModeOff": {
+    "message": "Naka-off: hayaan ang mga site kung ano sila"
+  },
+  "optModeDark": {
+    "message": "Madilim kahit saan"
+  },
+  "optModeLight": {
+    "message": "Maliwanag kahit saan"
+  },
+  "optSites": {
+    "message": "Mga site"
+  },
+  "optSitesHelp": {
+    "message": "Laging nauuna ang sariling setting ng isang site. I-click ang button sa toolbar habang nasa isang site para idagdag ito. Kapag ginamit mo ang sariling maliwanag/madilim na switch ng site, nagiging Naka-off ito rito."
+  },
+  "stateDark": {
+    "message": "Madilim"
+  },
+  "stateLight": {
+    "message": "Maliwanag"
+  },
+  "stateOff": {
+    "message": "Naka-off"
+  },
+  "optAdd": {
+    "message": "Idagdag"
+  },
+  "optRemove": {
+    "message": "Alisin"
+  },
+  "optSaveError": {
+    "message": "Hindi na-save. Maaaring puno na ang listahan (512 site); subukang mag-alis ng ilan."
+  },
+  "optShortcut": {
+    "message": "Shortcut"
+  },
+  "optShortcutText": {
+    "message": "Inililipat ng $1 ang kasalukuyang site sa Maliwanag, Madilim at Naka-off."
+  },
+  "optChangeShortcut": {
+    "message": "Palitan ang shortcut"
+  },
+  "optShortcutNotSet": {
+    "message": "hindi nakatakda"
+  },
+  "optShortcutHelp": {
+    "message": "Buksan ang about:addons, i-click ang gear icon, pagkatapos ay \"Manage Extension Shortcuts\"."
+  },
+  "optAbout": {
+    "message": "Tungkol dito"
+  },
+  "optRateText": {
+    "message": "Kung nakakatulong sa iyo ang Shadeflip, nakakatulong ang rating para mahanap ito ng iba."
+  },
+  "optRateLink": {
+    "message": "I-rate ang Shadeflip"
+  },
+  "optHelp": {
+    "message": "Tulong"
+  },
+  "optWhatsNew": {
+    "message": "Ano'ng bago"
+  },
+  "optFixTranslation": {
+    "message": "Ayusin ang isang salin"
+  },
+  "tipState": {
+    "message": "Shadeflip: $2 ang $1. I-click para sa $3."
+  },
+  "tipUnsaved": {
+    "message": "Shadeflip: hindi na-save ang site na ito. Maaaring puno na ang listahan (512 site)."
   }
 }

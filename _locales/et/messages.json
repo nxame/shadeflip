@@ -10,5 +10,86 @@
   },
   "commandDescription": {
     "message": "Lülita praegune sait olekute Hele, Tume ja Väljas vahel"
+  },
+  "optTitle": {
+    "message": "Shadeflipi seaded"
+  },
+  "optElsewhere": {
+    "message": "Kõikjal mujal"
+  },
+  "optElsewhereHelp": {
+    "message": "Saitidele, mida allolevas loendis pole."
+  },
+  "optModeOff": {
+    "message": "Väljas: jäta saidid nii, nagu need on"
+  },
+  "optModeDark": {
+    "message": "Tume kõikjal"
+  },
+  "optModeLight": {
+    "message": "Hele kõikjal"
+  },
+  "optSites": {
+    "message": "Saidid"
+  },
+  "optSitesHelp": {
+    "message": "Saidi enda seade on alati esikohal. Saidi lisamiseks klõpsa sellel olles tööriistariba nuppu. Kui kasutad saidi enda heleda/tumeda lülitit, seatakse see siin olekusse Väljas."
+  },
+  "stateDark": {
+    "message": "Tume"
+  },
+  "stateLight": {
+    "message": "Hele"
+  },
+  "stateOff": {
+    "message": "Väljas"
+  },
+  "optAdd": {
+    "message": "Lisa"
+  },
+  "optRemove": {
+    "message": "Eemalda"
+  },
+  "optSaveError": {
+    "message": "Salvestamine ebaõnnestus. Loend võib olla täis (512 saiti); proovi mõni eemaldada."
+  },
+  "optShortcut": {
+    "message": "Kiirklahv"
+  },
+  "optShortcutText": {
+    "message": "$1 lülitab praegust saiti olekute Hele, Tume ja Väljas vahel."
+  },
+  "optChangeShortcut": {
+    "message": "Muuda kiirklahvi"
+  },
+  "optShortcutNotSet": {
+    "message": "määramata"
+  },
+  "optShortcutHelp": {
+    "message": "Ava about:addons, klõpsa hammasrattal ja seejärel „Halda laienduste kiirklahve“."
+  },
+  "optAbout": {
+    "message": "Teave"
+  },
+  "optRateText": {
+    "message": "Kui Shadeflipist on sulle kasu, aitab hinnang teistel seda leida."
+  },
+  "optRateLink": {
+    "message": "Hinda Shadeflipi"
+  },
+  "optHelp": {
+    "message": "Abi"
+  },
+  "optWhatsNew": {
+    "message": "Mis on uut"
+  },
+  "optFixTranslation": {
+    "message": "Paranda tõlget"
+  },
+  "tipState": {
+    "message": "Shadeflip: $1 on olekus $2. Klõpsa, et valida $3."
+  },
+  "tipUnsaved": {
+    "message": "Shadeflip: seda saiti ei saanud salvestada. Loend võib olla täis (512 saiti)."
   }
 }

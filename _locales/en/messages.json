@@ -14,5 +14,93 @@
   "commandDescription": {
     "message": "Step the current site through Light, Dark and Off",
     "description": "Label of the keyboard shortcut."
+  },
+  "optTitle": {
+    "message": "Shadeflip settings",
+    "description": "Settings page title and the item on the toolbar button menu."
+  },
+  "optElsewhere": {
+    "message": "Everywhere else"
+  },
+  "optElsewhereHelp": {
+    "message": "For sites that aren't in the list below."
+  },
+  "optModeOff": {
+    "message": "Off: leave sites as they are"
+  },
+  "optModeDark": {
+    "message": "Dark everywhere"
+  },
+  "optModeLight": {
+    "message": "Light everywhere"
+  },
+  "optSites": {
+    "message": "Sites"
+  },
+  "optSitesHelp": {
+    "message": "A site's own setting always wins. Click the toolbar button on a site to add it. Using a site's own light or dark switch sets it to Off here."
+  },
+  "stateDark": {
+    "message": "Dark",
+    "description": "State name."
+  },
+  "stateLight": {
+    "message": "Light",
+    "description": "State name."
+  },
+  "stateOff": {
+    "message": "Off",
+    "description": "State name."
+  },
+  "optAdd": {
+    "message": "Add"
+  },
+  "optRemove": {
+    "message": "Remove"
+  },
+  "optSaveError": {
+    "message": "Couldn't save. The list may be full (512 sites); try removing some."
+  },
+  "optShortcut": {
+    "message": "Shortcut"
+  },
+  "optShortcutText": {
+    "message": "$1 steps the current site through Light, Dark and Off.",
+    "description": "$1 is the key combination, for example Alt+Shift+D."
+  },
+  "optChangeShortcut": {
+    "message": "Change shortcut"
+  },
+  "optShortcutNotSet": {
+    "message": "not set"
+  },
+  "optShortcutHelp": {
+    "message": "Open about:addons, click the gear icon, then \"Manage Extension Shortcuts\".",
+    "description": "Firefox only. Names a Firefox menu item."
+  },
+  "optAbout": {
+    "message": "About"
+  },
+  "optRateText": {
+    "message": "If Shadeflip is useful to you, a rating helps other people find it."
+  },
+  "optRateLink": {
+    "message": "Rate Shadeflip"
+  },
+  "optHelp": {
+    "message": "Help"
+  },
+  "optWhatsNew": {
+    "message": "What's new"
+  },
+  "optFixTranslation": {
+    "message": "Fix a translation"
+  },
+  "tipState": {
+    "message": "Shadeflip: $1 is $2. Click for $3.",
+    "description": "Toolbar tooltip. $1 is the site, $2 its state, $3 the state a click gives."
+  },
+  "tipUnsaved": {
+    "message": "Shadeflip: couldn't save this site. The list may be full (512 sites)."
   }
 }

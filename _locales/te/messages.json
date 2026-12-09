@@ -10,5 +10,86 @@
   },
   "commandDescription": {
     "message": "ప్రస్తుత సైట్‌ను లైట్, డార్క్, ఆఫ్ మధ్య మార్చండి"
+  },
+  "optTitle": {
+    "message": "Shadeflip సెట్టింగ్‌లు"
+  },
+  "optElsewhere": {
+    "message": "మిగతా అన్ని సైట్‌లు"
+  },
+  "optElsewhereHelp": {
+    "message": "కింది జాబితాలో లేని సైట్‌ల కోసం."
+  },
+  "optModeOff": {
+    "message": "ఆఫ్: సైట్‌లను ఉన్నట్లే ఉంచు"
+  },
+  "optModeDark": {
+    "message": "అన్నిచోట్లా డార్క్"
+  },
+  "optModeLight": {
+    "message": "అన్నిచోట్లా లైట్"
+  },
+  "optSites": {
+    "message": "సైట్‌లు"
+  },
+  "optSitesHelp": {
+    "message": "సైట్ సొంత సెట్టింగ్‌కే ఎప్పుడూ ప్రాధాన్యత. సైట్‌ను జోడించడానికి ఆ సైట్‌లో టూల్‌బార్ బటన్‌ను క్లిక్ చేయండి. సైట్ సొంత లైట్/డార్క్ స్విచ్‌ను వాడితే, ఇక్కడ అది ఆఫ్‌గా సెట్ అవుతుంది."
+  },
+  "stateDark": {
+    "message": "డార్క్"
+  },
+  "stateLight": {
+    "message": "లైట్"
+  },
+  "stateOff": {
+    "message": "ఆఫ్"
+  },
+  "optAdd": {
+    "message": "జోడించు"
+  },
+  "optRemove": {
+    "message": "తీసివేయి"
+  },
+  "optSaveError": {
+    "message": "సేవ్ చేయడం కుదరలేదు. జాబితా నిండి ఉండవచ్చు (512 సైట్‌లు); కొన్నింటిని తీసివేసి చూడండి."
+  },
+  "optShortcut": {
+    "message": "షార్ట్‌కట్"
+  },
+  "optShortcutText": {
+    "message": "$1 ప్రస్తుత సైట్‌ను లైట్, డార్క్, ఆఫ్ మధ్య మారుస్తుంది."
+  },
+  "optChangeShortcut": {
+    "message": "షార్ట్‌కట్ మార్చు"
+  },
+  "optShortcutNotSet": {
+    "message": "సెట్ చేయలేదు"
+  },
+  "optShortcutHelp": {
+    "message": "about:addons తెరిచి, గేర్ చిహ్నాన్ని క్లిక్ చేసి, తర్వాత \"ఎక్స్‌టెన్షన్ షార్ట్‌కట్‌లను నిర్వహించు\" ఎంచుకోండి."
+  },
+  "optAbout": {
+    "message": "గురించి"
+  },
+  "optRateText": {
+    "message": "Shadeflip మీకు ఉపయోగపడితే, రేటింగ్ ఇతరులు దీన్ని కనుగొనడానికి సహాయపడుతుంది."
+  },
+  "optRateLink": {
+    "message": "Shadeflip కు రేటింగ్ ఇవ్వండి"
+  },
+  "optHelp": {
+    "message": "సహాయం"
+  },
+  "optWhatsNew": {
+    "message": "కొత్తగా ఏముంది"
+  },
+  "optFixTranslation": {
+    "message": "అనువాదాన్ని సరిచేయండి"
+  },
+  "tipState": {
+    "message": "Shadeflip: $1 ఇప్పుడు $2 లో ఉంది. $3 కోసం క్లిక్ చేయండి."
+  },
+  "tipUnsaved": {
+    "message": "Shadeflip: ఈ సైట్‌ను సేవ్ చేయడం కుదరలేదు. జాబితా నిండి ఉండవచ్చు (512 సైట్‌లు)."
   }
 }

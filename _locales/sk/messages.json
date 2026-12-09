@@ -10,5 +10,86 @@
   },
   "commandDescription": {
     "message": "Prepnúť aktuálny web medzi Svetlý, Tmavý a Vypnuté"
+  },
+  "optTitle": {
+    "message": "Nastavenia Shadeflip"
+  },
+  "optElsewhere": {
+    "message": "Všade inde"
+  },
+  "optElsewhereHelp": {
+    "message": "Pre weby, ktoré nie sú v zozname nižšie."
+  },
+  "optModeOff": {
+    "message": "Vypnuté: nechať weby tak, ako sú"
+  },
+  "optModeDark": {
+    "message": "Tmavý všade"
+  },
+  "optModeLight": {
+    "message": "Svetlý všade"
+  },
+  "optSites": {
+    "message": "Weby"
+  },
+  "optSitesHelp": {
+    "message": "Nastavenie webu má vždy prednosť. Web pridáte kliknutím na tlačidlo na paneli. Keď použijete vlastný prepínač svetlý/tmavý na webe, nastaví sa tu na Vypnuté."
+  },
+  "stateDark": {
+    "message": "Tmavý"
+  },
+  "stateLight": {
+    "message": "Svetlý"
+  },
+  "stateOff": {
+    "message": "Vypnuté"
+  },
+  "optAdd": {
+    "message": "Pridať"
+  },
+  "optRemove": {
+    "message": "Odstrániť"
+  },
+  "optSaveError": {
+    "message": "Nepodarilo sa uložiť. Zoznam môže byť plný (512 webov); skúste niektoré odstrániť."
+  },
+  "optShortcut": {
+    "message": "Skratka"
+  },
+  "optShortcutText": {
+    "message": "$1 prepína aktuálny web medzi Svetlý, Tmavý a Vypnuté."
+  },
+  "optChangeShortcut": {
+    "message": "Zmeniť skratku"
+  },
+  "optShortcutNotSet": {
+    "message": "nenastavené"
+  },
+  "optShortcutHelp": {
+    "message": "Otvorte about:addons, kliknite na ozubené koliesko a potom na „Spravovať skratky rozšírení“."
+  },
+  "optAbout": {
+    "message": "O rozšírení"
+  },
+  "optRateText": {
+    "message": "Ak je vám Shadeflip užitočný, hodnotenie pomôže ostatným nájsť ho."
+  },
+  "optRateLink": {
+    "message": "Ohodnotiť Shadeflip"
+  },
+  "optHelp": {
+    "message": "Pomoc"
+  },
+  "optWhatsNew": {
+    "message": "Čo je nové"
+  },
+  "optFixTranslation": {
+    "message": "Opraviť preklad"
+  },
+  "tipState": {
+    "message": "Shadeflip: $1 má nastavené $2. Kliknutím zvolíte $3."
+  },
+  "tipUnsaved": {
+    "message": "Shadeflip: tento web sa nepodarilo uložiť. Zoznam môže byť plný (512 webov)."
   }
 }
