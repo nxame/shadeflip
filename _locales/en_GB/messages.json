@@ -87,7 +87,7 @@
     "message": "Fix a translation"
   },
   "tipState": {
-    "message": "Shadeflip: $1 is $2. Click for $3."
+    "message": "Shadeflip for: $1 is $2. Click for $3."
   },
   "tipUnsaved": {
     "message": "Shadeflip: couldn't save this site. The list may be full (512 sites)."

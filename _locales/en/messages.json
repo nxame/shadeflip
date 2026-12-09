@@ -97,7 +97,7 @@
     "message": "Fix a translation"
   },
   "tipState": {
-    "message": "Shadeflip: $1 is $2. Click for $3.",
+    "message": "Shadeflip for: $1 is $2. Click for $3.",
     "description": "Toolbar tooltip. $1 is the site, $2 its state, $3 the state a click gives."
   },
   "tipUnsaved": {

@@ -47,7 +47,7 @@ api.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     title: msg.unsaved
       ? t('tipUnsaved') || "Shadeflip: couldn't save this site. The list may be full (512 sites)."
       : t('tipState', [String(msg.host), name[msg.want], name[msg.next] ?? name.light])
-        || `Shadeflip: ${msg.host} is ${name[msg.want]}. Click for ${name[msg.next] ?? name.light}.`,
+        || `Shadeflip for: ${msg.host} is ${name[msg.want]}. Click for ${name[msg.next] ?? name.light}.`,
   });
 });
 
