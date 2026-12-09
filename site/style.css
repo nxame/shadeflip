@@ -9,7 +9,7 @@
   --line: #e4e2dc;
   --accent: #3b5bdb;
   --brand: #132a6e; /* cobalt, from the cover image */
-  --visited: #5b3fa8;
+  --visited: #7b2fbe;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -20,7 +20,7 @@
     --line: #2a2a30;
     --accent: #8ea4ff;
     --brand: #9db2ff; /* cobalt, lightened to read on dark */
-    --visited: #c3adff;
+    --visited: #d6a4ff;
   }
 }
 * { box-sizing: border-box; }
@@ -60,19 +60,23 @@ th { font-size: .82rem; }
 code { font: .85em ui-monospace, SFMono-Regular, Menlo, monospace; }
 p, li { color: var(--fg); }
 .lede { font-size: 1.2rem; color: var(--muted); margin-top: 0; }
-/* Links: normal, visited, hover, keyboard focus, pressed. */
-a { color: var(--accent); text-underline-offset: .15em; text-decoration-thickness: 1px; border-radius: 3px; transition: color .12s; }
+/* Links: normal, visited, hover, keyboard focus, pressed.
+   The underline is a 1px dotted border with a 2px gap below the text. */
+a { color: var(--accent); text-decoration: none; border-bottom: 1px dotted; padding-bottom: 2px; transition: color .12s; }
 a:visited { color: var(--visited); }
-a:hover { color: var(--brand); text-decoration-thickness: 2px; }
-a:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; text-decoration: none; }
+a:hover { color: var(--brand); border-bottom-style: solid; }
+/* On focus the underline and its gap go, so the outline sits evenly round the text. */
+a:focus-visible { outline: 1px solid var(--brand); outline-offset: 4px; border-radius: 2px; border-bottom-width: 0; padding-bottom: 0; margin-bottom: 3px; }
+footer ul + ul a:focus-visible { line-height: 1; }
 a:active { color: var(--fg); }
-/* Menu, footer and logo links don't show visited. */
+/* Menu, footer list, logo and image links have no line until hover, and don't show visited. */
+nav a, footer ul a, header a.brand, a:has(img) { border-bottom-color: transparent; }
 header a.brand:visited { color: var(--brand); }
 nav a:visited, footer a:visited { color: var(--muted); }
-nav a:hover, footer a:hover { color: var(--brand); text-decoration: underline; text-decoration-thickness: 2px; }
-header a.brand:hover { text-decoration: none; opacity: .85; }
+nav a:hover, footer ul a:hover { color: var(--brand); border-bottom: 1px dotted var(--brand); }
+footer p a:hover { color: var(--brand); }
+header a.brand:hover, a:has(img):hover { border-bottom-color: transparent; opacity: .85; }
 nav a[aria-current="page"]:visited, footer ul a[aria-current="page"]:visited { color: var(--brand); }
-.stores a:hover { opacity: .85; }
 @media (prefers-reduced-motion: reduce) { a { transition: none; } }
 kbd {
   display: inline-block;
