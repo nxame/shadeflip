@@ -6,7 +6,7 @@
 <title>Help and support · Shadeflip</title>
 <meta name="description" content="Fix a site that looks wrong, change the shortcut, find the settings, or report a problem with the Shadeflip dark mode extension.">
 <link rel="canonical" href="https://shadeflip.com/support.html">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -23,7 +23,7 @@
 </head>
 <body>
 <header>
-  <a href="/" class="brand"><img src="/favicon.svg" alt="" width="24" height="24">Shadeflip</a>
+  <a href="/" class="brand"><img src="/favicon.png" alt="" width="24" height="24">Shadeflip</a>
   <nav>
     <ol>
       <li><a href="/how-it-works.html">How it works</a></li>
@@ -37,7 +37,10 @@
 <p class="lede">Fixes for the most common problems.</p>
 
 <h2>A site looks wrong</h2>
-<p>Click the Shadeflip button or press <span class="alt-key"><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd></span> to switch that site back. Shadeflip remembers, so it stays fixed. If you've made dark the default for all sites, this is also how you keep one site light.</p>
+<p>Click the Shadeflip button or press <span class="alt-key"><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd></span> until the button's icon shows Off. That puts the site back the way it was, and Shadeflip remembers it. If you've made dark the default for all sites, this is also how you keep one site as it is.</p>
+
+<h2>A site's own dark mode switch stopped Shadeflip</h2>
+<p>That is on purpose. When you use a site's own light or dark switch, Shadeflip sets that site to off so the two don't fight. Click the Shadeflip button to set the site again.</p>
 
 <h2>The shortcut doesn't work</h2>
 <p>Another extension may be using <span class="alt-key"><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd></span>; Dark Reader uses it too. Change the shortcut in Chrome at chrome://extensions/shortcuts, or in Firefox from the Add-ons page: click the gear icon, then Manage Extension Shortcuts.</p>
@@ -49,7 +52,7 @@
 <p>Right-click the Shadeflip button in your toolbar and choose Shadeflip settings. There you can set a default for all sites and edit the list of sites you've set.</p>
 
 <h2>Why do photos look normal on a dark page?</h2>
-<p>Shadeflip darkens a page by inverting its colors, then turns photos and video back so they keep their real colors.</p>
+<p>If the site has its own dark theme, Shadeflip uses it, and the site decides how photos look. Otherwise Shadeflip darkens the page by inverting its colors, then turns photos and video back so they keep their real colors.</p>
 
 <h2>Does one setting cover a whole domain?</h2>
 <p>No. Each address is set on its own, so mail.example.com and example.com can be different.</p>

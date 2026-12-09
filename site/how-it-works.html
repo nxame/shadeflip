@@ -6,7 +6,7 @@
 <title>How it works and why it's safe · Shadeflip</title>
 <meta name="description" content="How Shadeflip turns a site dark, what it stores, what each permission is for, and why it can't track you. Under 20 KB of open source code you can read in one sitting.">
 <link rel="canonical" href="https://shadeflip.com/how-it-works.html">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -23,7 +23,7 @@
 </head>
 <body>
 <header>
-  <a href="/" class="brand"><img src="/favicon.svg" alt="" width="24" height="24">Shadeflip</a>
+  <a href="/" class="brand"><img src="/favicon.png" alt="" width="24" height="24">Shadeflip</a>
   <nav>
     <ol>
       <li><a href="/how-it-works.html" aria-current="page">How it works</a></li>
@@ -38,39 +38,41 @@
 
 <h2>Summary</h2>
 <ul>
-  <li><b>Size:</b> under 20 KB in total, icons included. The code is plain JavaScript and CSS with no libraries and no build step, so what you install is the source code as written.</li>
+  <li><b>Size:</b> about 28 KB of code, plus icons. The code is plain JavaScript and CSS with no libraries and no build step, so what you install is the source code as written.</li>
   <li><b>Network:</b> Shadeflip never contacts a server. It has no analytics or ads, doesn't check for updates itself, and doesn't load code from anywhere else. Your browser handles updates through the store.</li>
   <li><b>Tracking:</b> Shadeflip keeps no history. It also doesn't leave a fixed marker on pages, so a website can't use it to recognize you or follow you.</li>
   <li><b>License:</b> the full source is on <a href="https://github.com/nxame/shadeflip" rel="noopener noreferrer">GitHub</a> under the BSD 3-Clause License.</li>
 </ul>
 
-<h2>What happens when you flip a site</h2>
+<h2>What happens when you set a site</h2>
 <ol>
-  <li>You click the toolbar button or press <span class="alt-key"><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd></span>.</li>
-  <li>Shadeflip checks the page's background at a few points on screen to tell whether it already looks dark or light. The check runs on your device and reads background colors only. It doesn't read the page's text.</li>
-  <li>If the page needs to change, Shadeflip adds a single CSS filter that inverts its colors, then inverts photos, video and embeds again so they keep their real colors. Shadeflip doesn't modify the page's code or stylesheets.</li>
+  <li>You click the toolbar button or press <span class="alt-key"><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd></span>. Each press steps the site through light, dark and off, and the button's icon shows which one it is set to.</li>
+  <li>Shadeflip checks the background of the page as a whole to tell whether it already looks dark or light. A dark banner, video player or footer doesn't count. The check runs on your device and reads colors only. It doesn't read the page's text.</li>
+  <li>If the page needs to change, Shadeflip tries the site's own theme first. It tells the page's style rules that you prefer dark or light, and it tries the settings sites use for themes, such as a <code>data-theme</code> attribute or a <code>dark</code> class. After each try it checks the page again and keeps the change only if the page now has the look you asked for and the text is readable.</li>
+  <li>If the site has no theme that works, Shadeflip adds a single CSS filter that inverts the page's colors, then inverts photos, video and embeds again so they keep their real colors.</li>
   <li>Shadeflip saves your choice for that exact address, such as example.com, and applies it the next time the site loads, before the page appears. The setting doesn't apply to other addresses, including mail.example.com.</li>
 </ol>
-<p>If you ask for dark and the site is already dark, Shadeflip does nothing. If a site switches its own theme later, Shadeflip notices and adjusts.</p>
+<p>If you ask for dark and the site is already dark, Shadeflip does nothing. If you use a site's own light or dark switch and it moves the page away from your Shadeflip setting, Shadeflip sets that site to off and leaves it alone. Off puts the page back exactly as the site serves it.</p>
 
 <h2>What it stores</h2>
-<p>Shadeflip stores your default for all sites and a list of the sites you've set, each marked dark, light or off. For each site on that list, it also notes whether the page looked dark or light last time, so the right color shows while the page loads. Shadeflip doesn't save sites that you visit but haven't set.</p>
-<p>Your browser keeps your settings in its extension storage. If you use your browser's own sync, the browser may copy them to your other devices; Shadeflip itself never sends them anywhere. In a private window, a site you flip stays flipped until you close the tab, and Shadeflip saves nothing.</p>
+<p>Shadeflip stores your default for all sites and a list of the sites you've set, each marked dark, light or off. For each site on that list, it also notes what worked last time, such as which of the site's theme settings it used, so the right color shows while the page loads. A site you step to off is removed from the list, unless you've made dark or light the default for all sites. Shadeflip doesn't save sites that you visit but haven't set.</p>
+<p>Your browser keeps your settings in its extension storage. If you use your browser's own sync, the browser may copy them to your other devices; Shadeflip itself never sends them anywhere. In a private window, a site you set stays that way until you close the tab, and Shadeflip saves nothing.</p>
 
 <h2>Why websites can't track you through it</h2>
-<p>To flip a page, Shadeflip marks it with an attribute. The attribute's name is random: Shadeflip makes up a new one on every page load and never stores it. Shadeflip also adds its CSS rules only to pages you've flipped. As a result, a site has no known name to look for, and because nothing Shadeflip adds is the same on two sites or two visits, no site can use it to link your visits together.</p>
+<p>To invert a page, Shadeflip marks it with an attribute. The attribute's name is random: Shadeflip makes up a new one on every page load and never stores it. Shadeflip also adds its CSS rules only to pages it inverts. As a result, a site has no known name to look for, and because nothing Shadeflip adds is the same on two sites or two visits, no site can use it to link your visits together.</p>
+<p>When Shadeflip uses a site's own theme, it changes the same settings the site's own switch changes. A site that looks for it could notice that its theme was switched from outside. That tells the site nothing about who you are and gives it nothing to follow you with.</p>
 
 <h2>What each permission is for</h2>
 <ul>
-  <li><b>Access to all websites.</b> To apply your choice as a page loads, before you see it, on any site you pick, without asking for permission site by site. Shadeflip reads only a page's address and background colors.</li>
+  <li><b>Access to all websites.</b> To apply your choice as a page loads, before you see it, on any site you pick, without asking for permission site by site. Shadeflip reads only a page's address, its colors and its style rules. It doesn't read the page's text.</li>
   <li><b>Storage.</b> To save your settings.</li>
-  <li><b>Active tab and scripting.</b> To flip a tab that was already open when you installed Shadeflip, and to add the flip rules to a page you've flipped.</li>
+  <li><b>Active tab and scripting.</b> To change a tab that was already open when you installed Shadeflip, and to add the invert rules to a page that needs them.</li>
   <li><b>Context menus.</b> To put a Shadeflip settings item on the toolbar button's right-click menu.</li>
 </ul>
 <p>It doesn't ask for your history, tabs list, downloads, cookies or network traffic.</p>
 
 <h2>Check it yourself</h2>
-<p>The whole extension is six small files: <code>manifest.json</code>, <code>content.js</code>, <code>background.js</code>, <code>flip.css</code>, <code>options.html</code> and <code>options.js</code>. Read them on <a href="https://github.com/nxame/shadeflip" rel="noopener noreferrer">GitHub</a>, or compare them with the files your browser installed. If you find a problem, <a href="https://github.com/nxame/shadeflip/issues" rel="noopener noreferrer">open an issue</a>. See also the <a href="/privacy.html">privacy policy</a>.</p>
+<p>The whole extension is six small files and its icons: <code>manifest.json</code>, <code>content.js</code>, <code>background.js</code>, <code>flip.css</code>, <code>options.html</code> and <code>options.js</code>. Read them on <a href="https://github.com/nxame/shadeflip" rel="noopener noreferrer">GitHub</a>, or compare them with the files your browser installed. If you find a problem, <a href="https://github.com/nxame/shadeflip/issues" rel="noopener noreferrer">open an issue</a>. See also the <a href="/privacy.html">privacy policy</a>.</p>
 
 <h2>Further reading</h2>
 <p>I also wrote about why Shadeflip exists and how it <a href="https://expiredqueues.com/shadeflip-dark-reader-firefox-chrome-extension/" rel="noopener noreferrer">compares with Dark Reader</a>.</p>
