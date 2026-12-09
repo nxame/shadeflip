@@ -81,7 +81,7 @@ Bump `version` in `manifest.json`, update the version line under the logo
 
 - on GitHub, open **Actions**, choose **Release**, click **Run workflow** and
   run it on `main`, or
-- push a matching tag: `git tag v1.0.4 && git push origin v1.0.4`.
+- push a matching tag: `git tag v1.1.0 && git push origin v1.1.0`.
 
 The Release workflow lints the extension, builds `shadeflip-<version>.zip` and
 publishes a GitHub Release with it (it creates the tag when you use the
