@@ -99,3 +99,4 @@ footer a { color: var(--muted); margin-right: 1rem; display: inline-block; }
 footer ul a { text-decoration: none; white-space: nowrap; }
 footer p { color: var(--muted); margin: .75rem 0 0; }
 footer p a { margin-right: 0; display: inline; }
+.alt-key { white-space: nowrap; }
