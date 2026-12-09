@@ -91,5 +91,8 @@
   },
   "tipUnsaved": {
     "message": "Shadeflip: kunne ikke lagre dette nettstedet. Listen kan være full (512 nettsteder)."
+  },
+  "lang": {
+    "message": "nb"
   }
 }

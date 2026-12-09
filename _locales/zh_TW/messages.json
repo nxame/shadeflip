@@ -91,5 +91,8 @@
   },
   "tipUnsaved": {
     "message": "Shadeflip：無法儲存此網站。清單可能已滿（512 個網站）。"
+  },
+  "lang": {
+    "message": "zh-TW"
   }
 }

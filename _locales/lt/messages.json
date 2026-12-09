@@ -24,10 +24,10 @@
     "message": "Išjungta: palikti svetaines tokias, kokios yra"
   },
   "optModeDark": {
-    "message": "Tamsu visur"
+    "message": "Tamsus visur"
   },
   "optModeLight": {
-    "message": "Šviesu visur"
+    "message": "Šviesus visur"
   },
   "optSites": {
     "message": "Svetainės"
@@ -36,10 +36,10 @@
     "message": "Svetainės nustatymas visada turi pirmenybę. Norėdami pridėti svetainę, joje spustelėkite įrankių juostos mygtuką. Jei naudojate pačios svetainės šviesaus ir tamsaus režimo jungiklį, čia ji nustatoma į Išjungta."
   },
   "stateDark": {
-    "message": "Tamsu"
+    "message": "Tamsus"
   },
   "stateLight": {
-    "message": "Šviesu"
+    "message": "Šviesus"
   },
   "stateOff": {
     "message": "Išjungta"
@@ -57,7 +57,7 @@
     "message": "Spartusis klavišas"
   },
   "optShortcutText": {
-    "message": "$1 perjungia dabartinę svetainę tarp Šviesu, Tamsu ir Išjungta."
+    "message": "$1 perjungia dabartinę svetainę tarp Šviesus, Tamsus ir Išjungta."
   },
   "optChangeShortcut": {
     "message": "Keisti spartųjį klavišą"
@@ -91,5 +91,8 @@
   },
   "tipUnsaved": {
     "message": "Shadeflip: šios svetainės išsaugoti nepavyko. Sąrašas gali būti pilnas (512 svetainių)."
+  },
+  "lang": {
+    "message": "lt"
   }
 }

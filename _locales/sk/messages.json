@@ -91,5 +91,8 @@
   },
   "tipUnsaved": {
     "message": "Shadeflip: tento web sa nepodarilo uložiť. Zoznam môže byť plný (512 webov)."
+  },
+  "lang": {
+    "message": "sk"
   }
 }

@@ -91,5 +91,8 @@
   },
   "tipUnsaved": {
     "message": "Shadeflip: impossibile salvare questo sito. L'elenco potrebbe essere pieno (512 siti)."
+  },
+  "lang": {
+    "message": "it"
   }
 }

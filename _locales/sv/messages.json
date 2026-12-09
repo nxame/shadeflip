@@ -91,5 +91,8 @@
   },
   "tipUnsaved": {
     "message": "Shadeflip: det gick inte att spara den här webbplatsen. Listan kan vara full (512 webbplatser)."
+  },
+  "lang": {
+    "message": "sv"
   }
 }

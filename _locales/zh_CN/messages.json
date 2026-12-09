@@ -91,5 +91,8 @@
   },
   "tipUnsaved": {
     "message": "Shadeflip：无法保存此网站。列表可能已满（512 个网站）。"
+  },
+  "lang": {
+    "message": "zh-CN"
   }
 }

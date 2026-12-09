@@ -91,5 +91,8 @@
   },
   "tipUnsaved": {
     "message": "Shadeflip: dette websted kunne ikke gemmes. Listen er måske fuld (512 websteder)."
+  },
+  "lang": {
+    "message": "da"
   }
 }

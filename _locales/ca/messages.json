@@ -91,5 +91,8 @@
   },
   "tipUnsaved": {
     "message": "Shadeflip: no s'ha pogut desar aquest lloc. Pot ser que la llista sigui plena (512 llocs)."
+  },
+  "lang": {
+    "message": "ca"
   }
 }

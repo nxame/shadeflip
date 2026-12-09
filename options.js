@@ -3,7 +3,7 @@ const $ = (id) => document.getElementById(id);
 // Text comes from _locales in the browser's language; the English in
 // options.html stays if a string is missing.
 const t = (key, subs) => api.i18n.getMessage(key, subs);
-document.documentElement.lang = api.i18n.getUILanguage();
+document.documentElement.lang = t('lang') || 'en';
 for (const el of document.querySelectorAll('[data-i18n]')) {
   const text = t(el.dataset.i18n);
   if (text) el.textContent = text;
@@ -17,7 +17,7 @@ const LABELS = { dark: t('stateDark') || 'Dark', light: t('stateLight') || 'Ligh
 
 function select(value, onChange) {
   const s = document.createElement('select');
-  for (const [v, t] of Object.entries(LABELS)) s.add(new Option(t, v, false, v === value));
+  for (const [v, label] of Object.entries(LABELS)) s.add(new Option(label, v, false, v === value));
   s.onchange = () => onChange(s.value);
   return s;
 }
@@ -61,7 +61,7 @@ $('new-host').onkeydown = (e) => e.key === 'Enter' && $('add').click();
 
 $('shortcuts').onclick = async (e) => {
   e.preventDefault();
-  if (api.commands.openShortcutSettings) return api.commands.openShortcutSettings();
+  if (api.commands?.openShortcutSettings) return api.commands.openShortcutSettings();
   if (!globalThis.browser) return api.tabs.create({ url: 'chrome://extensions/shortcuts' });
   $('shortcut-help').textContent = t('optShortcutHelp')
     || 'Open about:addons, click the gear icon, then "Manage Extension Shortcuts".';
@@ -72,7 +72,7 @@ $('shortcuts').onclick = async (e) => {
 const mac = /^(Mac|iP)/.test(navigator.userAgentData?.platform ?? navigator.platform);
 const keys = (s) => (mac ? s.replace('MacCtrl', 'Control').replace('Alt', 'Option') : s);
 $('shortcut').textContent = keys($('shortcut').textContent);
-api.commands.getAll().then((cmds) => {
+(api.commands?.getAll() ?? Promise.resolve([])).then((cmds) => {
   const key = cmds.find((c) => c.name === '_execute_action')?.shortcut;
   $('shortcut').textContent = key ? keys(key) : (t('optShortcutNotSet') || 'not set');
 });

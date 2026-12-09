@@ -91,5 +91,8 @@
   },
   "tipUnsaved": {
     "message": "Shadeflip: laman ini tidak dapat disimpan. Senarai mungkin penuh (512 laman)."
+  },
+  "lang": {
+    "message": "ms"
   }
 }

@@ -91,5 +91,8 @@
   },
   "tipUnsaved": {
     "message": "Shadeflip: Diese Website konnte nicht gespeichert werden. Die Liste ist vielleicht voll (512 Websites)."
+  },
+  "lang": {
+    "message": "de"
   }
 }

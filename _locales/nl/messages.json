@@ -78,7 +78,7 @@
     "message": "Shadeflip beoordelen"
   },
   "optHelp": {
-    "message": "Hulp"
+    "message": "Help"
   },
   "optWhatsNew": {
     "message": "Wat is er nieuw"
@@ -91,5 +91,8 @@
   },
   "tipUnsaved": {
     "message": "Shadeflip: deze site kon niet worden opgeslagen. De lijst is misschien vol (512 sites)."
+  },
+  "lang": {
+    "message": "nl"
   }
 }

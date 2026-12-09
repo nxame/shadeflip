@@ -91,5 +91,8 @@
   },
   "tipUnsaved": {
     "message": "Shadeflip: không lưu được trang này. Danh sách có thể đã đầy (512 trang)."
+  },
+  "lang": {
+    "message": "vi"
   }
 }

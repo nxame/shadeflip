@@ -69,7 +69,7 @@
     "message": "Abra about:addons, clique na roda dentada e depois em \"Gerir atalhos de extensões\"."
   },
   "optAbout": {
-    "message": "Acerca"
+    "message": "Acerca de"
   },
   "optRateText": {
     "message": "Se o Shadeflip lhe for útil, uma avaliação ajuda outras pessoas a encontrá-lo."
@@ -91,5 +91,8 @@
   },
   "tipUnsaved": {
     "message": "Shadeflip: não foi possível guardar este site. A lista pode estar cheia (512 sites)."
+  },
+  "lang": {
+    "message": "pt-PT"
   }
 }

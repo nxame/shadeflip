@@ -91,5 +91,8 @@
   },
   "tipUnsaved": {
     "message": "Shadeflip: यह साइट सेव नहीं हो सकी। सूची भर गई हो सकती है (512 साइटें)।"
+  },
+  "lang": {
+    "message": "hi"
   }
 }

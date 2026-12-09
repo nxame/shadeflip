@@ -91,5 +91,8 @@
   },
   "tipUnsaved": {
     "message": "Shadeflip: seda saiti ei saanud salvestada. Loend võib olla täis (512 saiti)."
+  },
+  "lang": {
+    "message": "et"
   }
 }

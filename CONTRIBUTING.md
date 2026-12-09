@@ -32,6 +32,7 @@ The rest is the settings page (entries starting with `opt`), the three state
 names (`stateDark`, `stateLight`, `stateOff`) and the tooltip once a site is
 set (`tipState`, `tipUnsaved`). Keep `$1`, `$2` and `$3` in the text as they
 are. The extension puts the shortcut keys, the site or a state name there.
+Leave `lang` alone: it is the language code of the file.
 
 Use the words your language's browsers use for "dark mode" and "light mode".
 You can edit the file on GitHub with the pencil icon and propose the change

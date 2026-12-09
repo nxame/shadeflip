@@ -6,10 +6,10 @@
     "message": "Dark mode o light mode para sa mga website na pipiliin mo. Ginagamit ang sariling dark theme ng site kung mayroon."
   },
   "actionTitle": {
-    "message": "Shadeflip: itakda ang site na ito sa Light, Dark o Off"
+    "message": "Shadeflip: itakda ang site na ito sa Maliwanag, Madilim o Naka-off"
   },
   "commandDescription": {
-    "message": "Ilipat ang kasalukuyang site sa Light, Dark at Off"
+    "message": "Ilipat ang kasalukuyang site sa Maliwanag, Madilim at Naka-off"
   },
   "optTitle": {
     "message": "Mga setting ng Shadeflip"
@@ -91,5 +91,8 @@
   },
   "tipUnsaved": {
     "message": "Shadeflip: hindi na-save ang site na ito. Maaaring puno na ang listahan (512 site)."
+  },
+  "lang": {
+    "message": "fil"
   }
 }

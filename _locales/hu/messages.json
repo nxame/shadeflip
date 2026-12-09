@@ -91,5 +91,8 @@
   },
   "tipUnsaved": {
     "message": "Shadeflip: ezt a webhelyet nem sikerült menteni. Lehet, hogy a lista megtelt (512 webhely)."
+  },
+  "lang": {
+    "message": "hu"
   }
 }

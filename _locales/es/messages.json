@@ -91,5 +91,8 @@
   },
   "tipUnsaved": {
     "message": "Shadeflip: no se pudo guardar este sitio. Puede que la lista esté llena (512 sitios)."
+  },
+  "lang": {
+    "message": "es"
   }
 }

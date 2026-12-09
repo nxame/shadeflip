@@ -58,10 +58,21 @@ api.runtime.onInstalled.addListener(async () => {
   const stale = Object.keys(local).filter((k) => k.startsWith('c:') && !(('s:' + k.slice(2)) in sync));
   api.storage.local.remove([...stale, 'attr']); // attr: a 1.0.2 test build's name
 
-  // Settings item on the toolbar button's menu (Firefox has none of its own).
-  await api.contextMenus.removeAll();
-  api.contextMenus.create({ id: 'options', title: api.i18n.getMessage('optTitle') || 'Shadeflip settings', contexts: ['action'] });
+  menu();
 });
-api.contextMenus.onClicked.addListener((info) => {
+
+// Settings item on the toolbar button's menu (Firefox has none of its own).
+// Made again at each browser start so it follows a change of browser language.
+let menuJob = Promise.resolve();
+function menu() {
+  if (!api.contextMenus) return; // Firefox for Android has no menus
+  // One at a time: install and startup can both fire.
+  menuJob = menuJob.then(async () => {
+    await api.contextMenus.removeAll();
+    api.contextMenus.create({ id: 'options', title: api.i18n.getMessage('optTitle') || 'Shadeflip settings', contexts: ['action'] });
+  }).catch(() => {});
+}
+api.runtime.onStartup.addListener(menu);
+api.contextMenus?.onClicked.addListener((info) => {
   if (info.menuItemId === 'options') api.runtime.openOptionsPage();
 });

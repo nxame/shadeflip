@@ -91,5 +91,8 @@
   },
   "tipUnsaved": {
     "message": "Shadeflip: tätä sivustoa ei voitu tallentaa. Luettelo voi olla täynnä (512 sivustoa)."
+  },
+  "lang": {
+    "message": "fi"
   }
 }

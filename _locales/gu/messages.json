@@ -91,5 +91,8 @@
   },
   "tipUnsaved": {
     "message": "Shadeflip: આ સાઇટ સેવ થઈ શકી નહીં. યાદી ભરાઈ ગઈ હોઈ શકે (512 સાઇટ)."
+  },
+  "lang": {
+    "message": "gu"
   }
 }

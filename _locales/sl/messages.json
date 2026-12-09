@@ -91,5 +91,8 @@
   },
   "tipUnsaved": {
     "message": "Shadeflip: tega spletnega mesta ni bilo mogoče shraniti. Seznam je morda poln (512 spletnih mest)."
+  },
+  "lang": {
+    "message": "sl"
   }
 }

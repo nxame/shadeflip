@@ -91,5 +91,8 @@
   },
   "tipUnsaved": {
     "message": "Shadeflip: このサイトを保存できませんでした。リストがいっぱいの可能性があります (512 サイト)。"
+  },
+  "lang": {
+    "message": "ja"
   }
 }

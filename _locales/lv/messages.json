@@ -91,5 +91,8 @@
   },
   "tipUnsaved": {
     "message": "Shadeflip: šo vietni neizdevās saglabāt. Saraksts var būt pilns (512 vietnes)."
+  },
+  "lang": {
+    "message": "lv"
   }
 }

@@ -91,5 +91,8 @@
   },
   "tipUnsaved": {
     "message": "Shadeflip: acest site nu a putut fi salvat. Lista poate fi plină (512 site-uri)."
+  },
+  "lang": {
+    "message": "ro"
   }
 }

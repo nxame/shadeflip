@@ -91,5 +91,8 @@
   },
   "tipUnsaved": {
     "message": "Shadeflip: bu site kaydedilemedi. Liste dolmuş olabilir (512 site)."
+  },
+  "lang": {
+    "message": "tr"
   }
 }

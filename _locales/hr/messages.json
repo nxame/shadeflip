@@ -91,5 +91,8 @@
   },
   "tipUnsaved": {
     "message": "Shadeflip: ovo web-mjesto nije se moglo spremiti. Popis je možda pun (512 web-mjesta)."
+  },
+  "lang": {
+    "message": "hr"
   }
 }

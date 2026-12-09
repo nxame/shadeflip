@@ -87,9 +87,12 @@
     "message": "Corriger une traduction"
   },
   "tipState": {
-    "message": "Shadeflip : $1 est sur $2. Cliquez pour $3."
+    "message": "Shadeflip: $1 est sur $2. Cliquez pour $3."
   },
   "tipUnsaved": {
-    "message": "Shadeflip : impossible d'enregistrer ce site. La liste est peut-être pleine (512 sites)."
+    "message": "Shadeflip: impossible d'enregistrer ce site. La liste est peut-être pleine (512 sites)."
+  },
+  "lang": {
+    "message": "fr"
   }
 }
