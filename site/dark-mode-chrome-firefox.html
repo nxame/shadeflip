@@ -71,6 +71,11 @@
 <h2 id="chrome-flags-dark-mode">3. Chrome's force dark flag (chrome://flags)</h2>
 <p>Chrome has an experimental setting that darkens every page. Type chrome://flags in the address bar, search for "dark", and set Auto Dark Mode for Web Contents to Enabled. To go straight to it, paste chrome://flags/#enable-force-dark into the address bar. Chrome asks you to relaunch before it takes effect.</p>
 <p>The flag's menu has several Enabled options that darken pages in different ways. If a site looks wrong, pick another one from the same menu. Edge and Brave have the same flag at edge://flags/#enable-force-dark and brave://flags/#enable-force-dark.</p>
+<h3 id="chrome-flags-dark-mode-best-option">Which force dark option should I pick?</h3>
+<p>Start with Enabled. If photos or logos look wrong, try "Enabled with selective inversion of non-image elements", which darkens the page and leaves images alone.</p>
+<h3 id="chrome-flags-dark-mode-off">How do I turn the Chrome dark mode flag off?</h3>
+<p>Open chrome://flags/#enable-force-dark, set Auto Dark Mode for Web Contents to Default and relaunch Chrome. Websites go back to their own colors.</p>
+<h3>What the flag can't do</h3>
 <p>It works on sites that have no dark theme. On a computer it applies to every site, with no list of sites to leave alone, and some pages come out with odd colors. Flags are experiments, so Google can change or remove this one in any update.</p>
 
 <h2>4. The site's own switch</h2>
@@ -82,12 +87,13 @@
   <li><b>Dark Reader</b> recolors every site by default with its own color engine and has controls for brightness, contrast and fonts. It suits people who want everything dark and want to tune it.</li>
   <li><b>Shadeflip</b> works one site at a time. It switches a site to its own dark or light theme when the site has one, and inverts colors when it doesn't. It suits people who want some sites dark, some light and the rest left alone.</li>
 </ul>
-<p>The two are compared in detail on <a href="/dark-reader-alternative.html">Shadeflip and Dark Reader</a>. For more extensions, including Night Eye, Midnight Lizard and Stylus, see my post <a href="https://expiredqueues.com/dark-mode-extensions-chrome-firefox/" rel="noopener noreferrer">Shadeflip alternatives</a> on Enqueue Magazine.</p>
+<p>The two are compared in detail on <a href="/dark-reader-alternative.html">Shadeflip and Dark Reader</a>. For more extensions, including Night Eye, Midnight Lizard and Stylus, see our post <a href="https://expiredqueues.com/dark-mode-extensions-chrome-firefox/" rel="noopener noreferrer">Shadeflip alternatives</a> on Enqueue Magazine.</p>
 
 <h2 id="firefox-turn-off-dark-mode">How do I turn off dark mode in Firefox?</h2>
 <p>Firefox tells websites whether you prefer dark, and sites with a dark theme follow it. To make them light, open Settings, go to General, find Website appearance and choose Light. Sites that have a light theme switch to it.</p>
 <p>If you chose Automatic/System, Firefox follows your computer, so turning off dark mode in Windows or macOS also makes sites light.</p>
 <p>Firefox's own toolbar and menus follow its theme. If you want those light too, open Add-ons and themes, go to Themes and enable Light.</p>
+<p>In Firefox for Android, tap the three-dot menu, then Settings, then Customize. Under Theme choose Light, or Follow device theme if your phone is set to light.</p>
 <p>If a site stays dark after this, it has no light theme. Shadeflip can set that one site to Light. See <a href="/light-mode.html">light mode for dark websites</a>.</p>
 
 <h2>Which one to use</h2>
@@ -98,7 +104,7 @@
 <tr><td>Dark on sites that support it, with no setup</td><td>Your system's dark mode</td></tr>
 <tr><td>A light system with dark websites, or the reverse</td><td>Firefox's Website appearance setting, or Chrome's Appearance setting</td></tr>
 <tr><td>Every site dark, tuned to taste</td><td>Dark Reader</td></tr>
-<tr><td>Dark on some sites and light on others</td><td>Shadeflip</td></tr>
+<tr><td>Dark on some sites and light on others</td><td>Shadeflip. See <a href="/dark-mode-for-one-website.html">dark mode for one website</a></td></tr>
 <tr><td>A dark site turned light</td><td>Shadeflip. See <a href="/light-mode.html">light mode for dark websites</a></td></tr>
 </tbody>
 </table>
@@ -148,6 +154,9 @@
         <li><a href="/dark-reader-alternative.html">Shadeflip and Dark Reader</a></li>
         <li><a href="/light-mode.html">Light mode</a></li>
         <li><a href="/dark-mode-chrome-firefox.html" aria-current="page">Dark mode in Chrome and Firefox</a></li>
+        <li><a href="/dark-mode-for-one-website.html">Dark mode for one website</a></li>
+        <li><a href="/why-is-this-website-dark.html">Why is this website dark?</a></li>
+        <li><a href="/is-dark-mode-extension-safe.html">Is an extension safe?</a></li>
         <li><a href="/accessibility.html">Accessibility</a></li>
       </ul>
     </div>

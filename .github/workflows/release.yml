@@ -36,7 +36,7 @@ jobs:
           node-version: 22
 
       - name: Lint for Firefox
-        run: npx -y web-ext@8 lint --source-dir . --ignore-files "site/**" ".github/**" CLAUDE.md README.md CONTRIBUTING.md
+        run: npx -y web-ext@8 lint --source-dir . --ignore-files "site/**" "tools/**" ".github/**" CLAUDE.md README.md CONTRIBUTING.md
 
       - name: Build zip
         run: |

@@ -24,7 +24,7 @@
 <meta name="twitter:image:alt" content="Shadeflip - Dark Mode &amp; Light Mode. Alt or Option + Shift + D steps a site through Light, Dark and Off. The same example.com page is shown in light and in dark.">
 <meta name="twitter:creator" content="@theadriannoel">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://shadeflip.com/how-it-works.html#page","url":"https://shadeflip.com/how-it-works.html","name":"How it works and why it's safe","description":"How Shadeflip sets a site to dark or light, what it stores, what each permission is for, and why it can't track you. Open source code you can read in one sitting.","inLanguage":"en","dateModified":"2026-12-10","isPartOf":{"@id":"https://shadeflip.com/#website"},"about":{"@id":"https://shadeflip.com/#app"},"author":{"@id":"https://shadeflip.com/#author"},"headline":"How it works and why it's safe","image":"https://shadeflip.com/og.png","datePublished":"2026-09-28"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Shadeflip","item":"https://shadeflip.com/"},{"@type":"ListItem","position":2,"name":"How it works","item":"https://shadeflip.com/how-it-works.html"}]},{"@type":"WebSite","@id":"https://shadeflip.com/#website","url":"https://shadeflip.com/","name":"Shadeflip - Dark Mode & Light Mode","alternateName":"Shadeflip","inLanguage":"en","publisher":{"@id":"https://shadeflip.com/#author"}},{"@type":"Person","@id":"https://shadeflip.com/#author","name":"Adrian Noel","url":"https://nxa.me","sameAs":["https://x.com/theadriannoel","https://github.com/nxame"]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://shadeflip.com/how-it-works.html#page","url":"https://shadeflip.com/how-it-works.html","name":"How it works and why it's safe","description":"How Shadeflip sets a site to dark or light, what it stores, what each permission is for, and why it can't track you. Open source code you can read in one sitting.","inLanguage":"en","dateModified":"2026-12-15","isPartOf":{"@id":"https://shadeflip.com/#website"},"about":{"@id":"https://shadeflip.com/#app"},"author":{"@id":"https://shadeflip.com/#author"},"headline":"How it works and why it's safe","image":"https://shadeflip.com/og.png","datePublished":"2026-09-28"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Shadeflip","item":"https://shadeflip.com/"},{"@type":"ListItem","position":2,"name":"How it works","item":"https://shadeflip.com/how-it-works.html"}]},{"@type":"WebSite","@id":"https://shadeflip.com/#website","url":"https://shadeflip.com/","name":"Shadeflip - Dark Mode & Light Mode","alternateName":"Shadeflip","inLanguage":"en","publisher":{"@id":"https://shadeflip.com/#author"}},{"@type":"Person","@id":"https://shadeflip.com/#author","name":"Adrian Noel","url":"https://nxa.me","sameAs":["https://x.com/theadriannoel","https://github.com/nxame"]}]}
 </script>
 <link rel="canonical" href="https://shadeflip.com/how-it-works.html">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
@@ -77,6 +77,10 @@
 </ol>
 <p>If you ask for dark and the site is already dark, Shadeflip does nothing. If you use a site's own light or dark switch and it moves the page away from your Shadeflip setting, Shadeflip sets that site to off and leaves it alone. Off puts the page back exactly as the site serves it.</p>
 
+<h2 id="invert-colors">How it inverts the colors of a website</h2>
+<p>The invert step is one line of CSS on the page's root element: <code>filter: invert(1) hue-rotate(180deg)</code>. <code>invert(1)</code> swaps light and dark, so a white background turns black and black text turns white. On its own it would also turn blue into orange, so <code>hue-rotate(180deg)</code> turns the colors back toward what they were.</p>
+<p>Photos, video, canvases and embedded pages get the same filter a second time. Two inversions cancel out, so they show in their real colors on the inverted page.</p>
+
 <h2>What it stores</h2>
 <p>Shadeflip stores your default for all sites and a list of the sites you've set, each marked dark, light or off. For each site on that list, it also notes what worked last time, such as which of the site's theme settings it used, so the right color shows while the page loads. A site you step to off is removed from the list, unless you've made dark or light the default for all sites. Shadeflip doesn't save sites that you visit but haven't set.</p>
 <p>Your browser keeps your settings in its extension storage. If you use your browser's own sync, the browser may copy them to your other devices; Shadeflip itself never sends them anywhere. In a private window, a site you set stays that way until you close the tab, and Shadeflip saves nothing.</p>
@@ -98,7 +102,7 @@
 <p>The whole extension is six small files, its icons and a folder of translations: <code>manifest.json</code>, <code>content.js</code>, <code>background.js</code>, <code>flip.css</code>, <code>options.html</code>, <code>options.js</code> and <code>_locales</code>. Read them on <a href="https://github.com/nxame/shadeflip" rel="noopener noreferrer">GitHub</a>, or compare them with the files your browser installed. If you find a problem, <a href="https://github.com/nxame/shadeflip/issues" rel="noopener noreferrer">open an issue</a>. See also the <a href="/privacy.html">privacy policy</a>.</p>
 
 <h2>Further reading</h2>
-<p>I also wrote about why Shadeflip exists and how it <a href="https://expiredqueues.com/shadeflip-dark-reader-firefox-chrome-extension/" rel="noopener noreferrer">compares with Dark Reader</a>, and listed other ways to get dark mode in <a href="https://expiredqueues.com/dark-mode-extensions-chrome-firefox/" rel="noopener noreferrer">Shadeflip alternatives</a>.</p>
+<p>We also wrote about why Shadeflip exists and how it <a href="https://expiredqueues.com/shadeflip-dark-reader-firefox-chrome-extension/" rel="noopener noreferrer">compares with Dark Reader</a>, and listed other ways to get dark mode in <a href="https://expiredqueues.com/dark-mode-extensions-chrome-firefox/" rel="noopener noreferrer">Shadeflip alternatives</a>.</p>
 </main>
 <footer>
   <h2>Add Extension</h2>
@@ -130,6 +134,9 @@
         <li><a href="/dark-reader-alternative.html">Shadeflip and Dark Reader</a></li>
         <li><a href="/light-mode.html">Light mode</a></li>
         <li><a href="/dark-mode-chrome-firefox.html">Dark mode in Chrome and Firefox</a></li>
+        <li><a href="/dark-mode-for-one-website.html">Dark mode for one website</a></li>
+        <li><a href="/why-is-this-website-dark.html">Why is this website dark?</a></li>
+        <li><a href="/is-dark-mode-extension-safe.html">Is an extension safe?</a></li>
         <li><a href="/accessibility.html">Accessibility</a></li>
       </ul>
     </div>

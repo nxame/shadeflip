@@ -39,3 +39,19 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+
+  # Tells Bing (and the other IndexNow search engines) which pages changed,
+  # so they fetch them again without waiting for their next crawl. The key is
+  # public by design: site/<key>.txt proves the request comes from this site.
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    env:
+      INDEXNOW_KEY: a9c9987f6271cd598c6848b811eb2a05
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 2
+      - name: Submit changed pages
+        run: python3 tools/indexnow.py "${{ github.event_name }}"
