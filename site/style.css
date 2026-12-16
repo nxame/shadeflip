@@ -32,6 +32,13 @@ body {
   font: 20px/1.5 "Sorts Mill Goudy", Georgia, serif;
 }
 main, header, footer { max-width: 42rem; margin: 0 auto; padding: 0 1rem; }
+/* From 992px up the page is 960px wide. The text keeps its 640px column, and
+   an empty dotted box on the right marks where a sidebar would go. */
+@media (min-width: 62rem) {
+  main, header, footer { max-width: 62rem; }
+  main { position: relative; padding-right: 21rem; }
+  main::after { content: ""; position: absolute; top: .5rem; right: 1rem; bottom: 0; width: 17.5rem; border: 2px dotted var(--muted); border-radius: 8px; }
+}
 /* Logo left, store badges right, version line and menu below on the left. */
 header { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 1rem; row-gap: 1.8rem; padding-top: 2.5rem; }
 header .brand { justify-self: start; }
