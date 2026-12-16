@@ -32,7 +32,7 @@ body {
   font: 20px/1.5 "Sorts Mill Goudy", Georgia, serif;
 }
 main, header, footer { max-width: 42rem; margin: 0 auto; padding: 0 1rem; }
-/* Related pages. Under the text on narrow windows. From 992px up the page is
+/* Related pages. Under the text on narrow windows. From 1024px up the page is
    960px wide: the 640px text column, and this box to its right as a sidebar. */
 .side { max-width: 42rem; margin: 3rem auto 0; padding: 0 1rem; }
 .side h2 { font-size: 1rem; margin: 0 0 .7rem; }
@@ -40,7 +40,7 @@ main, header, footer { max-width: 42rem; margin: 0 auto; padding: 0 1rem; }
 .side li { margin: 0 0 .7rem; }
 .side li:last-child { margin-bottom: 0; }
 .side a { color: var(--muted); }
-@media (min-width: 62rem) {
+@media (min-width: 64rem) {
   body { display: grid; grid-template-columns: minmax(1rem, 1fr) 40rem 2.5rem 17.5rem minmax(1rem, 1fr); }
   header, footer { grid-column: 2 / 5; max-width: none; margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
   main { grid-column: 2; max-width: none; margin: 0; padding: 0; }
@@ -58,10 +58,11 @@ header nav { grid-column: 1 / -1; }
 @media (max-width: 600px) { header .get { grid-column: 1 / -1; grid-row: 4; } }
 /* Language menu. A plain <details>, so it works without script. */
 header .lang { grid-column: 1 / -1; justify-self: end; position: relative; margin-bottom: -1rem; font: 14px/1.3 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-.lang summary { cursor: pointer; list-style: none; color: var(--muted); padding: .3rem .65rem; border: 1px solid var(--line); border-radius: 6px; user-select: none; }
+.lang summary { cursor: pointer; list-style: none; color: var(--muted); user-select: none; }
+.lang-now { display: inline-block; margin-left: .35rem; padding: .3rem .65rem; border: 1px solid var(--line); border-radius: 6px; }
 .lang summary::-webkit-details-marker { display: none; }
-.lang summary::after { content: ""; display: inline-block; margin-left: .5rem; border: 4px solid transparent; border-top-color: currentColor; transform: translateY(2px); }
-.lang summary:hover, .lang[open] summary { color: var(--fg); }
+.lang-now::after { content: ""; display: inline-block; margin-left: .5rem; border: 4px solid transparent; border-top-color: currentColor; transform: translateY(2px); }
+.lang summary:hover .lang-now, .lang[open] .lang-now { color: var(--fg); }
 .lang ul { position: absolute; right: 0; top: calc(100% + .3rem); z-index: 5; margin: 0; padding: .3rem 0; list-style: none; min-width: 11rem; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 24px #0003; }
 .lang li a { display: block; padding: .45rem .85rem; color: var(--fg); border: 0; white-space: nowrap; }
 .lang li a:hover { background: var(--line); opacity: 1; }
@@ -92,6 +93,9 @@ nav li + li::before { content: ""; height: 1.15em; border-left: 1px solid var(--
 nav a[aria-current="page"], footer ul a[aria-current="page"] { color: var(--brand); font-family: var(--head); font-weight: 700; font-size: .88em; }
 @media (max-width: 440px) { nav ol { font-size: .85rem; } nav li + li::before { margin: 0 .45rem; } }
 h1 { font-size: 2.3rem; line-height: 1.2; margin: 6rem 0 .75rem; letter-spacing: -.02em; }
+/* A long word in a heading breaks instead of pushing the page wider than a phone. */
+h1, h2, h3 { overflow-wrap: break-word; }
+html[lang="de"] h1 { -webkit-hyphens: auto; hyphens: auto; }
 h2 { font-size: 1.2rem; margin: 2.25rem 0 .5rem; }
 h3 { font-size: 1rem; margin: 1.5rem 0 .25rem; }
 h3 + p { margin-top: 0; }
@@ -114,12 +118,14 @@ a:hover { color: var(--brand); }
 a:focus-visible { outline: 1px solid var(--brand); outline-offset: 4px; border-radius: 2px; border-bottom-width: 0; padding-bottom: 0; margin-bottom: 3px; }
 a:active { color: var(--fg); }
 /* Menu, footer list, logo and image links have no line until hover, and don't show visited. */
-nav a, footer ul a, .side a, header a.brand, a:has(img) { border-bottom-color: transparent; }
+nav a, footer ul a, .side a, header a.brand { border-bottom-color: transparent; }
+a:has(img) { border-bottom-color: transparent; }
 header a.brand:visited { color: var(--fg); }
 nav a:visited, footer a:visited, .side a:visited { color: var(--muted); }
 nav a:hover, footer ul a:hover, .side a:hover { color: var(--brand); border-bottom: 1px dotted var(--brand); }
 footer p a:hover { color: var(--brand); }
-header a.brand:hover, a:has(img):hover { border-bottom-color: transparent; opacity: .85; }
+header a.brand:hover { border-bottom-color: transparent; opacity: .85; }
+a:has(img):hover { border-bottom-color: transparent; opacity: .85; }
 nav a[aria-current="page"]:visited, footer ul a[aria-current="page"]:visited { color: var(--brand); }
 @media (prefers-reduced-motion: reduce) { a { transition: none; } }
 /* Scroll-to-top button, added by top.js. It rises and fades in, and drops
@@ -179,6 +185,8 @@ figure img { display: block; width: 100%; height: auto; }
 figure img.framed { border: 1px solid var(--line); border-radius: 8px; max-width: 30rem; }
 figcaption { color: var(--muted); font-size: .9rem; margin-top: .5rem; }
 footer { color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); margin-top: 4rem; padding-top: 1rem; padding-bottom: 2rem; }
+/* Room under the last line so the scroll-to-top button never sits on it. */
+@media (max-width: 63.99rem) { footer { padding-bottom: 5rem; } }
 footer h2 { font-size: 1rem; color: var(--fg); margin: .5rem 0 .6rem; }
 footer .get { margin-bottom: 1.5rem; }
 /* Footer links: three columns of plain lists, one column on phones. */
