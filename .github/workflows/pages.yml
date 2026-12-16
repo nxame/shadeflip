@@ -54,4 +54,19 @@ jobs:
         with:
           fetch-depth: 2
       - name: Submit changed pages
-        run: python3 tools/indexnow.py "${{ github.event_name }}"
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            # A manual run submits every page in the sitemap.
+            urls=$(grep -o '<loc>[^<]*' site/sitemap.xml | sed 's/<loc>//' || true)
+          else
+            urls=$(git diff --name-only --diff-filter=AM HEAD^ HEAD -- site \
+              | grep '\.html$' | grep -v '404\.html$' \
+              | sed -e 's#^site/#https://shadeflip.com/#' -e 's#index\.html$##' || true)
+          fi
+          if [ -z "$urls" ]; then echo "No pages changed, nothing to submit."; exit 0; fi
+          echo "$urls"
+          list=$(echo "$urls" | sed 's/.*/"&"/' | paste -sd, -)
+          # 200: received. 202: received, key check pending.
+          curl -sS -o /dev/null -w 'IndexNow answered %{http_code}\n' https://www.bing.com/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            -d "{\"host\":\"shadeflip.com\",\"key\":\"$INDEXNOW_KEY\",\"keyLocation\":\"https://shadeflip.com/$INDEXNOW_KEY.txt\",\"urlList\":[$list]}"
