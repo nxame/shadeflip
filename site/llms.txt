@@ -36,7 +36,7 @@ Facts:
 
 ## Translations
 
-The home page, the Chrome and Firefox guide, the light mode page and the Dark Reader comparison are also in:
+Every page is also available in these languages, at the same path under the language folder (for example /de/privacy.html):
 
 - [Español](https://shadeflip.com/es/)
 - [Português (Brasil)](https://shadeflip.com/pt-br/)
