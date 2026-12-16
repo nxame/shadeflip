@@ -149,7 +149,7 @@ footer .get { margin-bottom: 1.5rem; }
 /* Footer links: three columns of plain lists, one column on phones. */
 .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 2rem; margin: 1.75rem 0 2rem; }
 @media (max-width: 520px) { .cols { grid-template-columns: 1fr; } }
-footer ul { list-style: none; margin: 0; padding: 0; font: 14px/1.3 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-transform: uppercase; letter-spacing: .05em; }
+footer ul { list-style: none; margin: 0; padding: 0; font: 14px/1.3 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 footer li { margin: 0 0 .7rem; }
 footer ul a[aria-current="page"] { font-family: inherit; font-size: inherit; }
 footer a { color: var(--muted); margin-right: 1rem; display: inline-block; }
