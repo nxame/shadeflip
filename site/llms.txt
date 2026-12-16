@@ -34,6 +34,16 @@ Facts:
 - [Press kit](https://shadeflip.com/press.html): logo, icons, screenshots and facts
 - [Help translate](https://shadeflip.com/translate.html): report or fix a translation
 
+## Translations
+
+The home page, the Chrome and Firefox guide, the light mode page and the Dark Reader comparison are also in:
+
+- [Español](https://shadeflip.com/es/)
+- [Português (Brasil)](https://shadeflip.com/pt-br/)
+- [Deutsch](https://shadeflip.com/de/)
+- [Français](https://shadeflip.com/fr/)
+- [日本語](https://shadeflip.com/ja/)
+
 ## Articles
 
 - [Shadeflip alternatives: five other ways to get dark mode in Chrome and Firefox](https://expiredqueues.com/dark-mode-extensions-chrome-firefox/): Dark Reader, Night Eye, Midnight Lizard, Stylus and the browsers' own settings, with what each suits

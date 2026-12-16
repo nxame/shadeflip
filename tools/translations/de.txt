@@ -1,0 +1,186 @@
+@ui
+nav_how=So funktioniert es
+nav_shortcut=Tastenkürzel
+nav_privacy=Datenschutz
+nav_support=Hilfe
+f_add=Erweiterung hinzufügen
+f_guides=Anleitungen
+f_project=Projekt
+l_home=Startseite
+l_dra=Shadeflip und Dark Reader
+l_light=Heller Modus
+l_dmcf=Dunkelmodus in Chrome und Firefox
+l_one=Dunkelmodus für eine Website
+l_why=Warum ist diese Website dunkel?
+l_safe=Ist eine Erweiterung sicher?
+l_a11y=Barrierefreiheit
+l_changelog=Änderungen
+l_press=Presse
+l_translate=Übersetzen
+l_source=Quellcode
+alt_cws=Im Chrome Web Store erhältlich
+alt_amo=Add-on für Firefox holen
+credit=Ein Projekt von {1}@theadriannoel{/1}. © 2026 {2}Adrian Noel{/2}. Open Source unter der {3}BSD-3-Klausel-Lizenz{/3}.
+flip_l=Vorher: die normalen Farben der Website.
+flip_d=Nach einem Klick. So bleibt es auch beim nächsten Besuch.
+shot_alt=Derselbe Artikel auf example.com zweimal: in seinen normalen hellen Farben und nachdem Shadeflip ihn dunkel gemacht hat. Das Foto behält in beiden seine echten Farben, und das Symbol in der Leiste zeigt einmal Hell und einmal Dunkel.
+og_alt=Shadeflip - Dunkelmodus und heller Modus. Alt oder Option + Umschalt + D schaltet eine Website durch Hell, Dunkel und Aus. Dieselbe Seite von example.com ist hell und dunkel zu sehen.
+btn_alt=Shadeflip-Schaltfläche
+@index.html
+title=Shadeflip - Dunkelmodus und heller Modus für Firefox und Chrome
+desc=Kostenlose Erweiterung für Dunkelmodus und hellen Modus in Chrome und Firefox. Jede Website mit einem Klick auf Dunkel, Hell oder Aus stellen. Nutzt zuerst das Design der Website.
+---
+Dunkelmodus und heller Modus für die Websites, die du auswählst
+Shadeflip ist eine kostenlose, kleine Erweiterung für Dunkelmodus und hellen Modus in Firefox und Chromium-Browsern. Klick auf die Schaltfläche der Erweiterung {1}, um die Website, auf der du bist, durch Hell, Dunkel und Aus zu schalten.
+Shadeflip speichert die Einstellung für diese Website, sodass sie beim nächsten Besuch gleich aussieht. Andere Websites behalten ihre gewohnten Farben.
+Shadeflip holen
+Für Chrome, Edge, Brave und andere Chromium-Browser gibt es Shadeflip im Chrome Web Store, für Firefox bei Firefox Add-ons.
+So funktioniert es
+Die Shadeflip-Schaltfläche sitzt in der Symbolleiste deines Browsers. Statt zu klicken, kannst du auch {1} drücken.
+Jeder Klick oder Tastendruck schaltet die Website durch Hell, Dunkel und Aus. Das Symbol der Schaltfläche zeigt, was für die Website eingestellt ist.
+Hat die Website ein eigenes dunkles oder helles Design, schaltet Shadeflip auf dieses Design um. Es ändert die Farben nur dann selbst, wenn die Website kein eigenes Design hat.
+Bevor die Erweiterung etwas ändert, prüft sie die Seite. Wenn du dunkel gewählt hast und die Website schon dunkel ist, lässt sie die Seite, wie sie ist.
+Wenn du die meisten Websites dunkel haben willst, stell in den Einstellungen dunkel als Standard ein. Dann stellst du die wenigen Websites zurück, die hell besser aussehen.
+So macht Shadeflip eine Seite dunkel
+Viele Websites haben schon ein dunkles und ein helles Design. Dort schaltet Shadeflip die Website auf das Design, das du gewählt hast, und die Seite sieht so aus, wie ihre Designer sie gebaut haben.
+Auf einer Website mit nur einem Aussehen invertiert Shadeflip die Farben der Seite und invertiert dann Fotos und Videos ein zweites Mal, was ihnen ihre echten Farben zurückgibt. Das ist schnell und funktioniert auf fast jeder Website. Dafür können manche Farben, etwa das Blau oder Orange einer Marke, leicht anders ausfallen.
+Wenn du den Hell-Dunkel-Schalter der Website selbst benutzt, stellt Shadeflip diese Website auf Aus und lässt sie in Ruhe.
+Derselbe Artikel vor und nach Shadeflip.
+Fragen
+Kann ich den Dunkelmodus nur auf manchen Websites nutzen?
+Ja. Dafür ist Shadeflip da. Stell die Websites, die du dunkel haben willst, auf dunkel, und alle anderen behalten ihre gewohnten Farben.
+Wie schalte ich den Dunkelmodus für eine einzelne Website aus?
+Klick auf dieser Website auf die Shadeflip-Schaltfläche, bis das Symbol Aus zeigt. Wenn du dunkel als Standard für alle Websites eingestellt hast, bleibt diese eine Website so, wie sie ist.
+Kann es eine dunkle Website hell machen?
+Ja. Stell die Website auf Hell. Shadeflip nutzt das eigene helle Design der Website, wenn es eines gibt, und invertiert die Seite, wenn nicht. {1}Mehr zum hellen Modus{/1}.
+Funktioniert es in Edge, Brave und anderen Browsern?
+Ja. Installier es aus dem Chrome Web Store in Chrome, Edge, Brave und anderen Chromium-Browsern und über Firefox Add-ons in Firefox.
+Was ist der Unterschied zu Dark Reader?
+Dark Reader macht jede Website mit seiner eigenen Farb-Engine dunkel und hat viele Regler für Helligkeit, Kontrast und Schriften. Shadeflip nutzt das eigene dunkle oder helle Design einer Website, wenn es eines gibt, arbeitet Website für Website und hat außer einem Standard und einer Liste von Websites keine Regler. {1}Zum ganzen Vergleich{/1}.
+Ist das eine Nachtmodus-Erweiterung?
+Ja. Nachtmodus und Dunkelmodus sind zwei Namen für eine dunkle Seite mit heller Schrift, und genau das gibt dir Shadeflip auf den Websites, die du auswählst. Es dimmt den Bildschirm nicht und macht die Farben abends nicht wärmer. Das erledigt das Nachtlicht deines Systems.
+Ist es kostenlos?
+Ja, und der Code ist Open Source unter der BSD-3-Klausel-Lizenz. Es gibt keine Werbung, keine Bezahlversion und kein Konto.
+Datenschutz
+Du brauchst kein Konto, und die Erweiterung sammelt keine Statistiken und stellt keine Netzwerkanfragen. Deine Einstellungen bleiben in deinem Browser.
+Die Erweiterung besteht aus sechs kleinen Dateien mit quelloffenem JavaScript, CSS und HTML, dazu Symbole und Übersetzungen. Sie nutzt keine Bibliotheken und lädt keinen Code von woanders nach.
+Sie speichert nur die Websites, die du eingestellt hast, und in einem privaten Fenster nichts.
+Sie hinterlässt keine feste Markierung auf der Seite. Eine Website kann dich also nicht daran erkennen oder von Website zu Website verfolgen.
+Die Einzelheiten stehen unter {1}So funktioniert es und warum es sicher ist{/1} und in der {2}Datenschutzerklärung{/2} (beide auf Englisch).
+@dark-mode-chrome-firefox.html
+title=Dunkelmodus in Chrome und Firefox: die Möglichkeiten · Shadeflip
+desc=Fünf Wege zu dunklen Websites in Chrome und Firefox: System, Browser-Einstellungen, chrome://flags, der Schalter der Website und Erweiterungen.
+crumb=Dunkelmodus in Chrome und Firefox
+---
+Dunkelmodus in Chrome und Firefox: die Möglichkeiten
+Es gibt fünf Wege zu dunklen Websites in Chrome und Firefox. Jeder deckt andere Websites ab. Es hilft also zu wissen, was jeder tut, bevor du eine Erweiterung installierst.
+1. Der Dunkelmodus deines Systems
+Windows, macOS, Android und die meisten Linux-Desktops haben eine dunkle Einstellung. Chrome und Firefox folgen ihr standardmäßig. Symbolleiste und Menüs des Browsers werden dunkel, und der Browser teilt Websites mit, dass du dunkel bevorzugst.
+Eine Website ändert sich nur, wenn ihre Macher ein dunkles Design gebaut haben, das auf diese Einstellung hört. Viele haben das. Andere bleiben weiß, und einige bieten ein dunkles Design nur über ihren eigenen Schalter an.
+2. Die Einstellung des Browsers
+{1}Chrome:{/1} Öffne einen neuen Tab, klick unten rechts auf Chrome anpassen und wähl unter Darstellung Hell, Dunkel oder Gerät. Laut der Hilfeseite von Google werden damit die Startseite, die Symbolleiste, die Einstellungen und einige andere Seiten dunkel. Websites, die deiner Einstellung folgen, wechseln ebenfalls.
+{1}Firefox:{/1} Öffne die Einstellungen, geh zu Allgemein und such unter Sprache und Erscheinungsbild den Punkt Erscheinungsbild von Websites. Wähl System (früher Automatisch), Hell oder Dunkel. So kannst du Firefox hell lassen und von Websites trotzdem dunkel anfordern, oder umgekehrt.
+Beide Einstellungen gelten für alle Websites zugleich und bewirken nichts auf einer Website ohne dunkles Design.
+3. Chromes Flag für erzwungenen Dunkelmodus (chrome://flags)
+Chrome hat eine experimentelle Einstellung, die jede Seite dunkel macht. Gib chrome://flags in die Adressleiste ein, such nach "dark" und stell Auto Dark Mode for Web Contents auf Enabled. Direkt dorthin kommst du, wenn du chrome://flags/#enable-force-dark in die Adressleiste einfügst. Chrome verlangt einen Neustart, bevor die Änderung wirkt.
+Das Menü des Flags hat mehrere Enabled-Optionen, die Seiten auf verschiedene Arten dunkel machen. Sieht eine Website falsch aus, wähl eine andere aus demselben Menü. Edge und Brave haben dasselbe Flag unter edge://flags/#enable-force-dark und brave://flags/#enable-force-dark.
+Welche Option des Flags soll ich nehmen?
+Fang mit Enabled an. Wenn Fotos oder Logos falsch aussehen, probier "Enabled with selective inversion of non-image elements". Diese Option macht die Seite dunkel und lässt Bilder in Ruhe.
+Wie schalte ich das Dunkelmodus-Flag in Chrome aus?
+Öffne chrome://flags/#enable-force-dark, stell Auto Dark Mode for Web Contents auf Default und starte Chrome neu. Websites zeigen wieder ihre eigenen Farben.
+Was das Flag nicht kann
+Es wirkt auf Websites ohne dunkles Design. Auf einem Computer gilt es für jede Website, ohne Liste von Ausnahmen, und manche Seiten bekommen seltsame Farben. Flags sind Experimente, Google kann dieses also mit jedem Update ändern oder entfernen.
+4. Der Schalter der Website
+YouTube, GitHub, Wikipedia, Reddit und viele andere haben in ihren Einstellungen oder im Menü einen Hell-Dunkel-Schalter. Das sieht meist am besten aus, weil die Designer der Website das Design gemacht haben. Du musst den Schalter auf jeder Website suchen, und manche zeigen ihn erst mit einem Konto.
+5. Eine Erweiterung
+Erweiterungen decken die Websites ohne dunkles Design ab und lassen dich jede Website einzeln einstellen.
+{1}Dark Reader{/1} färbt standardmäßig jede Website mit seiner eigenen Farb-Engine um und hat Regler für Helligkeit, Kontrast und Schriften. Es passt zu Leuten, die alles dunkel haben und fein einstellen wollen.
+{1}Shadeflip{/1} arbeitet Website für Website. Es schaltet eine Website auf ihr eigenes dunkles oder helles Design, wenn sie eines hat, und invertiert die Farben, wenn nicht. Es passt zu Leuten, die manche Websites dunkel, manche hell und den Rest unverändert haben wollen.
+Beide vergleichen wir ausführlich unter {1}Shadeflip und Dark Reader{/1}. Mehr Erweiterungen, darunter Night Eye, Midnight Lizard und Stylus, stehen in unserem Beitrag {2}Shadeflip alternatives{/2} im Enqueue Magazine (auf Englisch).
+Wie schalte ich den Dunkelmodus in Firefox aus?
+Firefox teilt Websites mit, ob du dunkel bevorzugst, und Websites mit dunklem Design folgen dem. Damit sie hell werden, öffne die Einstellungen, geh zu Allgemein, such Erscheinungsbild von Websites und wähl Hell. Websites mit hellem Design wechseln dorthin.
+Wenn du System gewählt hast, folgt Firefox deinem Computer. Schaltest du den Dunkelmodus in Windows oder macOS aus, werden auch die Websites hell.
+Symbolleiste und Menüs von Firefox folgen seinem Theme. Wenn du auch die hell haben willst, öffne Erweiterungen und Themes, geh zu Themes und aktiviere Hell.
+In Firefox für Android tipp auf das Drei-Punkte-Menü, dann auf Einstellungen und auf Anpassen. Wähl unter Theme Hell oder Geräte-Theme beachten, wenn dein Handy auf hell steht.
+Bleibt eine Website danach dunkel, hat sie kein helles Design. Shadeflip kann diese eine Website auf Hell stellen. Siehe {1}heller Modus für dunkle Websites{/1}.
+Was du nehmen solltest
+Du willst
+Nimm
+Dunkel auf Websites, die es unterstützen, ohne Einrichtung
+Den Dunkelmodus deines Systems
+Ein helles System mit dunklen Websites, oder umgekehrt
+Die Einstellung Erscheinungsbild von Websites in Firefox oder Darstellung in Chrome
+Jede Website dunkel und nach Geschmack eingestellt
+Dark Reader
+Manche Websites dunkel und andere hell
+Shadeflip. Siehe {1}Dunkelmodus für eine Website{/1} (auf Englisch)
+Eine dunkle Website hell gemacht
+Shadeflip. Siehe {1}heller Modus für dunkle Websites{/1}
+Die Menünamen stammen aus den Hilfeseiten von Google und Mozilla, Stand Dezember 2026, und können sich zwischen Browser-Versionen ändern.
+Shadeflip holen
+@light-mode.html
+title=Hellen Modus auf einer dunklen Website erzwingen · Shadeflip
+desc=So erzwingst du den hellen Modus auf einer immer dunklen Website oder schaltest den Dunkelmodus für eine einzelne Website aus, in Chrome und Firefox.
+crumb=Heller Modus
+---
+Hellen Modus auf einer dunklen Website erzwingen
+Manche Websites sind dunkel und lassen sich nicht umschalten, und manche Menschen lesen auf einer hellen Seite besser. Shadeflip kann eine Website auf hell stellen und die anderen lassen, wie sie sind.
+Eine Website auf hell stellen
+Installier Shadeflip aus dem {1}Chrome Web Store{/1} oder über {2}Firefox Add-ons{/2}.
+Öffne die dunkle Website.
+Klick in der Symbolleiste auf die Shadeflip-Schaltfläche oder drück {1}. Auf einer dunklen Website wird beim ersten Mal Hell eingestellt.
+Das Symbol der Schaltfläche zeigt Hell, und Shadeflip speichert die Wahl. Die Website öffnet sich beim nächsten Besuch hell.
+Was Shadeflip mit der Seite macht
+Viele dunkle Websites haben auch ein helles Design, selbst wenn der Schalter dafür schwer zu finden ist. Shadeflip sucht zuerst nach diesem Design und schaltet es ein. Du bekommst also die helle Seite, die die Designer der Website gebaut haben.
+Hat die Website kein helles Design, invertiert Shadeflip die Farben der Seite. Dunkle Hintergründe werden hell und helle Schrift wird dunkel. Fotos und Videos werden ein zweites Mal invertiert und behalten so ihre echten Farben. Manche Farben, etwa das Blau oder Orange einer Marke, können leicht anders ausfallen.
+Wie schalte ich den Dunkelmodus für eine einzelne Website aus?
+Such zuerst im Menü oder in den Einstellungen der Website nach einem Hell-Dunkel-Schalter. Hat die Website keinen, hilft dir der Browser auf einem Computer nicht weiter. Chrome, Firefox und Edge haben Dunkel-Einstellungen für alle Websites und keine für eine einzelne.
+Mit Shadeflip öffnest du die Website und klickst auf die Shadeflip-Schaltfläche, bis das Symbol Hell zeigt.
+Ist die Website dunkel, weil du in Shadeflip dunkel als Standard für alle Websites eingestellt hast (der nächste Abschnitt zeigt, wo), klick auf die Schaltfläche, bis das Symbol Aus zeigt. Shadeflip lässt diese Website dann in Ruhe und hält die übrigen dunkel.
+Du weißt nicht, was die Website dunkel gemacht hat? Siehe {1}Warum ist diese Website im Dunkelmodus{/1} (auf Englisch).
+Der Dunkelmodus von Firefox ist eine eigene Einstellung. Siehe {1}Dunkelmodus in Firefox ausschalten{/1}.
+Hell auf jeder Website
+Klick mit der rechten Maustaste auf die Shadeflip-Schaltfläche, wähl Shadeflip-Einstellungen und dann Überall hell. Websites, die schon hell sind, bleiben unberührt. Dunkle Websites wechseln auf ihr helles Design oder werden invertiert, wenn sie keines haben. Einzelne Websites kannst du weiterhin auf Dunkel oder Aus stellen.
+Wann es nicht hilft
+Browser lassen Erweiterungen keine Browser-Seiten ändern, etwa die Einstellungen und die Neuer-Tab-Seite.
+Eine Seite, die als ein großes Bild oder Canvas gezeichnet ist, etwa ein Spiel oder eine Karte, bleibt, wie sie ist, weil Shadeflip Bilder und Canvas in ihren echten Farben belässt.
+Weitere Lösungen stehen auf der {1}Hilfeseite{/1} (auf Englisch).
+@dark-reader-alternative.html
+title=Eine Dark-Reader-Alternative, Website für Website · Shadeflip
+desc=Worin sich Shadeflip und Dark Reader unterscheiden: das Design der Website oder eine umgefärbte Seite, eine Website nach der anderen oder alle, und was zu dir passt.
+crumb=Shadeflip und Dark Reader
+---
+Shadeflip als Alternative zu Dark Reader
+Beide sind kostenlose, quelloffene Dunkelmodus-Erweiterungen für Chrome und Firefox. Sie arbeiten unterschiedlich.
+Shadeflip
+Dark Reader
+Wie eine Seite dunkel wird
+Schaltet auf das eigene dunkle Design der Website und invertiert die Farben nur, wenn es keines gibt
+Färbt die Seite mit seiner eigenen Engine um und kann Websites auslassen, die schon dunkel sind
+Welche Websites
+Nur die Websites, die du einstellst, außer du wählst überall dunkel oder überall hell
+Jede Website, mit einer Liste von Ausnahmen oder einer Liste von Websites, auf denen es laufen soll
+Heller Modus für dunkle Websites
+Ja, je Website
+Ja, als Einstellung
+Regler für Helligkeit, Kontrast und Schriften
+Nein
+Ja
+Popup
+Nein. Eine Schaltfläche und ein Tastenkürzel
+Ja
+Download-Größe
+Etwa 95 KB
+Etwa 830 KB
+Lizenz
+BSD-3-Klausel
+MIT
+Die Angaben zu Dark Reader stammen aus seinem Store-Eintrag und seinen Hilfeseiten, Stand Dezember 2026.
+Nimm Dark Reader, wenn
+du jede Website dunkel haben und das Aussehen einstellen willst, mit Helligkeit, Kontrast, Sepia und Schriften.
+Nimm Shadeflip, wenn
+du auf manchen Websites den Dunkelmodus und auf anderen den hellen Modus willst, lieber das eigene dunkle Design einer Website siehst als eine umgefärbte Seite und eine einzige Schaltfläche ohne Popup willst.
+Beide zusammen
+Laufen beide gleichzeitig, kommen sie sich auf denselben Seiten in die Quere. Schalt also eine aus, bevor du die andere ausprobierst. Sie teilen sich auch das Standard-Tastenkürzel, {1}. Die {2}Seite zum Tastenkürzel{/2} (auf Englisch) zeigt, wie du es änderst.
+Wenn dir keine von beiden passt, behandelt unser Beitrag {1}Shadeflip alternatives{/1} im Enqueue Magazine (auf Englisch) Night Eye, Midnight Lizard, Stylus und die Einstellungen der Browser selbst.
+Shadeflip holen

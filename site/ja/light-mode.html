@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>暗いサイトを強制的にライトモードにする · Shadeflip</title>
+<meta name="description" content="いつも暗いサイトを強制的にライトモードにする方法と、1 つのサイトだけダークモードをオフにする方法。Chrome と Firefox で Shadeflip を使います。">
+<meta name="author" content="Adrian Noel">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Shadeflip - Dark Mode &amp; Light Mode">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="暗いサイトを強制的にライトモードにする · Shadeflip">
+<meta property="og:description" content="いつも暗いサイトを強制的にライトモードにする方法と、1 つのサイトだけダークモードをオフにする方法。Chrome と Firefox で Shadeflip を使います。">
+<meta property="og:url" content="https://shadeflip.com/ja/light-mode.html">
+<meta property="og:image" content="https://shadeflip.com/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Shadeflip - ダークモードとライトモード。Alt または Option + Shift + D で、サイトをライト、ダーク、オフの順に切り替える。example.com の同じページをライトとダークで表示。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="暗いサイトを強制的にライトモードにする · Shadeflip">
+<meta name="twitter:description" content="いつも暗いサイトを強制的にライトモードにする方法と、1 つのサイトだけダークモードをオフにする方法。Chrome と Firefox で Shadeflip を使います。">
+<meta name="twitter:image" content="https://shadeflip.com/og.png">
+<meta name="twitter:image:alt" content="Shadeflip - ダークモードとライトモード。Alt または Option + Shift + D で、サイトをライト、ダーク、オフの順に切り替える。example.com の同じページをライトとダークで表示。">
+<meta name="twitter:creator" content="@theadriannoel">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://shadeflip.com/ja/light-mode.html#page","url":"https://shadeflip.com/ja/light-mode.html","name":"暗いサイトを強制的にライトモードにする","headline":"暗いサイトを強制的にライトモードにする","image":"https://shadeflip.com/og.png","datePublished":"2026-12-09","description":"いつも暗いサイトを強制的にライトモードにする方法と、1 つのサイトだけダークモードをオフにする方法。Chrome と Firefox で Shadeflip を使います。","inLanguage":"ja","dateModified":"2026-12-15","isPartOf":{"@id":"https://shadeflip.com/#website"},"about":{"@id":"https://shadeflip.com/#app"},"author":{"@id":"https://shadeflip.com/#author"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Shadeflip","item":"https://shadeflip.com/ja/"},{"@type":"ListItem","position":2,"name":"ライトモード","item":"https://shadeflip.com/ja/light-mode.html"}]},{"@type":"WebSite","@id":"https://shadeflip.com/#website","url":"https://shadeflip.com/","name":"Shadeflip - Dark Mode & Light Mode","alternateName":"Shadeflip","inLanguage":"en","publisher":{"@id":"https://shadeflip.com/#author"}},{"@type":"Person","@id":"https://shadeflip.com/#author","name":"Adrian Noel","url":"https://nxa.me","sameAs":["https://x.com/theadriannoel","https://github.com/nxame"]}]}
+</script>
+<link rel="alternate" hreflang="en" href="https://shadeflip.com/light-mode.html">
+<link rel="alternate" hreflang="es" href="https://shadeflip.com/es/light-mode.html">
+<link rel="alternate" hreflang="pt-BR" href="https://shadeflip.com/pt-br/light-mode.html">
+<link rel="alternate" hreflang="de" href="https://shadeflip.com/de/light-mode.html">
+<link rel="alternate" hreflang="fr" href="https://shadeflip.com/fr/light-mode.html">
+<link rel="alternate" hreflang="ja" href="https://shadeflip.com/ja/light-mode.html">
+<link rel="alternate" hreflang="x-default" href="https://shadeflip.com/light-mode.html">
+<link rel="canonical" href="https://shadeflip.com/ja/light-mode.html">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <a href="/ja/" class="brand"><img src="/favicon.png" alt="" width="24" height="24">Shadeflip</a>
+  <p class="get">
+    <a href="https://chromewebstore.google.com/detail/shadeflip/nbdfmpknchaboakjefemnlkfffjohkjk?hl=ja" rel="noopener noreferrer">
+      <picture>
+        <source srcset="/chrome-web-store-dark.png" media="(prefers-color-scheme: dark)">
+        <img src="/chrome-web-store.png" width="119" height="36" alt="Chrome ウェブストアで入手">
+      </picture>
+    </a>
+    <a href="https://addons.mozilla.org/firefox/addon/shadeflip/" rel="noopener noreferrer">
+      <img src="/firefox-addons.svg" width="103" height="36" alt="Firefox 向けアドオンを入手">
+    </a>
+  </p>
+  <nav>
+    <ol>
+      <li><a href="/how-it-works.html">仕組み</a></li>
+      <li><a href="/shortcut.html">ショートカット</a></li>
+      <li><a href="/privacy.html">プライバシー</a></li>
+      <li><a href="/support.html">ヘルプ</a></li>
+    </ol>
+  </nav>
+</header>
+<main>
+<h1>暗いサイトを強制的にライトモードにする</h1>
+<p class="lede">切り替えの手段がない暗いサイトがあり、明るいページのほうが読みやすい人もいます。Shadeflip は、1 つのサイトだけをライトにして、ほかのサイトはそのままにできます。</p>
+
+<h2>1 つのサイトをライトにする</h2>
+<ol>
+  <li><a href="https://chromewebstore.google.com/detail/shadeflip/nbdfmpknchaboakjefemnlkfffjohkjk?hl=ja" rel="noopener noreferrer">Chrome ウェブストア</a>または <a href="https://addons.mozilla.org/firefox/addon/shadeflip/" rel="noopener noreferrer">Firefox Add-ons</a> から Shadeflip をインストールします。</li>
+  <li>暗いサイトを開きます。</li>
+  <li>ツールバーの Shadeflip のボタンをクリックするか、<span class="alt-key"><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd></span> を押します。暗いサイトでは、最初の 1 回でライトになります。</li>
+</ol>
+<p>ボタンのアイコンがライトを示し、Shadeflip が選択を保存します。次に開いたときも、サイトは明るく表示されます。</p>
+
+<h2>Shadeflip がページにすること</h2>
+<p>暗いサイトの多くにはライトテーマもありますが、切り替えが見つけにくいことがあります。Shadeflip はまずそのテーマを探して有効にするので、サイトのデザイナーが作った明るいページが表示されます。</p>
+<p>サイトにライトテーマがない場合、Shadeflip はページの色を反転します。暗い背景は明るく、明るい文字は暗くなります。写真と動画はもう一度反転されるので、本来の色のままです。ブランドの青やオレンジなど、一部の色が少し違って見えることがあります。</p>
+
+<h2 id="turn-off-dark-mode-for-one-website">1 つのサイトだけダークモードをオフにするには？</h2>
+<p>まず、サイト自身のメニューや設定にライトとダークの切り替えがないか探してください。なければ、パソコンのブラウザでは対応できません。Chrome、Firefox、Edge のダーク設定はすべてのサイトが対象で、1 つのサイトだけの設定はありません。</p>
+<p>Shadeflip なら、サイトを開き、アイコンがライトになるまで Shadeflip のボタンをクリックします。</p>
+<p>Shadeflip ですべてのサイトの既定をダークにしたためにサイトが暗い場合は (場所は次のセクションで説明します)、アイコンがオフになるまでボタンをクリックします。Shadeflip はそのサイトに手を加えず、ほかのサイトはダークのままにします。</p>
+<p>サイトが暗くなった原因がわからない場合は、<a href="/why-is-this-website-dark.html">このサイトがダークモードになっている理由</a> (英語) をご覧ください。</p>
+<p>Firefox 自体のダークモードは別の設定です。<a href="/ja/dark-mode-chrome-firefox.html#firefox-turn-off-dark-mode">Firefox のダークモードをオフにする方法</a>をご覧ください。</p>
+
+<h2>すべてのサイトをライトにする</h2>
+<p>Shadeflip のボタンを右クリックし、「Shadeflip の設定」を選んで、「すべてライト」を選びます。すでに明るいサイトは変わりません。暗いサイトはライトテーマに切り替わり、テーマがなければ反転されます。その後も、個別のサイトをダークやオフに設定できます。</p>
+
+<h2>効果がない場合</h2>
+<ul>
+  <li>ブラウザは、設定や新しいタブページなどのブラウザ自身のページを拡張機能が変更することを許可していません。</li>
+  <li>ゲームや地図のように、1 枚の大きな画像やキャンバスとして描かれたページはそのままです。Shadeflip は画像とキャンバスを本来の色のままにするためです。</li>
+</ul>
+<p>ほかの対処法は<a href="/support.html">ヘルプページ</a> (英語) にあります。</p>
+</main>
+<footer>
+  <h2>拡張機能を追加</h2>
+  <p class="get">
+    <a href="https://chromewebstore.google.com/detail/shadeflip/nbdfmpknchaboakjefemnlkfffjohkjk?hl=ja" rel="noopener noreferrer">
+      <picture>
+        <source srcset="/chrome-web-store-dark.png" media="(prefers-color-scheme: dark)">
+        <img src="/chrome-web-store.png" width="119" height="36" alt="Chrome ウェブストアで入手">
+      </picture>
+    </a>
+    <a href="https://addons.mozilla.org/firefox/addon/shadeflip/" rel="noopener noreferrer">
+      <img src="/firefox-addons.svg" width="103" height="36" alt="Firefox 向けアドオンを入手">
+    </a>
+  </p>
+  <div class="cols">
+    <div>
+      <h2>Shadeflip</h2>
+      <ul>
+        <li><a href="/ja/">ホーム</a></li>
+        <li><a href="/how-it-works.html">仕組み</a></li>
+        <li><a href="/shortcut.html">ショートカット</a></li>
+        <li><a href="/privacy.html">プライバシー</a></li>
+        <li><a href="/support.html">ヘルプ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>ガイド</h2>
+      <ul>
+        <li><a href="/ja/dark-reader-alternative.html">Shadeflip と Dark Reader</a></li>
+        <li><a href="/ja/light-mode.html" aria-current="page">ライトモード</a></li>
+        <li><a href="/ja/dark-mode-chrome-firefox.html">Chrome と Firefox のダークモード</a></li>
+        <li><a href="/dark-mode-for-one-website.html">1 つのサイトだけダークモード</a></li>
+        <li><a href="/why-is-this-website-dark.html">このサイトが暗い理由</a></li>
+        <li><a href="/is-dark-mode-extension-safe.html">拡張機能は安全か</a></li>
+        <li><a href="/accessibility.html">アクセシビリティ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>プロジェクト</h2>
+      <ul>
+        <li><a href="/changelog.html">更新履歴</a></li>
+        <li><a href="/press.html">プレスキット</a></li>
+        <li><a href="/translate.html">翻訳</a></li>
+        <li><a href="https://github.com/nxame/shadeflip" rel="noopener noreferrer">ソースコード</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="lang-row"><a href="/light-mode.html" lang="en" hreflang="en">English</a> <a href="/es/light-mode.html" lang="es" hreflang="es">Español</a> <a href="/pt-br/light-mode.html" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a> <a href="/de/light-mode.html" lang="de" hreflang="de">Deutsch</a> <a href="/fr/light-mode.html" lang="fr" hreflang="fr">Français</a> <a href="/ja/light-mode.html" lang="ja" hreflang="ja" aria-current="true">日本語</a></p>
+  <p><a href="https://x.com/theadriannoel" rel="nofollow noopener noreferrer">@theadriannoel</a> のプロジェクト。© 2026 <a href="https://nxa.me" rel="noopener noreferrer">Adrian Noel</a>。<a href="https://github.com/nxame/shadeflip/blob/main/LICENSE" rel="noopener noreferrer">BSD 3 条項ライセンス</a>のオープンソースです。</p>
+</footer>
+<script src="/keys.js"></script>
+</body>
+</html>
