@@ -4,6 +4,8 @@
 {
   "name": "shadeflip",
   "compatibility_date": "2026-12-01",
+  // No usage data to Cloudflare from wrangler, in Cloudflare's builds or locally.
+  "send_metrics": false,
   "assets": {
     "directory": "./site",
     "html_handling": "none",
