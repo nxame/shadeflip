@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo funciona y por qué es segura · Shadeflip</title>
+<meta name="description" content="Cómo pone Shadeflip un sitio en oscuro o en claro, qué guarda, para qué sirve cada permiso y por qué no puede rastrearte. Código abierto que se lee de una sentada.">
+<meta name="author" content="Adrian Noel">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Shadeflip - Dark Mode &amp; Light Mode">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Cómo funciona y por qué es segura · Shadeflip">
+<meta property="og:description" content="Cómo pone Shadeflip un sitio en oscuro o en claro, qué guarda, para qué sirve cada permiso y por qué no puede rastrearte. Código abierto que se lee de una sentada.">
+<meta property="og:url" content="https://shadeflip.com/es/how-it-works.html">
+<meta property="og:image" content="https://shadeflip.com/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Shadeflip - Modo oscuro y modo claro. Alt u Opción + Mayús + D pasa un sitio por Claro, Oscuro y Desactivado. La misma página de example.com se muestra en claro y en oscuro.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cómo funciona y por qué es segura · Shadeflip">
+<meta name="twitter:description" content="Cómo pone Shadeflip un sitio en oscuro o en claro, qué guarda, para qué sirve cada permiso y por qué no puede rastrearte. Código abierto que se lee de una sentada.">
+<meta name="twitter:image" content="https://shadeflip.com/og.png">
+<meta name="twitter:image:alt" content="Shadeflip - Modo oscuro y modo claro. Alt u Opción + Mayús + D pasa un sitio por Claro, Oscuro y Desactivado. La misma página de example.com se muestra en claro y en oscuro.">
+<meta name="twitter:creator" content="@theadriannoel">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://shadeflip.com/es/how-it-works.html#page","url":"https://shadeflip.com/es/how-it-works.html","name":"Cómo funciona y por qué es segura","description":"Cómo pone Shadeflip un sitio en oscuro o en claro, qué guarda, para qué sirve cada permiso y por qué no puede rastrearte. Código abierto que se lee de una sentada.","inLanguage":"es","dateModified":"2026-12-15","isPartOf":{"@id":"https://shadeflip.com/#website"},"about":{"@id":"https://shadeflip.com/#app"},"author":{"@id":"https://shadeflip.com/#author"},"headline":"Cómo funciona y por qué es segura","image":"https://shadeflip.com/og.png","datePublished":"2026-09-28"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Shadeflip","item":"https://shadeflip.com/es/"},{"@type":"ListItem","position":2,"name":"Cómo funciona","item":"https://shadeflip.com/es/how-it-works.html"}]},{"@type":"WebSite","@id":"https://shadeflip.com/#website","url":"https://shadeflip.com/","name":"Shadeflip - Dark Mode & Light Mode","alternateName":"Shadeflip","inLanguage":"en","publisher":{"@id":"https://shadeflip.com/#author"}},{"@type":"Person","@id":"https://shadeflip.com/#author","name":"Adrian Noel","url":"https://nxa.me","sameAs":["https://x.com/theadriannoel","https://github.com/nxame"]}]}
+</script>
+<link rel="alternate" hreflang="en" href="https://shadeflip.com/how-it-works.html">
+<link rel="alternate" hreflang="es" href="https://shadeflip.com/es/how-it-works.html">
+<link rel="alternate" hreflang="pt-BR" href="https://shadeflip.com/pt-br/how-it-works.html">
+<link rel="alternate" hreflang="de" href="https://shadeflip.com/de/how-it-works.html">
+<link rel="alternate" hreflang="x-default" href="https://shadeflip.com/how-it-works.html">
+<link rel="canonical" href="https://shadeflip.com/es/how-it-works.html">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <details class="lang">
+    <summary lang="es">Español</summary>
+    <ul>
+      <li><a href="/how-it-works.html" lang="en" hreflang="en">English</a></li>
+      <li><a href="/es/how-it-works.html" lang="es" hreflang="es" aria-current="true">Español</a></li>
+      <li><a href="/pt-br/how-it-works.html" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li>
+      <li><a href="/de/how-it-works.html" lang="de" hreflang="de">Deutsch</a></li>
+      <li><a href="/fr/" lang="fr" hreflang="fr">Français</a></li>
+      <li><a href="/ja/" lang="ja" hreflang="ja">日本語</a></li>
+    </ul>
+  </details>
+  <a href="/es/" class="brand"><img src="/favicon.png" alt="" width="24" height="24">Shadeflip</a>
+  <p class="get">
+    <a href="https://chromewebstore.google.com/detail/shadeflip/nbdfmpknchaboakjefemnlkfffjohkjk?hl=es" rel="noopener noreferrer">
+      <picture>
+        <source srcset="/chrome-web-store-dark.png" media="(prefers-color-scheme: dark)">
+        <img src="/chrome-web-store.png" width="119" height="36" alt="Disponible en Chrome Web Store">
+      </picture>
+    </a>
+    <a href="https://addons.mozilla.org/firefox/addon/shadeflip/" rel="noopener noreferrer">
+      <img src="/firefox-addons.svg" width="103" height="36" alt="Consigue el complemento para Firefox">
+    </a>
+  </p>
+  <nav>
+    <ol>
+      <li><a href="/es/how-it-works.html" aria-current="page">Cómo funciona</a></li>
+      <li><a href="/es/shortcut.html">Atajo</a></li>
+      <li><a href="/es/privacy.html">Privacidad</a></li>
+      <li><a href="/es/support.html">Ayuda</a></li>
+    </ol>
+  </nav>
+</header>
+<main>
+<h1>Cómo funciona y por qué es segura</h1>
+<p class="lede">Shadeflip es lo bastante pequeña para leerla de una sentada. Esta página describe qué cambia en un sitio, qué guarda y para qué usa cada permiso del navegador.</p>
+
+<h2>Resumen</h2>
+<ul>
+  <li><b>Tamaño:</b> unos 30 KB de código, más unos 22 KB de iconos y unos 150 KB de traducciones. El código es JavaScript y CSS sin bibliotecas y sin paso de compilación, así que lo que instalas es el código fuente tal como está escrito.</li>
+  <li><b>Red:</b> Shadeflip nunca contacta con un servidor. No tiene analíticas ni anuncios, no busca actualizaciones por su cuenta y no carga código de ningún otro sitio. Tu navegador gestiona las actualizaciones a través de la tienda.</li>
+  <li><b>Rastreo:</b> Shadeflip no guarda historial. Tampoco deja una marca fija en las páginas, así que un sitio web no puede usarla para reconocerte ni seguirte.</li>
+  <li><b>Licencia:</b> el código completo está en <a href="https://github.com/nxame/shadeflip" rel="noopener noreferrer">GitHub</a> bajo la licencia BSD de 3 cláusulas.</li>
+</ul>
+
+<h2>Qué pasa cuando ajustas un sitio</h2>
+<ol>
+  <li>Haces clic en el botón de la barra de herramientas o pulsas <span class="alt-key"><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd></span>. Cada pulsación pasa el sitio por claro, oscuro y desactivado, y el icono del botón muestra en cuál está.</li>
+  <li>Shadeflip mira el fondo de la página en conjunto para saber si ya se ve oscura o clara. Un banner, un reproductor de vídeo o un pie de página oscuros no cuentan. La comprobación se hace en tu dispositivo y solo lee colores. No lee el texto de la página.</li>
+  <li>Si la página tiene que cambiar, Shadeflip prueba primero el tema del propio sitio. Les dice a las reglas de estilo de la página que prefieres oscuro o claro, y prueba los ajustes que los sitios usan para sus temas, como un atributo <code>data-theme</code> o una clase <code>dark</code>. Después de cada intento vuelve a mirar la página y conserva el cambio solo si la página tiene el aspecto que pediste y el texto se lee.</li>
+  <li>Si el sitio no tiene un tema que funcione, Shadeflip añade un único filtro CSS que invierte los colores de la página y luego invierte otra vez las fotos, los vídeos y el contenido incrustado para que conserven sus colores reales.</li>
+  <li>Shadeflip guarda tu elección para esa dirección exacta, por ejemplo example.com, y la aplica la próxima vez que cargue el sitio, antes de que aparezca la página. El ajuste no vale para otras direcciones, tampoco para mail.example.com.</li>
+</ol>
+<p>Si pides oscuro y el sitio ya es oscuro, Shadeflip no hace nada. Si usas el interruptor claro/oscuro del propio sitio y eso aleja la página de tu ajuste de Shadeflip, Shadeflip pone ese sitio en desactivado y lo deja en paz. Desactivado devuelve la página tal como la sirve el sitio.</p>
+
+<h2 id="invert-colors">Cómo invierte los colores de un sitio web</h2>
+<p>El paso de inversión es una línea de CSS en el elemento raíz de la página: <code>filter: invert(1) hue-rotate(180deg)</code>. <code>invert(1)</code> intercambia claro y oscuro, así que un fondo blanco pasa a negro y el texto negro pasa a blanco. Por sí solo también convertiría el azul en naranja, así que <code>hue-rotate(180deg)</code> devuelve los colores hacia lo que eran.</p>
+<p>Las fotos, los vídeos, los lienzos y las páginas incrustadas reciben el mismo filtro una segunda vez. Dos inversiones se anulan, así que se ven con sus colores reales en la página invertida.</p>
+
+<h2>Qué guarda</h2>
+<p>Shadeflip guarda tu valor predeterminado para todos los sitios y una lista de los sitios que has ajustado, cada uno marcado como oscuro, claro o desactivado. Para cada sitio de esa lista anota también qué funcionó la última vez, por ejemplo qué ajuste de tema del sitio usó, para que se vea el color correcto mientras carga la página. Un sitio que pasas a desactivado sale de la lista, salvo que hayas puesto oscuro o claro como predeterminado para todos los sitios. Shadeflip no guarda los sitios que visitas pero no has ajustado.</p>
+<p>Tu navegador guarda tus ajustes en su almacenamiento de extensiones. Si usas la sincronización del navegador, puede que el navegador los copie a tus otros dispositivos; Shadeflip nunca los envía a ningún sitio. En una ventana privada, un sitio que ajustas se queda así hasta que cierras la pestaña, y Shadeflip no guarda nada.</p>
+
+<h2>Por qué los sitios web no pueden rastrearte con ella</h2>
+<p>Para invertir una página, Shadeflip la marca con un atributo. El nombre del atributo es aleatorio: Shadeflip inventa uno nuevo en cada carga de página y nunca lo guarda. Además, Shadeflip añade sus reglas CSS solo a las páginas que invierte. Por eso un sitio no tiene un nombre conocido que buscar, y como nada de lo que Shadeflip añade es igual en dos sitios o en dos visitas, ningún sitio puede usarlo para relacionar tus visitas.</p>
+<p>Cuando Shadeflip usa el tema del propio sitio, cambia los mismos ajustes que cambia el interruptor del sitio. Un sitio que lo busque podría notar que su tema se cambió desde fuera. Eso no le dice nada sobre quién eres ni le da nada con que seguirte.</p>
+
+<h2>Para qué sirve cada permiso</h2>
+<ul>
+  <li><b>Acceso a todos los sitios web.</b> Para aplicar tu elección mientras carga la página, antes de que la veas, en cualquier sitio que elijas, sin pedir permiso sitio por sitio. Shadeflip solo lee la dirección de la página, sus colores y sus reglas de estilo. No lee el texto de la página.</li>
+  <li><b>Almacenamiento.</b> Para guardar tus ajustes.</li>
+  <li><b>Pestaña activa y scripting.</b> Para cambiar una pestaña que ya estaba abierta cuando instalaste Shadeflip y para añadir las reglas de inversión a una página que las necesita.</li>
+  <li><b>Menús contextuales.</b> Para poner la opción Ajustes de Shadeflip en el menú del clic derecho del botón de la barra.</li>
+</ul>
+<p>No pide tu historial, tu lista de pestañas, tus descargas, tus cookies ni tu tráfico de red.</p>
+
+<h2>Compruébalo por tu cuenta</h2>
+<p>Toda la extensión son seis archivos pequeños, sus iconos y una carpeta de traducciones: <code>manifest.json</code>, <code>content.js</code>, <code>background.js</code>, <code>flip.css</code>, <code>options.html</code>, <code>options.js</code> y <code>_locales</code>. Léelos en <a href="https://github.com/nxame/shadeflip" rel="noopener noreferrer">GitHub</a> o compáralos con los archivos que instaló tu navegador. Si encuentras un problema, <a href="https://github.com/nxame/shadeflip/issues" rel="noopener noreferrer">abre una incidencia</a>. Consulta también la <a href="/es/privacy.html">política de privacidad</a>.</p>
+
+<h2>Más para leer</h2>
+<p>También escribimos sobre por qué existe Shadeflip y cómo <a href="https://expiredqueues.com/shadeflip-dark-reader-firefox-chrome-extension/" rel="noopener noreferrer">se compara con Dark Reader</a>, y reunimos otras formas de tener modo oscuro en <a href="https://expiredqueues.com/dark-mode-extensions-chrome-firefox/" rel="noopener noreferrer">Shadeflip alternatives</a> (en inglés).</p>
+</main>
+<footer>
+  <h2>Añadir la extensión</h2>
+  <p class="get">
+    <a href="https://chromewebstore.google.com/detail/shadeflip/nbdfmpknchaboakjefemnlkfffjohkjk?hl=es" rel="noopener noreferrer">
+      <picture>
+        <source srcset="/chrome-web-store-dark.png" media="(prefers-color-scheme: dark)">
+        <img src="/chrome-web-store.png" width="119" height="36" alt="Disponible en Chrome Web Store">
+      </picture>
+    </a>
+    <a href="https://addons.mozilla.org/firefox/addon/shadeflip/" rel="noopener noreferrer">
+      <img src="/firefox-addons.svg" width="103" height="36" alt="Consigue el complemento para Firefox">
+    </a>
+  </p>
+  <div class="cols">
+    <div>
+      <h2>Shadeflip</h2>
+      <ul>
+        <li><a href="/es/">Inicio</a></li>
+        <li><a href="/es/how-it-works.html" aria-current="page">Cómo funciona</a></li>
+        <li><a href="/es/shortcut.html">Atajo</a></li>
+        <li><a href="/es/privacy.html">Privacidad</a></li>
+        <li><a href="/es/support.html">Ayuda</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Guías</h2>
+      <ul>
+        <li><a href="/es/dark-reader-alternative.html">Shadeflip y Dark Reader</a></li>
+        <li><a href="/es/light-mode.html">Modo claro</a></li>
+        <li><a href="/es/dark-mode-chrome-firefox.html">Modo oscuro en Chrome y Firefox</a></li>
+        <li><a href="/es/dark-mode-for-one-website.html">Modo oscuro en un solo sitio</a></li>
+        <li><a href="/es/why-is-this-website-dark.html">¿Por qué este sitio está oscuro?</a></li>
+        <li><a href="/es/is-dark-mode-extension-safe.html">¿Es segura una extensión?</a></li>
+        <li><a href="/es/accessibility.html">Accesibilidad</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Proyecto</h2>
+      <ul>
+        <li><a href="/es/changelog.html">Cambios</a></li>
+        <li><a href="/es/press.html">Prensa</a></li>
+        <li><a href="/es/translate.html">Traducir</a></li>
+        <li><a href="https://github.com/nxame/shadeflip" rel="noopener noreferrer">Código</a></li>
+      </ul>
+    </div>
+  </div>
+  <p>Un proyecto de <a href="https://x.com/theadriannoel" rel="nofollow noopener noreferrer">@theadriannoel</a>. © 2026 <a href="https://nxa.me" rel="noopener noreferrer">Adrian Noel</a>. Código abierto bajo la <a href="https://github.com/nxame/shadeflip/blob/main/LICENSE" rel="noopener noreferrer">licencia BSD de 3 cláusulas</a>.</p>
+</footer>
+<script src="/keys.js"></script>
+</body>
+</html>
