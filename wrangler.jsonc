@@ -6,6 +6,8 @@
   "compatibility_date": "2026-12-01",
   // No usage data to Cloudflare from wrangler, in Cloudflare's builds or locally.
   "send_metrics": false,
+  // Cloudflare's preview builds for pull request branches need this block. It can be empty.
+  "previews": {},
   "assets": {
     "directory": "./site",
     "html_handling": "none",
