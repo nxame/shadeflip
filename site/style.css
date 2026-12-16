@@ -57,7 +57,7 @@ header a { color: var(--fg); text-decoration: none; }
 b, strong { font-size: .88em; }
 .brand { display: inline-flex; align-items: center; gap: .9rem; font-size: 2.5rem; line-height: 1; letter-spacing: -.02em; }
 header .brand img { width: 48px; height: 48px; }
-header a.brand { color: var(--brand); }
+header a.brand { color: var(--fg); }
 /* Version line under the logo. Update these lines on each release. */
 nav::before {
   content: "v1.1.0\A Last updated: 10 December 2026.";
@@ -101,7 +101,7 @@ a:focus-visible { outline: 1px solid var(--brand); outline-offset: 4px; border-r
 a:active { color: var(--fg); }
 /* Menu, footer list, logo and image links have no line until hover, and don't show visited. */
 nav a, footer ul a, header a.brand, a:has(img) { border-bottom-color: transparent; }
-header a.brand:visited { color: var(--brand); }
+header a.brand:visited { color: var(--fg); }
 nav a:visited, footer a:visited { color: var(--muted); }
 nav a:hover, footer ul a:hover { color: var(--brand); border-bottom: 1px dotted var(--brand); }
 footer p a:hover { color: var(--brand); }
