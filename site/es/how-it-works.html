@@ -80,7 +80,7 @@
 <h2>Resumen</h2>
 <ul>
   <li><b>Tamaño:</b> unos 30 KB de código, más unos 22 KB de iconos y unos 150 KB de traducciones. El código es JavaScript y CSS sin bibliotecas y sin paso de compilación, así que lo que instalas es el código fuente tal como está escrito.</li>
-  <li><b>Red:</b> Shadeflip nunca contacta con un servidor. No tiene analíticas ni anuncios, no busca actualizaciones por su cuenta y no carga código de ningún otro sitio. Tu navegador gestiona las actualizaciones a través de la tienda.</li>
+  <li><b>Red:</b> Shadeflip nunca contacta con un servidor. No tiene analíticas ni anuncios, no busca actualizaciones por su cuenta y no carga código de ningún otro lugar. Tu navegador gestiona las actualizaciones a través de la tienda.</li>
   <li><b>Rastreo:</b> Shadeflip no guarda historial. Tampoco deja una marca fija en las páginas, así que un sitio web no puede usarla para reconocerte ni seguirte.</li>
   <li><b>Licencia:</b> el código completo está en <a href="https://github.com/nxame/shadeflip" rel="noopener noreferrer">GitHub</a> bajo la licencia BSD de 3 cláusulas.</li>
 </ul>
@@ -93,15 +93,15 @@
   <li>Si el sitio no tiene un tema que funcione, Shadeflip añade un único filtro CSS que invierte los colores de la página y luego invierte otra vez las fotos, los vídeos y el contenido incrustado para que conserven sus colores reales.</li>
   <li>Shadeflip guarda tu elección para esa dirección exacta, por ejemplo example.com, y la aplica la próxima vez que cargue el sitio, antes de que aparezca la página. El ajuste no vale para otras direcciones, tampoco para mail.example.com.</li>
 </ol>
-<p>Si pides oscuro y el sitio ya es oscuro, Shadeflip no hace nada. Si usas el interruptor claro/oscuro del propio sitio y eso aleja la página de tu ajuste de Shadeflip, Shadeflip pone ese sitio en desactivado y lo deja en paz. Desactivado devuelve la página tal como la sirve el sitio.</p>
+<p>Si pides oscuro y el sitio ya es oscuro, Shadeflip no hace nada. Si usas el interruptor claro/oscuro del propio sitio y eso aleja la página de tu ajuste de Shadeflip, Shadeflip pone ese sitio en desactivado y lo deja en paz. Desactivado deja la página exactamente como la sirve el sitio.</p>
 
 <h2 id="invert-colors">Cómo invierte los colores de un sitio web</h2>
-<p>El paso de inversión es una línea de CSS en el elemento raíz de la página: <code>filter: invert(1) hue-rotate(180deg)</code>. <code>invert(1)</code> intercambia claro y oscuro, así que un fondo blanco pasa a negro y el texto negro pasa a blanco. Por sí solo también convertiría el azul en naranja, así que <code>hue-rotate(180deg)</code> devuelve los colores hacia lo que eran.</p>
+<p>El paso de inversión es una línea de CSS en el elemento raíz de la página: <code>filter: invert(1) hue-rotate(180deg)</code>. <code>invert(1)</code> intercambia claro y oscuro, así que un fondo blanco pasa a negro y el texto negro pasa a blanco. Por sí solo también convertiría el azul en naranja, así que <code>hue-rotate(180deg)</code> vuelve a acercar los colores a lo que eran.</p>
 <p>Las fotos, los vídeos, los lienzos y las páginas incrustadas reciben el mismo filtro una segunda vez. Dos inversiones se anulan, así que se ven con sus colores reales en la página invertida.</p>
 
 <h2>Qué guarda</h2>
 <p>Shadeflip guarda tu valor predeterminado para todos los sitios y una lista de los sitios que has ajustado, cada uno marcado como oscuro, claro o desactivado. Para cada sitio de esa lista anota también qué funcionó la última vez, por ejemplo qué ajuste de tema del sitio usó, para que se vea el color correcto mientras carga la página. Un sitio que pasas a desactivado sale de la lista, salvo que hayas puesto oscuro o claro como predeterminado para todos los sitios. Shadeflip no guarda los sitios que visitas pero no has ajustado.</p>
-<p>Tu navegador guarda tus ajustes en su almacenamiento de extensiones. Si usas la sincronización del navegador, puede que el navegador los copie a tus otros dispositivos; Shadeflip nunca los envía a ningún sitio. En una ventana privada, un sitio que ajustas se queda así hasta que cierras la pestaña, y Shadeflip no guarda nada.</p>
+<p>Tu navegador guarda tus ajustes en su almacenamiento de extensiones. Si usas la sincronización del navegador, puede que el navegador los copie a tus otros dispositivos; Shadeflip nunca los envía a ninguna parte. En una ventana privada, un sitio que ajustas se queda así hasta que cierras la pestaña, y Shadeflip no guarda nada.</p>
 
 <h2>Por qué los sitios web no pueden rastrearte con ella</h2>
 <p>Para invertir una página, Shadeflip la marca con un atributo. El nombre del atributo es aleatorio: Shadeflip inventa uno nuevo en cada carga de página y nunca lo guarda. Además, Shadeflip añade sus reglas CSS solo a las páginas que invierte. Por eso un sitio no tiene un nombre conocido que buscar, y como nada de lo que Shadeflip añade es igual en dos sitios o en dos visitas, ningún sitio puede usarlo para relacionar tus visitas.</p>

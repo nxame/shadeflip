@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>仕組みと安全な理由 · Shadeflip</title>
+<title>仕組みと安全な理由 · Shadeflip - ダークモードとライトモード</title>
 <meta name="description" content="Shadeflip がサイトをダークやライトにする方法、保存する内容、各権限の用途、追跡に使えない理由を説明します。オープンソースで、短時間で読み通せます。">
 <meta name="author" content="Adrian Noel">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Shadeflip - Dark Mode &amp; Light Mode">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:title" content="仕組みと安全な理由 · Shadeflip">
+<meta property="og:title" content="仕組みと安全な理由 · Shadeflip - ダークモードとライトモード">
 <meta property="og:description" content="Shadeflip がサイトをダークやライトにする方法、保存する内容、各権限の用途、追跡に使えない理由を説明します。オープンソースで、短時間で読み通せます。">
 <meta property="og:url" content="https://shadeflip.com/ja/how-it-works.html">
 <meta property="og:image" content="https://shadeflip.com/og.png">
@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Shadeflip - ダークモードとライトモード。Alt または Option + Shift + D で、サイトをライト、ダーク、オフの順に切り替える。example.com の同じページをライトとダークで表示。">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="仕組みと安全な理由 · Shadeflip">
+<meta name="twitter:title" content="仕組みと安全な理由 · Shadeflip - ダークモードとライトモード">
 <meta name="twitter:description" content="Shadeflip がサイトをダークやライトにする方法、保存する内容、各権限の用途、追跡に使えない理由を説明します。オープンソースで、短時間で読み通せます。">
 <meta name="twitter:image" content="https://shadeflip.com/og.png">
 <meta name="twitter:image:alt" content="Shadeflip - ダークモードとライトモード。Alt または Option + Shift + D で、サイトをライト、ダーク、オフの順に切り替える。example.com の同じページをライトとダークで表示。">
@@ -75,7 +75,7 @@
 </header>
 <main>
 <h1>仕組みと安全な理由</h1>
-<p class="lede">Shadeflip は一度に読み通せるほど小さな拡張機能です。このページでは、サイトで何を変えるか、何を保存するか、ブラウザの各権限を何に使うかを説明します。</p>
+<p class="lede">Shadeflip は一気に読み通せるほど小さな拡張機能です。このページでは、サイトで何を変えるか、何を保存するか、ブラウザの各権限を何に使うかを説明します。</p>
 
 <h2>概要</h2>
 <ul>
@@ -88,7 +88,7 @@
 <h2>サイトを設定すると起きること</h2>
 <ol>
   <li>ツールバーのボタンをクリックするか、<span class="alt-key"><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd></span> を押します。押すたびにサイトがライト、ダーク、オフの順に切り替わり、ボタンのアイコンが現在の設定を示します。</li>
-  <li>Shadeflip はページ全体の背景を調べて、すでにダークに見えるかライトに見えるかを判断します。暗いバナー、動画プレーヤー、フッターは数えません。この確認は端末の中で行われ、色だけを読みます。ページの文章は読みません。</li>
+  <li>Shadeflip はページ全体の背景を調べて、すでにダークに見えるかライトに見えるかを判断します。暗いバナー、動画プレーヤー、フッターは判断に含めません。この確認は端末の中で行われ、色だけを読みます。ページの文章は読みません。</li>
   <li>ページを変える必要がある場合、Shadeflip はまずサイト自身のテーマを試します。ページのスタイルルールにダークまたはライトを希望していると伝え、<code>data-theme</code> 属性や <code>dark</code> クラスなど、サイトがテーマに使う設定を試します。試すたびにページをもう一度確認し、希望どおりの見た目になり、文字が読める場合だけ変更を残します。</li>
   <li>使えるテーマがサイトにない場合、Shadeflip はページの色を反転する CSS フィルターを 1 つだけ追加し、写真、動画、埋め込みコンテンツをもう一度反転して本来の色を保ちます。</li>
   <li>Shadeflip は選択をそのアドレス (たとえば example.com) に対して保存し、次にサイトを読み込むとき、ページが表示される前に適用します。設定はほかのアドレスには適用されません。mail.example.com も別扱いです。</li>
@@ -114,7 +114,7 @@
   <li><b>アクティブなタブとスクリプティング。</b> Shadeflip をインストールしたときにすでに開いていたタブを変更するためと、必要なページに反転のルールを追加するためです。</li>
   <li><b>コンテキストメニュー。</b> ツールバーボタンの右クリックメニューに「Shadeflip の設定」を追加するためです。</li>
 </ul>
-<p>履歴、タブの一覧、ダウンロード、Cookie、ネットワーク通信は求めません。</p>
+<p>履歴、タブの一覧、ダウンロード、Cookie、ネットワーク通信へのアクセスは求めません。</p>
 
 <h2>自分で確かめる</h2>
 <p>拡張機能全体は、6 つの小さなファイルとアイコン、翻訳のフォルダーでできています: <code>manifest.json</code>、<code>content.js</code>、<code>background.js</code>、<code>flip.css</code>、<code>options.html</code>、<code>options.js</code>、<code>_locales</code>。<a href="https://github.com/nxame/shadeflip" rel="noopener noreferrer">GitHub</a> で読むか、ブラウザがインストールしたファイルと比べてみてください。問題を見つけたら、<a href="https://github.com/nxame/shadeflip/issues" rel="noopener noreferrer">Issue を作成</a>してください。<a href="/ja/privacy.html">プライバシーポリシー</a>もご覧ください。</p>
