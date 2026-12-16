@@ -32,12 +32,19 @@ body {
   font: 20px/1.5 "Sorts Mill Goudy", Georgia, serif;
 }
 main, header, footer { max-width: 42rem; margin: 0 auto; padding: 0 1rem; }
-/* From 992px up the page is 960px wide. The text keeps its 640px column, and
-   an empty dotted box on the right marks where a sidebar would go. */
+/* Related pages. Under the text on narrow windows. From 992px up the page is
+   960px wide: the 640px text column, and this box to its right as a sidebar. */
+.side { max-width: 42rem; margin: 3rem auto 0; padding: 0 1rem; }
+.side h2 { font-size: 1rem; margin: 0 0 .7rem; }
+.side ul { list-style: none; margin: 0; padding: 0; font: 15px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.side li { margin: 0 0 .7rem; }
+.side li:last-child { margin-bottom: 0; }
+.side a { color: var(--muted); }
 @media (min-width: 62rem) {
-  main, header, footer { max-width: 62rem; }
-  main { position: relative; padding-right: 21rem; }
-  main::after { content: ""; position: absolute; top: .5rem; right: 1rem; bottom: 0; width: 17.5rem; border: 2px dotted var(--muted); border-radius: 8px; }
+  body { display: grid; grid-template-columns: minmax(1rem, 1fr) 40rem 2.5rem 17.5rem minmax(1rem, 1fr); }
+  header, footer { grid-column: 2 / 5; max-width: none; margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
+  main { grid-column: 2; max-width: none; margin: 0; padding: 0; }
+  .side { grid-column: 4; align-self: start; position: sticky; top: 1.5rem; max-width: none; margin: 6.5rem 0 0; padding: 1rem 1.25rem; border: 2px dotted var(--muted); border-radius: 8px; }
 }
 /* Language menu top right, then logo left and store badges right, then the
    version line and menu. */
@@ -107,10 +114,10 @@ a:hover { color: var(--brand); }
 a:focus-visible { outline: 1px solid var(--brand); outline-offset: 4px; border-radius: 2px; border-bottom-width: 0; padding-bottom: 0; margin-bottom: 3px; }
 a:active { color: var(--fg); }
 /* Menu, footer list, logo and image links have no line until hover, and don't show visited. */
-nav a, footer ul a, header a.brand, a:has(img) { border-bottom-color: transparent; }
+nav a, footer ul a, .side a, header a.brand, a:has(img) { border-bottom-color: transparent; }
 header a.brand:visited { color: var(--fg); }
-nav a:visited, footer a:visited { color: var(--muted); }
-nav a:hover, footer ul a:hover { color: var(--brand); border-bottom: 1px dotted var(--brand); }
+nav a:visited, footer a:visited, .side a:visited { color: var(--muted); }
+nav a:hover, footer ul a:hover, .side a:hover { color: var(--brand); border-bottom: 1px dotted var(--brand); }
 footer p a:hover { color: var(--brand); }
 header a.brand:hover, a:has(img):hover { border-bottom-color: transparent; opacity: .85; }
 nav a[aria-current="page"]:visited, footer ul a[aria-current="page"]:visited { color: var(--brand); }
