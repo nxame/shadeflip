@@ -12,7 +12,12 @@
   let queued = false;
   const update = () => {
     queued = false;
-    btn.classList.toggle('show', scrollY > 300);
+    const show = scrollY > 300;
+    // A hidden button can't keep keyboard focus, so hand it to the logo link.
+    if (!show && document.activeElement === btn) {
+      document.querySelector('header a.brand')?.focus({ preventScroll: true });
+    }
+    btn.classList.toggle('show', show);
   };
   addEventListener('scroll', () => {
     if (!queued) { queued = true; requestAnimationFrame(update); }
