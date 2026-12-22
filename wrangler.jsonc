@@ -8,8 +8,11 @@
   "send_metrics": false,
   // The site is served on shadeflip.com only. Without this line every deploy
   // turns the shadeflip.<account>.workers.dev address back on, which would be
-  // a second copy of the site for search engines. Preview links are not affected.
+  // a second copy of the site for search engines.
   "workers_dev": false,
+  // Preview links for pull requests. Cloudflare turns them off together with
+  // workers_dev unless this says otherwise. A deploy to production applies it.
+  "preview_urls": true,
   // Cloudflare's preview builds for pull request branches need this block. It can be empty.
   "previews": {},
   "assets": {
