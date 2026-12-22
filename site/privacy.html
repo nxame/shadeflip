@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-mode="light" data-tone="blue">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -24,7 +24,7 @@
 <meta name="twitter:image:alt" content="Shadeflip - Dark Mode &amp; Light Mode. Alt or Option + Shift + D steps a site through Light, Dark and Off. The same example.com page is shown in light and in dark.">
 <meta name="twitter:creator" content="@theadriannoel">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://shadeflip.com/privacy.html#page","url":"https://shadeflip.com/privacy.html","name":"Privacy policy","description":"Shadeflip doesn't send your data anywhere. See what the extension keeps on your device, and why it asks for access to websites.","inLanguage":"en","dateModified":"2026-12-16","isPartOf":{"@id":"https://shadeflip.com/#website"},"about":{"@id":"https://shadeflip.com/#app"},"author":{"@id":"https://shadeflip.com/#author"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Shadeflip","item":"https://shadeflip.com/"},{"@type":"ListItem","position":2,"name":"Privacy","item":"https://shadeflip.com/privacy.html"}]},{"@type":"WebSite","@id":"https://shadeflip.com/#website","url":"https://shadeflip.com/","name":"Shadeflip - Dark Mode & Light Mode","alternateName":"Shadeflip","inLanguage":"en","publisher":{"@id":"https://shadeflip.com/#author"}},{"@type":"Person","@id":"https://shadeflip.com/#author","name":"Adrian Noel","url":"https://nxa.me","sameAs":["https://x.com/theadriannoel","https://github.com/nxame"]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://shadeflip.com/privacy.html#page","url":"https://shadeflip.com/privacy.html","name":"Privacy policy","description":"Shadeflip doesn't send your data anywhere. See what the extension keeps on your device, and why it asks for access to websites.","inLanguage":"en","dateModified":"2026-12-22","isPartOf":{"@id":"https://shadeflip.com/#website"},"about":{"@id":"https://shadeflip.com/#app"},"author":{"@id":"https://shadeflip.com/#author"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Shadeflip","item":"https://shadeflip.com/"},{"@type":"ListItem","position":2,"name":"Privacy","item":"https://shadeflip.com/privacy.html"}]},{"@type":"WebSite","@id":"https://shadeflip.com/#website","url":"https://shadeflip.com/","name":"Shadeflip - Dark Mode & Light Mode","alternateName":"Shadeflip","inLanguage":"en","publisher":{"@id":"https://shadeflip.com/#author"}},{"@type":"Person","@id":"https://shadeflip.com/#author","name":"Adrian Noel","url":"https://nxa.me","sameAs":["https://x.com/theadriannoel","https://github.com/nxame"]}]}
 </script>
 <link rel="alternate" hreflang="en" href="https://shadeflip.com/privacy.html">
 <link rel="alternate" hreflang="es" href="https://shadeflip.com/es/privacy.html">
@@ -38,10 +38,13 @@
 <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/base.css">
+<link rel="stylesheet" href="/pages.css">
+<script src="/page-mode.js"></script>
 </head>
 <body>
-<header>
+<header class="top">
+  <div class="view" role="group" aria-label="Version of this page"><a href="#">Modern</a><a href="#">Static</a></div>
   <details class="lang">
     <summary><span class="lang-label">Language:</span> <span class="lang-now" lang="en">English</span></summary>
     <ul>
@@ -53,11 +56,11 @@
       <li><a href="/ja/privacy.html" lang="ja" hreflang="ja">日本語</a></li>
     </ul>
   </details>
-  <a href="/" class="brand"><img src="/favicon.png" alt="" width="24" height="24">Shadeflip</a>
+  <a href="/" class="brand"><img src="/favicon.png" alt="" width="24" height="24"><span class="word">Shadeflip</span></a>
   <p class="get">
     <a href="https://chromewebstore.google.com/detail/shadeflip/nbdfmpknchaboakjefemnlkfffjohkjk" rel="noopener noreferrer">
       <picture>
-        <source srcset="/chrome-web-store-dark.png" media="(prefers-color-scheme: dark)">
+        <source srcset="/chrome-web-store-dark.png" media="not all" data-dark>
         <img src="/chrome-web-store.png" width="119" height="36" alt="Available in the Chrome Web Store">
       </picture>
     </a>
@@ -73,11 +76,12 @@
       <li><a href="/support.html">Support</a></li>
     </ol>
   </nav>
+  <a class="dl" href="#get">Download</a>
 </header>
 <main>
 <h1>Privacy policy</h1>
 <p class="lede">This page lists what Shadeflip keeps on your device, what it doesn't do, and why it asks for access to websites.</p>
-<p><i>Last updated December 16, 2026</i></p>
+<p><i>Last updated December 22, 2026</i></p>
 
 <h2>What Shadeflip stores</h2>
 <p>Only your settings: the default for all sites, and each site you've set to dark, light or off. For those sites, it also remembers what worked last time, such as which of the site's theme settings it used, so the page doesn't flash the wrong color while it loads.</p>
@@ -99,7 +103,7 @@
 <p>To clear one site, open Shadeflip's settings and remove it from the list. Removing Shadeflip from your browser deletes what it stored in that browser. If your browser's sync is on, a synced copy of your settings may stay with your browser account and come back if you install Shadeflip again. To clear them everywhere, remove the sites from the list before removing Shadeflip.</p>
 
 <h2>This website</h2>
-<p>shadeflip.com is a static site hosted on Cloudflare. Our pages set no cookies and run no analytics. If you pick a language from the menu, your browser saves that choice in its local storage, so the site opens in that language on your next visit. The choice stays in your browser and is not sent anywhere. Cloudflare, as the host, may log standard request data and may set a security cookie when it checks whether a visitor is a bot; see <a href="https://www.cloudflare.com/privacypolicy/" rel="nofollow noopener noreferrer">Cloudflare's privacy policy</a>.</p>
+<p>shadeflip.com is a static site hosted on Cloudflare. Our pages set no cookies and run no analytics. If you pick a language from the menu, your browser saves that choice in its local storage, so the site opens in that language on your next visit. The browser also keeps your choice of the Modern or Static version, the sound volume and whether you muted the sound, and remembers Dark until you close the tab. All of this stays in your browser and is not sent anywhere. Cloudflare, as the host, may log standard request data and may set a security cookie when it checks whether a visitor is a bot; see <a href="https://www.cloudflare.com/privacypolicy/" rel="nofollow noopener noreferrer">Cloudflare's privacy policy</a>.</p>
 
 <h2>Contact</h2>
 <p>Shadeflip is a project by <a href="https://x.com/theadriannoel" rel="nofollow noopener noreferrer">@theadriannoel</a>. For questions about this policy, <a href="https://github.com/nxame/shadeflip/issues" rel="noopener noreferrer">open an issue on GitHub</a>.</p>
@@ -117,11 +121,12 @@
   </ul>
 </aside>
 <footer>
-  <h2>Add Extension</h2>
+  <div class="download" id="get">
+  <h2>Download extension</h2>
   <p class="get">
     <a href="https://chromewebstore.google.com/detail/shadeflip/nbdfmpknchaboakjefemnlkfffjohkjk" rel="noopener noreferrer">
       <picture>
-        <source srcset="/chrome-web-store-dark.png" media="(prefers-color-scheme: dark)">
+        <source srcset="/chrome-web-store-dark.png" media="not all" data-dark>
         <img src="/chrome-web-store.png" width="119" height="36" alt="Available in the Chrome Web Store">
       </picture>
     </a>
@@ -129,9 +134,10 @@
       <img src="/firefox-addons.svg" width="103" height="36" alt="Get the add-on for Firefox">
     </a>
   </p>
+  </div>
   <div class="cols">
     <div>
-      <h2>Shadeflip</h2>
+      <h2><span class="word">Shadeflip</span></h2>
       <ul>
         <li><a href="/">Home</a></li>
         <li><a href="/how-it-works.html">How it works</a></li>
@@ -163,7 +169,12 @@
     </div>
   </div>
   <p>A project by <a href="https://x.com/theadriannoel" rel="nofollow noopener noreferrer">@theadriannoel</a>. © 2026 <a href="https://nxa.me" rel="noopener noreferrer">Adrian Noel</a>. Open source under the <a href="https://github.com/nxame/shadeflip/blob/main/LICENSE" rel="noopener noreferrer">BSD 3-Clause License</a>.</p>
+  <p class="ver">Extension <a href="/changelog.html#v1.1.0">v1.1.0</a>, updated 10 December 2026</p>
+  <p class="mark" aria-hidden="true"><span class="word">Shadeflip</span></p>
 </footer>
+<div id="switch" role="group" aria-label="Setting for this page"><button data-set="light" aria-pressed="false"><img src="/img/light.png" alt="" width="38" height="38"><span>Light</span></button><button data-set="dark" aria-pressed="false"><img src="/img/dark.png" alt="" width="38" height="38"><span>Dark</span></button><button data-set="off" aria-pressed="false"><img src="/img/off.png" alt="" width="38" height="38"><span>Off</span></button></div>
+<script src="/keys.js"></script>
 <script src="/top.js"></script>
+<script src="/get.js"></script>
 </body>
 </html>

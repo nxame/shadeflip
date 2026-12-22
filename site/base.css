@@ -1,0 +1,73 @@
+/* Shared by all pages: one type scale, one spacing scale, the logo, the page switch and the Download button */
+:root {
+  /* Type. Steps grow by about a third. --t2 is body text, nothing on the site is set smaller than --t1 except on a phone held sideways. */
+  --t0: 14px; --t1: 16px; --t2: 18px; --t3: 21px; --t4: 24px; --t5: 32px; --t6: 43px; --t7: 57px; --t8: 76px;
+  --lh-big: 1.05; --lh-head: 1.2; --lh-list: 1.35; --lh-text: 1.55;
+  /* Space. Inside a group --s1 to --s4, between groups --s5 and up, between sections --s8 and up. */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px; --s10: 128px;
+  --edge: clamp(16px, 3.4vw, 56px);
+}
+/* The logo. The letters are outlines, and the cut through the e sits at the same place at any size. */
+.word { --w1: #0d1c3f; --w2: #3a9bff; --w3: #2460a8; display: inline-block; width: 4.687em; height: 0.917em; vertical-align: -0.183em; overflow: hidden; color: transparent; line-height: 1; letter-spacing: 0; white-space: nowrap; user-select: none;
+  background: linear-gradient(100deg, var(--w1) 59.32%, var(--w2) 59.38%, var(--w3));
+  -webkit-mask: var(--logo) 0 0 / 100% 100% no-repeat; mask: var(--logo) 0 0 / 100% 100% no-repeat; --logo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4687 917'%3E%3Cpath d='M346.6 745.9Q275.1 745.9 212.1 735.3Q149 724.7 101.4 699.5Q53.8 674.2 26.9 631.6Q0 588.9 0 524.9Q0 521.5 0.2 517.5Q0.3 513.5 1 511H151.7Q151 514.3 150.5 519.6Q150.1 525 150.1 530.6Q150.1 562.2 173.7 582.7Q197.2 603.2 241.1 613.1Q284.9 622.9 343.8 622.9Q373 622.9 400.2 620.1Q427.4 617.3 450.7 611.7Q474.1 606.1 491.8 596.9Q509.5 587.8 519.3 574.9Q529.1 562 529.1 545.4Q529.1 519.1 507.7 502.9Q486.3 486.7 449.8 476Q413.4 465.3 367.7 457.3Q322.1 449.2 273.4 439.9Q224.8 430.6 179.2 415.8Q133.5 400.9 97.1 378.1Q60.6 355.3 39.2 319.7Q17.8 284.1 17.8 233Q17.8 183.9 40.5 146.8Q63.2 109.7 106.2 84.8Q149.2 59.9 209.5 47.5Q269.9 35.1 345.1 35.1Q419.7 35.1 478.5 48.1Q537.4 61.1 578.3 86.5Q619.3 112 640.6 149.1Q661.9 186.3 661.9 234.6V249H513.2V237.8Q513.2 213.7 492.5 195.8Q471.7 177.9 435.1 167.6Q398.6 157.3 350.8 157.3Q290.3 157.3 251.1 165.9Q211.8 174.5 192.8 189.9Q173.8 205.3 173.8 225.3Q173.8 248.6 195.2 263.3Q216.6 278 253.1 287.4Q289.5 296.9 335.2 304.8Q380.8 312.7 429.5 322.4Q478.1 332.1 523.7 346.4Q569.4 360.7 605.8 383.9Q642.3 407 663.7 441.7Q685.1 476.4 685.1 526.4Q685.1 605.9 641.9 654.3Q598.7 702.7 522.4 724.3Q446 745.9 346.6 745.9ZM758.1 733.9V10.1H897.5V274.6H904.6Q928.5 246.3 959.1 228.9Q989.8 211.4 1024.6 203.3Q1059.4 195.1 1095.3 195.1Q1161.3 195.1 1207.1 216.6Q1252.9 238.1 1276.8 283Q1300.7 327.8 1300.7 398.6V733.9H1161V422.1Q1161 391.3 1152.8 370.1Q1144.7 348.8 1129.4 335.8Q1114.2 322.8 1092.5 317.1Q1070.8 311.3 1044.1 311.3Q1004.8 311.3 971.4 328.3Q938.1 345.2 917.8 375.1Q897.5 405 897.5 444.9V733.9ZM1565.3 745.9Q1526.5 745.9 1489.9 739Q1453.4 732.2 1424.3 715.6Q1395.1 698.9 1378.2 669.1Q1361.2 639.2 1361.2 593.2Q1361.2 532.7 1392.2 496.8Q1423.2 460.9 1479.8 443.2Q1536.4 425.5 1613.1 419.9Q1689.9 414.3 1780.5 414.3V385.8Q1780.5 356.2 1767.5 337.3Q1754.4 318.3 1726.2 309.3Q1698 300.2 1650.5 300.2Q1610.4 300.2 1581.6 307Q1552.8 313.8 1537.7 325.9Q1522.5 338 1522.5 354.8V366.7H1384.3Q1383.3 362.4 1383 358.2Q1382.7 354 1382.7 348.4Q1382.7 302 1414.6 267.5Q1446.5 233 1507.7 214.1Q1568.9 195.1 1657.2 195.1Q1743.4 195.1 1801.8 213.1Q1860.2 231.1 1890.1 269.3Q1920 307.5 1920 369.1V600.7Q1920 619.4 1928.7 628.9Q1937.4 638.4 1954.1 638.4H1998.6V728.9Q1988.1 733.2 1963.6 739.4Q1939.1 745.5 1907.9 745.5Q1869.4 745.5 1845.5 735.5Q1821.6 725.5 1809.3 707.8Q1797 690.1 1792 667.7H1784.7Q1760.5 691.6 1727.1 709.5Q1693.8 727.4 1653.1 736.6Q1612.3 745.9 1565.3 745.9ZM1603.6 639.6Q1633.6 639.6 1664.6 632.2Q1695.7 624.7 1722 610.8Q1748.4 596.8 1764.4 576.1Q1780.5 555.3 1780.5 528.8V501.9Q1690.3 501.9 1627.9 509.3Q1565.5 516.7 1533.5 534.8Q1501.5 552.9 1501.5 585.4Q1501.5 605.9 1515.5 617.6Q1529.6 629.4 1553 634.5Q1576.4 639.6 1603.6 639.6ZM2249.4 745.9Q2173.8 745.9 2117.9 716.2Q2062 686.5 2031.1 625.2Q2000.2 563.9 2000.2 470.4Q2000.2 376.1 2030.9 315.3Q2061.7 254.4 2116.1 224.8Q2170.6 195.1 2241.8 195.1Q2280.7 195.1 2315.5 203.6Q2350.2 212 2378.4 228.9Q2406.6 245.9 2426.4 271.1H2433.2V10.1H2572.6V733.9H2459.3L2447.6 655.4H2440Q2407 703.7 2357.7 724.8Q2308.4 745.9 2249.4 745.9ZM2288.1 630.3Q2335.7 630.3 2368 612.2Q2400.3 594 2417.1 559.7Q2433.9 525.4 2433.9 476.4V466.1Q2433.9 429 2424.3 400.1Q2414.7 371.2 2395.9 351.5Q2377.2 331.8 2349.8 321.2Q2322.5 310.7 2286.9 310.7Q2239.5 310.7 2207.3 328.2Q2175.2 345.8 2159 379.4Q2142.8 413.1 2142.8 462.8V478.8Q2142.8 528.2 2159.3 562Q2175.7 595.9 2207.9 613.1Q2240.1 630.3 2288.1 630.3ZM2947 745.9Q2850.5 745.9 2782.2 716.4Q2714 686.9 2677.6 625.9Q2641.2 564.9 2641.2 470.8Q2641.2 377.7 2676.9 316.5Q2712.7 255.4 2780.5 225.2Q2848.2 195.1 2943.2 195.1Q3038.8 195.1 3104.2 224.8Q3169.6 254.6 3202.8 313.4Q3236 372.3 3236 460.6V503.7H2786.2Q2788.8 551.6 2808 582.1Q2827.3 612.5 2863.1 626.6Q2899 640.7 2949.7 640.7Q2972.6 640.7 2997.1 635.3Q3021.7 629.9 3042.7 619Q3063.8 608.2 3077.7 591.1Q3091.6 574.1 3093.4 550.6H3233.6Q3233.6 594.6 3213.7 630.8Q3193.8 667 3156.2 692.6Q3118.6 718.2 3065.6 732Q3012.6 745.9 2947 745.9ZM2787 413H3089.3Q3089.3 383.6 3078.3 362.5Q3067.3 341.3 3047.6 327.4Q3027.9 313.6 3001.8 307.1Q2975.7 300.6 2945.1 300.6Q2899 300.6 2864.9 313.1Q2830.7 325.7 2811.3 350.9Q2791.9 376 2787 413ZM3346.3 733.9V314.6H3249.5V207.1H3346.3V156.7Q3346.3 109.2 3363.6 73.9Q3380.9 38.6 3416.9 19.3Q3452.8 0 3508.7 0Q3527 0 3546.9 2Q3566.8 4.1 3585.3 7.6Q3603.8 11.2 3618.1 16.4V107.5H3556.9Q3518.5 107.5 3502.1 119.9Q3485.7 132.3 3485.7 160.2V207.1H3618.1V314.6H3485.7V733.9ZM3652.1 733.9V10.1H3791.5V733.9ZM3883.1 124.8V10.1H4022.5V124.8ZM3883.1 733.9V207.1H4022.5V733.9ZM4114.1 917.1V207.1H4227.4L4239.2 285.5H4246.9Q4280.2 237.2 4329.3 216.2Q4378.3 195.1 4437.3 195.1Q4513.2 195.1 4569 224.8Q4624.7 254.4 4655.6 315.4Q4686.5 376.5 4686.5 470.5Q4686.5 564 4655.8 625.2Q4625 686.5 4570.7 716.2Q4516.4 745.9 4444.9 745.9Q4406.1 745.9 4371.3 737.4Q4336.5 729 4308.4 712Q4280.2 695.1 4260.3 669.9H4253.5V917.1ZM4399.8 630.3Q4447.8 630.3 4479.7 612.7Q4511.5 595.2 4527.7 561.4Q4543.9 527.5 4543.9 478.8V462.8Q4543.9 413.1 4527.7 379.1Q4511.5 345.1 4479.1 327.9Q4446.6 310.7 4398.6 310.7Q4351.9 310.7 4319.1 328.8Q4286.4 346.9 4269.6 381.4Q4252.8 415.8 4252.8 465.2V475.2Q4252.8 511.7 4262.4 540.7Q4272 569.8 4290.8 589.5Q4309.5 609.2 4336.9 619.7Q4364.2 630.3 4399.8 630.3Z'/%3E%3C/svg%3E"); }
+[data-mode=dark] .word, #caption .word { --w1: #eef5ff; --w3: #9accff; }
+@media (forced-colors: active) { .word { forced-color-adjust: none; background: CanvasText; } }
+.mark .word { display: block; width: 100%; height: auto; aspect-ratio: 4687 / 917; }
+
+/* The header. The same on all pages and in both versions: only its colors come from the page's own stylesheet. */
+@font-face { font-family: Archivo; src: url(lib/archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+:root { --on: #0f55c0; } [data-mode=dark] { --on: #6bb8ff; }
+.top.top { grid-column: 1 / -1; position: sticky; top: 0; z-index: 9; display: flex; align-items: center; gap: var(--s4); max-width: none; min-height: 74px; margin: 0; padding: var(--s3) var(--edge); color: var(--ink); font: 500 var(--t1)/1.5 Archivo, "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif; -webkit-font-smoothing: antialiased; view-transition-name: top; }
+.top.top a { margin: 0; border: 0; color: inherit; font: inherit; text-decoration: none; }
+.top.top .brand { order: 0; display: flex; align-items: center; gap: var(--s3); padding: 0; font: 650 var(--t3)/1.5 Archivo, sans-serif; opacity: 1; } .top .brand img { width: 34px; height: 34px; }
+.top nav { order: 1; margin-inline: auto var(--s2); } .top nav ol { display: flex; gap: var(--s5); list-style: none; margin: 0; padding: 0; } .top nav li { margin: 0; }
+.top.top nav a { display: block; padding: 10px 0; line-height: 1.5; white-space: nowrap; transition: color .15s; } .top.top nav a:is(:hover, :focus) { color: var(--on); } .top.top nav a[aria-current=page] { color: var(--on); font-weight: 720; }
+.top .get { display: none; }
+.top.top :focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 6px; }
+
+/* Modern or static */
+.view { order: 2; flex: none; display: flex; padding: 3px; border-radius: 22px; box-shadow: inset 0 0 0 1.5px var(--hair); }
+.top.top .view a { display: grid; place-items: center; min-height: 38px; padding: 0 var(--s3); border-radius: 19px; font-weight: 600; line-height: 1; white-space: nowrap; }
+:root:not([data-look=text]) .top.top .view a:first-child, [data-look=text] .top.top .view a:last-child { background: var(--btn); color: var(--btnink); }
+.view a:not([aria-current]):hover { color: var(--on); }
+
+/* Language menu */
+.lang { order: 3; position: relative; } .lang summary { display: flex; align-items: center; min-height: 44px; padding: 0 var(--s4); border-radius: 22px; box-shadow: inset 0 0 0 1.5px var(--hair); cursor: pointer; list-style: none; white-space: nowrap; } .lang summary::-webkit-details-marker { display: none; } .lang-label { position: absolute; clip-path: inset(50%); }
+.lang-now::after { content: ""; display: inline-block; margin-left: var(--s2); border: 5px solid transparent; border-top-color: currentColor; transform: translateY(3px); }
+.lang ul { position: absolute; z-index: 5; right: 0; top: calc(100% + 8px); margin: 0; padding: var(--s2); list-style: none; min-width: 210px; border-radius: 20px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--hair), 0 16px 50px #04164055; } .lang li { margin: 0; }
+.top.top .lang li a { display: block; padding: 10px var(--s4); border-radius: 13px; } .top.top .lang li a:hover { background: var(--hair); } .top.top .lang li a[aria-current] { background: var(--btn); color: var(--btnink); }
+
+/* Download */
+.top.top .dl { order: 4; flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s5); border-radius: 22px; background: #1463d8; color: #fff; font-weight: 650; line-height: 1; white-space: nowrap; box-shadow: 0 4px 16px #1463d84d; transition: background .2s, transform .2s; }
+.top.top .dl:hover { background: #0c4fb4; transform: translateY(-1px); }
+
+@media (max-width: 1240px) {
+  .top.top { flex-wrap: wrap; gap: var(--s1) var(--s4); position: static; } .view { order: 1; margin-left: auto; } .lang, .top.top .dl { order: 2; }
+  .top nav { order: 3; width: 100%; margin: 0; overflow-x: auto; scrollbar-width: none; } .top nav ol { width: max-content; } .top.home nav { display: none; }
+}
+@media (max-width: 759px) {
+  .top.top { gap: var(--s2); padding: var(--s3) var(--s4); } .top.top .brand { font-size: var(--t2); } .top.top .dl { order: 1; margin-left: auto; min-height: 40px; padding: 0 var(--s4); }
+  .top::after { content: ""; order: 1; width: 100%; } .view { order: 2; margin: 0; } .lang { order: 2; margin-left: auto; } .lang summary { padding: 0 var(--s3); }
+  .lang-now { display: inline-block; max-width: 92px; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; }
+}
+@media (max-width: 380px) { .top.top .brand { gap: 6px; } .top.top .dl { padding: 0 var(--s3); } .top.top .view a { padding: 0 10px; } .lang-now { max-width: 72px; } }
+
+/* Going from page to page, the header stays and the rest fades over */
+@view-transition { navigation: auto; } ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: .18s; } @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; } }
+
+/* The callout over Light, Dark and Off, with the shortcut on black keys */
+.say { font-family: Archivo, "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif; position: fixed; z-index: 11; transform: translate(-50%, -100%); display: flex; flex-wrap: nowrap; align-items: center; gap: var(--s3); padding: var(--s3) var(--s4); border-radius: 16px; background: #fff; color: #0d1c3f; font-size: var(--t1); line-height: 1.2; font-weight: 600; white-space: nowrap; pointer-events: none; box-shadow: 0 8px 28px #0004, 0 0 0 1px #0d1c3f1f; animation: say 2.8s cubic-bezier(.2, .8, .3, 1) forwards; }
+[data-mode=dark] .say { background: #16264d; color: #e9f2ff; box-shadow: 0 8px 28px #0008, 0 0 0 1px #9cc6ff40; }
+.say span { display: flex; align-items: center; gap: 6px; } .say span:not(:first-child) { font-weight: 500; } .say kbd { margin: 0; font-size: var(--t0); } .say kbd:first-of-type { margin-left: 4px; } .say.invite { animation-duration: 9s; }
+@media (hover: none) and (pointer: coarse) { .say span { display: none; } }
+
+/* Keys look like keys: a black cap on a gray base that shows below it */
+kbd { display: inline-block; font: 600 .82em/1 Archivo, "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif; padding: .46em .62em .5em; margin: 0 .1em .2em; border-radius: 7px; background: linear-gradient(#45464d, #232429 22%, #131417); color: #fff; white-space: nowrap; vertical-align: .06em; box-shadow: inset 0 1px 0 #ffffff59, 0 0 0 1px #34363d, 0 4px 0 1px #8e97a8, 0 7px 9px #0d1c3f4d; }
+.alt-key kbd { margin-inline: .22em; }
+[data-look=text] .say { display: none; }
+[data-mode=dark] kbd { background: linear-gradient(#5a6070, #343947 22%, #232733); box-shadow: inset 0 1px 0 #ffffff59, 0 0 0 1px #6b7388, 0 4px 0 1px #0a0d15, 0 0 0 5px #0000; }
+
+/* Extension version in the footer, and version numbers that link to themselves in the changelog */
+footer .ver { margin: var(--s4) 0 0; font-size: var(--t0); } .ver a, a.hash { color: inherit; text-decoration: none; border: 0; } .ver a { color: var(--on); }
+.ver a:hover, a.hash:hover, :target > a.hash { color: var(--on); } a.hash::after { content: " #"; opacity: 0; } a.hash:hover::after, a.hash:focus-visible::after { opacity: 1; } h2[id^=v] { scroll-margin-top: 110px; } @media (max-width: 1240px) { h2[id^=v] { scroll-margin-top: 190px; } }

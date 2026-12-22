@@ -1,6 +1,6 @@
-@font-face { font-family: "Bricolage Grotesque"; font-weight: 700; font-display: swap; src: url(/fonts/bricolage-grotesque-700.woff2) format("woff2"); }
-@font-face { font-family: "Sorts Mill Goudy"; font-display: swap; src: url(/fonts/sorts-mill-goudy-400.woff2) format("woff2"); }
-@font-face { font-family: "Sorts Mill Goudy"; font-style: italic; font-display: swap; src: url(/fonts/sorts-mill-goudy-400-italic.woff2) format("woff2"); }
+@font-face { font-family: "Bricolage Grotesque"; font-weight: 700; font-display: swap; src: url(fonts/bricolage-grotesque-700.woff2) format("woff2"); }
+@font-face { font-family: "Sorts Mill Goudy"; font-display: swap; src: url(fonts/sorts-mill-goudy-400.woff2) format("woff2"); }
+@font-face { font-family: "Sorts Mill Goudy"; font-style: italic; font-display: swap; src: url(fonts/sorts-mill-goudy-400-italic.woff2) format("woff2"); }
 :root {
   --head: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --bg: #fbfaf7;
@@ -10,10 +10,10 @@
   --accent: #3b5bdb;
   --brand: #132a6e; /* cobalt, from the cover image */
   --visited: #7b2fbe;
-  color-scheme: light dark;
+  color-scheme: light;
+  --hair: #1d1d1f2e; --btn: #1d1d1f; --btnink: #fff;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
+[data-mode=dark] {
     --bg: #141417;
     --fg: #ececef;
     --muted: #9c9ca6;
@@ -21,7 +21,8 @@
     --accent: #8ea4ff;
     --brand: #9db2ff; /* cobalt, lightened to read on dark */
     --visited: #d6a4ff;
-  }
+    --hair: #ececef3d; --btn: #ececef; --btnink: #141417;
+  color-scheme: dark;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -31,7 +32,7 @@ body {
   color: var(--fg);
   font: 20px/1.5 "Sorts Mill Goudy", Georgia, serif;
 }
-main, header, footer { max-width: 42rem; margin: 0 auto; padding: 0 1rem; }
+main, footer { max-width: 42rem; margin: 0 auto; padding: 0 1rem; }
 /* Related pages. Under the text on narrow windows. From 1024px up the page is
    960px wide: the 640px text column, and this box to its right as a sidebar. */
 .side { max-width: 42rem; margin: 3rem auto 0; padding: 0 1rem; }
@@ -42,56 +43,16 @@ main, header, footer { max-width: 42rem; margin: 0 auto; padding: 0 1rem; }
 .side a { color: var(--muted); }
 @media (min-width: 64rem) {
   body { display: grid; grid-template-columns: minmax(1rem, 1fr) 40rem 2.5rem 17.5rem minmax(1rem, 1fr); }
-  header, footer { grid-column: 2 / 5; max-width: none; margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
+  footer { grid-column: 2 / 5; max-width: none; margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
   main { grid-column: 2; max-width: none; margin: 0; padding: 0; }
-  .side { grid-column: 4; align-self: start; position: sticky; top: 1.5rem; max-width: none; margin: 6.5rem 0 0; padding: 1rem 1.25rem; border: 2px dotted var(--muted); border-radius: 8px; }
+  .side { grid-column: 4; align-self: start; position: sticky; top: 98px; max-width: none; margin: 6.5rem 0 0; padding: 1rem 1.25rem; border: 2px dotted var(--muted); border-radius: 8px; }
 }
-/* Language menu top right, then logo left and store badges right, then the
-   version line and menu. */
-header { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 1rem; row-gap: 1.8rem; padding-top: 2.5rem; }
-header .brand { justify-self: start; }
-header nav { grid-column: 1 / -1; }
 .get { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; }
 .get a { margin: 0; display: block; }
 .get img { display: block; height: 36px; width: auto; }
 .get a:hover { opacity: .85; }
-@media (max-width: 600px) { header .get { grid-column: 1 / -1; grid-row: 4; } }
-/* Language menu. A plain <details>, so it works without script. */
-header .lang { grid-column: 1 / -1; justify-self: end; position: relative; margin-bottom: -1rem; font: 14px/1.3 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-.lang summary { cursor: pointer; list-style: none; color: var(--muted); user-select: none; }
-.lang-now { display: inline-block; margin-left: .35rem; padding: .3rem .65rem; border: 1px solid var(--line); border-radius: 6px; }
-.lang summary::-webkit-details-marker { display: none; }
-.lang-now::after { content: ""; display: inline-block; margin-left: .5rem; border: 4px solid transparent; border-top-color: currentColor; transform: translateY(2px); }
-.lang summary:hover .lang-now, .lang[open] .lang-now { color: var(--fg); }
-.lang ul { position: absolute; right: 0; top: calc(100% + .3rem); z-index: 5; margin: 0; padding: .3rem 0; list-style: none; min-width: 11rem; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 24px #0003; }
-.lang li a { display: block; padding: .45rem .85rem; color: var(--fg); border: 0; white-space: nowrap; }
-.lang li a:hover { background: var(--line); opacity: 1; }
-.lang li a[aria-current="true"] { font-weight: 600; }
-header a { color: var(--fg); text-decoration: none; }
-.brand, h1, h2, h3, th, b, strong { font-family: var(--head); font-weight: 700; }
+h1, h2, h3, th, b, strong { font-family: var(--head); font-weight: 700; }
 b, strong { font-size: .88em; }
-.brand { display: inline-flex; align-items: center; gap: .9rem; font-size: 2.5rem; line-height: 1; letter-spacing: -.02em; }
-header .brand img { width: 48px; height: 48px; }
-header a.brand { color: var(--fg); }
-/* Version line under the logo. Update these lines on each release. */
-nav::before {
-  content: "v1.1.0\A Last updated: 10 December 2026.";
-  white-space: pre;
-  display: block; margin: -.7rem 0 3.5rem;
-  font: 13px/1.3 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--muted); letter-spacing: .02em;
-}
-html[lang="es"] nav::before { content: "v1.1.0\A Última actualización: 10 de diciembre de 2026."; }
-html[lang="pt-BR"] nav::before { content: "v1.1.0\A Última atualização: 10 de dezembro de 2026."; }
-html[lang="de"] nav::before { content: "v1.1.0\A Zuletzt aktualisiert: 10. Dezember 2026."; }
-html[lang="fr"] nav::before { content: "v1.1.0\A Dernière mise à jour : 10 décembre 2026."; }
-html[lang="ja"] nav::before { content: "v1.1.0\A 最終更新: 2026年12月10日"; }
-nav a { color: var(--muted); font-weight: 400; }
-nav a { white-space: nowrap; }
-nav ol { display: flex; flex-wrap: wrap; align-items: center; list-style: none; margin: 0; padding: 0; }
-nav li { display: flex; align-items: center; }
-nav li + li::before { content: ""; height: 1.15em; border-left: 1px solid var(--muted); transform: rotate(20deg); margin: 0 .95rem; opacity: .7; }
-nav a[aria-current="page"], footer ul a[aria-current="page"] { color: var(--brand); font-family: var(--head); font-weight: 700; font-size: .88em; }
-@media (max-width: 440px) { nav ol { font-size: .85rem; } nav li + li::before { margin: 0 .45rem; } }
 h1 { font-size: 2.3rem; line-height: 1.2; margin: 6rem 0 .75rem; letter-spacing: -.02em; }
 /* A long word in a heading breaks instead of pushing the page wider than a phone. */
 h1, h2, h3 { overflow-wrap: break-word; }
@@ -118,15 +79,9 @@ a:hover { color: var(--brand); }
 a:focus-visible { outline: 1px solid var(--brand); outline-offset: 4px; border-radius: 2px; border-bottom-width: 0; padding-bottom: 0; margin-bottom: 3px; }
 a:active { color: var(--fg); }
 /* Menu, footer list, logo and image links have no line until hover, and don't show visited. */
-nav a, footer ul a, .side a, header a.brand { border-bottom-color: transparent; }
 a:has(img) { border-bottom-color: transparent; }
-header a.brand:visited { color: var(--fg); }
-nav a:visited, footer a:visited, .side a:visited { color: var(--muted); }
-nav a:hover, footer ul a:hover, .side a:hover { color: var(--brand); border-bottom: 1px dotted var(--brand); }
 footer p a:hover { color: var(--brand); }
-header a.brand:hover { border-bottom-color: transparent; opacity: .85; }
 a:has(img):hover { border-bottom-color: transparent; opacity: .85; }
-nav a[aria-current="page"]:visited, footer ul a[aria-current="page"]:visited { color: var(--brand); }
 @media (prefers-reduced-motion: reduce) { a { transition: none; } }
 /* Scroll-to-top button, added by top.js. It rises and fades in, and drops
    and fades out faster. On wide windows it sits just right of the page. */
@@ -149,20 +104,7 @@ nav a[aria-current="page"]:visited, footer ul a[aria-current="page"]:visited { c
 .to-top:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .to-top, .to-top.show { transition: none; transform: none; } }
 @media print { .to-top { display: none; } }
-kbd {
-  display: inline-block;
-  font: 600 .72em/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
-  color: #f4f4f2;
-  background: linear-gradient(#2a2a2d, #161617 20%, #0b0b0c);
-  border: 1px solid #000;
-  border-radius: 6px;
-  box-shadow: inset 0 1px 0 #ffffff38, 0 2px 0 #000;
-  padding: .1em .5em;
-  margin: 0 .12em;
-  vertical-align: .08em;
-  white-space: nowrap;
-}
-@media (prefers-color-scheme: dark) { kbd { border-color: #55555f; box-shadow: inset 0 1px 0 #ffffff38, 0 2px 0 #55555f; } }
+kbd { font-size: .74em; }
 .flip {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -201,3 +143,11 @@ footer p { color: var(--muted); margin: .75rem 0 0; }
 footer p a { margin-right: 0; display: inline; }
 /* Language links on pages that have translations. */
 .alt-key { white-space: nowrap; }
+
+#switch, .mark { display: none; }
+.flip b > i, .flip b > svg { display: none; }
+/* The same logo, page switch and Download as in the new look */
+footer .download { text-align: center; } footer .download h2 { margin: 1.5rem 0 1rem; font-size: 1.5rem; } footer .download .get { justify-content: center; margin: 0; } footer .cols { margin-top: 64px; }
+/* Colors for the shared header, and links in the footer and sidebar without a line */
+:root { --ink: var(--fg); } .top.top { background: var(--bg); box-shadow: inset 0 -1px 0 var(--line); }
+footer ul a, .side a { border-bottom: 0; padding-bottom: 0; } footer ul a:is(:hover, :focus), .side a:is(:hover, :focus) { color: var(--on); border-bottom: 0; } footer ul a[aria-current="page"], footer ul a[aria-current="page"]:visited { color: var(--on); font-family: inherit; font-weight: 700; font-size: inherit; }

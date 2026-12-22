@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" data-mode="light" data-tone="blue">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -38,10 +38,13 @@
 <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/base.css">
+<link rel="stylesheet" href="/pages.css">
+<script src="/page-mode.js"></script>
 </head>
 <body>
-<header>
+<header class="top">
+  <div class="view" role="group" aria-label="このページの表示"><a href="#">モダン</a><a href="#">スタティック</a></div>
   <details class="lang">
     <summary><span class="lang-label">言語:</span> <span class="lang-now" lang="ja">日本語</span></summary>
     <ul>
@@ -53,11 +56,11 @@
       <li><a href="/ja/changelog.html" lang="ja" hreflang="ja" aria-current="true">日本語</a></li>
     </ul>
   </details>
-  <a href="/ja/" class="brand"><img src="/favicon.png" alt="" width="24" height="24">Shadeflip</a>
+  <a href="/ja/" class="brand"><img src="/favicon.png" alt="" width="24" height="24"><span class="word">Shadeflip</span></a>
   <p class="get">
     <a href="https://chromewebstore.google.com/detail/shadeflip/nbdfmpknchaboakjefemnlkfffjohkjk?hl=ja" rel="noopener noreferrer">
       <picture>
-        <source srcset="/chrome-web-store-dark.png" media="(prefers-color-scheme: dark)">
+        <source srcset="/chrome-web-store-dark.png" media="not all" data-dark>
         <img src="/chrome-web-store.png" width="119" height="36" alt="Chrome ウェブストアで入手">
       </picture>
     </a>
@@ -73,12 +76,13 @@
       <li><a href="/ja/support.html">ヘルプ</a></li>
     </ol>
   </nav>
+  <a class="dl" href="#get">ダウンロード</a>
 </header>
 <main>
 <h1>変更履歴</h1>
 <p class="lede">Shadeflip の各バージョンの変更点です。新しい順に並んでいます。</p>
 
-<h2>1.1.0 <span class="when">2026年12月10日</span></h2>
+<h2 id="v1.1.0"><a class="hash" href="#v1.1.0">1.1.0</a> <span class="when">2026年12月10日</span></h2>
 <ul>
   <li>英語の名前が "Shadeflip - Dark Mode &amp; Light Mode" になりました。</li>
   <li>Shadeflip が 40 以上の言語に対応しました。名前、概要、設定ページ、ボタンのツールチップ、ショートカットのラベル、メニュー項目「Shadeflip の設定」が翻訳されています。ブラウザの言語に従います。<a href="/ja/translate.html">翻訳の修正にご協力ください</a>。</li>
@@ -87,7 +91,7 @@
   <li>アイコンのファイルサイズが以前の約半分になりました。</li>
 </ul>
 
-<h2>1.0.3 <span class="when">2026年12月9日</span></h2>
+<h2 id="v1.0.3"><a class="hash" href="#v1.0.3">1.0.3</a> <span class="when">2026年12月9日</span></h2>
 <ul>
   <li>サイトに独自のダークテーマやライトテーマがあれば、Shadeflip はそれを使うようになりました。色を反転するのは、テーマがないときだけです。</li>
   <li>ボタンとショートカットで、サイトがライト、ダーク、オフの順に切り替わるようになりました。以前はダークとライトの切り替えだけでした。</li>
@@ -97,19 +101,19 @@
   <li>Mac では、設定ページに Alt ではなく Option と表示されるようになりました。</li>
 </ul>
 
-<h2>1.0.2 <span class="when">2026年9月27日</span></h2>
+<h2 id="v1.0.2"><a class="hash" href="#v1.0.2">1.0.2</a> <span class="when">2026年9月27日</span></h2>
 <ul>
   <li>プライベートウィンドウでの選択はタブを閉じるまで有効で、保存されません。</li>
   <li>Shadeflip はページに固定の目印を残さなくなりました。ウェブサイトが決まった名前で Shadeflip を検出することはできません。</li>
   <li>Shadeflip がスタイルルールを追加するのは、反転するページだけになりました。</li>
 </ul>
 
-<h2>1.0.1 <span class="when">2026年9月27日</span></h2>
+<h2 id="v1.0.1"><a class="hash" href="#v1.0.1">1.0.1</a> <span class="when">2026年9月27日</span></h2>
 <ul>
   <li>訪問しただけのサイトについて、ページの明るさの記録を保存しなくなりました。記録を残すのは、設定したサイトだけです。</li>
 </ul>
 
-<h2>1.0.0 <span class="when">2026年9月27日</span></h2>
+<h2 id="v1.0.0"><a class="hash" href="#v1.0.0">1.0.0</a> <span class="when">2026年9月27日</span></h2>
 <ul>
   <li>最初のリリース: 1 回のクリックまたは <span class="alt-key"><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd></span> でサイトごとにダークかライトに設定、すべてのサイトの既定値、設定ページのサイト一覧。</li>
 </ul>
@@ -126,11 +130,12 @@
   </ul>
 </aside>
 <footer>
-  <h2>拡張機能を追加</h2>
+  <div class="download" id="get">
+  <h2>拡張機能をダウンロード</h2>
   <p class="get">
     <a href="https://chromewebstore.google.com/detail/shadeflip/nbdfmpknchaboakjefemnlkfffjohkjk?hl=ja" rel="noopener noreferrer">
       <picture>
-        <source srcset="/chrome-web-store-dark.png" media="(prefers-color-scheme: dark)">
+        <source srcset="/chrome-web-store-dark.png" media="not all" data-dark>
         <img src="/chrome-web-store.png" width="119" height="36" alt="Chrome ウェブストアで入手">
       </picture>
     </a>
@@ -138,9 +143,10 @@
       <img src="/firefox-addons.svg" width="103" height="36" alt="Firefox 向けアドオンを入手">
     </a>
   </p>
+  </div>
   <div class="cols">
     <div>
-      <h2>Shadeflip</h2>
+      <h2><span class="word">Shadeflip</span></h2>
       <ul>
         <li><a href="/ja/">ホーム</a></li>
         <li><a href="/ja/how-it-works.html">仕組み</a></li>
@@ -172,8 +178,12 @@
     </div>
   </div>
   <p><a href="https://x.com/theadriannoel" rel="nofollow noopener noreferrer">@theadriannoel</a> のプロジェクト。© 2026 <a href="https://nxa.me" rel="noopener noreferrer">Adrian Noel</a>。<a href="https://github.com/nxame/shadeflip/blob/main/LICENSE" rel="noopener noreferrer">BSD 3 条項ライセンス</a>のオープンソースです。</p>
+  <p class="ver">拡張機能 <a href="/ja/changelog.html#v1.1.0">v1.1.0</a>、2026年12月10日更新</p>
+  <p class="mark" aria-hidden="true"><span class="word">Shadeflip</span></p>
 </footer>
+<div id="switch" role="group" aria-label="このページの設定"><button data-set="light" aria-pressed="false"><img src="/img/light.png" alt="" width="38" height="38"><span>ライト</span></button><button data-set="dark" aria-pressed="false"><img src="/img/dark.png" alt="" width="38" height="38"><span>ダーク</span></button><button data-set="off" aria-pressed="false"><img src="/img/off.png" alt="" width="38" height="38"><span>オフ</span></button></div>
 <script src="/keys.js"></script>
 <script src="/top.js"></script>
+<script src="/get.js"></script>
 </body>
 </html>

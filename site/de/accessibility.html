@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" data-mode="light" data-tone="blue">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -38,10 +38,13 @@
 <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/base.css">
+<link rel="stylesheet" href="/pages.css">
+<script src="/page-mode.js"></script>
 </head>
 <body>
-<header>
+<header class="top">
+  <div class="view" role="group" aria-label="Version dieser Seite"><a href="#">Modern</a><a href="#">Statisch</a></div>
   <details class="lang">
     <summary><span class="lang-label">Sprache:</span> <span class="lang-now" lang="de">Deutsch</span></summary>
     <ul>
@@ -53,11 +56,11 @@
       <li><a href="/ja/accessibility.html" lang="ja" hreflang="ja">日本語</a></li>
     </ul>
   </details>
-  <a href="/de/" class="brand"><img src="/favicon.png" alt="" width="24" height="24">Shadeflip</a>
+  <a href="/de/" class="brand"><img src="/favicon.png" alt="" width="24" height="24"><span class="word">Shadeflip</span></a>
   <p class="get">
     <a href="https://chromewebstore.google.com/detail/shadeflip/nbdfmpknchaboakjefemnlkfffjohkjk?hl=de" rel="noopener noreferrer">
       <picture>
-        <source srcset="/chrome-web-store-dark.png" media="(prefers-color-scheme: dark)">
+        <source srcset="/chrome-web-store-dark.png" media="not all" data-dark>
         <img src="/chrome-web-store.png" width="119" height="36" alt="Im Chrome Web Store erhältlich">
       </picture>
     </a>
@@ -73,6 +76,7 @@
       <li><a href="/de/support.html">Hilfe</a></li>
     </ol>
   </nav>
+  <a class="dl" href="#get">Herunterladen</a>
 </header>
 <main>
 <h1>Barrierefreiheit</h1>
@@ -116,11 +120,12 @@
   </ul>
 </aside>
 <footer>
-  <h2>Erweiterung hinzufügen</h2>
+  <div class="download" id="get">
+  <h2>Erweiterung herunterladen</h2>
   <p class="get">
     <a href="https://chromewebstore.google.com/detail/shadeflip/nbdfmpknchaboakjefemnlkfffjohkjk?hl=de" rel="noopener noreferrer">
       <picture>
-        <source srcset="/chrome-web-store-dark.png" media="(prefers-color-scheme: dark)">
+        <source srcset="/chrome-web-store-dark.png" media="not all" data-dark>
         <img src="/chrome-web-store.png" width="119" height="36" alt="Im Chrome Web Store erhältlich">
       </picture>
     </a>
@@ -128,9 +133,10 @@
       <img src="/firefox-addons.svg" width="103" height="36" alt="Add-on für Firefox holen">
     </a>
   </p>
+  </div>
   <div class="cols">
     <div>
-      <h2>Shadeflip</h2>
+      <h2><span class="word">Shadeflip</span></h2>
       <ul>
         <li><a href="/de/">Startseite</a></li>
         <li><a href="/de/how-it-works.html">So funktioniert es</a></li>
@@ -162,8 +168,12 @@
     </div>
   </div>
   <p>Ein Projekt von <a href="https://x.com/theadriannoel" rel="nofollow noopener noreferrer">@theadriannoel</a>. © 2026 <a href="https://nxa.me" rel="noopener noreferrer">Adrian Noel</a>. Open Source unter der <a href="https://github.com/nxame/shadeflip/blob/main/LICENSE" rel="noopener noreferrer">BSD-3-Klausel-Lizenz</a>.</p>
+  <p class="ver">Erweiterung <a href="/de/changelog.html#v1.1.0">v1.1.0</a>, aktualisiert am 10. Dezember 2026</p>
+  <p class="mark" aria-hidden="true"><span class="word">Shadeflip</span></p>
 </footer>
+<div id="switch" role="group" aria-label="Einstellung für diese Seite"><button data-set="light" aria-pressed="false"><img src="/img/light.png" alt="" width="38" height="38"><span>Hell</span></button><button data-set="dark" aria-pressed="false"><img src="/img/dark.png" alt="" width="38" height="38"><span>Dunkel</span></button><button data-set="off" aria-pressed="false"><img src="/img/off.png" alt="" width="38" height="38"><span>Aus</span></button></div>
 <script src="/keys.js"></script>
 <script src="/top.js"></script>
+<script src="/get.js"></script>
 </body>
 </html>
