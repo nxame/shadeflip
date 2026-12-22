@@ -1,5 +1,5 @@
 // The page's sounds are made in the browser with Web Audio. The film has its own finished track.
-let level = .6, ac, out, wet, place, placeWet, track, song, songAt, sea, seaTone, pads = {}, on = false;
+let level = .6, ac, out, wet, place, placeWet, track, song, songAt, sea, seaTone, pads = {}, on = false, dead = false;
 const hz = n => 440 * 2 ** ((n - 69) / 12);
 const CHORD = { light: [38, 57, 62, 66, 69, 76], dark: [26, 38, 50, 53, 57, 64], off: [31, 43, 50, 55] };
 const SCALE = [62, 64, 66, 69, 71, 74, 76, 78];
@@ -66,12 +66,14 @@ function build() {
     pads[m] = g;
   }
 }
+// Without Web Audio the page and the film go on in silence
+function start() { if (!ac && !dead) try { build(); } catch (e) { ac = null; dead = true; console.warn('Sound is not available:', e.message); } return !!ac; }
 export const sound = {
   get on() { return on; },
-  get running() { return ac?.state === 'running'; },
+  get running() { return dead || ac?.state === 'running'; },
   // Fetches the film's track ahead of time
   ready() {
-    if (!ac) build();
+    if (!start()) return;
     return track ||= fetch(new URL('film.mp3', import.meta.url)).then(r => r.arrayBuffer()).then(b => ac.decodeAudioData(b)).catch(() => { track = null; });
   },
   // The film's track plays from the start, or fades out
@@ -85,7 +87,7 @@ export const sound = {
   // The picture follows the sound's clock
   scoreTime() { return song?.s && ac.state === 'running' ? Math.max(0, ac.currentTime - songAt) : null; },
   async toggle(want = !on) {
-    if (want && !ac) build();
+    if (want && !start()) want = false;
     on = want;
     if (!ac) return on;
     if (on) ac.resume();

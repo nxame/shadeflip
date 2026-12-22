@@ -42,6 +42,7 @@
 try { const nav = performance.getEntriesByType('navigation')[0]?.type; if (sessionStorage.getItem('shade') === 'dark' && nav !== 'reload' && (nav === 'back_forward' || document.referrer.startsWith(location.origin + '/'))) document.documentElement.dataset.mode = 'dark'; } catch {}</script>
 <link rel="stylesheet" href="/base.css">
 <link rel="stylesheet" href="/home.css">
+<noscript><link rel="stylesheet" href="/no3d.css"></noscript>
 </head>
 <body>
 <canvas id="world" aria-hidden="true"></canvas>
@@ -213,7 +214,7 @@ try { const nav = performance.getEntriesByType('navigation')[0]?.type; if (sessi
   <button data-set="off" aria-pressed="false"><img src="/img/off.png" alt="" width="38" height="38">オフ</button>
 </div>
 
-<button id="film" aria-label="動画を再生、36 秒"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8a1 1 0 0 0-1.5.86z"/></svg><span>動画を見る</span></button>
+<button id="film" aria-label="動画を見る、36 秒"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8a1 1 0 0 0-1.5.86z"/></svg><span>動画を見る</span></button>
 <div id="audio">
   <label for="volume"><span>音量</span><input id="volume" type="range" min="0" max="100" step="1"></label>
   <button id="sound" title="ミュート解除"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="body" d="M3.2 9.3v5.4c0 .5.4.8.8.8h3.3l4.6 3.9c.6.5 1.4.1 1.4-.6V5.2c0-.7-.8-1.1-1.4-.6L7.3 8.5H4c-.4 0-.8.3-.8.8z"/><path class="on" d="M16.4 9a4.2 4.2 0 0 1 0 6M18.9 6.4a8 8 0 0 1 0 11.2"/><path class="off" d="M16.8 9.6l4.8 4.8M21.6 9.6l-4.8 4.8"/></svg><span>ミュート解除</span></button>

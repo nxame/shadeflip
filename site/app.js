@@ -6,14 +6,15 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches, clamp = (x
 const smooth = x => x * x * (3 - 2 * x), mix = (a, b, k) => a + (b - a) * k;
 const WORD = JSON.parse($('#words').textContent), HERE = new URL('.', import.meta.url).href;
 let S = null;
-try { S = createScene($('#world'), { still }); } catch (e) { root.classList.add('no3d'); console.warn('3D is not available:', e.message); }
+try { S = createScene($('#world'), { still }); } catch (e) { root.classList.add('no3d'); document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: HERE + 'no3d.css' })); console.warn('3D is not available:', e.message); }
 
 // ---- The page's own light, dark and off
-let mode = 'off', timer, touched = false;
+let mode = 'off', painted, timer, touched = false, needs = 90; // needs: frames still to draw when the visitor asked for less motion
 const NEXT = { light: 'dark', dark: 'off', off: 'light' };
-function paint(m) { root.dataset.mode = m; $$('#switch button').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === m)); }
+const keepShade = m => { try { m === 'dark' ? sessionStorage.setItem('shade', m) : sessionStorage.removeItem('shade'); } catch {} };
+function paint(m) { painted = m; root.dataset.mode = m; $$('#switch button').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === m)); }
 function set(m, quiet) {
-  if (m === mode) return; mode = m; if (touched && !film) try { sessionStorage.setItem('shade', m); } catch {} S?.setMode(m); if (!quiet) sound.world(m); else sound.pad(m);
+  if (m === mode) return; mode = m; needs = 60; if (touched && !film) keepShade(m); S?.setMode(m); if (!quiet) sound.world(m); else sound.pad(m);
   clearTimeout(timer); timer = setTimeout(() => paint(m), still || !S ? 0 : 640);
 }
 const user = f => (...a) => { touched = true; return f(...a); };
@@ -25,7 +26,7 @@ const list = $('#list');
 list.innerHTML = SITES.map((s, i) => `<li><button data-i="${i}">${s.host}<span></span></button></li>`).join('');
 const state = SITES.map(() => false);
 function flip(i, dark = !state[i], quiet) {
-  state[i] = dark; S?.flip(i, dark); if (!quiet) sound.slab(i, (i % 4 - 1.5) / 2, dark); drawList();
+  state[i] = dark; needs = 60; S?.flip(i, dark); if (!quiet) sound.slab(i, (i % 4 - 1.5) / 2, dark); drawList();
 }
 function drawList() {
   $$('#list button').forEach((b, i) => { b.setAttribute('aria-pressed', state[i]); b.lastElementChild.innerHTML = `${state[i] ? WORD.dark : WORD.light}<img src="${HERE}img/${state[i] ? 'dark' : 'light'}.png" alt="">`; });
@@ -109,7 +110,7 @@ if (S) {
     $$('#list li').forEach((l, i) => l.classList.toggle('over', !!h && h.type === 'slab' && h.i === i));
     if (h && h.type === 'sea' && Math.random() < .10 && !still) S.ripple(h.p.x, h.p.z, .22);
   });
-  addEventListener('pointerdown', e => { downAt = onCanvas(e) ? [e.clientX, e.clientY] : null; if (!downAt || film) return; const h = S.pick(e.clientX, e.clientY); if (h && h.type === 'key') { S.press(h.i, 1); sound.key(h.i); setTimeout(() => { S.press(h.i, 0); sound.keyUp(h.i); }, 130); } });
+  addEventListener('pointerdown', e => { downAt = onCanvas(e) ? [e.clientX, e.clientY] : null; if (!downAt || film) return; const h = S.pick(e.clientX, e.clientY); if (h && h.type === 'key') { needs = 60; S.press(h.i, 1); sound.key(h.i); setTimeout(() => { S.press(h.i, 0); sound.keyUp(h.i); }, 130); } });
   addEventListener('click', e => {
     if (!downAt || film || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 8) return; const h = S.pick(e.clientX, e.clientY); if (!h) return;
     if (h.type === 'slab') flip(h.i); else if (h.type === 'disc') cycle(); else if (h.type === 'key') { if (h.i === 2) cycle(); } else { S.ripple(h.p.x, h.p.z, 1); sound.pluck(74 + Math.floor(Math.random() * 3) * 5, .05); }
@@ -120,9 +121,9 @@ addEventListener('keydown', e => {
   if (e.key === 'Escape' && film) return stop();
   if (e.key === ' ' && film && !e.target.closest('button,input')) { e.preventDefault(); return hold(); }
   const k = keyOf(e); if (k < 0 || e.repeat || film || e.metaKey || e.ctrlKey) return;
-  S?.press(k, 1); sound.key(k); if (k === 2) { e.preventDefault(); cycle(); }
+  needs = 60; S?.press(k, 1); sound.key(k); if (k === 2) cycle(); // the key still reaches the installed extension
 });
-addEventListener('keyup', e => { const k = keyOf(e); if (k >= 0) { S?.press(k, 0); sound.keyUp(k); } });
+addEventListener('keyup', e => { const k = keyOf(e); if (k >= 0) { needs = 60; S?.press(k, 0); sound.keyUp(k); } });
 addEventListener('blur', () => [0, 1, 2].forEach(k => S?.press(k, 0)));
 
 // ---- Sound
@@ -183,7 +184,7 @@ $('#hold').onclick = () => hold(); $('#cinema').onclick = e => { if (!e.target.c
 function stop(end) {
   hold(false); sound.score(false, end === true ? 1.2 : .25); S.view.bridge = undefined; S.view.kb = 1;
   film = null; cap.replaceChildren(); $('#line').textContent = ''; S.view.fade = 1; $('#cinema').hidden = true; root.classList.remove('filming');
-  before.state.forEach((d, i) => flip(i, d, true)); set(before.mode, true); $('#film').focus({ preventScroll: true });
+  before.state.forEach((d, i) => flip(i, d, true)); set(before.mode, true); paint(before.mode); $('#film').focus({ preventScroll: true });
 }
 const FULL = reel.reduce((n, r) => n + r.n, 0);
 function filmCam(dt) {
@@ -226,17 +227,23 @@ $('#film').onclick = async () => { if (starting || film) return; starting = true
 
 // ---- Start: light blue on a fresh visit or reload. The script in the page's head keeps Dark between pages, never Off.
 mode = root.dataset.mode === 'dark' ? 'dark' : 'light'; S?.setMode(mode, true); paint(mode);
+// The installed extension sets data-mode too. The page then follows it.
+new MutationObserver(() => {
+  const m = root.dataset.mode; if (film || m === painted) return; if (!NEXT[m]) return paint(mode);
+  clearTimeout(timer); paint(m); if (m !== mode) { mode = m; needs = 60; S?.setMode(m); sound.pad(m); }
+}).observe(root, { attributeFilter: ['data-mode'] });
 
-let last = 0, needs = 90, rescale = false;
+let last = 0, rescale = false;
 addEventListener('resize', () => { S?.resize(); needs = 60; }); const onScroll = () => { needs = 60; root.classList.toggle('scrolled', scrollY > 80); }; addEventListener('scroll', onScroll, { passive: true }); onScroll();
+const bands = $$('.band'); // these sit together and cover the scene, so nothing is drawn behind them
 function loop(now) {
   requestAnimationFrame(loop); if (!last) { last = now; return; }
   const raw = (now - last) / 1000, dt = Math.min(raw, .05); last = now;
   if (still && !film && needs-- < 0 && !S.hover) { if (needs > -40) return; needs = 1; }
   film ? filmCam(raw > .5 ? dt : raw) : scrollCam(dt);
   if (rescale) { S.resize(); rescale = false; }
-  glass(); playButton(); magnifier(); S.step(held ? 0 : dt); placeButton(); S.draw(); labels(); if (!film) sound.wind(vel * 3);
-  if (raw < .4) pace(raw * 1000, now);
+  glass(); playButton(); magnifier(); S.step(held ? 0 : dt); placeButton(); const seen = film || !(bands[0].getBoundingClientRect().top <= 0 && bands.at(-1).getBoundingClientRect().bottom >= innerHeight); if (seen) S.draw(); labels(); if (!film) sound.wind(vel * 3);
+  if (seen && raw < .4) pace(raw * 1000, now);
 }
 // Slow machines first lose effects, then a little sharpness, and get both back once things run well. The scene never goes below the sharpness set in resize().
 const LEVELS = [[1, 0], [1, 1], [.88, 1], [.76, 1]], touch = matchMedia('(pointer: coarse)').matches;
@@ -254,9 +261,10 @@ function pace(ms, now) {
 if (S) requestAnimationFrame(loop);
 
 // ---- Modern or static. Coming back here puts the other pages back in the new look too.
-$$('.view a[href$="text.html"]').forEach(a => a.onclick = () => { try { localStorage.setItem('look', 'text'); } catch {} });
+$$('.view a[href$="text.html"]').forEach(a => a.onclick = () => { try { localStorage.setItem('look', 'text'); } catch {} keepShade('light'); });
 const plain = () => { try { localStorage.removeItem('look'); } catch {} }; plain(); addEventListener('pageshow', e => { if (e.persisted) plain(); });
 
 // ---- Language menu, and the setting shared with the other pages
 const lang = $('.lang');
 addEventListener('click', e => { if (!lang.contains(e.target)) lang.open = false; });
+addEventListener('keydown', e => { if (e.key === 'Escape' && lang.open) { lang.open = false; lang.querySelector('summary').focus(); } });

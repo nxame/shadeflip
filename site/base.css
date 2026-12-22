@@ -44,7 +44,7 @@
 
 @media (max-width: 1240px) {
   .top.top { flex-wrap: wrap; gap: var(--s1) var(--s4); position: static; } .view { order: 1; margin-left: auto; } .lang, .top.top .dl { order: 2; }
-  .top nav { order: 3; width: 100%; margin: 0; overflow-x: auto; scrollbar-width: none; } .top nav ol { width: max-content; } .top.home nav { display: none; }
+  .top nav { order: 3; width: 100%; margin: 0; overflow-x: auto; scrollbar-width: none; } .top nav ol { width: max-content; }
 }
 @media (max-width: 759px) {
   .top.top { gap: var(--s2); padding: var(--s3) var(--s4); } .top.top .brand { font-size: var(--t2); } .top.top .dl { order: 1; margin-left: auto; min-height: 40px; padding: 0 var(--s4); }
