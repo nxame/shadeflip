@@ -274,7 +274,7 @@ function pace(ms, now) {
 }
 if (S) requestAnimationFrame(loop);
 
-// ---- Modern or static. Coming back here puts the other pages back in the new look too.
+// ---- Modern or classic. Coming back here puts the other pages back in the new look too.
 $$('.view a[href$="text.html"]').forEach(a => a.onclick = () => { try { localStorage.setItem('look', 'text'); } catch {} keepShade('light'); });
 const plain = () => { try { localStorage.removeItem('look'); } catch {} }; plain(); addEventListener('pageshow', e => { if (e.persisted) plain(); });
 
