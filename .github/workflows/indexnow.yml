@@ -36,7 +36,7 @@ jobs:
             urls=$(grep -o '<loc>[^<]*' site/sitemap.xml | sed 's/<loc>//' || true)
           else
             urls=$(git diff --name-only --diff-filter=AM HEAD^ HEAD -- site \
-              | grep '\.html$' | grep -v '404\.html$' \
+              | grep '\.html$' | grep -vE '(404|text)\.html$' \
               | sed -e 's#^site/#https://shadeflip.com/#' -e 's#index\.html$##' || true)
           fi
           if [ -z "$urls" ]; then echo "No pages changed, nothing to submit."; exit 0; fi
