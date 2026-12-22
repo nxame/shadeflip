@@ -75,7 +75,6 @@ footer p { margin: 0; } footer p:first-child a { margin-right: var(--s5); displa
 #caption .name { margin: auto 0; font-size: clamp(var(--t7), 11vw, 190px); line-height: 1; filter: drop-shadow(0 4px 30px #000a); animation: name .7s both; } @keyframes name { from { opacity: 0; } }
 #line { position: absolute; clip-path: inset(50%); } #cinema { cursor: pointer; }
 #big { position: absolute; z-index: 1; left: 50%; top: 50%; width: 112px; height: 112px; display: grid; place-items: center; transform: translate(-50%, -50%); border-radius: 50%; background: #0b1230b8; color: #fff; opacity: 0; pointer-events: none; } #big svg { width: 64px; fill: currentColor; } .held #big { opacity: 1; } #big .pl, .held #big .pa { display: none; } .held #big .pl { display: block; }
-#stop { position: absolute; z-index: 2; right: clamp(16px, 3vw, 40px); top: calc((var(--bar) - 44px) / 2); min-height: 44px; color: #fff; font-size: var(--t1); font-weight: 500; }
 .filming { overflow: hidden; } .filming header, .filming main, .filming footer, .filming #switch { visibility: hidden; }
 .no3d #world { display: none; }
 
@@ -140,8 +139,18 @@ footer { display: block; padding-block: clamp(36px, 5vw, 72px) var(--s10); } .co
 #volume { -webkit-appearance: none; appearance: none; width: 112px; height: 44px; margin: 0; background: none; cursor: pointer; }
 #volume::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--ink) var(--v, 60%), var(--hair) 0); } #volume::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--ink) var(--v, 60%), var(--hair) 0); }
 #volume::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -8px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 3px var(--bg); } #volume::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 3px var(--bg); }
-#hold { position: absolute; z-index: 2; left: clamp(16px, 3vw, 40px); top: calc((var(--bar) - 44px) / 2); min-height: 44px; display: flex; align-items: center; gap: var(--s2); padding: 0; color: #fff; font-size: var(--t1); font-weight: 500; } #hold svg { width: 28px; fill: currentColor; } #hold .pl, .held #hold .pa { display: none; } .held #hold .pl { display: block; }
-#along { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 4px; background: linear-gradient(90deg, #ff4d5e, #ffb03a, #58e07a, #3ab8ff, #a35bff); transform: scaleX(0); transform-origin: 0 50%; }
+/* The film's buttons, in the black bars */
+#hold, #stop { position: absolute; z-index: 2; top: calc((var(--bar) - 44px) / 2); min-height: 44px; display: flex; align-items: center; gap: var(--s2); padding: 0 var(--s4) 0 var(--s3); border-radius: 22px; }
+#hold { left: clamp(16px, 3vw, 40px); } #stop { right: clamp(16px, 3vw, 40px); }
+#cinema button { background: #ffffff1f; box-shadow: inset 0 0 0 1.5px #ffffff59; color: #fff; font-size: var(--t1); font-weight: 600; transition: background .2s; } #cinema button:hover { background: #ffffff3d; } #cinema button:focus-visible { border-radius: 22px; }
+#hold svg, #stop svg { width: 24px; } #hold svg { fill: currentColor; } #stop svg { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+#track { position: absolute; z-index: 2; inset: auto clamp(16px, 3vw, 40px) calc((var(--bar) - 44px) / 2); display: flex; align-items: center; gap: var(--s3); color: #fff; cursor: default; }
+#track button { flex: none; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border-radius: 50%; } #track svg { width: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; } #track text { fill: currentColor; stroke: none; font: 700 9px Archivo, sans-serif; text-anchor: middle; }
+#clock { flex: none; font-size: var(--t1); font-variant-numeric: tabular-nums; }
+#seek { -webkit-appearance: none; appearance: none; flex: 1; height: 44px; margin: 0; background: none; cursor: pointer; --fill: linear-gradient(90deg, #ff4d5e, #ffb03a, #58e07a, #3ab8ff, #a35bff) 0 0 / var(--p, 0%) 100% no-repeat, #ffffff4d; }
+#seek::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--fill); } #seek::-moz-range-track { height: 6px; border-radius: 3px; background: var(--fill); }
+#seek::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -7px; border: 0; border-radius: 50%; background: #fff; } #seek::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 50%; background: #fff; }
+@media (max-width: 759px) { #stop { width: 44px; padding: 0; justify-content: center; } #stop span { position: absolute; clip-path: inset(50%); } #track { gap: var(--s2); } #clock { font-size: var(--t0); } } #hold .pl, .held #hold .pa { display: none; } .held #hold .pl { display: block; }
 #cinema :focus-visible { outline-color: #fff; }
 .filming #audio { --ink: #fff; --hair: #ffffff4d; --bg: #000; color: #fff; background: none; box-shadow: none; right: auto; left: 50%; bottom: auto; transform: translateX(-50%); top: calc((clamp(13svh, calc((100svh - 100vw / 2.39) / 2), 24svh) - 60px) / 2); }
 @media (min-width: 760px) and (max-width: 1100px) { #audio { padding: 0 var(--s4); } #volume { width: 84px; } #audio label { margin-right: var(--s3); } }

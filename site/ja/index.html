@@ -221,7 +221,8 @@ try { const nav = performance.getEntriesByType('navigation')[0]?.type; if (sessi
 </div>
 <div id="cinema" hidden><p id="caption" aria-hidden="true"></p><p id="line" aria-live="polite"></p><i id="big" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="pa" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/><path class="pl" d="M8 5v14l11-7z"/></svg></i>
   <button id="hold"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/><path class="pl" d="M8 5v14l11-7z"/></svg><span>一時停止</span></button>
-  <button id="stop">動画を閉じる</button><i id="along"></i></div>
+  <button id="stop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>動画を閉じる</span></button>
+  <div id="track"><button id="back" aria-label="5 秒戻る" title="5 秒戻る"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.6a8 8 0 1 1-7.6 5.5M12 1.6 8.8 4.6 12 7.6"/><text x="12" y="16">5</text></svg></button><button id="ahead" aria-label="5 秒進む" title="5 秒進む"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="matrix(-1 0 0 1 24 0)"><path d="M12 4.6a8 8 0 1 1-7.6 5.5M12 1.6 8.8 4.6 12 7.6"/></g><text x="12" y="16">5</text></svg></button><input id="seek" type="range" min="0" max="36" step=".1" value="0" aria-label="動画の再生位置"><span id="clock">0:00 / 0:36</span></div></div>
 <script type="application/json" id="words">{"light": "ライト", "dark": "ダーク", "count": "{m} サイト中 {n} サイトがダーク", "mute": "ミュート", "unmute": "ミュート解除", "play": "再生", "pause": "一時停止", "caps": ["ダークモード？​ライトモード？", "両方​ある​サイトは​多い", "でも​スイッチを​探すのが​大変", "これからは​サイトごとに​設定", "ライト、​ダーク、​オフ", "キーボードで​切り替え", "写真の​色は​そのまま", "Shadeflip|Chrome と​Firefox 用の​無料​ダークモードと​ライトモード"]}</script>
 <script src="/keys.js"></script>
 <script type="module" src="/app.js"></script>

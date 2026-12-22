@@ -76,13 +76,13 @@ export const sound = {
     if (!start()) return;
     return track ||= fetch(new URL('film.mp3', import.meta.url)).then(r => r.arrayBuffer()).then(b => ac.decodeAudioData(b)).catch(() => { track = null; });
   },
-  // The film's track plays from the start, or fades out
-  async score(play, fade = .25) {
+  // The film's track plays from a point in seconds, or fades out. A paused film stays paused.
+  async score(play, fade = .25, from = 0, paused = false) {
     if (song) { const { s, g } = song; song = null; if (s) { g.gain.setTargetAtTime(0, ac.currentTime, fade); s.stop(ac.currentTime + fade * 6); } }
     if (!ac) return; [[place, 1], [placeWet, .55]].forEach(([g, v]) => g.gain.setTargetAtTime(play ? 0 : v, ac.currentTime, play ? .15 : .8));
-    if (!play) return; if (ac.state !== 'running') ac.resume(); const mine = song = {}, at = ac.currentTime + .05; songAt = at;
+    if (!play) return; if (ac.state !== 'running' && !paused) ac.resume(); const mine = song = {}, at = ac.currentTime + .05; songAt = at - from;
     const b = await track; if (song !== mine) return; if (!b) { song = null; return; }
-    const s = ac.createBufferSource(), g = ac.createGain(), late = Math.max(0, ac.currentTime - at); s.buffer = b; g.gain.value = 1.25; s.connect(g).connect(out); s.start(Math.max(at, ac.currentTime), late); Object.assign(song, { s, g });
+    const s = ac.createBufferSource(), g = ac.createGain(), late = Math.max(0, ac.currentTime - at); s.buffer = b; g.gain.value = 1.25; s.connect(g).connect(out); s.start(Math.max(at, ac.currentTime), from + late); Object.assign(song, { s, g });
   },
   // The picture follows the sound's clock
   scoreTime() { return song?.s && ac.state === 'running' ? Math.max(0, ac.currentTime - songAt) : null; },

@@ -119,7 +119,8 @@ if (S) {
 const keyOf = e => e.key === 'Alt' ? 0 : e.key === 'Shift' ? 1 : e.code === 'KeyD' ? 2 : -1;
 addEventListener('keydown', e => {
   if (e.key === 'Escape' && film) return stop();
-  if (e.key === ' ' && film && !e.target.closest('button,input')) { e.preventDefault(); return hold(); }
+  if (e.key === ' ' && film && !e.target.closest('button')) { e.preventDefault(); return hold(); }
+  if (film && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && e.target !== vol) { e.preventDefault(); return seek(film.t + (e.key === 'ArrowLeft' ? -5 : 5)); }
   const k = keyOf(e); if (k < 0 || e.repeat || film || e.metaKey || e.ctrlKey) return;
   needs = 60; S?.press(k, 1); sound.key(k); if (k === 2) cycle(); // the key still reaches the installed extension
 });
@@ -156,7 +157,8 @@ const reel = [ // beats, from camera, to camera, [caption], events by beat
   { n: 8, a: { p: [0, 1.4, 40], t: [0, 44, -260], f: 32 }, b: { p: [0, 3, -70], t: [0, 60, -260], f: 46 }, cap: 7, capAt: 1.4, bridge: 5 }
 ];
 let film = null, before = null, held = false; const cap = $('#caption'), big = $('#big');
-function hit(i) { S.press(i, 1); setTimeout(() => S.press(i, 0), 260); }
+let skipping = false;
+function hit(i) { if (skipping) return; S.press(i, 1); setTimeout(() => S.press(i, 0), 260); }
 async function play() {
   if (!S) return; touched = true; before = { mode, state: [...state] };
   root.classList.add('filming'); $('#cinema').hidden = false; state.forEach((_, i) => flip(i, false, true)); S.mouse.set(0, 0); S.setHover(null); $('#hold').focus({ preventScroll: true });
@@ -180,18 +182,28 @@ function hold(h = !held) {
   if (!film || h === held) return; held = h; if (!h && !still) big.animate([{ opacity: 1 }, { opacity: 0, transform: 'translate(-50%, -50%) scale(1.35)' }], 450);
   root.classList.toggle('held', h); $('#hold span').textContent = h ? WORD.play : WORD.pause; sound.pause(h); last = 0;
 }
-$('#hold').onclick = () => hold(); $('#cinema').onclick = e => { if (!e.target.closest('button')) hold(); };
+$('#hold').onclick = () => hold(); $('#cinema').onclick = e => { if (!e.target.closest('button,#track')) hold(); };
 function stop(end) {
-  hold(false); sound.score(false, end === true ? 1.2 : .25); S.view.bridge = undefined; S.view.kb = 1;
+  hold(false); dragging = false; sound.score(false, end === true ? 1.2 : .25); S.view.bridge = undefined; S.view.kb = 1;
   film = null; cap.replaceChildren(); $('#line').textContent = ''; S.view.fade = 1; $('#cinema').hidden = true; root.classList.remove('filming');
   before.state.forEach((d, i) => flip(i, d, true)); set(before.mode, true); paint(before.mode); $('#film').focus({ preventScroll: true });
 }
-const FULL = reel.reduce((n, r) => n + r.n, 0);
+const FULL = reel.reduce((n, r) => n + r.n, 0), LONG = FULL * BEAT;
+// Go to a point in the film. The mode and the sites are set as they would be there. While the track is dragged, the sound waits.
+const track = $('#seek'), clock = $('#clock'), stamp = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`; let dragging = false;
+function showTime(t) { if (!dragging) track.value = t; track.style.setProperty('--p', t / LONG * 100 + '%'); const s = stamp(t); if (clock.textContent.startsWith(s + ' ')) return; clock.textContent = `${s} / ${stamp(LONG)}`; track.setAttribute('aria-valuetext', s); }
+function seek(t, drag) {
+  if (!film) return; t = clamp(t, 0, LONG - .4); film.t = t; film.i = -1; film.jump = 45; dragging = !!drag; skipping = true; state.forEach((_, i) => flip(i, false, true));
+  let s = 0; for (const r of reel) { if (s > t / BEAT) break; for (const at of Object.keys(r.on || {}).sort((a, b) => a - b)) if (s + +at <= t / BEAT) r.on[at](); s += r.n; }
+  skipping = false; S.setMode(mode, true); sound.score(!drag, .03, t, held); showTime(t);
+}
+track.max = LONG; track.oninput = () => seek(+track.value, true); track.onchange = () => seek(+track.value);
+$('#back').onclick = () => film && seek(film.t - 5); $('#ahead').onclick = () => film && seek(film.t + 5);
 function filmCam(dt) {
-  if (held) return; film.t += dt; const heard = sound.scoreTime(); if (heard !== null) { const off = heard - film.t; film.t += Math.abs(off) > .12 ? off : off * .06; } const b = film.t / BEAT; $('#along').style.transform = `scaleX(${b / FULL})`; let i = 0, s = 0; while (i < reel.length && b >= s + reel[i].n) s += reel[i++].n;
+  const jumped = film.jump > 0; if (jumped) film.jump--; if (held && !jumped) return; if (!held && !dragging) film.t += dt; const heard = sound.scoreTime(); if (heard !== null) { const off = heard - film.t; film.t += Math.abs(off) > .12 ? off : off * .06; } const b = film.t / BEAT; showTime(film.t); let i = 0, s = 0; while (i < reel.length && b >= s + reel[i].n) s += reel[i++].n;
   if (i === reel.length) return stop(true);
   const r = reel[i], lb = b - s, k = lb / r.n, v = S.view;
-  if (i !== film.i) { film.i = i; film.done.clear(); film.line = null; cap.replaceChildren(); }
+  if (i !== film.i) { film.i = i; film.done = new Set(jumped ? Object.keys(r.on || {}).filter(at => lb >= +at) : []); film.line = null; cap.replaceChildren(); }
   if (!film.line && lb >= (r.capAt || .3)) film.line = speak(r); if (film.line) caption(film.line, lb);
   for (const at in r.on || {}) if (lb >= +at && !film.done.has(at)) { film.done.add(at); r.on[at](); }
   const wide = clamp(innerWidth / innerHeight / 1.6, .45, 1), e = k * (1.25 - .25 * k);
@@ -242,7 +254,7 @@ function loop(now) {
   if (still && !film && needs-- < 0 && !S.hover) { if (needs > -40) return; needs = 1; }
   film ? filmCam(raw > .5 ? dt : raw) : scrollCam(dt);
   if (rescale) { S.resize(); rescale = false; }
-  glass(); playButton(); magnifier(); S.step(held ? 0 : dt); placeButton(); const seen = film || !(bands[0].getBoundingClientRect().top <= 0 && bands.at(-1).getBoundingClientRect().bottom >= innerHeight); if (seen) S.draw(); labels(); if (!film) sound.wind(vel * 3);
+  glass(); playButton(); magnifier(); S.step(held && !film?.jump ? 0 : dt); placeButton(); const seen = film || !(bands[0].getBoundingClientRect().top <= 0 && bands.at(-1).getBoundingClientRect().bottom >= innerHeight); if (seen) S.draw(); labels(); if (!film) sound.wind(vel * 3);
   if (seen && raw < .4) pace(raw * 1000, now);
 }
 // Slow machines first lose effects, then a little sharpness, and get both back once things run well. The scene never goes below the sharpness set in resize().
