@@ -16,13 +16,14 @@
     document.querySelectorAll('source[data-dark]').forEach(s => { s.media = mode === 'dark' || look === 'new' ? 'all' : 'not all'; });
     document.querySelectorAll('#switch button').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === mode));
   };
-  const pick = m => { mode = m; try { mode === 'dark' ? sessionStorage.setItem('shade', mode) : sessionStorage.removeItem('shade'); } catch {} show(); };
-  // The installed extension sets data-mode too. The buttons then follow it.
-  new MutationObserver(() => { const m = root.dataset.mode; if (m !== mode && ['light', 'dark', 'off'].includes(m)) { mode = m; show(); } }).observe(root, { attributeFilter: ['data-mode'] });
+  const pick = m => { mode = m; outside = false; try { mode === 'dark' ? sessionStorage.setItem('shade', mode) : sessionStorage.removeItem('shade'); } catch {} show(); };
+  // The installed extension sets data-mode too. The buttons then follow it. When it goes from dark to off, it puts back the light it found.
+  let outside = false;
+  new MutationObserver(() => { const m = root.dataset.mode; if (m === mode || !['light', 'dark', 'off'].includes(m)) return; mode = outside && mode === 'dark' && m === 'light' ? 'off' : m; outside = true; show(); }).observe(root, { attributeFilter: ['data-mode'] });
   document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('#switch button').forEach(b => { b.onclick = () => { pick(b.dataset.set); callout(mode, true); }; });
     // The extension's own shortcut flips this page too, so people can try it before they install
-    addEventListener('keydown', e => { if (look === 'text' || e.repeat || !e.altKey || !e.shiftKey || e.code !== 'KeyD') return; pick({ light: 'dark', dark: 'off', off: 'light' }[mode]); callout(mode); });
+    addEventListener('keydown', e => { if (look === 'text' || e.repeat || !e.altKey || !e.shiftKey || e.code !== 'KeyD') return; e.preventDefault(); pick({ light: 'dark', dark: 'off', off: 'light' }[mode]); callout(mode); });
     // The language menu closes on Escape or a click elsewhere
     const lang = document.querySelector('.lang');
     addEventListener('click', e => { if (lang && !lang.contains(e.target)) lang.open = false; });

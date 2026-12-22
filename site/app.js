@@ -9,12 +9,12 @@ let S = null;
 try { S = createScene($('#world'), { still }); } catch (e) { root.classList.add('no3d'); document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: HERE + 'no3d.css' })); console.warn('3D is not available:', e.message); }
 
 // ---- The page's own light, dark and off
-let mode = 'off', painted, timer, touched = false, needs = 90; // needs: frames still to draw when the visitor asked for less motion
+let mode = 'off', painted, outside = false, timer, touched = false, needs = 90; // needs: frames still to draw when the visitor asked for less motion
 const NEXT = { light: 'dark', dark: 'off', off: 'light' };
 const keepShade = m => { try { m === 'dark' ? sessionStorage.setItem('shade', m) : sessionStorage.removeItem('shade'); } catch {} };
 function paint(m) { painted = m; root.dataset.mode = m; $$('#switch button').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === m)); }
 function set(m, quiet) {
-  if (m === mode) return; mode = m; needs = 60; if (touched && !film) keepShade(m); S?.setMode(m); if (!quiet) sound.world(m); else sound.pad(m);
+  if (m === mode) return; mode = m; outside = false; needs = 60; if (touched && !film) keepShade(m); S?.setMode(m); if (!quiet) sound.world(m); else sound.pad(m);
   clearTimeout(timer); timer = setTimeout(() => paint(m), still || !S ? 0 : 640);
 }
 const user = f => (...a) => { touched = true; return f(...a); };
@@ -122,7 +122,7 @@ addEventListener('keydown', e => {
   if (e.key === ' ' && film && !e.target.closest('button')) { e.preventDefault(); return hold(); }
   if (film && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && e.target !== vol) { e.preventDefault(); return seek(film.t + (e.key === 'ArrowLeft' ? -5 : 5)); }
   const k = keyOf(e); if (k < 0 || e.repeat || film || e.metaKey || e.ctrlKey) return;
-  needs = 60; S?.press(k, 1); sound.key(k); if (k === 2) cycle(); // the key still reaches the installed extension
+  if (k === 2 && !(e.altKey && e.shiftKey)) return; needs = 60; S?.press(k, 1); sound.key(k); if (k === 2) { e.preventDefault(); cycle(); } // in Firefox this keeps an installed extension from flipping the page a second time
 });
 addEventListener('keyup', e => { const k = keyOf(e); if (k >= 0) { needs = 60; S?.press(k, 0); sound.keyUp(k); } });
 addEventListener('blur', () => [0, 1, 2].forEach(k => S?.press(k, 0)));
@@ -241,7 +241,9 @@ $('#film').onclick = async () => { if (starting || film) return; starting = true
 mode = root.dataset.mode === 'dark' ? 'dark' : 'light'; S?.setMode(mode, true); paint(mode);
 // The installed extension sets data-mode too. The page then follows it.
 new MutationObserver(() => {
-  const m = root.dataset.mode; if (film || m === painted) return; if (!NEXT[m]) return paint(mode);
+  let m = root.dataset.mode; if (film || m === painted) return; if (!NEXT[m]) return paint(mode);
+  // When the extension goes from dark to off, it puts back the light it found
+  if (outside && painted === 'dark' && m === 'light') m = 'off'; outside = true;
   clearTimeout(timer); paint(m); if (m !== mode) { mode = m; needs = 60; S?.setMode(m); sound.pad(m); }
 }).observe(root, { attributeFilter: ['data-mode'] });
 
