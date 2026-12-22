@@ -1,0 +1,284 @@
+import { createScene, SITES } from './scene.js';
+import { sound } from './sound.js';
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], root = document.documentElement;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const smooth = x => x * x * (3 - 2 * x), mix = (a, b, k) => a + (b - a) * k;
+const WORD = JSON.parse($('#words').textContent), HERE = new URL('.', import.meta.url).href;
+let S = null;
+try { S = createScene($('#world'), { still }); } catch (e) { root.classList.add('no3d'); document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: HERE + 'no3d.css' })); console.warn('3D is not available:', e.message); }
+
+// ---- The page's own light, dark and off
+let mode = 'off', painted, outside = false, timer, touched = false, needs = 90; // needs: frames still to draw when the visitor asked for less motion
+const NEXT = { light: 'dark', dark: 'off', off: 'light' };
+const keepShade = m => { try { m === 'dark' ? sessionStorage.setItem('shade', m) : sessionStorage.removeItem('shade'); } catch {} };
+function paint(m) { painted = m; root.dataset.mode = m; $$('#switch button').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === m)); }
+function set(m, quiet) {
+  if (m === mode) return; mode = m; outside = false; needs = 60; if (touched && !film) keepShade(m); S?.setMode(m); if (!quiet) sound.world(m); else sound.pad(m);
+  clearTimeout(timer); timer = setTimeout(() => paint(m), still || !S ? 0 : 640);
+}
+const user = f => (...a) => { touched = true; return f(...a); };
+$$('#switch button').forEach(b => b.onclick = user(() => { set(b.dataset.set, true); callout(b.dataset.set, true); }));
+const cycle = user(() => { set(NEXT[mode]); callout(mode); });
+
+// ---- Seven sites
+const list = $('#list');
+list.innerHTML = SITES.map((s, i) => `<li><button data-i="${i}">${s.host}<span></span></button></li>`).join('');
+const state = SITES.map(() => false);
+function flip(i, dark = !state[i], quiet) {
+  state[i] = dark; needs = 60; S?.flip(i, dark); if (!quiet) sound.slab(i, (i % 4 - 1.5) / 2, dark); drawList();
+}
+function drawList() {
+  $$('#list button').forEach((b, i) => { b.setAttribute('aria-pressed', state[i]); b.lastElementChild.innerHTML = `${state[i] ? WORD.dark : WORD.light}<img src="${HERE}img/${state[i] ? 'dark' : 'light'}.png" alt="">`; });
+  const n = state.filter(Boolean).length; $('#count').textContent = WORD.count.replace('{n}', n).replace('{m}', SITES.length);
+}
+list.onclick = e => { const b = e.target.closest('button'); if (b) flip(+b.dataset.i); };
+list.onpointerover = e => { const b = e.target.closest('button'); S?.setHover(b ? { type: 'slab', i: +b.dataset.i } : null); };
+list.onpointerleave = () => S?.setHover(null);
+[1, 3].forEach(i => flip(i, true, true)); drawList();
+
+// ---- Camera positions for each section. [wide screen, tall screen]
+const cams = {
+  hero:    [{ p: [0, 3, 128], t: [0, 47, -260], f: 38, x: .36, y: -.1 }, { p: [0, 3, 150], t: [0, 30, -260], f: 50, x: 0, y: .3 }],
+  sites:   [{ p: [-3, 7.5, 49], t: [0, 8.6, -20], f: 34, x: -.36, y: 0 }, { p: [0, 9, 122], t: [0, 8, -20], f: 38, x: 0, y: .66 }],
+  button:  [{ p: [-215, 8.6, 14], t: [-215, 8.5, -20], f: 34, x: .30, y: 0 }, { p: [-215, 8.8, 26], t: [-215, 8.5, -20], f: 42, x: 0, y: .3 }],
+  buttonB: [{ p: [-223, 11.5, 15], t: [-214.4, 8.2, -20], f: 39, x: 0, y: 0 }, { p: [-223, 12, 56], t: [-214.4, 8.2, -20], f: 42, x: 0, y: .3 }],
+  keys:    [{ p: [-78, 15, 46], t: [-78, 15, -16], f: 34, x: -.36, y: 0 }, { p: [-78, 15, 78], t: [-78, 15, -16], f: 46, x: 0, y: .42 }],
+  photos:  [{ p: [-120, 7.4, 15], t: [-111, 6.3, -8], f: 34, x: .38, y: 0 }, { p: [-120, 8, 25], t: [-111, 6.3, -8], f: 44, x: 0, y: .36 }],
+  privacy: [{ p: [10, 10, -46], t: [0, 13, -104], f: 38, x: .40, y: -.05 }, { p: [8, 10, -28], t: [0, 13, -104], f: 58, x: 0, y: .3 }],
+  end:     [{ p: [0, 2.4, -30], t: [0, 56, -260], f: 44, x: 0, y: 0 }, { p: [0, 2.4, -30], t: [0, 60, -260], f: 62, x: 0, y: 0 }]
+};
+const shots = $$('[data-shot]').map(el => ({ el, k: el.dataset.shot })), partEls = $$('#parts li').map(el => ({ el, k: el.dataset.part }));
+const copyCam = (o, c) => { o.p.set(...c.p); o.t.set(...c.t); o.f = c.f; o.x = c.x; o.y = c.y; };
+const A = S && { p: S.view.p.clone(), t: S.view.t.clone(), f: 38, x: 0, y: 0 }, B = S && { p: A.p.clone(), t: A.t.clone(), f: 38, x: 0, y: 0 };
+let sy = scrollY, vel = 0;
+function scrollCam(dt) {
+  const v = S.view, d = scrollY - sy; sy += still ? d : d * (1 - Math.exp(-dt * 7)); vel = mix(vel, Math.abs(d) / innerHeight, .1);
+  const vh = innerHeight, o = S.portrait ? 1 : 0, off = scrollY - sy;
+  // A section holds the camera while its text is pinned, then hands it on.
+  let i = 0; const r = shots.map(s => { const b = s.el.getBoundingClientRect(); return { top: b.top + off, bottom: b.bottom + off }; });
+  while (i < shots.length - 1 && r[i].bottom < vh * .98) i++;
+  const cur = shots[i].k, nxt = shots[i + 1];
+  copyCam(A, cams[cur][o]);
+  const within = k => { const j = shots.findIndex(s => s.k === k), h = r[j].bottom - r[j].top - vh; return -r[j].top / h; };
+  S.view.noFiles = cur !== 'privacy' && cur !== 'end'; if (cur === 'end') S.view.noFiles = r[i].top < vh * .5; S.view.dev = clamp(within('button')); S.view.ex = clamp(within('photos'));
+  if (cur === 'button') { const w = S.view.dev, k = smooth(clamp(w / .3)) * (1 - smooth(clamp((w - .74) / .24))); copyCam(B, cams.buttonB[o]); blend(A, B, k); }
+  if (i > 0 && r[i].top > 0) { copyCam(B, cams[shots[i - 1].k][o]); const k = smooth(clamp(1 - r[i].top / vh)); blend(B, A, k, 1); copyFrom(v, B); } else copyFrom(v, A);
+  if (!o) v.f *= Math.max(1, 1.7 / (innerWidth / vh)) ** .85;
+}
+function blend(a, b, k, arc) {
+  const dist = a.p.distanceTo(b.p); a.p.lerp(b.p, k); a.t.lerp(b.t, k); if (arc) a.p.y += Math.sin(k * Math.PI) * Math.min(14, dist * .07);
+  a.f = mix(a.f, b.f, k); a.x = mix(a.x, b.x, k); a.y = mix(a.y, b.y, k);
+}
+const copyFrom = (v, a) => { v.p.copy(a.p); v.t.copy(a.t); v.f = a.f; v.x = a.x; v.y = a.y; };
+
+// Labels follow the parts of the button
+function labels() {
+  const w = S.view.dev, on = w > .3 && w < .78 && !film; $('#button').classList.toggle('apart', on); if (!on || S.portrait) return;
+  partEls.forEach(({ el, k }, i) => {
+    const up = i % 2 === 0, p = S.parts[k].getWorldPosition(A.p); p.y += up ? 5.6 : -5.6; p.project(S.cam);
+    const x = (p.x + 1) / 2 * innerWidth, y = (1 - p.y) / 2 * innerHeight, lead = Math.min(56, innerHeight * .06) + (i === 2 ? 62 : i === 3 ? 40 : 0), h = el.offsetHeight;
+    el.classList.toggle('up', up); el.style.setProperty('--lead', lead + 'px');
+    el.style.transform = `translate(${Math.min(x, innerWidth - 205)}px, ${up ? Math.max(78 , y - lead - h) : Math.min(innerHeight - h - 84, y + lead)}px)`;
+  });
+}
+
+// ---- Glass behind the text, except the opening, which sits on open sky
+const TINT = { blue: { light: [[.90, .96, 1], .56], dark: [[.02, .055, .15], .62], off: [[.93, .95, .97], .82] }, warm: { light: [[1, .95, .87], .56], dark: [[.03, .05, .11], .62], off: [[.90, .92, .94], .6] } };
+const panels = $$('.shot:not(.hero) .copy');
+let tone = 'blue';
+function glass() {
+  const rects = []; if (!film) for (const c of panels) {
+    if (c.closest('.apart')) continue; let a = 1e9, b = 1e9, x = -1e9, y = -1e9; const pad = Math.max(16, Math.min(32, innerWidth * .02));
+    for (const e of c.children) { const r = e.getBoundingClientRect(); if (!r.height) continue; a = Math.min(a, r.left); b = Math.min(b, r.top); x = Math.max(x, r.right); y = Math.max(y, r.bottom); }
+    if (y > 0 && b < innerHeight && rects.length < 4) rects.push([a - pad, b - pad, x + pad, y + pad]);
+  }
+  S.glass(rects, ...TINT[tone][root.dataset.mode]);
+}
+function setTone(t) { tone = t; root.dataset.tone = t; if (S) S.blue = t === 'blue' ? 1 : 0; $$('#tone button').forEach(b => b.setAttribute('aria-pressed', b.dataset.tone === t)); }
+setTone('blue');
+
+// ---- Pointer
+let downAt = null;
+if (S) {
+  const onCanvas = e => e.target.closest && !e.target.closest('a,button,.band,footer,#cinema') ;
+  addEventListener('pointermove', e => {
+    if (film) return; S.mouse.set(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1);
+    if (e.pointerType === 'touch' || !onCanvas(e)) return;
+    const h = S.pick(e.clientX, e.clientY), was = S.hover; const hot = h && h.type !== 'sea';
+    document.body.style.cursor = hot ? 'pointer' : ''; if (hot && (!was || was.type !== h.type || was.i !== h.i)) sound.tick(); S.setHover(h);
+    $$('#list li').forEach((l, i) => l.classList.toggle('over', !!h && h.type === 'slab' && h.i === i));
+    if (h && h.type === 'sea' && Math.random() < .10 && !still) S.ripple(h.p.x, h.p.z, .22);
+  });
+  addEventListener('pointerdown', e => { downAt = onCanvas(e) ? [e.clientX, e.clientY] : null; if (!downAt || film) return; const h = S.pick(e.clientX, e.clientY); if (h && h.type === 'key') { needs = 60; S.press(h.i, 1); sound.key(h.i); setTimeout(() => { S.press(h.i, 0); sound.keyUp(h.i); }, 130); } });
+  addEventListener('click', e => {
+    if (!downAt || film || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 8) return; const h = S.pick(e.clientX, e.clientY); if (!h) return;
+    if (h.type === 'slab') flip(h.i); else if (h.type === 'disc') cycle(); else if (h.type === 'key') { if (h.i === 2) cycle(); } else { S.ripple(h.p.x, h.p.z, 1); sound.pluck(74 + Math.floor(Math.random() * 3) * 5, .05); }
+  });
+}
+const keyOf = e => e.key === 'Alt' ? 0 : e.key === 'Shift' ? 1 : e.code === 'KeyD' ? 2 : -1;
+addEventListener('keydown', e => {
+  if (e.key === 'Escape' && film) return stop();
+  if (e.key === ' ' && film && !e.target.closest('button')) { e.preventDefault(); return hold(); }
+  if (film && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && e.target !== vol) { e.preventDefault(); return seek(film.t + (e.key === 'ArrowLeft' ? -5 : 5)); }
+  const k = keyOf(e); if (k < 0 || e.repeat || film || e.metaKey || e.ctrlKey) return;
+  if (k === 2 && !(e.altKey && e.shiftKey)) return; needs = 60; S?.press(k, 1); sound.key(k); if (k === 2) { e.preventDefault(); cycle(); } // in Firefox this keeps an installed extension from flipping the page a second time
+});
+addEventListener('keyup', e => { const k = keyOf(e); if (k >= 0) { needs = 60; S?.press(k, 0); sound.keyUp(k); } });
+addEventListener('blur', () => [0, 1, 2].forEach(k => S?.press(k, 0)));
+
+// ---- Sound
+async function setSound(want) { const on = await sound.toggle(want); $('#sound').classList.toggle('on', on); $('#sound span').textContent = $('#sound').title = on ? WORD.mute : WORD.unmute; sound.pad(mode); }
+const keepSound = on => { muted = !on; try { on ? localStorage.removeItem('sound') : localStorage.setItem('sound', 'off'); } catch {} };
+const vol = $('#volume'), audio = $('#audio'); let shut;
+try { const v = parseFloat(localStorage.getItem('volume')); if (v >= 0) sound.volume = v; } catch {}
+const showVol = () => { vol.value = Math.round(sound.volume * 100); vol.style.setProperty('--v', vol.value + '%'); }; showVol();
+// On phones the slider opens over the button for a few seconds
+const openVol = () => { audio.classList.add('open'); clearTimeout(shut); shut = setTimeout(() => audio.classList.remove('open'), 4000); };
+$('#sound').onclick = async () => { if (sound.on && matchMedia('(max-width: 759px)').matches && !audio.classList.contains('open')) return openVol(); if (!sound.on && !sound.volume) { sound.volume = .4; showVol(); } await setSound(); keepSound(sound.on); if (sound.on) openVol(); };
+vol.oninput = () => { sound.volume = vol.value / 100; showVol(); openVol(); if (!sound.on) setSound(true); keepSound(true); try { localStorage.setItem('volume', sound.volume); } catch {} };
+// Sound is on unless the visitor muted it before. Browsers only let it start with the first click, tap or key.
+let muted = false; try { muted = localStorage.getItem('sound') === 'off'; } catch {}
+const FIRST = ['pointerdown', 'pointerup', 'click', 'keydown'];
+function wake() { if (!muted) setSound(true); if (muted || sound.running) FIRST.forEach(n => removeEventListener(n, wake, true)); }
+if (!muted) { sound.on || $('#sound').classList.add('on'); $('#sound span').textContent = $('#sound').title = WORD.mute; FIRST.forEach(n => addEventListener(n, wake, true)); }
+document.addEventListener('visibilitychange', () => { sound.pause(document.hidden || held); last = 0; });
+
+// ---- The film: 36 seconds, 90 beats a minute, cuts on the beat
+const BEAT = 60 / 90;
+const reel = [ // beats, from camera, to camera, [caption], events by beat
+  { n: 6, a: { p: [-34, 1.3, 150], t: [-6, 20, -260], f: 26 }, b: { p: [-10, 1.6, 104], t: [0, 34, -260], f: 26 }, cap: 0, on: { 0: () => set('off', true), 3: () => set('light', true) } },
+  { n: 6, a: { p: [-30, 2.2, 22], t: [10, 8, -40], f: 40 }, b: { p: [-12, 3.4, 21], t: [16, 8, -40], f: 40 }, cap: 1 },
+  { n: 6, a: { p: [15, 3, 34], t: [0, 9, -30], f: 34 }, b: { p: [5, 5, 36], t: [0, 9, -30], f: 34 }, cap: 2, on: { 0: () => set('dark', true) } },
+  { n: 8, a: { p: [-3, 6, 31], t: [-1, 6.2, -20], f: 46 }, b: { p: [3, 6, 24], t: [1, 6.4, -20], f: 46 }, cap: 3, on: Object.fromEntries([0, 1, 2, 3, 4, 5, 6].map(i => [i + .5, () => flip([1, 4, 2, 6, 0, 5, 3][i], true, true)])) },
+  { n: 8, a: { p: [-227, 7, 6], t: [-215, 8.5, -20], f: 32 }, b: { p: [-222, 11.5, 13], t: [-214.4, 8.2, -20], f: 42 }, dev: [0, .56], cap: 4, on: { 0: () => set('light', true) } },
+  { n: 6, a: { p: [-76, 15, 34], t: [-78, 15, -12], f: 40 }, b: { p: [-87, 16.5, 8], t: [-85, 9.4, -7.1], f: 40 }, cap: 5, on: { 1: () => hit(0), 2: () => hit(1), 3: () => { hit(2); set('dark', true); } } },
+  { n: 6, a: { p: [-105, 5, 9], t: [-111, 6.4, -8], f: 42 }, b: { p: [-119, 8, 10], t: [-111, 6.4, -8], f: 42 }, ex: [.12, .82], cap: 6 },
+  { n: 8, a: { p: [0, 1.4, 40], t: [0, 44, -260], f: 32 }, b: { p: [0, 3, -70], t: [0, 60, -260], f: 46 }, cap: 7, capAt: 1.4, bridge: 5 }
+];
+let film = null, before = null, held = false; const cap = $('#caption'), big = $('#big');
+let skipping = false;
+function hit(i) { if (skipping) return; S.press(i, 1); setTimeout(() => S.press(i, 0), 260); }
+async function play() {
+  if (!S) return; touched = true; before = { mode, state: [...state] };
+  root.classList.add('filming'); $('#cinema').hidden = false; state.forEach((_, i) => flip(i, false, true)); S.mouse.set(0, 0); S.setHover(null); $('#hold').focus({ preventScroll: true });
+  film = { t: 0, i: -1, done: new Set() }; sound.score(true);
+}
+// Captions: two or three words at a time, and the word being said is lit. The words can follow a recording later: one start time per word instead of the even steps.
+function speak(r) {
+  const [a, b] = WORD.caps[r.cap].split('|'), words = (b || a).split(/[ \u200b]+/), most = root.lang === 'ja' ? 2 : 3, n = Math.ceil(words.length / most), at = r.capAt || .3, groups = [];
+  for (let k = 0, w = 0; k < n; k++) { const len = Math.ceil((words.length - w) / (n - k)); groups.push(words.slice(w, w += len)); }
+  $('#line').textContent = b ? a + '. ' + b : a; cap.innerHTML = b ? `<span class="name"><span class="word">${a}</span></span>` : '';
+  return { groups, at, step: Math.min(.8, (r.n - at - .8) / words.length), w: -1, g: -1 };
+}
+function caption(l, lb) {
+  const last = l.groups.flat().length - 1, w = Math.min(last, Math.floor((lb - l.at) / l.step)); if (w === l.w) return; l.w = w;
+  let g = 0, k = w; while (k >= l.groups[g].length) k -= l.groups[g++].length;
+  if (g !== l.g) { l.g = g; cap.querySelector('.say-line')?.remove(); const p = document.createElement('span'); p.className = 'say-line'; l.groups[g].forEach(t => p.append(Object.assign(document.createElement('b'), { textContent: t }))); cap.append(p); }
+  [...cap.lastChild.children].forEach((b, i) => b.classList.toggle('now', i === k));
+}
+// Pause holds the picture, the caption and the sound where they are
+function hold(h = !held) {
+  if (!film || h === held) return; held = h; if (!h && !still) big.animate([{ opacity: 1 }, { opacity: 0, transform: 'translate(-50%, -50%) scale(1.35)' }], 450);
+  root.classList.toggle('held', h); $('#hold span').textContent = h ? WORD.play : WORD.pause; sound.pause(h); last = 0;
+}
+$('#hold').onclick = () => hold(); $('#cinema').onclick = e => { if (!e.target.closest('button,#track')) hold(); };
+function stop(end) {
+  hold(false); dragging = false; sound.score(false, end === true ? 1.2 : .25); S.view.bridge = undefined; S.view.kb = 1;
+  film = null; cap.replaceChildren(); $('#line').textContent = ''; S.view.fade = 1; $('#cinema').hidden = true; root.classList.remove('filming');
+  before.state.forEach((d, i) => flip(i, d, true)); set(before.mode, true); paint(before.mode); $('#film').focus({ preventScroll: true });
+}
+const FULL = reel.reduce((n, r) => n + r.n, 0), LONG = FULL * BEAT;
+// Go to a point in the film. The mode and the sites are set as they would be there. While the track is dragged, the sound waits.
+const track = $('#seek'), clock = $('#clock'), stamp = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`; let dragging = false;
+function showTime(t) { if (!dragging) track.value = t; track.style.setProperty('--p', t / LONG * 100 + '%'); const s = stamp(t); if (clock.textContent.startsWith(s + ' ')) return; clock.textContent = `${s} / ${stamp(LONG)}`; track.setAttribute('aria-valuetext', s); }
+function seek(t, drag) {
+  if (!film) return; t = clamp(t, 0, LONG - .4); film.t = t; film.i = -1; film.jump = 45; dragging = !!drag; skipping = true; state.forEach((_, i) => flip(i, false, true));
+  let s = 0; for (const r of reel) { if (s > t / BEAT) break; for (const at of Object.keys(r.on || {}).sort((a, b) => a - b)) if (s + +at <= t / BEAT) r.on[at](); s += r.n; }
+  skipping = false; S.setMode(mode, true); sound.score(!drag, .03, t, held); showTime(t);
+}
+track.max = LONG; track.oninput = () => seek(+track.value, true); track.onchange = () => seek(+track.value);
+$('#back').onclick = () => film && seek(film.t - 5); $('#ahead').onclick = () => film && seek(film.t + 5);
+function filmCam(dt) {
+  const jumped = film.jump > 0; if (jumped) film.jump--; if (held && !jumped) return; if (!held && !dragging) film.t += dt; const heard = sound.scoreTime(); if (heard !== null) { const off = heard - film.t; film.t += Math.abs(off) > .12 ? off : off * .06; } const b = film.t / BEAT; showTime(film.t); let i = 0, s = 0; while (i < reel.length && b >= s + reel[i].n) s += reel[i++].n;
+  if (i === reel.length) return stop(true);
+  const r = reel[i], lb = b - s, k = lb / r.n, v = S.view;
+  if (i !== film.i) { film.i = i; film.done = new Set(jumped ? Object.keys(r.on || {}).filter(at => lb >= +at) : []); film.line = null; cap.replaceChildren(); }
+  if (!film.line && lb >= (r.capAt || .3)) film.line = speak(r); if (film.line) caption(film.line, lb);
+  for (const at in r.on || {}) if (lb >= +at && !film.done.has(at)) { film.done.add(at); r.on[at](); }
+  const wide = clamp(innerWidth / innerHeight / 1.6, .45, 1), e = k * (1.25 - .25 * k);
+  copyCam(A, { x: 0, y: 0, ...r.a }); copyCam(B, { x: 0, y: 0, ...r.b }); blend(A, B, e); copyFrom(v, A); v.f = Math.min(78, v.f / wide ** .7);
+  v.bridge = r.bridge ? clamp(lb / r.bridge) * .6 : 0; v.noFiles = true; v.kb = 2; v.dev = r.dev ? mix(...r.dev, k) : 0; v.ex = r.ex ? mix(...r.ex, k) : 0;
+  v.fade = i === 0 ? clamp(lb / 2.4) : i === reel.length - 1 ? clamp((r.n - lb) / 1.4) : 1;
+}
+// ---- The play button: 3D in the arch, a small one in the corner once you scroll
+const fb = $('#film'), bar = $('#switch'), words3 = document.createRange(); words3.selectNodeContents(fb.querySelector('span'));
+let pill = { x: 0, y: 0, w: 0, h: 0, ic: 38, pad: 11 };
+function playButton() {
+  // Its place at the bottom: beside Light, Dark and Off, in the same size
+  const p = S.pb, r = bar.getBoundingClientRect(), one = bar.querySelector('img').getBoundingClientRect(), pad = one.left - r.left, w = pad + one.width + 8 + words3.getBoundingClientRect().width + pad + 8, narrow = innerWidth < 760;
+  pill = { x: narrow ? r.right + 8 : r.left - 12 - w, y: r.top, w, h: r.height, ic: one.width, pad }; p.shown = !film;
+  p.dockX = pill.x + pad + one.width / 2; p.dockY = r.top + r.height / 2; p.dockR = one.width / 2;
+  p.dock = film ? 0 : clamp(sy / (innerHeight * .62));
+}
+// ---- The magnifying glass over the three keys, which the scene draws together with its lines
+const keyTitle = $('#keys h2'), copyTop = () => keyTitle.getBoundingClientRect().top - Math.max(16, Math.min(32, innerWidth * .02));
+function magnifier() {
+  const l = S.lens, box = $('#keys').getBoundingClientRect(), vh = innerHeight, vw = innerWidth, tall = S.portrait;
+  l.want = !film && box.top < vh * .4 && box.bottom > vh * .6 ? 1 : 0; l.x = vw * (tall ? .74 : .49); const top = copyTop(); l.r = tall ? Math.min(vw * .19, vh * .105, Math.max(48, (top - 84) / 2.24)) : vh * .165; if (!tall) l.x = Math.min(l.x, keyTitle.getBoundingClientRect().left - Math.min(32, vw * .02) - l.r * 1.11 - 14); l.y = tall ? Math.min(vh * .5, top - l.r * 1.12 - 14) : vh * .71;
+}
+function placeButton() {
+  const p = S.pb, docked = p.dock >= .995; fb.classList.toggle('docked', docked); fb.classList.toggle('flying', p.dock > .08 && !docked);
+  if (docked) { fb.style.transform = `translate(${pill.x}px, ${pill.y}px)`; fb.style.width = pill.w + 'px'; fb.style.height = pill.h + 'px'; fb.style.padding = `0 0 0 ${pill.pad}px`; fb.style.setProperty('--ic', pill.ic + 'px'); fb.style.setProperty('--pad', pill.pad + 'px'); return; }
+  const r = p.r * 1.4; fb.style.transform = `translate(${p.x - r}px, ${p.y - r}px)`; fb.style.width = fb.style.height = 2 * r + 'px'; fb.style.padding = 0;
+}
+fb.onpointerenter = () => { sound.ready(); S.pb.h = 1; sound.shimmer(); }; fb.onpointerleave = () => { S.pb.h = 0; S.pb.down = 0; }; fb.onfocus = () => S.pb.h = 1; fb.onblur = () => S.pb.h = 0;
+fb.onpointerdown = () => { S.pb.down = 1; S.pb.burst = 1; }; addEventListener('pointerup', () => { if (S) S.pb.down = 0; });
+let starting = false;
+$('#film').onclick = async () => { if (starting || film) return; starting = true; S.pb.burst = 1.4; const wait = ms => new Promise(f => setTimeout(f, ms)); await Promise.all([Promise.race([sound.ready(), wait(4000)]), wait(still ? 0 : 1100)]); starting = false; play(); }; $('#stop').onclick = stop; if (!S) $('#film').remove();
+
+// ---- Start: light blue on a fresh visit or reload. The script in the page's head keeps Dark between pages, never Off.
+mode = root.dataset.mode === 'dark' ? 'dark' : 'light'; S?.setMode(mode, true); paint(mode);
+// The installed extension sets data-mode too. The page then follows it.
+new MutationObserver(() => {
+  let m = root.dataset.mode; if (film || m === painted) return; if (!NEXT[m]) return paint(mode);
+  // When the extension goes from dark to off, it puts back the light it found
+  if (outside && painted === 'dark' && m === 'light') m = 'off'; outside = true;
+  clearTimeout(timer); paint(m); if (m !== mode) { mode = m; needs = 60; S?.setMode(m); sound.pad(m); }
+}).observe(root, { attributeFilter: ['data-mode'] });
+
+let last = 0, rescale = false;
+addEventListener('resize', () => { S?.resize(); needs = 60; }); const onScroll = () => { needs = 60; root.classList.toggle('scrolled', scrollY > 80); }; addEventListener('scroll', onScroll, { passive: true }); onScroll();
+const bands = $$('.band'); // these sit together and cover the scene, so nothing is drawn behind them
+function loop(now) {
+  requestAnimationFrame(loop); if (!last) { last = now; return; }
+  const raw = (now - last) / 1000, dt = Math.min(raw, .05); last = now;
+  if (still && !film && needs-- < 0 && !S.hover) { if (needs > -40) return; needs = 1; }
+  film ? filmCam(raw > .5 ? dt : raw) : scrollCam(dt);
+  if (rescale) { S.resize(); rescale = false; }
+  glass(); playButton(); magnifier(); S.step(held && !film?.jump ? 0 : dt); placeButton(); const seen = film || !(bands[0].getBoundingClientRect().top <= 0 && bands.at(-1).getBoundingClientRect().bottom >= innerHeight); if (seen) S.draw(); labels(); if (!film) sound.wind(vel * 3);
+  if (seen && raw < .4) pace(raw * 1000, now);
+}
+// Slow machines first lose effects, then a little sharpness, and get both back once things run well. The scene never goes below the sharpness set in resize().
+const LEVELS = [[1, 0], [1, 1], [.88, 1], [.76, 1]], touch = matchMedia('(pointer: coarse)').matches;
+let level = touch ? 1 : 0, times = [], good = 0, wait = 3, was = 0, capped = false; const best = level;
+function setLevel(n) { level = n; [S.scale, S.lite] = LEVELS[n]; rescale = true; times = []; good = 0; }
+if (S && level) { [S.scale, S.lite] = LEVELS[level]; S.resize(); }
+function pace(ms, now) {
+  if (now < 3000 || capped) return; times.push(ms); if (times.length < 60) return;
+  const mid = times.sort((a, b) => a - b)[30]; times = [];
+  // A step down that brought nothing means the browser holds the frame rate, as in Low Power Mode. Then full quality costs nothing.
+  if (was) { if (mid > was * .92 && mid < 36) { capped = true; was = 0; return setLevel(best); } was = 0; }
+  if (mid > 24 && level < LEVELS.length - 1) { was = mid; wait = Math.min(24, wait * 2); setLevel(level + 1); }
+  else if (mid < 18.5 && level > best) { if (++good >= wait) setLevel(level - 1); } else good = 0;
+}
+if (S) requestAnimationFrame(loop);
+
+// ---- Modern or static. Coming back here puts the other pages back in the new look too.
+$$('.view a[href$="text.html"]').forEach(a => a.onclick = () => { try { localStorage.setItem('look', 'text'); } catch {} keepShade('light'); });
+const plain = () => { try { localStorage.removeItem('look'); } catch {} }; plain(); addEventListener('pageshow', e => { if (e.persisted) plain(); });
+
+// ---- Language menu, and the setting shared with the other pages
+const lang = $('.lang');
+addEventListener('click', e => { if (!lang.contains(e.target)) lang.open = false; });
+addEventListener('keydown', e => { if (e.key === 'Escape' && lang.open) { lang.open = false; lang.querySelector('summary').focus(); } });

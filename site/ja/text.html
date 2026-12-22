@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ja" data-mode="light" data-tone="blue">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shadeflip - Firefox と Chrome 向けのダークモードとライトモード</title>
+<meta name="description" content="Chrome と Firefox 向けの無料のダークモード・ライトモード拡張機能。サイトごとに 1 クリックでダーク、ライト、オフを設定できます。サイト自身のダークテーマを優先して使います。">
+<meta name="author" content="Adrian Noel">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shadeflip - Dark Mode &amp; Light Mode">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="Shadeflip - Firefox と Chrome 向けのダークモードとライトモード">
+<meta property="og:description" content="Chrome と Firefox 向けの無料のダークモード・ライトモード拡張機能。サイトごとに 1 クリックでダーク、ライト、オフを設定できます。サイト自身のダークテーマを優先して使います。">
+<meta property="og:url" content="https://shadeflip.com/ja/">
+<meta property="og:image" content="https://shadeflip.com/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Shadeflip - ダークモードとライトモード。Alt または Option + Shift + D で、サイトをライト、ダーク、オフの順に切り替える。example.com の同じページをライトとダークで表示。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shadeflip - Firefox と Chrome 向けのダークモードとライトモード">
+<meta name="twitter:description" content="Chrome と Firefox 向けの無料のダークモード・ライトモード拡張機能。サイトごとに 1 クリックでダーク、ライト、オフを設定できます。サイト自身のダークテーマを優先して使います。">
+<meta name="twitter:image" content="https://shadeflip.com/og.png">
+<meta name="twitter:image:alt" content="Shadeflip - ダークモードとライトモード。Alt または Option + Shift + D で、サイトをライト、ダーク、オフの順に切り替える。example.com の同じページをライトとダークで表示。">
+<meta name="twitter:creator" content="@theadriannoel">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://shadeflip.com/#website","url":"https://shadeflip.com/","name":"Shadeflip - Dark Mode & Light Mode","alternateName":"Shadeflip","inLanguage":"en","publisher":{"@id":"https://shadeflip.com/#author"}},{"@type":"Person","@id":"https://shadeflip.com/#author","name":"Adrian Noel","url":"https://nxa.me","sameAs":["https://x.com/theadriannoel","https://github.com/nxame"]},{"@type":"SoftwareApplication","@id":"https://shadeflip.com/#app","name":"Shadeflip - Dark Mode & Light Mode","alternateName":"Shadeflip","url":"https://shadeflip.com/","description":"A free browser extension for Firefox and Chrome that sets each site to dark, light or off. It uses the site's own dark or light theme when the site has one, inverts colors when it doesn't, and remembers the choice per site.","applicationCategory":"BrowserApplication","applicationSubCategory":"Browser extension","operatingSystem":"Windows, macOS, Linux, Android","browserRequirements":"Firefox 140 or newer, Firefox for Android 142 or newer, Chrome, Edge, Brave and other Chromium browsers","softwareVersion":"1.1.0","datePublished":"2026-09-27","dateModified":"2026-12-15","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":["https://addons.mozilla.org/firefox/addon/shadeflip/","https://chromewebstore.google.com/detail/shadeflip/nbdfmpknchaboakjefemnlkfffjohkjk?hl=ja"],"downloadUrl":"https://github.com/nxame/shadeflip/releases","sameAs":["https://addons.mozilla.org/firefox/addon/shadeflip/","https://chromewebstore.google.com/detail/shadeflip/nbdfmpknchaboakjefemnlkfffjohkjk?hl=ja","https://github.com/nxame/shadeflip"],"image":"https://shadeflip.com/og.png","screenshot":"https://shadeflip.com/screenshot-1280x800.jpg","featureList":["Dark, Light or Off for each site","Uses a site's own dark or light theme when it has one","Inverts colors on sites with only one look, and keeps photos and video in their real colors","Toolbar button and keyboard shortcut","Toolbar icon shows the current setting","Default for all sites: Off, Dark everywhere or Light everywhere","No tracking, no network requests, no account"],"license":"https://opensource.org/licenses/BSD-3-Clause","softwareHelp":{"@type":"WebPage","url":"https://shadeflip.com/support.html"},"author":{"@id":"https://shadeflip.com/#author"},"publisher":{"@id":"https://shadeflip.com/#author"}},{"@type":"FAQPage","@id":"https://shadeflip.com/ja/#page","url":"https://shadeflip.com/ja/","inLanguage":"ja","isPartOf":{"@id":"https://shadeflip.com/#website"},"about":{"@id":"https://shadeflip.com/#app"},"mainEntity":[{"@type":"Question","name":"一部のサイトだけダークモードにできますか？","acceptedAnswer":{"@type":"Answer","text":"はい。Shadeflip はそのための拡張機能です。暗くしたいサイトをダークに設定すれば、ほかのサイトは元の色のままです。"}},{"@type":"Question","name":"1 つのサイトだけダークモードをオフにするには？","acceptedAnswer":{"@type":"Answer","text":"そのサイトで、アイコンがオフになるまで Shadeflip のボタンをクリックします。すべてのサイトの既定をダークにしている場合でも、そのサイトだけは元のままになります。"}},{"@type":"Question","name":"暗いサイトを明るくできますか？","acceptedAnswer":{"@type":"Answer","text":"はい。サイトをライトに設定してください。サイトにライトテーマがあればそれを使い、なければページを反転します。ライトモードについて詳しく。"}},{"@type":"Question","name":"Edge や Brave などのブラウザでも使えますか？","acceptedAnswer":{"@type":"Answer","text":"はい。Chrome、Edge、Brave などの Chromium 系ブラウザでは Chrome ウェブストアから、Firefox では Firefox Add-ons からインストールしてください。"}},{"@type":"Question","name":"Dark Reader との違いは？","acceptedAnswer":{"@type":"Answer","text":"Dark Reader は独自のカラーエンジンですべてのサイトを暗くし、明るさ、コントラスト、フォントの調整項目が多数あります。Shadeflip はサイト自身のダークテーマやライトテーマがあればそれを使い、サイトごとに動作し、調整項目は既定値とサイトの一覧だけです。詳しい比較を見る。"}},{"@type":"Question","name":"ナイトモードの拡張機能ですか？","acceptedAnswer":{"@type":"Answer","text":"はい。ナイトモードとダークモードは、どちらも暗い背景に明るい文字のページを指す名前で、Shadeflip は選んだサイトをその表示にします。画面を暗くしたり、夜に色を暖かくしたりはしません。それはお使いのシステムの夜間モードの役割です。"}},{"@type":"Question","name":"無料ですか？","acceptedAnswer":{"@type":"Answer","text":"はい。コードは BSD 3 条項ライセンスのオープンソースです。広告も有料版もアカウントもありません。"}}]}]}
+</script>
+<script src="/lang.js"></script>
+<link rel="canonical" href="https://shadeflip.com/ja/">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/base.css">
+<link rel="stylesheet" href="/pages.css">
+<script src="/page-mode.js"></script>
+</head>
+<body>
+<header class="top home">
+  <div class="view" role="group" aria-label="このページの表示"><a href="/ja/">モダン</a><a href="#">スタティック</a></div>
+  <details class="lang">
+    <summary><span class="lang-label">言語:</span> <span class="lang-now" lang="ja">日本語</span></summary>
+    <ul>
+      <li><a href="/text.html" lang="en" hreflang="en">English</a></li>
+      <li><a href="/es/text.html" lang="es" hreflang="es">Español</a></li>
+      <li><a href="/pt-br/text.html" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li>
+      <li><a href="/de/text.html" lang="de" hreflang="de">Deutsch</a></li>
+      <li><a href="/fr/text.html" lang="fr" hreflang="fr">Français</a></li>
+      <li><a href="/ja/text.html" lang="ja" hreflang="ja" aria-current="true">日本語</a></li>
+    </ul>
+  </details>
+  <a href="/ja/" class="brand"><img src="/favicon.png" alt="" width="24" height="24"><span class="word">Shadeflip</span></a>
+  <p class="get">
+    <a href="https://chromewebstore.google.com/detail/shadeflip/nbdfmpknchaboakjefemnlkfffjohkjk?hl=ja" rel="noopener noreferrer">
+      <picture>
+        <source srcset="/chrome-web-store-dark.png" media="not all" data-dark>
+        <img src="/chrome-web-store.png" width="119" height="36" alt="Chrome ウェブストアで入手">
+      </picture>
+    </a>
+    <a href="https://addons.mozilla.org/firefox/addon/shadeflip/" rel="noopener noreferrer">
+      <img src="/firefox-addons.svg" width="103" height="36" alt="Firefox 向けアドオンを入手">
+    </a>
+  </p>
+  <nav>
+    <ol>
+      <li><a href="/ja/how-it-works.html">仕組み</a></li>
+      <li><a href="/ja/shortcut.html">ショートカット</a></li>
+      <li><a href="/ja/privacy.html">プライバシー</a></li>
+      <li><a href="/ja/support.html">ヘルプ</a></li>
+    </ol>
+  </nav>
+  <a class="dl" href="#get">ダウンロード</a>
+</header>
+<main>
+<h1>選んだサイトだけをダークモードやライトモードに</h1>
+<p class="lede">Shadeflip は、Firefox と Chromium 系ブラウザ向けの無料で小さなダークモード・ライトモード拡張機能です。拡張機能のボタン <img src="/favicon.png" alt="Shadeflip のボタン" width="24" height="24"> をクリックすると、開いているサイトがライト、ダーク、オフの順に切り替わります。</p>
+<p>そのサイトの設定を保存するので、次に開いたときも同じ見た目になります。ほかのサイトは元の色のままです。</p>
+
+<div class="flip" aria-hidden="true">
+  <div class="l"><b>example.com</b>変更前: サイトの通常の色。</div>
+  <div class="d"><b>example.com</b>1 回クリックした後。次に開いたときもこのままです。</div>
+</div>
+
+<h2>入手する</h2>
+<p class="stores">
+  <a href="https://chromewebstore.google.com/detail/shadeflip/nbdfmpknchaboakjefemnlkfffjohkjk?hl=ja" rel="noopener noreferrer">
+    <picture>
+      <source srcset="/chrome-web-store-dark.png" media="not all" data-dark>
+      <img src="/chrome-web-store.png" width="192" height="58" alt="Chrome ウェブストアで入手">
+    </picture>
+  </a>
+  <a href="https://addons.mozilla.org/firefox/addon/shadeflip/" rel="noopener noreferrer">
+    <img src="/firefox-addons.svg" width="166" height="58" alt="Firefox 向けアドオンを入手">
+  </a>
+</p>
+<p>Chrome、Edge、Brave などの Chromium 系ブラウザは Chrome ウェブストアから、Firefox は Firefox Add-ons から入手できます。</p>
+
+<h2>仕組み</h2>
+<ul>
+  <li>Shadeflip のボタンはブラウザのツールバーにあります。クリックする代わりに <span class="alt-key"><kbd>Alt/Opt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd></span> を押すこともできます。</li>
+  <li>クリックまたはキー操作のたびに、サイトがライト、ダーク、オフの順に切り替わります。ボタンのアイコンが現在の設定を示します。</li>
+  <li>サイトに独自のダークテーマやライトテーマがあれば、Shadeflip はそのテーマに切り替えます。サイトにテーマがないときだけ、Shadeflip が色を変えます。</li>
+  <li>何かを変える前に、拡張機能はページを確認します。ダークを選んでいて、サイトがすでに暗い場合は、ページをそのままにします。</li>
+  <li>ほとんどのサイトをダークにしたい場合は、設定でダークを既定にします。そのうえで、ライトのほうが見やすい少数のサイトだけ戻してください。</li>
+</ul>
+
+<h2>ページを暗くする仕組み</h2>
+<p>多くのサイトにはすでにダークテーマとライトテーマがあります。そうしたサイトでは、Shadeflip が選ばれたテーマに切り替えるので、ページはデザイナーが作ったとおりの見た目になります。</p>
+<p>見た目が 1 種類しかないサイトでは、Shadeflip はページの色を反転し、写真と動画をもう一度反転して本来の色に戻します。この方法は速く、ほぼどのサイトでも動きます。その代わり、ブランドの青やオレンジなど、一部の色が少し違って見えることがあります。</p>
+<p>サイト自身のライト/ダーク切り替えを使った場合、Shadeflip はそのサイトをオフにして、手を加えません。</p>
+<figure>
+  <img src="/screenshot.png" width="1200" height="460" loading="lazy" alt="example.com の同じ記事を 2 つ並べた画像。片方は通常の明るい色、もう片方は Shadeflip でダークにしたもの。写真はどちらも本来の色のままで、ツールバーのアイコンは片方がライト、もう片方がダークを示している。">
+  <figcaption>同じ記事の Shadeflip 適用前と適用後。</figcaption>
+</figure>
+
+<h2>よくある質問</h2>
+
+<h3>一部のサイトだけダークモードにできますか？</h3>
+<p>はい。Shadeflip はそのための拡張機能です。暗くしたいサイトをダークに設定すれば、ほかのサイトは元の色のままです。</p>
+
+<h3>1 つのサイトだけダークモードをオフにするには？</h3>
+<p>そのサイトで、アイコンがオフになるまで Shadeflip のボタンをクリックします。すべてのサイトの既定をダークにしている場合でも、そのサイトだけは元のままになります。</p>
+
+<h3>暗いサイトを明るくできますか？</h3>
+<p>はい。サイトをライトに設定してください。サイトにライトテーマがあればそれを使い、なければページを反転します。<a href="/ja/light-mode.html">ライトモードについて詳しく</a>。</p>
+
+<h3>Edge や Brave などのブラウザでも使えますか？</h3>
+<p>はい。Chrome、Edge、Brave などの Chromium 系ブラウザでは Chrome ウェブストアから、Firefox では Firefox Add-ons からインストールしてください。</p>
+
+<h3>Dark Reader との違いは？</h3>
+<p>Dark Reader は独自のカラーエンジンですべてのサイトを暗くし、明るさ、コントラスト、フォントの調整項目が多数あります。Shadeflip はサイト自身のダークテーマやライトテーマがあればそれを使い、サイトごとに動作し、調整項目は既定値とサイトの一覧だけです。<a href="/ja/dark-reader-alternative.html">詳しい比較を見る</a>。</p>
+
+<h3>ナイトモードの拡張機能ですか？</h3>
+<p>はい。ナイトモードとダークモードは、どちらも暗い背景に明るい文字のページを指す名前で、Shadeflip は選んだサイトをその表示にします。画面を暗くしたり、夜に色を暖かくしたりはしません。それはお使いのシステムの夜間モードの役割です。</p>
+
+<h3>無料ですか？</h3>
+<p>はい。コードは BSD 3 条項ライセンスのオープンソースです。広告も有料版もアカウントもありません。</p>
+
+<h2>プライバシー</h2>
+<p>アカウントは不要で、拡張機能は利用状況を収集せず、通信も行いません。設定はブラウザの中に保存されます。</p>
+<ul>
+  <li>拡張機能の中身は、オープンソースの JavaScript、CSS、HTML の小さなファイル 6 つと、アイコン、翻訳です。ライブラリは使わず、外部からコードを読み込むこともありません。</li>
+  <li>保存するのは設定したサイトだけで、プライベートウィンドウでは何も保存しません。</li>
+  <li>ページに固定の目印を残さないので、ウェブサイトがそれを使って利用者を識別したり、サイトをまたいで追跡したりすることはできません。</li>
+</ul>
+<p>詳しくは、<a href="/ja/how-it-works.html">仕組みと安全な理由</a>と<a href="/ja/privacy.html">プライバシーポリシー</a>をご覧ください。</p>
+</main>
+<aside class="side" aria-labelledby="related">
+  <h2 id="related">関連ページ</h2>
+  <ul>
+    <li><a href="/ja/dark-mode-for-one-website.html">1 つのサイトだけダークモード</a></li>
+    <li><a href="/ja/dark-reader-alternative.html">Shadeflip と Dark Reader</a></li>
+    <li><a href="/ja/light-mode.html">ライトモード</a></li>
+    <li><a href="/ja/how-it-works.html">仕組み</a></li>
+  </ul>
+</aside>
+<footer>
+  <div class="download" id="get">
+  <h2>拡張機能をダウンロード</h2>
+  <p class="get">
+    <a href="https://chromewebstore.google.com/detail/shadeflip/nbdfmpknchaboakjefemnlkfffjohkjk?hl=ja" rel="noopener noreferrer">
+      <picture>
+        <source srcset="/chrome-web-store-dark.png" media="not all" data-dark>
+        <img src="/chrome-web-store.png" width="119" height="36" alt="Chrome ウェブストアで入手">
+      </picture>
+    </a>
+    <a href="https://addons.mozilla.org/firefox/addon/shadeflip/" rel="noopener noreferrer">
+      <img src="/firefox-addons.svg" width="103" height="36" alt="Firefox 向けアドオンを入手">
+    </a>
+  </p>
+  </div>
+  <div class="cols">
+    <div>
+      <h2><span class="word">Shadeflip</span></h2>
+      <ul>
+        <li><a href="/ja/" aria-current="page">ホーム</a></li>
+        <li><a href="/ja/how-it-works.html">仕組み</a></li>
+        <li><a href="/ja/shortcut.html">ショートカット</a></li>
+        <li><a href="/ja/privacy.html">プライバシー</a></li>
+        <li><a href="/ja/support.html">ヘルプ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>プロジェクト</h2>
+      <ul>
+        <li><a href="/ja/changelog.html">更新履歴</a></li>
+        <li><a href="/ja/press.html">プレスキット</a></li>
+        <li><a href="/ja/translate.html">翻訳</a></li>
+        <li><a href="https://github.com/nxame/shadeflip" rel="noopener noreferrer">ソースコード</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>ガイド</h2>
+      <ul>
+        <li><a href="/ja/dark-reader-alternative.html">Shadeflip と Dark Reader</a></li>
+        <li><a href="/ja/light-mode.html">ライトモード</a></li>
+        <li><a href="/ja/dark-mode-chrome-firefox.html">Chrome と Firefox のダークモード</a></li>
+        <li><a href="/ja/dark-mode-for-one-website.html">1 つのサイトだけダークモード</a></li>
+        <li><a href="/ja/why-is-this-website-dark.html">このサイトが暗い理由</a></li>
+        <li><a href="/ja/is-dark-mode-extension-safe.html">拡張機能は安全か</a></li>
+        <li><a href="/ja/accessibility.html">アクセシビリティ</a></li>
+      </ul>
+    </div>
+  </div>
+  <p><a href="https://x.com/theadriannoel" rel="nofollow noopener noreferrer">@theadriannoel</a> のプロジェクト。© 2026 <a href="https://nxa.me" rel="noopener noreferrer">Adrian Noel</a>。<a href="https://github.com/nxame/shadeflip/blob/main/LICENSE" rel="noopener noreferrer">BSD 3 条項ライセンス</a>のオープンソースです。</p>
+  <p class="ver">拡張機能 <a href="/ja/changelog.html#v1.1.0">v1.1.0</a>、2026年12月10日更新</p>
+  <p class="mark" aria-hidden="true"><span class="word">Shadeflip</span></p>
+</footer>
+<div id="switch" role="group" aria-label="このページの設定"><button data-set="light" aria-pressed="false"><img src="/img/light.png" alt="" width="38" height="38"><span>ライト</span></button><button data-set="dark" aria-pressed="false"><img src="/img/dark.png" alt="" width="38" height="38"><span>ダーク</span></button><button data-set="off" aria-pressed="false"><img src="/img/off.png" alt="" width="38" height="38"><span>オフ</span></button></div>
+<script src="/keys.js"></script>
+<script src="/top.js"></script>
+<script src="/get.js"></script>
+</body>
+</html>

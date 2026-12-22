@@ -76,8 +76,9 @@ Right-click the toolbar button and choose **Options** (Chrome) or
 
 ## Releasing
 
-Bump `version` in `manifest.json`. On the site, update the version line under
-the logo (`nav::before` in `site/style.css`), add an entry to
+Bump `version` in `manifest.json`. On the site, update the version, its
+link and the date in the footer of all pages (`<p class="ver">`, six
+languages), add an entry with an `id` such as `v1.1.0` to
 `site/changelog.html`, and set the version in `site/llms.txt` and in
 `softwareVersion` in `site/index.html`. Merge to `main`. Then either:
 

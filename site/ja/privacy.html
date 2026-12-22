@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" data-mode="light" data-tone="blue">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -24,7 +24,7 @@
 <meta name="twitter:image:alt" content="Shadeflip - ダークモードとライトモード。Alt または Option + Shift + D で、サイトをライト、ダーク、オフの順に切り替える。example.com の同じページをライトとダークで表示。">
 <meta name="twitter:creator" content="@theadriannoel">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://shadeflip.com/ja/privacy.html#page","url":"https://shadeflip.com/ja/privacy.html","name":"プライバシーポリシー","description":"Shadeflip はあなたのデータをどこにも送りません。拡張機能が端末に保存する内容と、ウェブサイトへのアクセスを求める理由を説明します。","inLanguage":"ja","dateModified":"2026-12-16","isPartOf":{"@id":"https://shadeflip.com/#website"},"about":{"@id":"https://shadeflip.com/#app"},"author":{"@id":"https://shadeflip.com/#author"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Shadeflip","item":"https://shadeflip.com/ja/"},{"@type":"ListItem","position":2,"name":"プライバシー","item":"https://shadeflip.com/ja/privacy.html"}]},{"@type":"WebSite","@id":"https://shadeflip.com/#website","url":"https://shadeflip.com/","name":"Shadeflip - Dark Mode & Light Mode","alternateName":"Shadeflip","inLanguage":"en","publisher":{"@id":"https://shadeflip.com/#author"}},{"@type":"Person","@id":"https://shadeflip.com/#author","name":"Adrian Noel","url":"https://nxa.me","sameAs":["https://x.com/theadriannoel","https://github.com/nxame"]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://shadeflip.com/ja/privacy.html#page","url":"https://shadeflip.com/ja/privacy.html","name":"プライバシーポリシー","description":"Shadeflip はあなたのデータをどこにも送りません。拡張機能が端末に保存する内容と、ウェブサイトへのアクセスを求める理由を説明します。","inLanguage":"ja","dateModified":"2026-12-22","isPartOf":{"@id":"https://shadeflip.com/#website"},"about":{"@id":"https://shadeflip.com/#app"},"author":{"@id":"https://shadeflip.com/#author"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Shadeflip","item":"https://shadeflip.com/ja/"},{"@type":"ListItem","position":2,"name":"プライバシー","item":"https://shadeflip.com/ja/privacy.html"}]},{"@type":"WebSite","@id":"https://shadeflip.com/#website","url":"https://shadeflip.com/","name":"Shadeflip - Dark Mode & Light Mode","alternateName":"Shadeflip","inLanguage":"en","publisher":{"@id":"https://shadeflip.com/#author"}},{"@type":"Person","@id":"https://shadeflip.com/#author","name":"Adrian Noel","url":"https://nxa.me","sameAs":["https://x.com/theadriannoel","https://github.com/nxame"]}]}
 </script>
 <link rel="alternate" hreflang="en" href="https://shadeflip.com/privacy.html">
 <link rel="alternate" hreflang="es" href="https://shadeflip.com/es/privacy.html">
@@ -38,10 +38,13 @@
 <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/base.css">
+<link rel="stylesheet" href="/pages.css">
+<script src="/page-mode.js"></script>
 </head>
 <body>
-<header>
+<header class="top">
+  <div class="view" role="group" aria-label="このページの表示"><a href="#">モダン</a><a href="#">スタティック</a></div>
   <details class="lang">
     <summary><span class="lang-label">言語:</span> <span class="lang-now" lang="ja">日本語</span></summary>
     <ul>
@@ -53,11 +56,11 @@
       <li><a href="/ja/privacy.html" lang="ja" hreflang="ja" aria-current="true">日本語</a></li>
     </ul>
   </details>
-  <a href="/ja/" class="brand"><img src="/favicon.png" alt="" width="24" height="24">Shadeflip</a>
+  <a href="/ja/" class="brand"><img src="/favicon.png" alt="" width="24" height="24"><span class="word">Shadeflip</span></a>
   <p class="get">
     <a href="https://chromewebstore.google.com/detail/shadeflip/nbdfmpknchaboakjefemnlkfffjohkjk?hl=ja" rel="noopener noreferrer">
       <picture>
-        <source srcset="/chrome-web-store-dark.png" media="(prefers-color-scheme: dark)">
+        <source srcset="/chrome-web-store-dark.png" media="not all" data-dark>
         <img src="/chrome-web-store.png" width="119" height="36" alt="Chrome ウェブストアで入手">
       </picture>
     </a>
@@ -73,11 +76,12 @@
       <li><a href="/ja/support.html">ヘルプ</a></li>
     </ol>
   </nav>
+  <a class="dl" href="#get">ダウンロード</a>
 </header>
 <main>
 <h1>プライバシーポリシー</h1>
 <p class="lede">このページでは、Shadeflip が端末に保存する内容、しないこと、ウェブサイトへのアクセスを求める理由を説明します。</p>
-<p><i>最終更新: 2026年12月16日</i></p>
+<p><i>最終更新: 2026年12月22日</i></p>
 
 <h2>Shadeflip が保存する内容</h2>
 <p>設定だけです。すべてのサイトの既定値と、ダーク、ライト、オフのいずれかに設定した各サイトです。これらのサイトについては、前回うまくいった方法 (サイトのどのテーマ設定を使ったかなど) も記憶し、読み込み中に違う色が一瞬表示されないようにします。</p>
@@ -99,7 +103,7 @@
 <p>1 つのサイトを消すには、Shadeflip の設定を開いて一覧から削除します。ブラウザから Shadeflip を削除すると、そのブラウザに保存した内容が消えます。ブラウザの同期が有効な場合、同期された設定のコピーがブラウザのアカウントに残り、Shadeflip をもう一度インストールすると戻ることがあります。すべての場所から消すには、Shadeflip を削除する前に一覧からサイトを削除してください。</p>
 
 <h2>このウェブサイト</h2>
-<p>shadeflip.com は Cloudflare でホストしている静的サイトです。当サイトのページは Cookie を設定せず、アクセス解析も使いません。メニューで言語を選ぶと、ブラウザがその選択をローカルストレージに保存し、次回の訪問時にサイトがその言語で開きます。この選択はブラウザの中にとどまり、どこにも送信されません。ホストである Cloudflare が標準的なリクエストデータを記録することがあり、訪問者がボットかどうかを確認するときにセキュリティ用の Cookie を設定することがあります。<a href="https://www.cloudflare.com/privacypolicy/" rel="nofollow noopener noreferrer">Cloudflare のプライバシーポリシー</a>をご覧ください。</p>
+<p>shadeflip.com は Cloudflare でホストしている静的サイトです。当サイトのページは Cookie を設定せず、アクセス解析も使いません。メニューで言語を選ぶと、ブラウザがその選択をローカルストレージに保存し、次回の訪問時にサイトがその言語で開きます。使っている版 (モダン版またはスタティック版)、音量、ミュートの設定もブラウザに保存されます。ダークと、ショートカットの案内を表示したことは、タブを閉じるまで記憶されます。これらはすべてブラウザの中にとどまり、どこにも送信されません。ホストである Cloudflare が標準的なリクエストデータを記録することがあり、訪問者がボットかどうかを確認するときにセキュリティ用の Cookie を設定することがあります。<a href="https://www.cloudflare.com/privacypolicy/" rel="nofollow noopener noreferrer">Cloudflare のプライバシーポリシー</a>をご覧ください。</p>
 
 <h2>連絡先</h2>
 <p>Shadeflip は <a href="https://x.com/theadriannoel" rel="nofollow noopener noreferrer">@theadriannoel</a> のプロジェクトです。このポリシーについての質問は、<a href="https://github.com/nxame/shadeflip/issues" rel="noopener noreferrer">GitHub で Issue を作成</a>してください。</p>
@@ -117,11 +121,12 @@
   </ul>
 </aside>
 <footer>
-  <h2>拡張機能を追加</h2>
+  <div class="download" id="get">
+  <h2>拡張機能をダウンロード</h2>
   <p class="get">
     <a href="https://chromewebstore.google.com/detail/shadeflip/nbdfmpknchaboakjefemnlkfffjohkjk?hl=ja" rel="noopener noreferrer">
       <picture>
-        <source srcset="/chrome-web-store-dark.png" media="(prefers-color-scheme: dark)">
+        <source srcset="/chrome-web-store-dark.png" media="not all" data-dark>
         <img src="/chrome-web-store.png" width="119" height="36" alt="Chrome ウェブストアで入手">
       </picture>
     </a>
@@ -129,9 +134,10 @@
       <img src="/firefox-addons.svg" width="103" height="36" alt="Firefox 向けアドオンを入手">
     </a>
   </p>
+  </div>
   <div class="cols">
     <div>
-      <h2>Shadeflip</h2>
+      <h2><span class="word">Shadeflip</span></h2>
       <ul>
         <li><a href="/ja/">ホーム</a></li>
         <li><a href="/ja/how-it-works.html">仕組み</a></li>
@@ -163,7 +169,12 @@
     </div>
   </div>
   <p><a href="https://x.com/theadriannoel" rel="nofollow noopener noreferrer">@theadriannoel</a> のプロジェクト。© 2026 <a href="https://nxa.me" rel="noopener noreferrer">Adrian Noel</a>。<a href="https://github.com/nxame/shadeflip/blob/main/LICENSE" rel="noopener noreferrer">BSD 3 条項ライセンス</a>のオープンソースです。</p>
+  <p class="ver">拡張機能 <a href="/ja/changelog.html#v1.1.0">v1.1.0</a>、2026年12月10日更新</p>
+  <p class="mark" aria-hidden="true"><span class="word">Shadeflip</span></p>
 </footer>
+<div id="switch" role="group" aria-label="このページの設定"><button data-set="light" aria-pressed="false"><img src="/img/light.png" alt="" width="38" height="38"><span>ライト</span></button><button data-set="dark" aria-pressed="false"><img src="/img/dark.png" alt="" width="38" height="38"><span>ダーク</span></button><button data-set="off" aria-pressed="false"><img src="/img/off.png" alt="" width="38" height="38"><span>オフ</span></button></div>
+<script src="/keys.js"></script>
 <script src="/top.js"></script>
+<script src="/get.js"></script>
 </body>
 </html>

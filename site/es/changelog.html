@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-mode="light" data-tone="blue">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -38,10 +38,13 @@
 <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/base.css">
+<link rel="stylesheet" href="/pages.css">
+<script src="/page-mode.js"></script>
 </head>
 <body>
-<header>
+<header class="top">
+  <div class="view" role="group" aria-label="Versión de esta página"><a href="#">Moderna</a><a href="#">Estática</a></div>
   <details class="lang">
     <summary><span class="lang-label">Idioma:</span> <span class="lang-now" lang="es">Español</span></summary>
     <ul>
@@ -53,11 +56,11 @@
       <li><a href="/ja/changelog.html" lang="ja" hreflang="ja">日本語</a></li>
     </ul>
   </details>
-  <a href="/es/" class="brand"><img src="/favicon.png" alt="" width="24" height="24">Shadeflip</a>
+  <a href="/es/" class="brand"><img src="/favicon.png" alt="" width="24" height="24"><span class="word">Shadeflip</span></a>
   <p class="get">
     <a href="https://chromewebstore.google.com/detail/shadeflip/nbdfmpknchaboakjefemnlkfffjohkjk?hl=es" rel="noopener noreferrer">
       <picture>
-        <source srcset="/chrome-web-store-dark.png" media="(prefers-color-scheme: dark)">
+        <source srcset="/chrome-web-store-dark.png" media="not all" data-dark>
         <img src="/chrome-web-store.png" width="119" height="36" alt="Disponible en Chrome Web Store">
       </picture>
     </a>
@@ -73,12 +76,13 @@
       <li><a href="/es/support.html">Ayuda</a></li>
     </ol>
   </nav>
+  <a class="dl" href="#get">Descargar</a>
 </header>
 <main>
 <h1>Registro de cambios</h1>
 <p class="lede">Qué cambió en cada versión de Shadeflip, de la más nueva a la más antigua.</p>
 
-<h2>1.1.0 <span class="when">10 de diciembre de 2026</span></h2>
+<h2 id="v1.1.0"><a class="hash" href="#v1.1.0">1.1.0</a> <span class="when">10 de diciembre de 2026</span></h2>
 <ul>
   <li>El nombre en inglés es ahora «Shadeflip - Dark Mode &amp; Light Mode».</li>
   <li>Shadeflip está ahora en más de 40 idiomas: el nombre, el resumen, la página de ajustes, el texto emergente del botón, la etiqueta del atajo y la opción de menú «Ajustes de Shadeflip». Sigue el idioma de tu navegador. <a href="/es/translate.html">Ayuda a corregir una traducción</a>.</li>
@@ -87,7 +91,7 @@
   <li>Los archivos de los iconos ocupan más o menos la mitad que antes.</li>
 </ul>
 
-<h2>1.0.3 <span class="when">9 de diciembre de 2026</span></h2>
+<h2 id="v1.0.3"><a class="hash" href="#v1.0.3">1.0.3</a> <span class="when">9 de diciembre de 2026</span></h2>
 <ul>
   <li>Shadeflip usa ahora el tema oscuro o claro del propio sitio cuando lo tiene. Invierte los colores solo cuando no hay ninguno.</li>
   <li>El botón y el atajo pasan un sitio por Claro, Oscuro y Desactivado. Antes solo cambiaban entre oscuro y claro.</li>
@@ -97,19 +101,19 @@
   <li>La página de ajustes muestra Opción, no Alt, en un Mac.</li>
 </ul>
 
-<h2>1.0.2 <span class="when">27 de septiembre de 2026</span></h2>
+<h2 id="v1.0.2"><a class="hash" href="#v1.0.2">1.0.2</a> <span class="when">27 de septiembre de 2026</span></h2>
 <ul>
   <li>Las elecciones hechas en una ventana privada duran lo que dura la pestaña y nunca se guardan.</li>
   <li>Shadeflip ya no deja una marca fija en las páginas, así que un sitio web no puede detectarla por un nombre conocido.</li>
   <li>Shadeflip añade sus reglas de estilo solo a las páginas que invierte.</li>
 </ul>
 
-<h2>1.0.1 <span class="when">27 de septiembre de 2026</span></h2>
+<h2 id="v1.0.1"><a class="hash" href="#v1.0.1">1.0.1</a> <span class="when">27 de septiembre de 2026</span></h2>
 <ul>
   <li>Shadeflip ya no guarda una nota del brillo de la página para los sitios que solo visitaste. La guarda solo para los sitios que has ajustado.</li>
 </ul>
 
-<h2>1.0.0 <span class="when">27 de septiembre de 2026</span></h2>
+<h2 id="v1.0.0"><a class="hash" href="#v1.0.0">1.0.0</a> <span class="when">27 de septiembre de 2026</span></h2>
 <ul>
   <li>Primera versión: oscuro o claro para cada sitio con un clic o <span class="alt-key"><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd></span>, un valor predeterminado para todos los sitios y una lista de sitios en los ajustes.</li>
 </ul>
@@ -126,11 +130,12 @@
   </ul>
 </aside>
 <footer>
-  <h2>Añadir la extensión</h2>
+  <div class="download" id="get">
+  <h2>Descargar la extensión</h2>
   <p class="get">
     <a href="https://chromewebstore.google.com/detail/shadeflip/nbdfmpknchaboakjefemnlkfffjohkjk?hl=es" rel="noopener noreferrer">
       <picture>
-        <source srcset="/chrome-web-store-dark.png" media="(prefers-color-scheme: dark)">
+        <source srcset="/chrome-web-store-dark.png" media="not all" data-dark>
         <img src="/chrome-web-store.png" width="119" height="36" alt="Disponible en Chrome Web Store">
       </picture>
     </a>
@@ -138,9 +143,10 @@
       <img src="/firefox-addons.svg" width="103" height="36" alt="Consigue el complemento para Firefox">
     </a>
   </p>
+  </div>
   <div class="cols">
     <div>
-      <h2>Shadeflip</h2>
+      <h2><span class="word">Shadeflip</span></h2>
       <ul>
         <li><a href="/es/">Inicio</a></li>
         <li><a href="/es/how-it-works.html">Cómo funciona</a></li>
@@ -172,8 +178,12 @@
     </div>
   </div>
   <p>Un proyecto de <a href="https://x.com/theadriannoel" rel="nofollow noopener noreferrer">@theadriannoel</a>. © 2026 <a href="https://nxa.me" rel="noopener noreferrer">Adrian Noel</a>. Código abierto bajo la <a href="https://github.com/nxame/shadeflip/blob/main/LICENSE" rel="noopener noreferrer">licencia BSD de 3 cláusulas</a>.</p>
+  <p class="ver">Extensión <a href="/es/changelog.html#v1.1.0">v1.1.0</a>, actualizada el 10 de diciembre de 2026</p>
+  <p class="mark" aria-hidden="true"><span class="word">Shadeflip</span></p>
 </footer>
+<div id="switch" role="group" aria-label="Ajuste de esta página"><button data-set="light" aria-pressed="false"><img src="/img/light.png" alt="" width="38" height="38"><span>Claro</span></button><button data-set="dark" aria-pressed="false"><img src="/img/dark.png" alt="" width="38" height="38"><span>Oscuro</span></button><button data-set="off" aria-pressed="false"><img src="/img/off.png" alt="" width="38" height="38"><span>Desactivado</span></button></div>
 <script src="/keys.js"></script>
 <script src="/top.js"></script>
+<script src="/get.js"></script>
 </body>
 </html>
