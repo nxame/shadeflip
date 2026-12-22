@@ -7,7 +7,7 @@
   const home = /\/text(\.html)?$/.test(location.pathname), sheet = document.querySelector('link[href$="pages.css"]'); let look = 'new';
   const keep = () => { try { look === 'text' ? localStorage.setItem('look', 'text') : localStorage.removeItem('look'); } catch {} };
   const read = () => { look = 'new'; try { if (localStorage.getItem('look') === 'text') look = 'text'; } catch {} if (home && look !== 'text') { look = 'text'; keep(); } };
-  // Both stylesheets stay loaded once the page is up, so switching is instant. In static the sheet is written into the head, so the page never shows without it.
+  // Both stylesheets stay loaded once the page is up, so switching is instant. In classic the sheet is written into the head, so the page never shows without it.
   let plain = null; const dress = () => { root.dataset.look = look; const text = look === 'text'; sheet.media = text ? 'not all' : 'all'; if (plain) plain.media = text ? 'all' : 'not all'; };
   const url = sheet.getAttribute('href').replace('pages.css', 'style.css'); read(); if (look === 'text') { root.dataset.mode = mode = 'light'; document.write(`<link rel="stylesheet" href="${url}">`); plain = document.querySelector('link[href="/style.css"]'); } dress();
   addEventListener('load', () => { if (!plain) { plain = document.createElement('link'); plain.rel = 'stylesheet'; plain.media = 'not all'; plain.href = url; sheet.after(plain); } });
@@ -28,7 +28,7 @@
     const lang = document.querySelector('.lang');
     addEventListener('click', e => { if (lang && !lang.contains(e.target)) lang.open = false; });
     addEventListener('keydown', e => { if (e.key === 'Escape' && lang?.open) { lang.open = false; lang.querySelector('summary').focus(); } });
-    // Modern or static. The switch keeps the page you're on, and the logo and Home links stay in the version you picked.
+    // Modern or classic. The switch keeps the page you're on, and the logo and Home links stay in the version you picked.
     const view = document.querySelector('.view');
     const homes = [...document.querySelectorAll('a[href]')].filter(a => /^\/([a-z-]+\/)?$/.test(a.getAttribute('href')) && !view.contains(a) && !a.closest('.lang')).map(a => [a, a.getAttribute('href')]);
     const mark = () => { [...view.children].forEach((a, i) => (i === 1) === (look === 'text') ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); homes.forEach(([a, href]) => a.setAttribute('href', href + (look === 'text' ? 'text.html' : ''))); };
