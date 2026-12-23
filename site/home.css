@@ -69,7 +69,7 @@ footer p { margin: 0; } footer p:first-child a { margin-right: var(--s5); displa
   .shot .copy, .shot.right .copy, .hero .copy { width: auto; margin: 0 var(--s5); justify-content: flex-end; padding: 0 0 var(--s9); }
   .copy::before { inset: 38% -40px 0 -40px; background: linear-gradient(rgb(var(--scrim) / 0), rgb(var(--scrim) / .88) 45%); }
   #sites .copy::before { inset: 26% -40px 0 -40px; }
-  #list button { min-height: 44px; font-size: var(--t1); } #list { display: none; }
+  #list button { min-height: 44px; font-size: var(--t1); }
   .end .copy { justify-content: center; }
 }
 @media (max-width: 420px) { #switch button { padding-right: var(--s3); gap: var(--s2); } #switch img { width: 32px; height: 32px; } }
@@ -77,7 +77,6 @@ footer p { margin: 0; } footer p:first-child a { margin-right: var(--s5); displa
 main { overflow-x: clip; }
 @media (max-height: 760px) and (min-aspect-ratio: 23/20) {
   .shot .copy { padding: var(--s8) 0 var(--s9); } .copy p { margin-top: var(--s4); }
-  #list { display: none; }
 }
 
 [data-tone=blue][data-mode=light] { --bg: #cbe4fa; --scrim: 203 228 250; --ink: #0d1c3f; --hair: #0d1c3f33; --btn: #0d2a66; --btnink: #eef7ff; }
@@ -102,7 +101,6 @@ main { overflow-x: clip; }
 @media (max-height: 500px) and (min-aspect-ratio: 23/20) {
   h1 { font-size: var(--t5); } h2 { font-size: var(--t4); margin-bottom: var(--s2); } .shot .copy p { font-size: var(--t0); line-height: 1.45; margin-block: var(--s2); }
   .shot:not(.end) .copy { max-width: 40vw; padding: var(--s3) var(--s4); }
-  #list { display: none; }
   #switch { bottom: 8px; } #switch button { font-size: 0; gap: 0; padding: var(--s1); } #switch img { width: 34px; height: 34px; }
   #film span { font-size: var(--t1); padding: var(--s2) var(--s4); }
 }
@@ -202,7 +200,8 @@ footer { background: rgb(var(--scrim) / .62); -webkit-backdrop-filter: blur(26px
 @media (max-width: 759px) { .shot.shot:not(.end) .copy { margin: 0 var(--s5); } #hunt-list button { min-height: 32px; font-size: var(--t0); } #modes b { font-size: var(--t1); } #modes span, #tags li { font-size: var(--t0); } #modes img { width: 32px; height: 32px; } .copy h2 { font-size: 28px; } }
 @media (max-height: 760px) and (min-aspect-ratio: 23/20) { #hunt-list button { min-height: 38px; } #hunt-list, #modes { margin-top: var(--s4); } #modes button { padding: var(--s2); } }
 @media (max-height: 500px) and (min-aspect-ratio: 23/20) { #hunt-list button { min-height: 25px; padding: 0 var(--s2); font-size: var(--t0); } #hunt-list, #modes { margin-top: var(--s2); } #hunt .copy > p, #modes span, #sites .note { display: none; } #modes img { width: 26px; height: 26px; grid-row: auto; } #modes button { padding: 2px var(--s2); } #tags li { font-size: var(--t0); } }
-@media (max-height: 980px) { #list { display: none; } }
+/* Without room for the list, visitors click the sites in the scene. With the keyboard, the site that has focus still shows up here. */
+@media (max-height: 980px), (max-aspect-ratio: 23/20) { html:not(.no3d) #list { margin: 0; border: 0; } html:not(.no3d) #list button { border: 0; } html:not(.no3d) #list button:not(:focus-visible) { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; min-height: 0; } }
 @media (max-width: 759px) and (max-height: 760px) {
   .shot.shot:not(.end):not(.hero) .copy h2 { font-size: var(--t3); } .shot:not(.end):not(.hero) .copy { padding-bottom: 104px !important; } #hunt-list button { min-height: 28px; } #hunt-list, #modes { margin-top: var(--s3); }
   #hunt .copy > p, #button .copy > p, #photos .copy > p:nth-of-type(2) { display: none; } #modes button { padding: var(--s1) var(--s2); }

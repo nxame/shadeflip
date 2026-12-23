@@ -30,15 +30,17 @@ const state = SITES.map(() => false);
 function flip(i, dark = !state[i], quiet) {
   state[i] = dark; needs = 60; S?.flip(i, dark); if (!quiet) sound.slab(i, (i % 4 - 1.5) / 2, dark); drawList();
 }
+// Screen readers hear what the visitor did, not the steps the page takes by itself
+const announce = el => el.setAttribute('aria-live', mine ? 'polite' : 'off');
 function drawList() {
   $$('#list button').forEach((b, i) => { b.setAttribute('aria-pressed', state[i]); b.lastElementChild.innerHTML = `${state[i] ? WORD.dark : WORD.light}<img src="${HERE}img/${state[i] ? 'dark' : 'light'}.png" alt="">`; });
-  const n = state.filter(Boolean).length; $('#count').textContent = WORD.count.replace('{n}', n).replace('{m}', SITES.length);
+  const n = state.filter(Boolean).length; const c = $('#count'); announce(c); c.textContent = WORD.count.replace('{n}', n).replace('{m}', SITES.length);
 }
 list.onclick = e => { const b = e.target.closest('button'); if (b) { mine = true; pick(+b.dataset.i); } };
 list.onpointerover = e => { const b = e.target.closest('button'); S?.setHover(b ? { type: 'slab', i: +b.dataset.i } : null); };
 list.onpointerleave = () => S?.setHover(null);
 const where = $('#where'); let shown = -1; // the sentence under the open site
-function find(i) { if (state[shown]) flip(shown, false, true); shown = i; if (i >= 0) where.textContent = WORD.tell[i]; S?.focus(i, true); needs = 200; $$('#hunt-list button').forEach((b, k) => k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')); }
+function find(i) { if (state[shown]) flip(shown, false, true); shown = i; if (i >= 0) { announce(where); where.textContent = WORD.tell[i]; } S?.focus(i, true); needs = 200; $$('#hunt-list button').forEach((b, k) => k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')); }
 // A click on a site brings it to the front. Another click on it flips it, if it has a switch.
 function pick(i) {
   if (active === 'hunt') return i !== shown ? find(i) : SPOT[i] && flip(i);
@@ -54,13 +56,13 @@ function enter(k) {
   if (k !== 'hero') $('.say.invite')?.remove();
   if (k === 'hunt') state.forEach((d, i) => d && flip(i, false, true));
   if (was === 'hunt' || k !== 'sites') find(-1);
-  if (k === 'button') S.setDev(mode);
+  if (k === 'button') dev(mode);
 }
 function act(dt) {
   if (film) return; since += dt; const t = since;
   if (S) S.view.own = active === 'photos' ? clamp((t - .9) / 1.3) : active === 'privacy' || active === 'button' ? 1 : 0;
   if (S) S.view.ex = active === 'photos' ? (still ? 1 : clamp((t - 1.4) / 4.6)) : active === 'privacy' || active === 'button' ? 1 : 0;
-  if (still && active === 'photos' && t < 1) needs = 60;
+  if (still && t < 3) needs = 60; // with less motion, frames are drawn until the scene has reached its end
   if (mine || !S) return;
   if (active === 'hunt') { const n = Math.floor((t - LEAD) / LOOK); if (t > LEAD && (still ? done < 1 : n >= done)) { done = still ? 1 : n + 1; find(n % SITES.length); } }
   // All sites are dark because the computer is. Then one of them turns light.
@@ -81,35 +83,52 @@ const cams = {
   privacy: [{ p: [10, 10, -46], t: [0, 13, -104], f: 38, x: .40, y: -.05 }, { p: [8, 10, -28], t: [0, 13, -104], f: 58, x: 0, y: .3 }],
   end:     [{ p: [0, 2.4, -30], t: [0, 56, -260], f: 44, x: 0, y: 0 }, { p: [0, 2.4, -30], t: [0, 60, -260], f: 62, x: 0, y: 0 }]
 };
-const shots = $$('[data-shot]').map(el => ({ el, k: el.dataset.shot, copy: el.querySelector('.copy'), show: 0 })), stage = shots.slice(0, -1), tags = $$('#tags li');
+const shots = $$('[data-shot]').map(el => ({ el, k: el.dataset.shot, copy: el.querySelector('.copy'), show: 0, more: 0 })), stage = shots.slice(0, -1), tags = $$('#tags li');
 const copyCam = (o, c) => { o.p.set(...c.p); o.t.set(...c.t); o.f = c.f; o.x = c.x; o.y = c.y; };
 const A = S && { p: S.view.p.clone(), t: S.view.t.clone(), f: 38, x: 0, y: 0 }, B = S && { p: A.p.clone(), t: A.t.clone(), f: 38, x: 0, y: 0 };
 let sy = scrollY, vel = 0;
+// On a short window, or with large text, a card can be taller than the space between the header and the bar.
+// Then it starts under the header, and its section gets longer by what is missing, so the page scrolls through the text first.
+function fit() {
+  if (!S) return; const top = $('.dl').getBoundingClientRect().bottom + 12, low = $('#switch').getBoundingClientRect().top - 12;
+  stage.forEach(s => {
+    const c = s.copy, was = c.style.transform; c.style.transform = 'none'; c.style.justifyContent = ''; c.style.removeProperty('padding-top');
+    const r = [...c.children].map(e => e.getBoundingClientRect()).filter(e => e.height), a = Math.min(...r.map(e => e.top)), b = Math.max(...r.map(e => e.bottom)), out = a < top - 1 || b > low + 1;
+    s.more = out ? Math.max(0, Math.ceil(b - a - low + top)) : 0; s.el.style.minHeight = s.more ? `calc(100svh + ${s.more}px)` : '';
+    if (out) { c.style.justifyContent = 'flex-start'; c.style.setProperty('padding-top', top + 'px', 'important'); } c.style.transform = was;
+  });
+}
+fit(); document.fonts.ready.then(fit);
 function scrollCam(dt) {
   const v = S.view, d = scrollY - sy; sy += still ? d : d * (1 - Math.exp(-dt * 9)); vel = mix(vel, Math.abs(d) / innerHeight, .1);
   const vh = innerHeight, o = S.portrait ? 1 : 0, off = scrollY - sy, tops = shots.map(s => s.el.getBoundingClientRect().top + off), last = stage.length - 1;
   // One screen of scrolling is one scene. It stands still for the first and last 30%, and the camera moves in between.
-  const at = clamp(-tops[0] / vh, 0, last), i = Math.min(last - 1, Math.floor(at)), k = smooth(clamp((at - i - .3) / .4));
-  const end = tops[last] < -vh * .98, now = end ? 'end' : stage[Math.round(at)].k; // the last scene is set up behind the text that covers it
+  // The screen is measured on the sections, because innerHeight grows when a phone hides its address bar. Text longer than the screen is scrolled through first.
+  const n = Math.max(0, tops.findLastIndex((t, q) => q <= last && t <= 0)), screen = stage[n].el.offsetHeight - stage[n].more, past = Math.max(0, -tops[n]);
+  const at = Math.min(last, n + clamp((past - stage[n].more) / screen)), i = Math.min(last - 1, Math.floor(at)), k = smooth(clamp((at - i - .3) / .4));
+  const end = n === last && past - stage[n].more > screen * .98, now = end ? 'end' : stage[Math.round(at)].k; // the last scene is set up behind the text that covers it
   if (end) { copyCam(A, cams.end[o]); copyFrom(v, A); } else { copyCam(A, cams[stage[i].k][o]); copyCam(B, cams[stage[i + 1].k][o]); blend(A, B, k, 1); copyFrom(v, A); }
   if (now !== active) enter(now);
   v.noFiles = now !== 'privacy'; if (!o) v.f *= Math.max(1, 1.7 / (innerWidth / vh)) ** .85;
   // The cards stay in place and change from one to the next. The last one leaves with the page.
   stage.forEach((s, n) => {
     const want = n === Math.round(at) && Math.abs(at - n) < .46 ? 1 : 0; s.show = still ? want : mix(s.show, want, 1 - Math.exp(-dt * 11)); if (Math.abs(s.show - want) < .01) s.show = want;
-    s.copy.style.opacity = s.show; s.copy.classList.toggle('now', want === 1); s.copy.style.transform = n === last ? `translateY(${Math.min(0, tops[n])}px)` : `translateY(${(1 - s.show) * (n < at ? -14 : 14)}px)`;
+    s.copy.style.opacity = s.show; s.copy.classList.toggle('now', want === 1); s.copy.style.transform = `translateY(${n === last ? Math.min(0, tops[n]) : (1 - s.show) * (n < at ? -14 : 14) - clamp(-tops[n], 0, s.more)}px)`;
   });
 }
 // ---- When the scrolling stops between two scenes, the page goes on to the next one, in the direction it was going
-let from = scrollY, way = 0, idle, glide = 0, finger = false;
+let from = scrollY, home = scrollY, way = 0, idle, glide = 0, finger = false; // home: where the page last stood still
 const rest = () => { const base = stage[0].el.getBoundingClientRect().top + scrollY; return stage.map(s => s.el.getBoundingClientRect().top + scrollY - base); };
 function settle() {
-  if (still || film || finger || glide || !S) return; const y = scrollY, stops = rest(), max = stops.at(-1); if (y > max - 2) return;
-  const near = stops.reduce((a, b) => Math.abs(b - y) < Math.abs(a - y) ? b : a); let to = near;
-  if (Math.abs(near - y) > innerHeight * .02) to = way < 0 ? stops.filter(s => s <= y).at(-1) : stops.find(s => s >= y);
+  if (still || film || finger || glide || !S) return; const y = scrollY, stops = rest(), max = stops.at(-1), began = home; home = y;
+  if (stage.some((s, n) => s.more && y >= stops[n] && y <= stops[n] + s.more)) return; // inside a long text the page stays where the visitor stops
+  const cut = stops.map((t, n) => t + stage[n].more).find((e, n) => stage[n].more && began >= stops[n] - 2 && began < e - 2 && y > e); // the end of a long text is shown before the next scene
+  if (cut === undefined && y > max - 2) return;
+  const near = stops.reduce((a, b) => Math.abs(b - y) < Math.abs(a - y) ? b : a); let to = cut ?? near;
+  if (cut === undefined && Math.abs(near - y) > innerHeight * .02) to = way < 0 ? stops.filter(s => s <= y).at(-1) : stops.find(s => s >= y);
   if (to === undefined || Math.abs(to - y) < 1.5) return;
   const t0 = performance.now(), time = 260 + 420 * Math.min(1, Math.abs(to - y) / innerHeight), run = glide = {};
-  const step = t => { if (glide !== run) return; const q = clamp((t - t0) / time); scrollTo(0, y + (to - y) * (1 - (1 - q) ** 3)); q < 1 ? requestAnimationFrame(step) : glide = 0; };
+  const step = t => { if (glide !== run) return; const q = clamp((t - t0) / time); scrollTo(0, y + (to - y) * (1 - (1 - q) ** 3)); if (q < 1) requestAnimationFrame(step); else { glide = 0; home = to; } };
   requestAnimationFrame(step);
 }
 const free = () => { glide = 0; };
@@ -119,7 +138,7 @@ addEventListener('mousedown', () => finger = true); addEventListener('mouseup', 
 function later() { clearTimeout(idle); idle = setTimeout(settle, 130); }
 addEventListener('scroll', () => { const d = scrollY - from; from = scrollY; if (glide) return; if (d) way = Math.sign(d); later(); }, { passive: true });
 // The cards are fixed, so a link reached with the keyboard brings its scene into view
-stage.forEach(s => s.copy.addEventListener('focusin', e => { if (!s.copy.classList.contains('now') && e.target.matches(':focus-visible')) { glide = 0; scrollTo(0, s.el.getBoundingClientRect().top + scrollY); } }));
+if (S) stage.forEach(s => s.copy.addEventListener('focusin', e => { const y = s.el.getBoundingClientRect().top, half = innerHeight / 2; if ((y > half || y < -s.more - half) && e.target.matches(':focus-visible')) { glide = 0; scrollTo(0, s.el.getBoundingClientRect().top + scrollY); } }));
 function blend(a, b, k, arc) {
   const dist = Math.hypot(a.p.x - b.p.x, a.p.z - b.p.z); a.p.lerp(b.p, k); a.t.lerp(b.t, k); if (arc) a.p.y += Math.sin(k * Math.PI) * Math.min(5, dist * .04);
   a.f = mix(a.f, b.f, k); a.x = mix(a.x, b.x, k); a.y = mix(a.y, b.y, k);
@@ -204,8 +223,9 @@ vol.oninput = () => { sound.volume = vol.value / 100; showVol(); openVol(); if (
 let muted = false; try { muted = localStorage.getItem('sound') === 'off'; } catch {}
 const FIRST = ['pointerdown', 'pointerup', 'click', 'keydown'];
 function wake() { if (!muted) setSound(true); if (muted || sound.running) FIRST.forEach(n => removeEventListener(n, wake, true)); }
-function tryNow() { // a silent test tells if this browser lets the page start sound by itself
-  try { const c = new (window.AudioContext || window.webkitAudioContext)(); setTimeout(() => { if (c.state === 'running' && !sound.on) wake(); c.close(); }, 500); } catch {}
+function tryNow() { // a silent test tells if this browser lets the page start sound by itself. A tab in the background waits until it is opened.
+  if (document.hidden) return document.addEventListener('visibilitychange', tryNow, { once: true });
+  try { const c = new (window.AudioContext || window.webkitAudioContext)(); setTimeout(() => { const runs = c.state === 'running'; c.close(); if (runs && document.hidden) tryNow(); else if (runs && !sound.on) wake(); }, 500); } catch {}
 }
 if (!muted) { sound.on || $('#sound').classList.add('on'); $('#sound span').textContent = $('#sound').title = WORD.mute; FIRST.forEach(n => addEventListener(n, wake, true)); tryNow(); }
 document.addEventListener('visibilitychange', () => { sound.pause(document.hidden || held); last = 0; });
@@ -314,7 +334,7 @@ new MutationObserver(() => {
 }).observe(root, { attributeFilter: ['data-mode'] });
 
 let last = 0, rescale = false;
-addEventListener('resize', () => { S?.resize(); needs = 60; }); const onScroll = () => { needs = 60; root.classList.toggle('scrolled', scrollY > 80); }; addEventListener('scroll', onScroll, { passive: true }); onScroll();
+addEventListener('resize', () => { S?.resize(); fit(); needs = 60; }); const onScroll = () => { needs = 60; root.classList.toggle('scrolled', scrollY > 80); }; addEventListener('scroll', onScroll, { passive: true }); onScroll();
 const bands = $$('.band'); // these sit together and cover the scene, so nothing is drawn behind them
 function loop(now) {
   requestAnimationFrame(loop); if (!last) { last = now; return; }
