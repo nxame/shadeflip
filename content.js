@@ -529,7 +529,7 @@
         remember();
         return report(want === 'off' ? last : want);
       }
-      first = null; // changed somewhere else
+      if (SITE in changes) first = null; // changed somewhere else
       want = now;
       reset();
     });
