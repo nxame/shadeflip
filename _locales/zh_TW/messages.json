@@ -92,6 +92,66 @@
   "tipUnsaved": {
     "message": "Shadeflip：無法儲存此網站。清單可能已滿（512 個網站）。"
   },
+  "settings": {
+    "message": "設定"
+  },
+  "darkness": {
+    "message": "深淺"
+  },
+  "levelBlack": {
+    "message": "純黑"
+  },
+  "levelDim": {
+    "message": "暗淡"
+  },
+  "levelSoft": {
+    "message": "柔和"
+  },
+  "remember": {
+    "message": "記住"
+  },
+  "rememberAlways": {
+    "message": "一律"
+  },
+  "rememberTab": {
+    "message": "僅此分頁"
+  },
+  "flipKeys": {
+    "message": "不開啟選單直接切換"
+  },
+  "whyPick": {
+    "message": "選擇「深色」後才能變更。"
+  },
+  "whyOwn": {
+    "message": "此網站有內建深色主題。"
+  },
+  "whyPrivate": {
+    "message": "私密視窗：不會儲存任何內容。"
+  },
+  "whyPage": {
+    "message": "瀏覽器不允許擴充功能變更此頁面。"
+  },
+  "optDarknessHelp": {
+    "message": "適用於由 Shadeflip 反轉顏色的網站。有內建深色主題的網站會保留原本的顏色。"
+  },
+  "optClick": {
+    "message": "點擊工具列按鈕時"
+  },
+  "optClickMenu": {
+    "message": "開啟選單"
+  },
+  "optClickFlip": {
+    "message": "切換網站"
+  },
+  "optPageMenu": {
+    "message": "網頁右鍵選單中的 Shadeflip"
+  },
+  "optShow": {
+    "message": "顯示"
+  },
+  "optHide": {
+    "message": "隱藏"
+  },
   "lang": {
     "message": "zh-TW"
   }

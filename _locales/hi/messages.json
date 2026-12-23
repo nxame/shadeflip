@@ -92,6 +92,66 @@
   "tipUnsaved": {
     "message": "Shadeflip: यह साइट सेव नहीं हो सकी। सूची भर गई हो सकती है (512 साइटें)।"
   },
+  "settings": {
+    "message": "सेटिंग"
+  },
+  "darkness": {
+    "message": "गहराई"
+  },
+  "levelBlack": {
+    "message": "काला"
+  },
+  "levelDim": {
+    "message": "मद्धम"
+  },
+  "levelSoft": {
+    "message": "हल्का"
+  },
+  "remember": {
+    "message": "याद रखें"
+  },
+  "rememberAlways": {
+    "message": "हमेशा"
+  },
+  "rememberTab": {
+    "message": "सिर्फ़ यह टैब"
+  },
+  "flipKeys": {
+    "message": "इस मेन्यू के बिना बदलें"
+  },
+  "whyPick": {
+    "message": "इसे बदलने के लिए डार्क चुनें।"
+  },
+  "whyOwn": {
+    "message": "इस साइट की अपनी डार्क थीम है।"
+  },
+  "whyPrivate": {
+    "message": "निजी विंडो: कुछ भी सेव नहीं होता।"
+  },
+  "whyPage": {
+    "message": "ब्राउज़र एक्सटेंशन को यह पेज बदलने नहीं देते।"
+  },
+  "optDarknessHelp": {
+    "message": "उन साइटों के लिए जिनके रंग Shadeflip उलटता है। अपनी डार्क थीम वाली साइटें अपने रंग रखती हैं।"
+  },
+  "optClick": {
+    "message": "टूलबार बटन पर क्लिक करने पर"
+  },
+  "optClickMenu": {
+    "message": "मेन्यू खोलें"
+  },
+  "optClickFlip": {
+    "message": "साइट बदलें"
+  },
+  "optPageMenu": {
+    "message": "पेज के राइट-क्लिक मेन्यू में Shadeflip"
+  },
+  "optShow": {
+    "message": "दिखाएं"
+  },
+  "optHide": {
+    "message": "छिपाएं"
+  },
   "lang": {
     "message": "hi"
   }

@@ -42,7 +42,8 @@ jobs:
         run: |
           zip -r -X "shadeflip-$VERSION.zip" \
             manifest.json background.js content.js flip.css \
-            options.html options.js icons _locales LICENSE
+            options.html options.css options.js popup.html popup.css popup.js \
+            ui.js scene.js look.css fonts icons _locales LICENSE
 
       - name: Publish release
         env:

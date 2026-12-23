@@ -92,6 +92,66 @@
   "tipUnsaved": {
     "message": "Shadeflip: bu site kaydedilemedi. Liste dolmuş olabilir (512 site)."
   },
+  "settings": {
+    "message": "Ayarlar"
+  },
+  "darkness": {
+    "message": "Koyuluk"
+  },
+  "levelBlack": {
+    "message": "Siyah"
+  },
+  "levelDim": {
+    "message": "Loş"
+  },
+  "levelSoft": {
+    "message": "Yumuşak"
+  },
+  "remember": {
+    "message": "Hatırla"
+  },
+  "rememberAlways": {
+    "message": "Her zaman"
+  },
+  "rememberTab": {
+    "message": "Yalnızca bu sekme"
+  },
+  "flipKeys": {
+    "message": "Bu menü olmadan değiştir"
+  },
+  "whyPick": {
+    "message": "Bunu değiştirmek için Koyu seçin."
+  },
+  "whyOwn": {
+    "message": "Bu sitenin kendi koyu teması var."
+  },
+  "whyPrivate": {
+    "message": "Gizli pencere: hiçbir şey kaydedilmez."
+  },
+  "whyPage": {
+    "message": "Tarayıcılar uzantıların bu sayfayı değiştirmesine izin vermez."
+  },
+  "optDarknessHelp": {
+    "message": "Shadeflip'in renklerini ters çevirdiği siteler için. Kendi koyu teması olan siteler renklerini korur."
+  },
+  "optClick": {
+    "message": "Araç çubuğu düğmesine tıkladığınızda"
+  },
+  "optClickMenu": {
+    "message": "Menüyü aç"
+  },
+  "optClickFlip": {
+    "message": "Siteyi değiştir"
+  },
+  "optPageMenu": {
+    "message": "Sayfalardaki sağ tık menüsünde Shadeflip"
+  },
+  "optShow": {
+    "message": "Göster"
+  },
+  "optHide": {
+    "message": "Gizle"
+  },
   "lang": {
     "message": "tr"
   }

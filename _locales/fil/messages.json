@@ -92,6 +92,66 @@
   "tipUnsaved": {
     "message": "Shadeflip: hindi na-save ang site na ito. Maaaring puno na ang listahan (512 site)."
   },
+  "settings": {
+    "message": "Mga Setting"
+  },
+  "darkness": {
+    "message": "Dilim"
+  },
+  "levelBlack": {
+    "message": "Itim"
+  },
+  "levelDim": {
+    "message": "Malamlam"
+  },
+  "levelSoft": {
+    "message": "Malambot"
+  },
+  "remember": {
+    "message": "Tandaan"
+  },
+  "rememberAlways": {
+    "message": "Lagi"
+  },
+  "rememberTab": {
+    "message": "Sa tab na ito lang"
+  },
+  "flipKeys": {
+    "message": "Lumipat nang walang menu"
+  },
+  "whyPick": {
+    "message": "Piliin ang Madilim para baguhin ito."
+  },
+  "whyOwn": {
+    "message": "May sariling dark theme ang site na ito."
+  },
+  "whyPrivate": {
+    "message": "Pribadong window: walang sine-save."
+  },
+  "whyPage": {
+    "message": "Hindi pinapayagan ng mga browser na baguhin ng extension ang page na ito."
+  },
+  "optDarknessHelp": {
+    "message": "Para sa mga site na ini-invert ng Shadeflip. Hindi nagbabago ang kulay ng mga site na may sariling dark theme."
+  },
+  "optClick": {
+    "message": "Kapag nag-click ka sa button sa toolbar"
+  },
+  "optClickMenu": {
+    "message": "Buksan ang menu"
+  },
+  "optClickFlip": {
+    "message": "Ilipat ang site"
+  },
+  "optPageMenu": {
+    "message": "Shadeflip sa right-click menu ng mga page"
+  },
+  "optShow": {
+    "message": "Ipakita"
+  },
+  "optHide": {
+    "message": "Itago"
+  },
   "lang": {
     "message": "fil"
   }

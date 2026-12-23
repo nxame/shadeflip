@@ -92,6 +92,66 @@
   "tipUnsaved": {
     "message": "Shadeflip: situs ini tidak dapat disimpan. Daftar mungkin penuh (512 situs)."
   },
+  "settings": {
+    "message": "Pengaturan"
+  },
+  "darkness": {
+    "message": "Kegelapan"
+  },
+  "levelBlack": {
+    "message": "Hitam"
+  },
+  "levelDim": {
+    "message": "Redup"
+  },
+  "levelSoft": {
+    "message": "Lembut"
+  },
+  "remember": {
+    "message": "Ingat"
+  },
+  "rememberAlways": {
+    "message": "Selalu"
+  },
+  "rememberTab": {
+    "message": "Hanya tab ini"
+  },
+  "flipKeys": {
+    "message": "Ganti tanpa menu ini"
+  },
+  "whyPick": {
+    "message": "Pilih Gelap untuk mengubah ini."
+  },
+  "whyOwn": {
+    "message": "Situs ini punya tema gelap sendiri."
+  },
+  "whyPrivate": {
+    "message": "Jendela pribadi: tidak ada yang disimpan."
+  },
+  "whyPage": {
+    "message": "Browser tidak mengizinkan ekstensi mengubah halaman ini."
+  },
+  "optDarknessHelp": {
+    "message": "Untuk situs yang warnanya dibalik Shadeflip. Situs dengan tema gelap sendiri tetap memakai warnanya."
+  },
+  "optClick": {
+    "message": "Saat Anda mengeklik tombol di toolbar"
+  },
+  "optClickMenu": {
+    "message": "Buka menu"
+  },
+  "optClickFlip": {
+    "message": "Ganti situs"
+  },
+  "optPageMenu": {
+    "message": "Shadeflip di menu klik kanan pada halaman"
+  },
+  "optShow": {
+    "message": "Tampilkan"
+  },
+  "optHide": {
+    "message": "Sembunyikan"
+  },
   "lang": {
     "message": "id"
   }

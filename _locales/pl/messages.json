@@ -92,6 +92,66 @@
   "tipUnsaved": {
     "message": "Shadeflip: nie udało się zapisać tej witryny. Lista może być pełna (512 witryn)."
   },
+  "settings": {
+    "message": "Ustawienia"
+  },
+  "darkness": {
+    "message": "Ciemność"
+  },
+  "levelBlack": {
+    "message": "Czarny"
+  },
+  "levelDim": {
+    "message": "Przygaszony"
+  },
+  "levelSoft": {
+    "message": "Łagodny"
+  },
+  "remember": {
+    "message": "Zapamiętaj"
+  },
+  "rememberAlways": {
+    "message": "Zawsze"
+  },
+  "rememberTab": {
+    "message": "Tylko ta karta"
+  },
+  "flipKeys": {
+    "message": "Przełącz bez tego menu"
+  },
+  "whyPick": {
+    "message": "Wybierz Ciemny, aby to zmienić."
+  },
+  "whyOwn": {
+    "message": "Ta strona ma własny ciemny motyw."
+  },
+  "whyPrivate": {
+    "message": "Okno prywatne: nic nie jest zapisywane."
+  },
+  "whyPage": {
+    "message": "Przeglądarki nie pozwalają rozszerzeniom zmieniać tej strony."
+  },
+  "optDarknessHelp": {
+    "message": "Dla stron, których kolory Shadeflip odwraca. Strony z własnym ciemnym motywem zachowują swoje kolory."
+  },
+  "optClick": {
+    "message": "Po kliknięciu przycisku na pasku narzędzi"
+  },
+  "optClickMenu": {
+    "message": "Otwórz menu"
+  },
+  "optClickFlip": {
+    "message": "Przełącz stronę"
+  },
+  "optPageMenu": {
+    "message": "Shadeflip w menu prawego przycisku na stronach"
+  },
+  "optShow": {
+    "message": "Pokaż"
+  },
+  "optHide": {
+    "message": "Ukryj"
+  },
   "lang": {
     "message": "pl"
   }

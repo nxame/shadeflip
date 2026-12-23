@@ -92,6 +92,66 @@
   "tipUnsaved": {
     "message": "Shadeflip: tätä sivustoa ei voitu tallentaa. Luettelo voi olla täynnä (512 sivustoa)."
   },
+  "settings": {
+    "message": "Asetukset"
+  },
+  "darkness": {
+    "message": "Tummuus"
+  },
+  "levelBlack": {
+    "message": "Musta"
+  },
+  "levelDim": {
+    "message": "Himmeä"
+  },
+  "levelSoft": {
+    "message": "Pehmeä"
+  },
+  "remember": {
+    "message": "Muista"
+  },
+  "rememberAlways": {
+    "message": "Aina"
+  },
+  "rememberTab": {
+    "message": "Vain tämä välilehti"
+  },
+  "flipKeys": {
+    "message": "Vaihda ilman valikkoa"
+  },
+  "whyPick": {
+    "message": "Muuta tätä valitsemalla Tumma."
+  },
+  "whyOwn": {
+    "message": "Sivustolla on oma tumma teema."
+  },
+  "whyPrivate": {
+    "message": "Yksityinen ikkuna: mitään ei tallenneta."
+  },
+  "whyPage": {
+    "message": "Selaimet eivät anna laajennusten muuttaa tätä sivua."
+  },
+  "optDarknessHelp": {
+    "message": "Sivustoille, joiden värit Shadeflip kääntää. Sivustot, joilla on oma tumma teema, pitävät värinsä."
+  },
+  "optClick": {
+    "message": "Kun napsautat työkalupalkin painiketta"
+  },
+  "optClickMenu": {
+    "message": "Avaa valikko"
+  },
+  "optClickFlip": {
+    "message": "Vaihda sivuston tilaa"
+  },
+  "optPageMenu": {
+    "message": "Shadeflip sivujen hiiren kakkospainikkeen valikossa"
+  },
+  "optShow": {
+    "message": "Näytä"
+  },
+  "optHide": {
+    "message": "Piilota"
+  },
   "lang": {
     "message": "fi"
   }

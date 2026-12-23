@@ -1,0 +1,29 @@
+:root { font-size: 16px; }
+body { min-height: 100vh; }
+#sky { height: 360px; }
+header, main { position: relative; width: min(100% - 40px, 700px); margin: 0 auto; }
+header { display: flex; align-items: center; justify-content: space-between; height: 73px; }
+.word { width: 143px; height: 28px; }
+h1 { margin: 0; font-size: 18px; font-weight: 560; color: var(--dim); }
+main { padding: 26px 0 64px; }
+section { padding: 26px 0; border-bottom: 1px solid color-mix(in srgb, currentColor 18%, #0000); }
+section:first-child { padding-top: 0; }
+section:last-child { border: 0; }
+h2 { margin: 0 0 6px; font-size: 21px; line-height: 1.25; font-weight: 680; }
+p { max-width: 38em; margin: 0 0 10px; color: var(--dim); }
+p strong { font-weight: 600; color: var(--ink); }
+p:last-child { margin-bottom: 0; }
+a:hover { color: var(--ink); }
+.modes { max-width: 480px; margin: 0 auto 22px; }
+.modes button { font-size: 28px; }
+
+ul { margin: 14px 0 0; padding: 0; list-style: none; }
+li, form { display: flex; flex-wrap: wrap; align-items: center; gap: 0 22px; min-height: 48px; }
+li { border-top: 1px solid color-mix(in srgb, currentColor 12%, #0000); }
+li > span, input { flex: 1 1 200px; overflow-wrap: anywhere; }
+li > button { color: var(--dim); text-decoration: underline; text-underline-offset: 3px; min-height: 44px; }
+li > button:hover { color: var(--why); }
+form { margin-top: 14px; }
+input { height: 44px; padding: 0 14px; border: 1px solid color-mix(in srgb, currentColor 55%, #0000); border-radius: 12px; background: color-mix(in srgb, var(--deep) 60%, Canvas); color: inherit; font: inherit; }
+.go { min-height: 44px; padding: 0 20px; border-radius: 22px; background: var(--ink); color: var(--deep); font-weight: 650; }
+#shortcut-text { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; color: var(--ink); max-width: none; }

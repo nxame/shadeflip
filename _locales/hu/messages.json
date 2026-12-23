@@ -92,6 +92,66 @@
   "tipUnsaved": {
     "message": "Shadeflip: ezt a webhelyet nem sikerült menteni. Lehet, hogy a lista megtelt (512 webhely)."
   },
+  "settings": {
+    "message": "Beállítások"
+  },
+  "darkness": {
+    "message": "Sötétség"
+  },
+  "levelBlack": {
+    "message": "Fekete"
+  },
+  "levelDim": {
+    "message": "Tompa"
+  },
+  "levelSoft": {
+    "message": "Lágy"
+  },
+  "remember": {
+    "message": "Megjegyzés"
+  },
+  "rememberAlways": {
+    "message": "Mindig"
+  },
+  "rememberTab": {
+    "message": "Csak ez a lap"
+  },
+  "flipKeys": {
+    "message": "Váltás a menü nélkül"
+  },
+  "whyPick": {
+    "message": "A módosításhoz válaszd ezt: Sötét."
+  },
+  "whyOwn": {
+    "message": "Ennek a webhelynek saját sötét témája van."
+  },
+  "whyPrivate": {
+    "message": "Privát ablak: semmi sem lesz mentve."
+  },
+  "whyPage": {
+    "message": "A böngészők nem engedik, hogy bővítmények módosítsák ezt az oldalt."
+  },
+  "optDarknessHelp": {
+    "message": "Azokhoz a webhelyekhez, amelyek színeit a Shadeflip megfordítja. A saját sötét témájú webhelyek megtartják a színeiket."
+  },
+  "optClick": {
+    "message": "Ha az eszköztár gombjára kattintasz"
+  },
+  "optClickMenu": {
+    "message": "Menü megnyitása"
+  },
+  "optClickFlip": {
+    "message": "Webhely váltása"
+  },
+  "optPageMenu": {
+    "message": "Shadeflip az oldalak jobb gombos menüjében"
+  },
+  "optShow": {
+    "message": "Megjelenítés"
+  },
+  "optHide": {
+    "message": "Elrejtés"
+  },
   "lang": {
     "message": "hu"
   }

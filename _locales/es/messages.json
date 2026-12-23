@@ -92,6 +92,66 @@
   "tipUnsaved": {
     "message": "Shadeflip: no se pudo guardar este sitio. Puede que la lista esté llena (512 sitios)."
   },
+  "settings": {
+    "message": "Ajustes"
+  },
+  "darkness": {
+    "message": "Oscuridad"
+  },
+  "levelBlack": {
+    "message": "Negro"
+  },
+  "levelDim": {
+    "message": "Tenue"
+  },
+  "levelSoft": {
+    "message": "Suave"
+  },
+  "remember": {
+    "message": "Recordar"
+  },
+  "rememberAlways": {
+    "message": "Siempre"
+  },
+  "rememberTab": {
+    "message": "Solo esta pestaña"
+  },
+  "flipKeys": {
+    "message": "Cambiar sin este menú"
+  },
+  "whyPick": {
+    "message": "Elige Oscuro para cambiar esto."
+  },
+  "whyOwn": {
+    "message": "Este sitio tiene su propio tema oscuro."
+  },
+  "whyPrivate": {
+    "message": "Ventana privada: no se guarda nada."
+  },
+  "whyPage": {
+    "message": "Los navegadores no dejan que las extensiones cambien esta página."
+  },
+  "optDarknessHelp": {
+    "message": "Para los sitios que Shadeflip invierte. Los sitios con tema oscuro propio conservan sus colores."
+  },
+  "optClick": {
+    "message": "Al hacer clic en el botón de la barra"
+  },
+  "optClickMenu": {
+    "message": "Abrir el menú"
+  },
+  "optClickFlip": {
+    "message": "Cambiar el sitio"
+  },
+  "optPageMenu": {
+    "message": "Shadeflip en el menú del clic derecho de las páginas"
+  },
+  "optShow": {
+    "message": "Mostrar"
+  },
+  "optHide": {
+    "message": "Ocultar"
+  },
   "lang": {
     "message": "es"
   }

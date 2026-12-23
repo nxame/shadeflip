@@ -92,6 +92,66 @@
   "tipUnsaved": {
     "message": "Shadeflip: не вдалося зберегти цей сайт. Можливо, список заповнений (512 сайтів)."
   },
+  "settings": {
+    "message": "Налаштування"
+  },
+  "darkness": {
+    "message": "Темнота"
+  },
+  "levelBlack": {
+    "message": "Чорний"
+  },
+  "levelDim": {
+    "message": "Тьмяний"
+  },
+  "levelSoft": {
+    "message": "М’який"
+  },
+  "remember": {
+    "message": "Запам’ятати"
+  },
+  "rememberAlways": {
+    "message": "Завжди"
+  },
+  "rememberTab": {
+    "message": "Лише ця вкладка"
+  },
+  "flipKeys": {
+    "message": "Перемкнути без меню"
+  },
+  "whyPick": {
+    "message": "Щоб змінити, виберіть «Темний»."
+  },
+  "whyOwn": {
+    "message": "Цей сайт має власну темну тему."
+  },
+  "whyPrivate": {
+    "message": "Приватне вікно: нічого не зберігається."
+  },
+  "whyPage": {
+    "message": "Браузери не дозволяють розширенням змінювати цю сторінку."
+  },
+  "optDarknessHelp": {
+    "message": "Для сайтів, кольори яких Shadeflip інвертує. Сайти з власною темною темою зберігають свої кольори."
+  },
+  "optClick": {
+    "message": "Коли ви натискаєте кнопку на панелі"
+  },
+  "optClickMenu": {
+    "message": "Відкрити меню"
+  },
+  "optClickFlip": {
+    "message": "Перемкнути сайт"
+  },
+  "optPageMenu": {
+    "message": "Shadeflip у меню правої кнопки на сторінках"
+  },
+  "optShow": {
+    "message": "Показувати"
+  },
+  "optHide": {
+    "message": "Сховати"
+  },
   "lang": {
     "message": "uk"
   }

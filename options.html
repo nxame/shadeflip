@@ -4,50 +4,83 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-i18n="optTitle">Shadeflip settings</title>
-<style>
-  :root { color-scheme: light dark; font: 15px/1.5 system-ui, sans-serif; }
-  body { max-width: 34rem; margin: 2rem auto; padding: 0 1rem; }
-  h1 { font-size: 1.4rem; margin: 0 0 1.5rem; }
-  h2 { font-size: 1rem; margin: 2rem 0 .5rem; }
-  label { display: block; padding: .15rem 0; }
-  table { width: 100%; border-collapse: collapse; }
-  td { padding: .3rem 0; border-bottom: 1px solid #8884; }
-  td:first-child { word-break: break-all; }
-  td:not(:first-child) { width: 1%; padding-left: .5rem; white-space: nowrap; }
-  input[type=text] { width: 100%; box-sizing: border-box; }
-  input, select, button { font: inherit; }
-  .muted { opacity: .7; font-size: .9rem; }
-  kbd { font: inherit; border: 1px solid #8888; border-radius: 4px; padding: 0 .3rem; }
-</style>
+<link rel="stylesheet" href="look.css">
+<link rel="stylesheet" href="options.css">
 </head>
-<body>
-<h1>Shadeflip</h1>
+<body data-s="off">
+<canvas id="sky" aria-hidden="true"></canvas>
+<header><span class="word" role="img" aria-label="Shadeflip"></span><h1 data-i18n="settings">Settings</h1></header>
+<button id="disc" tabindex="-1" aria-hidden="true"></button>
+<main>
+<section>
+  <div class="modes" id="mode" role="group" aria-labelledby="h-mode">
+    <button data-v="light" data-i18n="stateLight">Light</button>
+    <button data-v="dark" data-i18n="stateDark">Dark</button>
+    <button data-v="off" data-i18n="stateOff">Off</button>
+    <i></i>
+  </div>
+  <h2 id="h-mode" data-i18n="optElsewhere">Everywhere else</h2>
+  <p><strong id="mode-text"></strong><br><span data-i18n="optElsewhereHelp">For sites that aren't in the list below.</span></p>
+</section>
 
-<h2 data-i18n="optElsewhere">Everywhere else</h2>
-<p class="muted" data-i18n="optElsewhereHelp">For sites that aren't in the list below.</p>
-<label><input type="radio" name="mode" value="off"> <span data-i18n="optModeOff">Off: leave sites as they are</span></label>
-<label><input type="radio" name="mode" value="dark"> <span data-i18n="optModeDark">Dark everywhere</span></label>
-<label><input type="radio" name="mode" value="light"> <span data-i18n="optModeLight">Light everywhere</span></label>
+<section>
+  <h2 data-i18n="optSites">Sites</h2>
+  <p data-i18n="optSitesHelp">A site's own setting always wins. Click the toolbar button on a site to add it. Using a site's own light or dark switch sets it to Off here.</p>
+  <ul id="sites"></ul>
+  <form id="add">
+    <input type="text" id="new-host" placeholder="example.com" spellcheck="false" autocapitalize="none" autocomplete="off" aria-label="example.com">
+    <div class="pick dots" id="new-want" role="group">
+      <button type="button" data-v="light"><span data-i18n="stateLight">Light</span></button>
+      <button type="button" data-v="dark"><span data-i18n="stateDark">Dark</span></button>
+      <button type="button" data-v="off"><span data-i18n="stateOff">Off</span></button>
+    </div>
+    <button class="go" data-i18n="optAdd">Add</button>
+  </form>
+  <p class="why" id="add-error" data-i18n="optSaveError" hidden>Couldn't save. The list may be full (512 sites); try removing some.</p>
+</section>
 
-<h2 data-i18n="optSites">Sites</h2>
-<p class="muted" data-i18n="optSitesHelp">A site's own setting always wins. Click the toolbar button on a site to add it. Using a site's own light or dark switch sets it to Off here.</p>
-<table><tbody id="sites"></tbody>
-  <tfoot><tr>
-    <td><input type="text" id="new-host" placeholder="example.com" spellcheck="false"></td>
-    <td><select id="new-want"><option value="dark" data-i18n="stateDark">Dark</option><option value="light" data-i18n="stateLight">Light</option><option value="off" data-i18n="stateOff">Off</option></select></td>
-    <td><button id="add" data-i18n="optAdd">Add</button></td>
-  </tr></tfoot>
-</table>
-<p class="muted" id="add-error" data-i18n="optSaveError" hidden>Couldn't save. The list may be full (512 sites); try removing some.</p>
+<section>
+  <h2 id="h-level" data-i18n="darkness">Darkness</h2>
+  <p data-i18n="optDarknessHelp">For sites Shadeflip inverts. Sites with their own dark theme keep their own colors.</p>
+  <div class="pick" id="level" role="group" aria-labelledby="h-level">
+      <button data-v="0"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg><span data-i18n="levelBlack">Black</span></button>
+      <button data-v="1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 0 20A14 14 0 0 0 12 2z"/></svg><span data-i18n="levelDim">Dim</span></button>
+      <button data-v="2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 0 20z"/></svg><span data-i18n="levelSoft">Soft</span></button>
+  </div>
+</section>
 
-<h2 data-i18n="optShortcut">Shortcut</h2>
-<p><span id="shortcut-text"><kbd id="shortcut">Alt+Shift+D</kbd> steps the current site through Light, Dark and Off.</span> <a href="#" id="shortcuts" data-i18n="optChangeShortcut">Change shortcut</a></p>
-<p class="muted" id="shortcut-help" hidden></p>
+<section>
+  <h2 id="h-click" data-i18n="optClick">When you click the toolbar button</h2>
+  <div class="pick dots" id="click" role="group" aria-labelledby="h-click">
+    <button data-v="menu"><span data-i18n="optClickMenu">Open the menu</span></button>
+    <button data-v="flip"><span data-i18n="optClickFlip">Flip the site</span></button>
+  </div>
+</section>
 
-<h2 data-i18n="optAbout">About</h2>
+<section id="page-menu-section">
+  <h2 id="h-page" data-i18n="optPageMenu">Shadeflip in the right-click menu on pages</h2>
+  <div class="pick dots" id="page-menu" role="group" aria-labelledby="h-page">
+    <button data-v="true"><span data-i18n="optShow">Show</span></button>
+    <button data-v="false"><span data-i18n="optHide">Hide</span></button>
+  </div>
+</section>
+
+<section>
+  <h2 data-i18n="optShortcut">Shortcut</h2>
+  <p id="shortcut-text"><span class="keys" id="shortcut"></span> steps the current site through Light, Dark and Off.</p>
+  <p><a href="#" id="shortcuts" data-i18n="optChangeShortcut">Change shortcut</a></p>
+  <p id="shortcut-help" hidden></p>
+</section>
+
+<section>
+  <h2 data-i18n="optAbout">About</h2>
 <p><span data-i18n="optRateText">If Shadeflip is useful to you, a rating helps other people find it.</span> <a id="rate" data-i18n="optRateLink" href="https://chromewebstore.google.com/detail/shadeflip/nbdfmpknchaboakjefemnlkfffjohkjk/reviews" target="_blank" rel="noopener noreferrer">Rate Shadeflip</a></p>
-<p class="muted"><a href="https://shadeflip.com/support.html" target="_blank" rel="noopener noreferrer" data-i18n="optHelp">Help</a> · <a href="https://shadeflip.com/changelog.html" target="_blank" rel="noopener noreferrer" data-i18n="optWhatsNew">What's new</a> · <a href="https://shadeflip.com/translate.html" target="_blank" rel="noopener noreferrer" data-i18n="optFixTranslation">Fix a translation</a></p>
-
+<p><a href="https://shadeflip.com/support.html" target="_blank" rel="noopener noreferrer" data-i18n="optHelp">Help</a> · <a href="https://shadeflip.com/changelog.html" target="_blank" rel="noopener noreferrer" data-i18n="optWhatsNew">What's new</a> · <a href="https://shadeflip.com/translate.html" target="_blank" rel="noopener noreferrer" data-i18n="optFixTranslation">Fix a translation</a></p>
+  <p id="version"></p>
+</section>
+</main>
+<script src="ui.js"></script>
+<script src="scene.js"></script>
 <script src="options.js"></script>
 </body>
 </html>

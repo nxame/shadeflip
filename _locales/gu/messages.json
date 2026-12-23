@@ -92,6 +92,66 @@
   "tipUnsaved": {
     "message": "Shadeflip: આ સાઇટ સેવ થઈ શકી નહીં. યાદી ભરાઈ ગઈ હોઈ શકે (512 સાઇટ)."
   },
+  "settings": {
+    "message": "સેટિંગ્સ"
+  },
+  "darkness": {
+    "message": "ઘેરાપણું"
+  },
+  "levelBlack": {
+    "message": "કાળું"
+  },
+  "levelDim": {
+    "message": "મંદ"
+  },
+  "levelSoft": {
+    "message": "હળવું"
+  },
+  "remember": {
+    "message": "યાદ રાખો"
+  },
+  "rememberAlways": {
+    "message": "હંમેશાં"
+  },
+  "rememberTab": {
+    "message": "ફક્ત આ ટૅબ"
+  },
+  "flipKeys": {
+    "message": "આ મેનૂ વિના બદલો"
+  },
+  "whyPick": {
+    "message": "આ બદલવા માટે ડાર્ક પસંદ કરો."
+  },
+  "whyOwn": {
+    "message": "આ સાઇટની પોતાની ડાર્ક થીમ છે."
+  },
+  "whyPrivate": {
+    "message": "ખાનગી વિન્ડો: કંઈ સાચવવામાં આવતું નથી."
+  },
+  "whyPage": {
+    "message": "બ્રાઉઝર એક્સ્ટેન્શનને આ પેજ બદલવા દેતા નથી."
+  },
+  "optDarknessHelp": {
+    "message": "જે સાઇટના રંગ Shadeflip ઊલટાવે છે તેના માટે. પોતાની ડાર્ક થીમ ધરાવતી સાઇટ પોતાના રંગ જાળવે છે."
+  },
+  "optClick": {
+    "message": "ટૂલબારના બટન પર ક્લિક કરો ત્યારે"
+  },
+  "optClickMenu": {
+    "message": "મેનૂ ખોલો"
+  },
+  "optClickFlip": {
+    "message": "સાઇટ બદલો"
+  },
+  "optPageMenu": {
+    "message": "પેજના રાઇટ-ક્લિક મેનૂમાં Shadeflip"
+  },
+  "optShow": {
+    "message": "બતાવો"
+  },
+  "optHide": {
+    "message": "છુપાવો"
+  },
   "lang": {
     "message": "gu"
   }

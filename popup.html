@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shadeflip</title>
+<link rel="stylesheet" href="look.css">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body data-s="off">
+<canvas id="sky" aria-hidden="true"></canvas>
+<header>
+  <div><span class="word" role="img" aria-label="Shadeflip"></span><span id="host"></span></div>
+  <button id="settings" data-i18n="settings">Settings</button>
+</header>
+<button id="disc" data-i18n-label="commandDescription" aria-label="Step the current site through Light, Dark and Off"></button>
+<main>
+  <div class="modes" id="modes" role="group" aria-label="Shadeflip">
+    <button data-v="light" data-i18n="stateLight">Light</button>
+    <button data-v="dark" data-i18n="stateDark">Dark</button>
+    <button data-v="off" data-i18n="stateOff">Off</button>
+    <i></i>
+  </div>
+  <div class="row">
+    <span id="l1" data-i18n="darkness">Darkness</span>
+    <div class="pick" id="level" role="group" aria-labelledby="l1">
+      <button data-v="0"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg><span data-i18n="levelBlack">Black</span></button>
+      <button data-v="1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 0 20A14 14 0 0 0 12 2z"/></svg><span data-i18n="levelDim">Dim</span></button>
+      <button data-v="2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 0 20z"/></svg><span data-i18n="levelSoft">Soft</span></button>
+    </div>
+  </div>
+  <p class="why" id="why" role="status"></p>
+  <div class="row">
+    <span id="l2" data-i18n="remember">Remember</span>
+    <div class="pick dots" id="keep" role="group" aria-labelledby="l2">
+      <button data-v="false"><span data-i18n="rememberAlways">Always</span></button>
+      <button data-v="true"><span data-i18n="rememberTab">This tab only</span></button>
+    </div>
+    <p class="why" id="private" data-i18n="whyPrivate" hidden>Private window: nothing is saved.</p>
+  </div>
+  <div class="row foot"><span data-i18n="flipKeys">Flip without this menu</span><span class="keys" id="keys"></span></div>
+</main>
+<script src="ui.js"></script>
+<script src="scene.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

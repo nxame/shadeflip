@@ -92,6 +92,66 @@
   "tipUnsaved": {
     "message": "Shadeflip: Diese Website konnte nicht gespeichert werden. Die Liste ist vielleicht voll (512 Websites)."
   },
+  "settings": {
+    "message": "Einstellungen"
+  },
+  "darkness": {
+    "message": "Dunkelheit"
+  },
+  "levelBlack": {
+    "message": "Schwarz"
+  },
+  "levelDim": {
+    "message": "Gedimmt"
+  },
+  "levelSoft": {
+    "message": "Sanft"
+  },
+  "remember": {
+    "message": "Merken"
+  },
+  "rememberAlways": {
+    "message": "Immer"
+  },
+  "rememberTab": {
+    "message": "Nur dieser Tab"
+  },
+  "flipKeys": {
+    "message": "Ohne dieses Menü umschalten"
+  },
+  "whyPick": {
+    "message": "Wähle Dunkel, um das zu ändern."
+  },
+  "whyOwn": {
+    "message": "Diese Website hat ein eigenes dunkles Design."
+  },
+  "whyPrivate": {
+    "message": "Privates Fenster: Es wird nichts gespeichert."
+  },
+  "whyPage": {
+    "message": "Browser lassen Erweiterungen diese Seite nicht ändern."
+  },
+  "optDarknessHelp": {
+    "message": "Für Websites, die Shadeflip invertiert. Websites mit eigenem dunklen Design behalten ihre Farben."
+  },
+  "optClick": {
+    "message": "Beim Klick auf die Schaltfläche in der Symbolleiste"
+  },
+  "optClickMenu": {
+    "message": "Menü öffnen"
+  },
+  "optClickFlip": {
+    "message": "Website umschalten"
+  },
+  "optPageMenu": {
+    "message": "Shadeflip im Rechtsklickmenü auf Seiten"
+  },
+  "optShow": {
+    "message": "Anzeigen"
+  },
+  "optHide": {
+    "message": "Ausblenden"
+  },
   "lang": {
     "message": "de"
   }

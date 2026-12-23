@@ -92,6 +92,66 @@
   "tipUnsaved": {
     "message": "Shadeflip: не удалось сохранить этот сайт. Возможно, список заполнен (512 сайтов)."
   },
+  "settings": {
+    "message": "Настройки"
+  },
+  "darkness": {
+    "message": "Темнота"
+  },
+  "levelBlack": {
+    "message": "Чёрный"
+  },
+  "levelDim": {
+    "message": "Тусклый"
+  },
+  "levelSoft": {
+    "message": "Мягкий"
+  },
+  "remember": {
+    "message": "Запомнить"
+  },
+  "rememberAlways": {
+    "message": "Всегда"
+  },
+  "rememberTab": {
+    "message": "Только эта вкладка"
+  },
+  "flipKeys": {
+    "message": "Переключить без меню"
+  },
+  "whyPick": {
+    "message": "Чтобы изменить, выберите «Тёмный»."
+  },
+  "whyOwn": {
+    "message": "У этого сайта есть своя тёмная тема."
+  },
+  "whyPrivate": {
+    "message": "Приватное окно: ничего не сохраняется."
+  },
+  "whyPage": {
+    "message": "Браузеры не дают расширениям менять эту страницу."
+  },
+  "optDarknessHelp": {
+    "message": "Для сайтов, цвета которых Shadeflip инвертирует. Сайты со своей тёмной темой сохраняют свои цвета."
+  },
+  "optClick": {
+    "message": "При нажатии кнопки на панели"
+  },
+  "optClickMenu": {
+    "message": "Открыть меню"
+  },
+  "optClickFlip": {
+    "message": "Переключить сайт"
+  },
+  "optPageMenu": {
+    "message": "Shadeflip в меню правой кнопки на страницах"
+  },
+  "optShow": {
+    "message": "Показывать"
+  },
+  "optHide": {
+    "message": "Скрыть"
+  },
   "lang": {
     "message": "ru"
   }

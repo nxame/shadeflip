@@ -92,6 +92,66 @@
   "tipUnsaved": {
     "message": "Shadeflip: овај сајт није могао да се сачува. Листа је можда пуна (512 сајтова)."
   },
+  "settings": {
+    "message": "Подешавања"
+  },
+  "darkness": {
+    "message": "Тамноћа"
+  },
+  "levelBlack": {
+    "message": "Црно"
+  },
+  "levelDim": {
+    "message": "Пригушено"
+  },
+  "levelSoft": {
+    "message": "Меко"
+  },
+  "remember": {
+    "message": "Запамти"
+  },
+  "rememberAlways": {
+    "message": "Увек"
+  },
+  "rememberTab": {
+    "message": "Само ова картица"
+  },
+  "flipKeys": {
+    "message": "Промени без менија"
+  },
+  "whyPick": {
+    "message": "Изаберите „Тамно“ да бисте ово променили."
+  },
+  "whyOwn": {
+    "message": "Овај сајт има сопствену тамну тему."
+  },
+  "whyPrivate": {
+    "message": "Приватни прозор: ништа се не чува."
+  },
+  "whyPage": {
+    "message": "Прегледачи не дозвољавају проширењима да мењају ову страницу."
+  },
+  "optDarknessHelp": {
+    "message": "За сајтове којима Shadeflip обрће боје. Сајтови са сопственом тамном темом задржавају своје боје."
+  },
+  "optClick": {
+    "message": "Када кликнете на дугме на траци"
+  },
+  "optClickMenu": {
+    "message": "Отвори мени"
+  },
+  "optClickFlip": {
+    "message": "Промени сајт"
+  },
+  "optPageMenu": {
+    "message": "Shadeflip у менију десног клика на страницама"
+  },
+  "optShow": {
+    "message": "Прикажи"
+  },
+  "optHide": {
+    "message": "Сакриј"
+  },
   "lang": {
     "message": "sr"
   }

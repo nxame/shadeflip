@@ -92,6 +92,66 @@
   "tipUnsaved": {
     "message": "Shadeflip: บันทึกเว็บไซต์นี้ไม่ได้ รายการอาจเต็มแล้ว (512 เว็บไซต์)"
   },
+  "settings": {
+    "message": "การตั้งค่า"
+  },
+  "darkness": {
+    "message": "ความมืด"
+  },
+  "levelBlack": {
+    "message": "ดำ"
+  },
+  "levelDim": {
+    "message": "สลัว"
+  },
+  "levelSoft": {
+    "message": "นุ่มนวล"
+  },
+  "remember": {
+    "message": "จดจำ"
+  },
+  "rememberAlways": {
+    "message": "เสมอ"
+  },
+  "rememberTab": {
+    "message": "เฉพาะแท็บนี้"
+  },
+  "flipKeys": {
+    "message": "สลับโดยไม่ใช้เมนูนี้"
+  },
+  "whyPick": {
+    "message": "เลือกมืดเพื่อเปลี่ยนค่านี้"
+  },
+  "whyOwn": {
+    "message": "เว็บไซต์นี้มีธีมมืดของตัวเอง"
+  },
+  "whyPrivate": {
+    "message": "หน้าต่างส่วนตัว: ไม่มีการบันทึกใดๆ"
+  },
+  "whyPage": {
+    "message": "เบราว์เซอร์ไม่อนุญาตให้ส่วนขยายเปลี่ยนหน้านี้"
+  },
+  "optDarknessHelp": {
+    "message": "สำหรับเว็บไซต์ที่ Shadeflip กลับสี เว็บไซต์ที่มีธีมมืดของตัวเองจะคงสีเดิมไว้"
+  },
+  "optClick": {
+    "message": "เมื่อคลิกปุ่มบนแถบเครื่องมือ"
+  },
+  "optClickMenu": {
+    "message": "เปิดเมนู"
+  },
+  "optClickFlip": {
+    "message": "สลับเว็บไซต์"
+  },
+  "optPageMenu": {
+    "message": "Shadeflip ในเมนูคลิกขวาบนหน้าเว็บ"
+  },
+  "optShow": {
+    "message": "แสดง"
+  },
+  "optHide": {
+    "message": "ซ่อน"
+  },
   "lang": {
     "message": "th"
   }

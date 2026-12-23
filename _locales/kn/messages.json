@@ -92,6 +92,66 @@
   "tipUnsaved": {
     "message": "Shadeflip: ಈ ಸೈಟ್ ಉಳಿಸಲು ಆಗಲಿಲ್ಲ. ಪಟ್ಟಿ ತುಂಬಿರಬಹುದು (512 ಸೈಟ್‌ಗಳು)."
   },
+  "settings": {
+    "message": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
+  },
+  "darkness": {
+    "message": "ಗಾಢತೆ"
+  },
+  "levelBlack": {
+    "message": "ಕಪ್ಪು"
+  },
+  "levelDim": {
+    "message": "ಮಂದ"
+  },
+  "levelSoft": {
+    "message": "ಮೃದು"
+  },
+  "remember": {
+    "message": "ನೆನಪಿಡಿ"
+  },
+  "rememberAlways": {
+    "message": "ಯಾವಾಗಲೂ"
+  },
+  "rememberTab": {
+    "message": "ಈ ಟ್ಯಾಬ್ ಮಾತ್ರ"
+  },
+  "flipKeys": {
+    "message": "ಈ ಮೆನು ಇಲ್ಲದೆ ಬದಲಿಸಿ"
+  },
+  "whyPick": {
+    "message": "ಇದನ್ನು ಬದಲಿಸಲು ಡಾರ್ಕ್ ಆಯ್ಕೆಮಾಡಿ."
+  },
+  "whyOwn": {
+    "message": "ಈ ಸೈಟ್‌ಗೆ ಸ್ವಂತ ಡಾರ್ಕ್ ಥೀಮ್ ಇದೆ."
+  },
+  "whyPrivate": {
+    "message": "ಖಾಸಗಿ ವಿಂಡೋ: ಏನನ್ನೂ ಉಳಿಸುವುದಿಲ್ಲ."
+  },
+  "whyPage": {
+    "message": "ಈ ಪುಟವನ್ನು ಬದಲಿಸಲು ಬ್ರೌಸರ್‌ಗಳು ವಿಸ್ತರಣೆಗಳಿಗೆ ಅನುಮತಿಸುವುದಿಲ್ಲ."
+  },
+  "optDarknessHelp": {
+    "message": "Shadeflip ಬಣ್ಣ ತಿರುಗಿಸುವ ಸೈಟ್‌ಗಳಿಗೆ. ಸ್ವಂತ ಡಾರ್ಕ್ ಥೀಮ್ ಇರುವ ಸೈಟ್‌ಗಳ ಬಣ್ಣ ಹಾಗೆಯೇ ಇರುತ್ತದೆ."
+  },
+  "optClick": {
+    "message": "ಟೂಲ್‌ಬಾರ್ ಬಟನ್ ಕ್ಲಿಕ್ ಮಾಡಿದಾಗ"
+  },
+  "optClickMenu": {
+    "message": "ಮೆನು ತೆರೆಯಿರಿ"
+  },
+  "optClickFlip": {
+    "message": "ಸೈಟ್ ಬದಲಿಸಿ"
+  },
+  "optPageMenu": {
+    "message": "ಪುಟಗಳ ಬಲ-ಕ್ಲಿಕ್ ಮೆನುವಿನಲ್ಲಿ Shadeflip"
+  },
+  "optShow": {
+    "message": "ತೋರಿಸಿ"
+  },
+  "optHide": {
+    "message": "ಮರೆಮಾಡಿ"
+  },
   "lang": {
     "message": "kn"
   }

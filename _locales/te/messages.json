@@ -92,6 +92,66 @@
   "tipUnsaved": {
     "message": "Shadeflip: ఈ సైట్‌ను సేవ్ చేయడం కుదరలేదు. జాబితా నిండి ఉండవచ్చు (512 సైట్‌లు)."
   },
+  "settings": {
+    "message": "సెట్టింగ్‌లు"
+  },
+  "darkness": {
+    "message": "ముదురుతనం"
+  },
+  "levelBlack": {
+    "message": "నలుపు"
+  },
+  "levelDim": {
+    "message": "మసక"
+  },
+  "levelSoft": {
+    "message": "మృదువు"
+  },
+  "remember": {
+    "message": "గుర్తుంచుకో"
+  },
+  "rememberAlways": {
+    "message": "ఎల్లప్పుడూ"
+  },
+  "rememberTab": {
+    "message": "ఈ ట్యాబ్ మాత్రమే"
+  },
+  "flipKeys": {
+    "message": "ఈ మెనూ లేకుండా మార్చండి"
+  },
+  "whyPick": {
+    "message": "దీన్ని మార్చడానికి డార్క్ ఎంచుకోండి."
+  },
+  "whyOwn": {
+    "message": "ఈ సైట్‌కు సొంత డార్క్ థీమ్ ఉంది."
+  },
+  "whyPrivate": {
+    "message": "ప్రైవేట్ విండో: ఏదీ సేవ్ కాదు."
+  },
+  "whyPage": {
+    "message": "ఈ పేజీని మార్చడానికి బ్రౌజర్‌లు ఎక్స్‌టెన్షన్‌లను అనుమతించవు."
+  },
+  "optDarknessHelp": {
+    "message": "Shadeflip రంగులు తిప్పే సైట్‌ల కోసం. సొంత డార్క్ థీమ్ ఉన్న సైట్‌ల రంగులు అలాగే ఉంటాయి."
+  },
+  "optClick": {
+    "message": "టూల్‌బార్ బటన్‌ను క్లిక్ చేసినప్పుడు"
+  },
+  "optClickMenu": {
+    "message": "మెనూ తెరవండి"
+  },
+  "optClickFlip": {
+    "message": "సైట్‌ను మార్చండి"
+  },
+  "optPageMenu": {
+    "message": "పేజీల రైట్-క్లిక్ మెనూలో Shadeflip"
+  },
+  "optShow": {
+    "message": "చూపించు"
+  },
+  "optHide": {
+    "message": "దాచు"
+  },
   "lang": {
     "message": "te"
   }

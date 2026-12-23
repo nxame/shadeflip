@@ -92,6 +92,66 @@
   "tipUnsaved": {
     "message": "Shadeflip: không lưu được trang này. Danh sách có thể đã đầy (512 trang)."
   },
+  "settings": {
+    "message": "Cài đặt"
+  },
+  "darkness": {
+    "message": "Độ tối"
+  },
+  "levelBlack": {
+    "message": "Đen"
+  },
+  "levelDim": {
+    "message": "Mờ"
+  },
+  "levelSoft": {
+    "message": "Dịu"
+  },
+  "remember": {
+    "message": "Ghi nhớ"
+  },
+  "rememberAlways": {
+    "message": "Luôn luôn"
+  },
+  "rememberTab": {
+    "message": "Chỉ thẻ này"
+  },
+  "flipKeys": {
+    "message": "Chuyển không cần menu này"
+  },
+  "whyPick": {
+    "message": "Chọn Tối để thay đổi mục này."
+  },
+  "whyOwn": {
+    "message": "Trang web này có giao diện tối riêng."
+  },
+  "whyPrivate": {
+    "message": "Cửa sổ riêng tư: không lưu gì cả."
+  },
+  "whyPage": {
+    "message": "Trình duyệt không cho tiện ích thay đổi trang này."
+  },
+  "optDarknessHelp": {
+    "message": "Dành cho các trang web mà Shadeflip đảo màu. Trang web có giao diện tối riêng giữ nguyên màu."
+  },
+  "optClick": {
+    "message": "Khi bạn nhấp vào nút trên thanh công cụ"
+  },
+  "optClickMenu": {
+    "message": "Mở menu"
+  },
+  "optClickFlip": {
+    "message": "Chuyển trang web"
+  },
+  "optPageMenu": {
+    "message": "Shadeflip trong menu chuột phải trên trang"
+  },
+  "optShow": {
+    "message": "Hiện"
+  },
+  "optHide": {
+    "message": "Ẩn"
+  },
   "lang": {
     "message": "vi"
   }

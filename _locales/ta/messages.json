@@ -92,6 +92,66 @@
   "tipUnsaved": {
     "message": "Shadeflip: இந்தத் தளத்தைச் சேமிக்க முடியவில்லை. பட்டியல் நிரம்பியிருக்கலாம் (512 தளங்கள்)."
   },
+  "settings": {
+    "message": "அமைப்புகள்"
+  },
+  "darkness": {
+    "message": "இருள்"
+  },
+  "levelBlack": {
+    "message": "கருப்பு"
+  },
+  "levelDim": {
+    "message": "மங்கல்"
+  },
+  "levelSoft": {
+    "message": "மென்மை"
+  },
+  "remember": {
+    "message": "நினைவில் கொள்"
+  },
+  "rememberAlways": {
+    "message": "எப்போதும்"
+  },
+  "rememberTab": {
+    "message": "இந்த தாவல் மட்டும்"
+  },
+  "flipKeys": {
+    "message": "இந்த மெனு இல்லாமல் மாற்று"
+  },
+  "whyPick": {
+    "message": "இதை மாற்ற டார்க் என்பதைத் தேர்ந்தெடுக்கவும்."
+  },
+  "whyOwn": {
+    "message": "இந்தத் தளத்திற்கு சொந்த டார்க் தீம் உள்ளது."
+  },
+  "whyPrivate": {
+    "message": "தனிப்பட்ட சாளரம்: எதுவும் சேமிக்கப்படாது."
+  },
+  "whyPage": {
+    "message": "இந்தப் பக்கத்தை மாற்ற உலாவிகள் நீட்டிப்புகளை அனுமதிப்பதில்லை."
+  },
+  "optDarknessHelp": {
+    "message": "Shadeflip நிறம் மாற்றும் தளங்களுக்கு. சொந்த டார்க் தீம் உள்ள தளங்கள் தங்கள் நிறங்களை வைத்திருக்கும்."
+  },
+  "optClick": {
+    "message": "கருவிப்பட்டி பொத்தானைக் கிளிக் செய்யும்போது"
+  },
+  "optClickMenu": {
+    "message": "மெனுவைத் திற"
+  },
+  "optClickFlip": {
+    "message": "தளத்தை மாற்று"
+  },
+  "optPageMenu": {
+    "message": "பக்கங்களின் வலது கிளிக் மெனுவில் Shadeflip"
+  },
+  "optShow": {
+    "message": "காட்டு"
+  },
+  "optHide": {
+    "message": "மறை"
+  },
   "lang": {
     "message": "ta"
   }

@@ -28,8 +28,10 @@ stores and the browser show:
 | `actionTitle` | The toolbar button's tooltip before a site is set | Keep it short |
 | `commandDescription` | The shortcut's label on the browser's shortcuts page | Keep it short |
 
-The rest is the settings page (entries starting with `opt`), the three state
-names (`stateDark`, `stateLight`, `stateOff`) and the tooltip once a site is
+The rest is the settings page (entries starting with `opt`), the menu
+(`settings`, `darkness`, `flipKeys`, and entries starting with `level`,
+`remember` or `why`), the three state names (`stateDark`, `stateLight`,
+`stateOff`) and the tooltip once a site is
 set (`tipState`, `tipUnsaved`). Keep `$1`, `$2` and `$3` in the text as they
 are. The extension puts the shortcut keys, the site or a state name there.
 Leave `lang` alone: it is the language code of the file.
@@ -59,6 +61,7 @@ included yet.
   needed.
 - Test in both Firefox and a Chromium browser. The README has the steps to
   load the folder locally.
+- Test the menu, and the click and the shortcut without it.
 - Check a page with its own dark theme, a page with none, and a page with a
   large dark banner or video player.
 

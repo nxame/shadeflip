@@ -92,6 +92,66 @@
   "tipUnsaved": {
     "message": "Shadeflip: dette websted kunne ikke gemmes. Listen er måske fuld (512 websteder)."
   },
+  "settings": {
+    "message": "Indstillinger"
+  },
+  "darkness": {
+    "message": "Mørkhed"
+  },
+  "levelBlack": {
+    "message": "Sort"
+  },
+  "levelDim": {
+    "message": "Dæmpet"
+  },
+  "levelSoft": {
+    "message": "Blød"
+  },
+  "remember": {
+    "message": "Husk"
+  },
+  "rememberAlways": {
+    "message": "Altid"
+  },
+  "rememberTab": {
+    "message": "Kun denne fane"
+  },
+  "flipKeys": {
+    "message": "Skift uden denne menu"
+  },
+  "whyPick": {
+    "message": "Vælg Mørk for at ændre dette."
+  },
+  "whyOwn": {
+    "message": "Webstedet har sit eget mørke tema."
+  },
+  "whyPrivate": {
+    "message": "Privat vindue: intet gemmes."
+  },
+  "whyPage": {
+    "message": "Browsere lader ikke udvidelser ændre denne side."
+  },
+  "optDarknessHelp": {
+    "message": "For websteder, Shadeflip inverterer. Websteder med eget mørkt tema beholder deres egne farver."
+  },
+  "optClick": {
+    "message": "Når du klikker på knappen på værktøjslinjen"
+  },
+  "optClickMenu": {
+    "message": "Åbn menuen"
+  },
+  "optClickFlip": {
+    "message": "Skift webstedet"
+  },
+  "optPageMenu": {
+    "message": "Shadeflip i højrekliksmenuen på sider"
+  },
+  "optShow": {
+    "message": "Vis"
+  },
+  "optHide": {
+    "message": "Skjul"
+  },
   "lang": {
     "message": "da"
   }

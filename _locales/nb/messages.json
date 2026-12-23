@@ -92,6 +92,66 @@
   "tipUnsaved": {
     "message": "Shadeflip: kunne ikke lagre dette nettstedet. Listen kan være full (512 nettsteder)."
   },
+  "settings": {
+    "message": "Innstillinger"
+  },
+  "darkness": {
+    "message": "Mørkhet"
+  },
+  "levelBlack": {
+    "message": "Svart"
+  },
+  "levelDim": {
+    "message": "Dempet"
+  },
+  "levelSoft": {
+    "message": "Myk"
+  },
+  "remember": {
+    "message": "Husk"
+  },
+  "rememberAlways": {
+    "message": "Alltid"
+  },
+  "rememberTab": {
+    "message": "Bare denne fanen"
+  },
+  "flipKeys": {
+    "message": "Bytt uten denne menyen"
+  },
+  "whyPick": {
+    "message": "Velg Mørk for å endre dette."
+  },
+  "whyOwn": {
+    "message": "Nettstedet har sitt eget mørke tema."
+  },
+  "whyPrivate": {
+    "message": "Privat vindu: ingenting lagres."
+  },
+  "whyPage": {
+    "message": "Nettlesere lar ikke utvidelser endre denne siden."
+  },
+  "optDarknessHelp": {
+    "message": "For nettsteder Shadeflip inverterer. Nettsteder med eget mørkt tema beholder sine egne farger."
+  },
+  "optClick": {
+    "message": "Når du klikker på knappen på verktøylinjen"
+  },
+  "optClickMenu": {
+    "message": "Åpne menyen"
+  },
+  "optClickFlip": {
+    "message": "Bytt nettstedet"
+  },
+  "optPageMenu": {
+    "message": "Shadeflip i høyreklikkmenyen på sider"
+  },
+  "optShow": {
+    "message": "Vis"
+  },
+  "optHide": {
+    "message": "Skjul"
+  },
   "lang": {
     "message": "nb"
   }

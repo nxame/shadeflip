@@ -92,6 +92,66 @@
   "tipUnsaved": {
     "message": "Shadeflip: 이 사이트를 저장하지 못했습니다. 목록이 가득 찼을 수 있습니다(512개 사이트)."
   },
+  "settings": {
+    "message": "설정"
+  },
+  "darkness": {
+    "message": "어둡기"
+  },
+  "levelBlack": {
+    "message": "검정"
+  },
+  "levelDim": {
+    "message": "어둡게"
+  },
+  "levelSoft": {
+    "message": "부드럽게"
+  },
+  "remember": {
+    "message": "기억"
+  },
+  "rememberAlways": {
+    "message": "항상"
+  },
+  "rememberTab": {
+    "message": "이 탭만"
+  },
+  "flipKeys": {
+    "message": "메뉴 없이 전환"
+  },
+  "whyPick": {
+    "message": "변경하려면 다크를 선택하세요."
+  },
+  "whyOwn": {
+    "message": "이 사이트에는 자체 다크 테마가 있습니다."
+  },
+  "whyPrivate": {
+    "message": "시크릿 창: 아무것도 저장되지 않습니다."
+  },
+  "whyPage": {
+    "message": "브라우저는 확장 프로그램이 이 페이지를 변경하지 못하게 합니다."
+  },
+  "optDarknessHelp": {
+    "message": "Shadeflip이 색을 반전하는 사이트에 적용됩니다. 자체 다크 테마가 있는 사이트는 원래 색을 유지합니다."
+  },
+  "optClick": {
+    "message": "도구 모음 버튼을 클릭하면"
+  },
+  "optClickMenu": {
+    "message": "메뉴 열기"
+  },
+  "optClickFlip": {
+    "message": "사이트 전환"
+  },
+  "optPageMenu": {
+    "message": "페이지 우클릭 메뉴의 Shadeflip"
+  },
+  "optShow": {
+    "message": "표시"
+  },
+  "optHide": {
+    "message": "숨기기"
+  },
   "lang": {
     "message": "ko"
   }

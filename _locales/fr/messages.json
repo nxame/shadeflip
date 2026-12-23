@@ -92,6 +92,66 @@
   "tipUnsaved": {
     "message": "Shadeflip: impossible d'enregistrer ce site. La liste est peut-être pleine (512 sites)."
   },
+  "settings": {
+    "message": "Paramètres"
+  },
+  "darkness": {
+    "message": "Obscurité"
+  },
+  "levelBlack": {
+    "message": "Noir"
+  },
+  "levelDim": {
+    "message": "Tamisé"
+  },
+  "levelSoft": {
+    "message": "Doux"
+  },
+  "remember": {
+    "message": "Mémoriser"
+  },
+  "rememberAlways": {
+    "message": "Toujours"
+  },
+  "rememberTab": {
+    "message": "Cet onglet seulement"
+  },
+  "flipKeys": {
+    "message": "Basculer sans ce menu"
+  },
+  "whyPick": {
+    "message": "Choisissez Sombre pour modifier ce réglage."
+  },
+  "whyOwn": {
+    "message": "Ce site a son propre thème sombre."
+  },
+  "whyPrivate": {
+    "message": "Fenêtre privée : rien n'est enregistré."
+  },
+  "whyPage": {
+    "message": "Les navigateurs ne laissent pas les extensions modifier cette page."
+  },
+  "optDarknessHelp": {
+    "message": "Pour les sites que Shadeflip inverse. Les sites qui ont leur propre thème sombre gardent leurs couleurs."
+  },
+  "optClick": {
+    "message": "Quand vous cliquez sur le bouton de la barre d'outils"
+  },
+  "optClickMenu": {
+    "message": "Ouvrir le menu"
+  },
+  "optClickFlip": {
+    "message": "Basculer le site"
+  },
+  "optPageMenu": {
+    "message": "Shadeflip dans le menu du clic droit des pages"
+  },
+  "optShow": {
+    "message": "Afficher"
+  },
+  "optHide": {
+    "message": "Masquer"
+  },
   "lang": {
     "message": "fr"
   }

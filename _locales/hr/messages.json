@@ -92,6 +92,66 @@
   "tipUnsaved": {
     "message": "Shadeflip: ovo web-mjesto nije se moglo spremiti. Popis je možda pun (512 web-mjesta)."
   },
+  "settings": {
+    "message": "Postavke"
+  },
+  "darkness": {
+    "message": "Tamnoća"
+  },
+  "levelBlack": {
+    "message": "Crno"
+  },
+  "levelDim": {
+    "message": "Prigušeno"
+  },
+  "levelSoft": {
+    "message": "Meko"
+  },
+  "remember": {
+    "message": "Zapamti"
+  },
+  "rememberAlways": {
+    "message": "Uvijek"
+  },
+  "rememberTab": {
+    "message": "Samo ova kartica"
+  },
+  "flipKeys": {
+    "message": "Promijeni bez izbornika"
+  },
+  "whyPick": {
+    "message": "Odaberite Tamno da biste ovo promijenili."
+  },
+  "whyOwn": {
+    "message": "Ova stranica ima vlastitu tamnu temu."
+  },
+  "whyPrivate": {
+    "message": "Privatni prozor: ništa se ne sprema."
+  },
+  "whyPage": {
+    "message": "Preglednici ne dopuštaju proširenjima da mijenjaju ovu stranicu."
+  },
+  "optDarknessHelp": {
+    "message": "Za stranice kojima Shadeflip okreće boje. Stranice s vlastitom tamnom temom zadržavaju svoje boje."
+  },
+  "optClick": {
+    "message": "Kada kliknete gumb na alatnoj traci"
+  },
+  "optClickMenu": {
+    "message": "Otvori izbornik"
+  },
+  "optClickFlip": {
+    "message": "Promijeni stranicu"
+  },
+  "optPageMenu": {
+    "message": "Shadeflip u izborniku desnog klika na stranicama"
+  },
+  "optShow": {
+    "message": "Prikaži"
+  },
+  "optHide": {
+    "message": "Sakrij"
+  },
   "lang": {
     "message": "hr"
   }

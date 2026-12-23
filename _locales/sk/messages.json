@@ -92,6 +92,66 @@
   "tipUnsaved": {
     "message": "Shadeflip: tento web sa nepodarilo uložiť. Zoznam môže byť plný (512 webov)."
   },
+  "settings": {
+    "message": "Nastavenia"
+  },
+  "darkness": {
+    "message": "Tmavosť"
+  },
+  "levelBlack": {
+    "message": "Čierna"
+  },
+  "levelDim": {
+    "message": "Tlmená"
+  },
+  "levelSoft": {
+    "message": "Jemná"
+  },
+  "remember": {
+    "message": "Zapamätať"
+  },
+  "rememberAlways": {
+    "message": "Vždy"
+  },
+  "rememberTab": {
+    "message": "Iba táto karta"
+  },
+  "flipKeys": {
+    "message": "Prepnúť bez ponuky"
+  },
+  "whyPick": {
+    "message": "Ak to chcete zmeniť, vyberte Tmavý."
+  },
+  "whyOwn": {
+    "message": "Tento web má vlastný tmavý motív."
+  },
+  "whyPrivate": {
+    "message": "Súkromné okno: nič sa neukladá."
+  },
+  "whyPage": {
+    "message": "Prehliadače nedovoľujú rozšíreniam meniť túto stránku."
+  },
+  "optDarknessHelp": {
+    "message": "Pre weby, ktorým Shadeflip obracia farby. Weby s vlastným tmavým motívom si ponechajú svoje farby."
+  },
+  "optClick": {
+    "message": "Po kliknutí na tlačidlo na paneli"
+  },
+  "optClickMenu": {
+    "message": "Otvoriť ponuku"
+  },
+  "optClickFlip": {
+    "message": "Prepnúť web"
+  },
+  "optPageMenu": {
+    "message": "Shadeflip v ponuke pravého tlačidla na stránkach"
+  },
+  "optShow": {
+    "message": "Zobraziť"
+  },
+  "optHide": {
+    "message": "Skryť"
+  },
   "lang": {
     "message": "sk"
   }

@@ -92,6 +92,66 @@
   "tipUnsaved": {
     "message": "Shadeflip: šios svetainės išsaugoti nepavyko. Sąrašas gali būti pilnas (512 svetainių)."
   },
+  "settings": {
+    "message": "Nustatymai"
+  },
+  "darkness": {
+    "message": "Tamsumas"
+  },
+  "levelBlack": {
+    "message": "Juoda"
+  },
+  "levelDim": {
+    "message": "Blausi"
+  },
+  "levelSoft": {
+    "message": "Švelni"
+  },
+  "remember": {
+    "message": "Įsiminti"
+  },
+  "rememberAlways": {
+    "message": "Visada"
+  },
+  "rememberTab": {
+    "message": "Tik ši kortelė"
+  },
+  "flipKeys": {
+    "message": "Perjungti be meniu"
+  },
+  "whyPick": {
+    "message": "Norėdami tai pakeisti, pasirinkite „Tamsus“."
+  },
+  "whyOwn": {
+    "message": "Ši svetainė turi savo tamsią temą."
+  },
+  "whyPrivate": {
+    "message": "Privatus langas: niekas neįrašoma."
+  },
+  "whyPage": {
+    "message": "Naršyklės neleidžia plėtiniams keisti šio puslapio."
+  },
+  "optDarknessHelp": {
+    "message": "Svetainėms, kurių spalvas Shadeflip apverčia. Svetainės su sava tamsia tema išlaiko savo spalvas."
+  },
+  "optClick": {
+    "message": "Kai spustelite mygtuką įrankių juostoje"
+  },
+  "optClickMenu": {
+    "message": "Atidaryti meniu"
+  },
+  "optClickFlip": {
+    "message": "Perjungti svetainę"
+  },
+  "optPageMenu": {
+    "message": "Shadeflip puslapių dešiniojo klavišo meniu"
+  },
+  "optShow": {
+    "message": "Rodyti"
+  },
+  "optHide": {
+    "message": "Slėpti"
+  },
   "lang": {
     "message": "lt"
   }

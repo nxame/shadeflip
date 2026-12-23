@@ -92,6 +92,66 @@
   "tipUnsaved": {
     "message": "Shadeflip: δεν ήταν δυνατή η αποθήκευση αυτού του ιστότοπου. Η λίστα ίσως είναι γεμάτη (512 ιστότοποι)."
   },
+  "settings": {
+    "message": "Ρυθμίσεις"
+  },
+  "darkness": {
+    "message": "Σκοτεινότητα"
+  },
+  "levelBlack": {
+    "message": "Μαύρο"
+  },
+  "levelDim": {
+    "message": "Χαμηλό"
+  },
+  "levelSoft": {
+    "message": "Απαλό"
+  },
+  "remember": {
+    "message": "Απομνημόνευση"
+  },
+  "rememberAlways": {
+    "message": "Πάντα"
+  },
+  "rememberTab": {
+    "message": "Μόνο αυτή η καρτέλα"
+  },
+  "flipKeys": {
+    "message": "Εναλλαγή χωρίς το μενού"
+  },
+  "whyPick": {
+    "message": "Επιλέξτε Σκούρο για να το αλλάξετε."
+  },
+  "whyOwn": {
+    "message": "Αυτός ο ιστότοπος έχει δικό του σκούρο θέμα."
+  },
+  "whyPrivate": {
+    "message": "Ιδιωτικό παράθυρο: δεν αποθηκεύεται τίποτα."
+  },
+  "whyPage": {
+    "message": "Τα προγράμματα περιήγησης δεν επιτρέπουν σε επεκτάσεις να αλλάξουν αυτή τη σελίδα."
+  },
+  "optDarknessHelp": {
+    "message": "Για ιστότοπους που αντιστρέφει το Shadeflip. Όσοι έχουν δικό τους σκούρο θέμα κρατούν τα χρώματά τους."
+  },
+  "optClick": {
+    "message": "Όταν κάνετε κλικ στο κουμπί της γραμμής εργαλείων"
+  },
+  "optClickMenu": {
+    "message": "Άνοιγμα μενού"
+  },
+  "optClickFlip": {
+    "message": "Εναλλαγή ιστότοπου"
+  },
+  "optPageMenu": {
+    "message": "Το Shadeflip στο μενού δεξιού κλικ στις σελίδες"
+  },
+  "optShow": {
+    "message": "Εμφάνιση"
+  },
+  "optHide": {
+    "message": "Απόκρυψη"
+  },
   "lang": {
     "message": "el"
   }

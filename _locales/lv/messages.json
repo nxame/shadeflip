@@ -92,6 +92,66 @@
   "tipUnsaved": {
     "message": "Shadeflip: šo vietni neizdevās saglabāt. Saraksts var būt pilns (512 vietnes)."
   },
+  "settings": {
+    "message": "Iestatījumi"
+  },
+  "darkness": {
+    "message": "Tumšums"
+  },
+  "levelBlack": {
+    "message": "Melns"
+  },
+  "levelDim": {
+    "message": "Blāvs"
+  },
+  "levelSoft": {
+    "message": "Maigs"
+  },
+  "remember": {
+    "message": "Atcerēties"
+  },
+  "rememberAlways": {
+    "message": "Vienmēr"
+  },
+  "rememberTab": {
+    "message": "Tikai šī cilne"
+  },
+  "flipKeys": {
+    "message": "Pārslēgt bez izvēlnes"
+  },
+  "whyPick": {
+    "message": "Lai to mainītu, izvēlieties “Tumšs”."
+  },
+  "whyOwn": {
+    "message": "Šai vietnei ir savs tumšais motīvs."
+  },
+  "whyPrivate": {
+    "message": "Privāts logs: nekas netiek saglabāts."
+  },
+  "whyPage": {
+    "message": "Pārlūki neļauj paplašinājumiem mainīt šo lapu."
+  },
+  "optDarknessHelp": {
+    "message": "Vietnēm, kuru krāsas Shadeflip apvērš. Vietnes ar savu tumšo motīvu saglabā savas krāsas."
+  },
+  "optClick": {
+    "message": "Noklikšķinot uz rīkjoslas pogas"
+  },
+  "optClickMenu": {
+    "message": "Atvērt izvēlni"
+  },
+  "optClickFlip": {
+    "message": "Pārslēgt vietni"
+  },
+  "optPageMenu": {
+    "message": "Shadeflip lapu labā klikšķa izvēlnē"
+  },
+  "optShow": {
+    "message": "Rādīt"
+  },
+  "optHide": {
+    "message": "Slēpt"
+  },
   "lang": {
     "message": "lv"
   }

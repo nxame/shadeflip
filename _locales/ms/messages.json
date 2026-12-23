@@ -92,6 +92,66 @@
   "tipUnsaved": {
     "message": "Shadeflip: laman ini tidak dapat disimpan. Senarai mungkin penuh (512 laman)."
   },
+  "settings": {
+    "message": "Tetapan"
+  },
+  "darkness": {
+    "message": "Kegelapan"
+  },
+  "levelBlack": {
+    "message": "Hitam"
+  },
+  "levelDim": {
+    "message": "Malap"
+  },
+  "levelSoft": {
+    "message": "Lembut"
+  },
+  "remember": {
+    "message": "Ingat"
+  },
+  "rememberAlways": {
+    "message": "Sentiasa"
+  },
+  "rememberTab": {
+    "message": "Tab ini sahaja"
+  },
+  "flipKeys": {
+    "message": "Tukar tanpa menu ini"
+  },
+  "whyPick": {
+    "message": "Pilih Gelap untuk mengubahnya."
+  },
+  "whyOwn": {
+    "message": "Laman ini ada tema gelap sendiri."
+  },
+  "whyPrivate": {
+    "message": "Tetingkap peribadi: tiada apa yang disimpan."
+  },
+  "whyPage": {
+    "message": "Pelayar tidak membenarkan sambungan mengubah halaman ini."
+  },
+  "optDarknessHelp": {
+    "message": "Untuk laman yang warnanya disongsangkan oleh Shadeflip. Laman dengan tema gelap sendiri mengekalkan warnanya."
+  },
+  "optClick": {
+    "message": "Apabila anda mengklik butang bar alat"
+  },
+  "optClickMenu": {
+    "message": "Buka menu"
+  },
+  "optClickFlip": {
+    "message": "Tukar laman"
+  },
+  "optPageMenu": {
+    "message": "Shadeflip dalam menu klik kanan pada halaman"
+  },
+  "optShow": {
+    "message": "Tunjukkan"
+  },
+  "optHide": {
+    "message": "Sembunyikan"
+  },
   "lang": {
     "message": "ms"
   }

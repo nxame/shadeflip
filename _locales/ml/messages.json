@@ -92,6 +92,66 @@
   "tipUnsaved": {
     "message": "Shadeflip: ഈ സൈറ്റ് സേവ് ചെയ്യാനായില്ല. പട്ടിക നിറഞ്ഞിരിക്കാം (512 സൈറ്റുകൾ)."
   },
+  "settings": {
+    "message": "ക്രമീകരണങ്ങൾ"
+  },
+  "darkness": {
+    "message": "ഇരുട്ട്"
+  },
+  "levelBlack": {
+    "message": "കറുപ്പ്"
+  },
+  "levelDim": {
+    "message": "മങ്ങിയത്"
+  },
+  "levelSoft": {
+    "message": "മൃദു"
+  },
+  "remember": {
+    "message": "ഓർക്കുക"
+  },
+  "rememberAlways": {
+    "message": "എപ്പോഴും"
+  },
+  "rememberTab": {
+    "message": "ഈ ടാബ് മാത്രം"
+  },
+  "flipKeys": {
+    "message": "ഈ മെനു ഇല്ലാതെ മാറ്റുക"
+  },
+  "whyPick": {
+    "message": "ഇത് മാറ്റാൻ ഡാർക്ക് തിരഞ്ഞെടുക്കുക."
+  },
+  "whyOwn": {
+    "message": "ഈ സൈറ്റിന് സ്വന്തം ഡാർക്ക് തീം ഉണ്ട്."
+  },
+  "whyPrivate": {
+    "message": "സ്വകാര്യ വിൻഡോ: ഒന്നും സംരക്ഷിക്കില്ല."
+  },
+  "whyPage": {
+    "message": "ഈ പേജ് മാറ്റാൻ ബ്രൗസറുകൾ വിപുലീകരണങ്ങളെ അനുവദിക്കുന്നില്ല."
+  },
+  "optDarknessHelp": {
+    "message": "Shadeflip നിറം മറിക്കുന്ന സൈറ്റുകൾക്ക്. സ്വന്തം ഡാർക്ക് തീം ഉള്ള സൈറ്റുകളുടെ നിറം മാറില്ല."
+  },
+  "optClick": {
+    "message": "ടൂൾബാർ ബട്ടണിൽ ക്ലിക്ക് ചെയ്യുമ്പോൾ"
+  },
+  "optClickMenu": {
+    "message": "മെനു തുറക്കുക"
+  },
+  "optClickFlip": {
+    "message": "സൈറ്റ് മാറ്റുക"
+  },
+  "optPageMenu": {
+    "message": "പേജുകളിലെ റൈറ്റ്-ക്ലിക്ക് മെനുവിൽ Shadeflip"
+  },
+  "optShow": {
+    "message": "കാണിക്കുക"
+  },
+  "optHide": {
+    "message": "മറയ്ക്കുക"
+  },
   "lang": {
     "message": "ml"
   }

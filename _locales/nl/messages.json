@@ -92,6 +92,66 @@
   "tipUnsaved": {
     "message": "Shadeflip: deze site kon niet worden opgeslagen. De lijst is misschien vol (512 sites)."
   },
+  "settings": {
+    "message": "Instellingen"
+  },
+  "darkness": {
+    "message": "Donkerte"
+  },
+  "levelBlack": {
+    "message": "Zwart"
+  },
+  "levelDim": {
+    "message": "Gedimd"
+  },
+  "levelSoft": {
+    "message": "Zacht"
+  },
+  "remember": {
+    "message": "Onthouden"
+  },
+  "rememberAlways": {
+    "message": "Altijd"
+  },
+  "rememberTab": {
+    "message": "Alleen dit tabblad"
+  },
+  "flipKeys": {
+    "message": "Omschakelen zonder dit menu"
+  },
+  "whyPick": {
+    "message": "Kies Donker om dit te wijzigen."
+  },
+  "whyOwn": {
+    "message": "Deze site heeft een eigen donker thema."
+  },
+  "whyPrivate": {
+    "message": "Privévenster: er wordt niets opgeslagen."
+  },
+  "whyPage": {
+    "message": "Browsers laten extensies deze pagina niet wijzigen."
+  },
+  "optDarknessHelp": {
+    "message": "Voor sites die Shadeflip omkeert. Sites met een eigen donker thema houden hun eigen kleuren."
+  },
+  "optClick": {
+    "message": "Als je op de knop in de werkbalk klikt"
+  },
+  "optClickMenu": {
+    "message": "Het menu openen"
+  },
+  "optClickFlip": {
+    "message": "De site omschakelen"
+  },
+  "optPageMenu": {
+    "message": "Shadeflip in het rechtermuisknopmenu op pagina's"
+  },
+  "optShow": {
+    "message": "Tonen"
+  },
+  "optHide": {
+    "message": "Verbergen"
+  },
   "lang": {
     "message": "nl"
   }

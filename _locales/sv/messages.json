@@ -92,6 +92,66 @@
   "tipUnsaved": {
     "message": "Shadeflip: det gick inte att spara den här webbplatsen. Listan kan vara full (512 webbplatser)."
   },
+  "settings": {
+    "message": "Inställningar"
+  },
+  "darkness": {
+    "message": "Mörker"
+  },
+  "levelBlack": {
+    "message": "Svart"
+  },
+  "levelDim": {
+    "message": "Dämpat"
+  },
+  "levelSoft": {
+    "message": "Mjukt"
+  },
+  "remember": {
+    "message": "Kom ihåg"
+  },
+  "rememberAlways": {
+    "message": "Alltid"
+  },
+  "rememberTab": {
+    "message": "Bara den här fliken"
+  },
+  "flipKeys": {
+    "message": "Växla utan menyn"
+  },
+  "whyPick": {
+    "message": "Välj Mörkt för att ändra detta."
+  },
+  "whyOwn": {
+    "message": "Webbplatsen har ett eget mörkt tema."
+  },
+  "whyPrivate": {
+    "message": "Privat fönster: inget sparas."
+  },
+  "whyPage": {
+    "message": "Webbläsare låter inte tillägg ändra den här sidan."
+  },
+  "optDarknessHelp": {
+    "message": "För webbplatser som Shadeflip inverterar. Webbplatser med eget mörkt tema behåller sina färger."
+  },
+  "optClick": {
+    "message": "När du klickar på knappen i verktygsfältet"
+  },
+  "optClickMenu": {
+    "message": "Öppna menyn"
+  },
+  "optClickFlip": {
+    "message": "Växla webbplatsen"
+  },
+  "optPageMenu": {
+    "message": "Shadeflip i högerklicksmenyn på sidor"
+  },
+  "optShow": {
+    "message": "Visa"
+  },
+  "optHide": {
+    "message": "Dölj"
+  },
   "lang": {
     "message": "sv"
   }

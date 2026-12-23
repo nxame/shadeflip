@@ -92,6 +92,66 @@
   "tipUnsaved": {
     "message": "Shadeflip: このサイトを保存できませんでした。リストがいっぱいの可能性があります (512 サイト)。"
   },
+  "settings": {
+    "message": "設定"
+  },
+  "darkness": {
+    "message": "暗さ"
+  },
+  "levelBlack": {
+    "message": "ブラック"
+  },
+  "levelDim": {
+    "message": "暗め"
+  },
+  "levelSoft": {
+    "message": "ソフト"
+  },
+  "remember": {
+    "message": "記憶"
+  },
+  "rememberAlways": {
+    "message": "常に"
+  },
+  "rememberTab": {
+    "message": "このタブのみ"
+  },
+  "flipKeys": {
+    "message": "メニューを開かずに切り替え"
+  },
+  "whyPick": {
+    "message": "変更するには「ダーク」を選んでください。"
+  },
+  "whyOwn": {
+    "message": "このサイトには独自のダークテーマがあります。"
+  },
+  "whyPrivate": {
+    "message": "プライベートウィンドウ: 何も保存されません。"
+  },
+  "whyPage": {
+    "message": "ブラウザの制限により、拡張機能はこのページを変更できません。"
+  },
+  "optDarknessHelp": {
+    "message": "Shadeflip が色を反転するサイト用です。独自のダークテーマがあるサイトの色は変わりません。"
+  },
+  "optClick": {
+    "message": "ツールバーのボタンをクリックしたとき"
+  },
+  "optClickMenu": {
+    "message": "メニューを開く"
+  },
+  "optClickFlip": {
+    "message": "サイトを切り替える"
+  },
+  "optPageMenu": {
+    "message": "ページの右クリックメニューの Shadeflip"
+  },
+  "optShow": {
+    "message": "表示"
+  },
+  "optHide": {
+    "message": "非表示"
+  },
   "lang": {
     "message": "ja"
   }

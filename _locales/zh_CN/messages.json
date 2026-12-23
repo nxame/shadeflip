@@ -92,6 +92,66 @@
   "tipUnsaved": {
     "message": "Shadeflip：无法保存此网站。列表可能已满（512 个网站）。"
   },
+  "settings": {
+    "message": "设置"
+  },
+  "darkness": {
+    "message": "深浅"
+  },
+  "levelBlack": {
+    "message": "纯黑"
+  },
+  "levelDim": {
+    "message": "暗淡"
+  },
+  "levelSoft": {
+    "message": "柔和"
+  },
+  "remember": {
+    "message": "记住"
+  },
+  "rememberAlways": {
+    "message": "始终"
+  },
+  "rememberTab": {
+    "message": "仅此标签页"
+  },
+  "flipKeys": {
+    "message": "不打开菜单直接切换"
+  },
+  "whyPick": {
+    "message": "选择“深色”后才能更改。"
+  },
+  "whyOwn": {
+    "message": "此网站自带深色主题。"
+  },
+  "whyPrivate": {
+    "message": "隐私窗口：不会保存任何内容。"
+  },
+  "whyPage": {
+    "message": "浏览器不允许扩展程序更改此页面。"
+  },
+  "optDarknessHelp": {
+    "message": "适用于由 Shadeflip 反转颜色的网站。自带深色主题的网站保持原有颜色。"
+  },
+  "optClick": {
+    "message": "点击工具栏按钮时"
+  },
+  "optClickMenu": {
+    "message": "打开菜单"
+  },
+  "optClickFlip": {
+    "message": "切换网站"
+  },
+  "optPageMenu": {
+    "message": "网页右键菜单中的 Shadeflip"
+  },
+  "optShow": {
+    "message": "显示"
+  },
+  "optHide": {
+    "message": "隐藏"
+  },
   "lang": {
     "message": "zh-CN"
   }

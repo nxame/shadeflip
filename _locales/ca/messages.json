@@ -92,6 +92,66 @@
   "tipUnsaved": {
     "message": "Shadeflip: no s'ha pogut desar aquest lloc. Pot ser que la llista sigui plena (512 llocs)."
   },
+  "settings": {
+    "message": "Configuració"
+  },
+  "darkness": {
+    "message": "Foscor"
+  },
+  "levelBlack": {
+    "message": "Negre"
+  },
+  "levelDim": {
+    "message": "Tènue"
+  },
+  "levelSoft": {
+    "message": "Suau"
+  },
+  "remember": {
+    "message": "Recorda"
+  },
+  "rememberAlways": {
+    "message": "Sempre"
+  },
+  "rememberTab": {
+    "message": "Només aquesta pestanya"
+  },
+  "flipKeys": {
+    "message": "Canvia sense aquest menú"
+  },
+  "whyPick": {
+    "message": "Trieu Fosc per canviar això."
+  },
+  "whyOwn": {
+    "message": "Aquest lloc té el seu propi tema fosc."
+  },
+  "whyPrivate": {
+    "message": "Finestra privada: no es desa res."
+  },
+  "whyPage": {
+    "message": "Els navegadors no deixen que les extensions canviïn aquesta pàgina."
+  },
+  "optDarknessHelp": {
+    "message": "Per als llocs que Shadeflip inverteix. Els llocs amb tema fosc propi mantenen els seus colors."
+  },
+  "optClick": {
+    "message": "Quan feu clic al botó de la barra d'eines"
+  },
+  "optClickMenu": {
+    "message": "Obre el menú"
+  },
+  "optClickFlip": {
+    "message": "Canvia el lloc"
+  },
+  "optPageMenu": {
+    "message": "Shadeflip al menú del botó dret de les pàgines"
+  },
+  "optShow": {
+    "message": "Mostra"
+  },
+  "optHide": {
+    "message": "Amaga"
+  },
   "lang": {
     "message": "ca"
   }

@@ -92,6 +92,66 @@
   "tipUnsaved": {
     "message": "Shadeflip: tega spletnega mesta ni bilo mogoče shraniti. Seznam je morda poln (512 spletnih mest)."
   },
+  "settings": {
+    "message": "Nastavitve"
+  },
+  "darkness": {
+    "message": "Temnost"
+  },
+  "levelBlack": {
+    "message": "Črna"
+  },
+  "levelDim": {
+    "message": "Zatemnjena"
+  },
+  "levelSoft": {
+    "message": "Mehka"
+  },
+  "remember": {
+    "message": "Zapomni si"
+  },
+  "rememberAlways": {
+    "message": "Vedno"
+  },
+  "rememberTab": {
+    "message": "Samo ta zavihek"
+  },
+  "flipKeys": {
+    "message": "Preklop brez tega menija"
+  },
+  "whyPick": {
+    "message": "Za spremembo izberite Temno."
+  },
+  "whyOwn": {
+    "message": "To mesto ima lastno temno temo."
+  },
+  "whyPrivate": {
+    "message": "Zasebno okno: nič se ne shrani."
+  },
+  "whyPage": {
+    "message": "Brskalniki razširitvam ne dovolijo spreminjati te strani."
+  },
+  "optDarknessHelp": {
+    "message": "Za mesta, ki jim Shadeflip obrne barve. Mesta z lastno temno temo obdržijo svoje barve."
+  },
+  "optClick": {
+    "message": "Ko kliknete gumb v orodni vrstici"
+  },
+  "optClickMenu": {
+    "message": "Odpri meni"
+  },
+  "optClickFlip": {
+    "message": "Preklopi mesto"
+  },
+  "optPageMenu": {
+    "message": "Shadeflip v meniju desnega klika na straneh"
+  },
+  "optShow": {
+    "message": "Pokaži"
+  },
+  "optHide": {
+    "message": "Skrij"
+  },
   "lang": {
     "message": "sl"
   }

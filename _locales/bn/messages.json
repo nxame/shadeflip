@@ -92,6 +92,66 @@
   "tipUnsaved": {
     "message": "Shadeflip: এই সাইটটি সেভ করা যায়নি। তালিকা পূর্ণ হয়ে থাকতে পারে (512টি সাইট)।"
   },
+  "settings": {
+    "message": "সেটিংস"
+  },
+  "darkness": {
+    "message": "গাঢ়তা"
+  },
+  "levelBlack": {
+    "message": "কালো"
+  },
+  "levelDim": {
+    "message": "মৃদু"
+  },
+  "levelSoft": {
+    "message": "নরম"
+  },
+  "remember": {
+    "message": "মনে রাখুন"
+  },
+  "rememberAlways": {
+    "message": "সবসময়"
+  },
+  "rememberTab": {
+    "message": "শুধু এই ট্যাব"
+  },
+  "flipKeys": {
+    "message": "এই মেনু ছাড়াই বদলান"
+  },
+  "whyPick": {
+    "message": "এটি বদলাতে ডার্ক বেছে নিন।"
+  },
+  "whyOwn": {
+    "message": "এই সাইটের নিজস্ব ডার্ক থিম আছে।"
+  },
+  "whyPrivate": {
+    "message": "প্রাইভেট উইন্ডো: কিছুই সেভ হয় না।"
+  },
+  "whyPage": {
+    "message": "ব্রাউজার এক্সটেনশনকে এই পেজ বদলাতে দেয় না।"
+  },
+  "optDarknessHelp": {
+    "message": "যেসব সাইটের রং Shadeflip উল্টে দেয় সেগুলোর জন্য। নিজস্ব ডার্ক থিম থাকা সাইটের রং একই থাকে।"
+  },
+  "optClick": {
+    "message": "টুলবারের বোতামে ক্লিক করলে"
+  },
+  "optClickMenu": {
+    "message": "মেনু খুলুন"
+  },
+  "optClickFlip": {
+    "message": "সাইট বদলান"
+  },
+  "optPageMenu": {
+    "message": "পেজের রাইট-ক্লিক মেনুতে Shadeflip"
+  },
+  "optShow": {
+    "message": "দেখান"
+  },
+  "optHide": {
+    "message": "লুকান"
+  },
   "lang": {
     "message": "bn"
   }

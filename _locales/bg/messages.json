@@ -92,6 +92,66 @@
   "tipUnsaved": {
     "message": "Shadeflip: този сайт не можа да бъде записан. Списъкът може да е пълен (512 сайта)."
   },
+  "settings": {
+    "message": "Настройки"
+  },
+  "darkness": {
+    "message": "Тъмнина"
+  },
+  "levelBlack": {
+    "message": "Черно"
+  },
+  "levelDim": {
+    "message": "Приглушено"
+  },
+  "levelSoft": {
+    "message": "Меко"
+  },
+  "remember": {
+    "message": "Запомняне"
+  },
+  "rememberAlways": {
+    "message": "Винаги"
+  },
+  "rememberTab": {
+    "message": "Само този раздел"
+  },
+  "flipKeys": {
+    "message": "Превключване без менюто"
+  },
+  "whyPick": {
+    "message": "Изберете „Тъмен“, за да промените това."
+  },
+  "whyOwn": {
+    "message": "Този сайт има своя тъмна тема."
+  },
+  "whyPrivate": {
+    "message": "Частен прозорец: нищо не се запазва."
+  },
+  "whyPage": {
+    "message": "Браузърите не позволяват на разширения да променят тази страница."
+  },
+  "optDarknessHelp": {
+    "message": "За сайтове, чиито цветове Shadeflip обръща. Сайтовете със своя тъмна тема запазват цветовете си."
+  },
+  "optClick": {
+    "message": "Когато щракнете върху бутона в лентата"
+  },
+  "optClickMenu": {
+    "message": "Отваряне на менюто"
+  },
+  "optClickFlip": {
+    "message": "Превключване на сайта"
+  },
+  "optPageMenu": {
+    "message": "Shadeflip в менюто с десен бутон на страниците"
+  },
+  "optShow": {
+    "message": "Показване"
+  },
+  "optHide": {
+    "message": "Скриване"
+  },
   "lang": {
     "message": "bg"
   }

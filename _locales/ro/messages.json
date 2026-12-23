@@ -92,6 +92,66 @@
   "tipUnsaved": {
     "message": "Shadeflip: acest site nu a putut fi salvat. Lista poate fi plină (512 site-uri)."
   },
+  "settings": {
+    "message": "Setări"
+  },
+  "darkness": {
+    "message": "Întunecime"
+  },
+  "levelBlack": {
+    "message": "Negru"
+  },
+  "levelDim": {
+    "message": "Estompat"
+  },
+  "levelSoft": {
+    "message": "Blând"
+  },
+  "remember": {
+    "message": "Reține"
+  },
+  "rememberAlways": {
+    "message": "Mereu"
+  },
+  "rememberTab": {
+    "message": "Doar fila aceasta"
+  },
+  "flipKeys": {
+    "message": "Comută fără acest meniu"
+  },
+  "whyPick": {
+    "message": "Alege Întunecat ca să schimbi asta."
+  },
+  "whyOwn": {
+    "message": "Acest site are propria temă întunecată."
+  },
+  "whyPrivate": {
+    "message": "Fereastră privată: nu se salvează nimic."
+  },
+  "whyPage": {
+    "message": "Browserele nu lasă extensiile să modifice această pagină."
+  },
+  "optDarknessHelp": {
+    "message": "Pentru site-urile pe care Shadeflip le inversează. Site-urile cu temă întunecată proprie își păstrează culorile."
+  },
+  "optClick": {
+    "message": "Când dai clic pe butonul din bară"
+  },
+  "optClickMenu": {
+    "message": "Deschide meniul"
+  },
+  "optClickFlip": {
+    "message": "Comută site-ul"
+  },
+  "optPageMenu": {
+    "message": "Shadeflip în meniul de clic dreapta din pagini"
+  },
+  "optShow": {
+    "message": "Afișează"
+  },
+  "optHide": {
+    "message": "Ascunde"
+  },
   "lang": {
     "message": "ro"
   }

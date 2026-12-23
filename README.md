@@ -11,10 +11,10 @@ site.
 
 ![The same example.com article in light and in dark, with the shortcut Alt or Option + Shift + D](site/screenshot-1280x800.jpg)
 
-Click the toolbar button (or press
-<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>, <kbd>⌥⇧D</kbd> on a Mac) and the
-current site steps through Light, Dark and Off. Every other site stays exactly
-as it was.
+Click the toolbar button and drag the moon over the sun, or pick Light, Dark
+or Off below it. To skip the menu, press
+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> (<kbd>⌥⇧D</kbd> on a Mac) and the
+current site steps through Light, Dark and Off. Other sites stay as they were.
 
 - **Per site.** Each exact hostname keeps its own choice (`mail.example.com` and
   `news.example.com` are separate).
@@ -24,10 +24,13 @@ as it was.
   same treatment the other way round.
 - **Leaves matching sites alone.** If a site is already dark and you asked for
   Dark, nothing happens.
+- **Three levels of dark.** Black, Dim or Soft, for the sites Shadeflip
+  inverts. Sites with their own dark theme keep their own colours.
+- **This tab only.** Change a site for one tab without saving it.
 - **Shows the state.** The toolbar icon tells you whether the site is set to
   Light, Dark or Off.
 - **Small.** Plain JavaScript, no dependencies, no build step, no tracking, no
-  popups, no nagging.
+  nagging.
 
 Website: [shadeflip.com](https://shadeflip.com) ·
 [How it works and why it's safe](https://shadeflip.com/how-it-works.html) ·
@@ -57,20 +60,26 @@ keeps the change only if the page shows the look you asked for.
 
 If none of that works, the page is flipped with a CSS filter
 (`invert(1) hue-rotate(180deg)`), and images, video, canvases and iframes are
-flipped back so they look normal.
+flipped back so they look normal. Dim and Soft invert a little less, `.94` and
+`.88`, which turns white into dark grey instead of black.
 
 If you use a site's own light or dark switch and it moves the page away from
 your Shadeflip choice, Shadeflip sets that site to Off.
 
 ## Settings
 
-Right-click the toolbar button and choose **Options** (Chrome) or
-**Shadeflip settings** (Firefox). There you can set:
+Click **Settings** in the menu, or right-click the toolbar button and choose
+**Shadeflip settings**. There you can set:
 
 - **Everywhere else:** Off (default), Dark everywhere, or Light everywhere, for
   sites you haven't set.
 - **Sites:** every site you've flipped, with Dark / Light / Off. A site's own
   choice always beats the "everywhere else" setting.
+- **Darkness:** Black (default), Dim or Soft.
+- **When you click the toolbar button:** open the menu, or flip the site. New
+  installs open the menu. If you had Shadeflip before 2.0, a click still flips.
+- **Shadeflip in the right-click menu on pages:** show or hide. It is hidden
+  if you had Shadeflip before 2.0.
 - **Shortcut:** a link to change it. Dark Reader uses the same default
   shortcut, so turn Dark Reader off or rebind one of them.
 
@@ -94,7 +103,7 @@ stops because the release already exists.
 
 ## Translations
 
-The store name, summary, tooltips and the settings page are translated in
+The store name, summary, tooltips, the menu and the settings page are translated in
 `_locales/`. The extension follows the browser's language. See [CONTRIBUTING.md](CONTRIBUTING.md) to fix one.
 
 ## Try it locally
@@ -125,18 +134,30 @@ tab page), so the button does nothing there.
 | File | What it does |
 |---|---|
 | `manifest.json` | Manifest V3, shared by Firefox and Chromium browsers |
-| `content.js` | Measures the page, switches the site's own theme or asks for the filter, handles button presses |
+| `content.js` | Measures the page, switches the site's own theme or asks for the filter, handles what the menu, the button and the shortcut ask for |
 | `flip.css` | The invert filter, active only while `<html data-shadeflip>` is set (the attribute name is swapped for a random one on each page load) |
-| `background.js` | Toolbar click and shortcut, toolbar icon and tooltip, adds `flip.css` to pages being flipped |
-| `options.html`, `options.js` | Settings page |
+| `background.js` | Toolbar click, shortcut and right-click menus, toolbar icon and tooltip, adds `flip.css` to pages being flipped |
+| `popup.html`, `popup.css`, `popup.js` | The menu |
+| `options.html`, `options.css`, `options.js` | Settings page |
+| `ui.js`, `look.css` | Shared by the menu and the settings page |
+| `scene.js` | The sun and moon, drawn with WebGL |
+| `fonts/` | Archivo, cut down to the letters the menu uses, and its licence |
 | `icons/` | Store icons, and a toolbar icon for each state (`off`, `light`, `dark`) |
-| `_locales/` | The name, summary, tooltips and settings page text in each language |
+| `_locales/` | The name, summary, tooltips, menu and settings page text in each language |
 
 Settings live in `storage.sync` (one key per site, `s:<hostname>`, plus
-`mode`); for sites with their own setting, what worked last time is
+`mode` and `level`). What a click does and the right-click menu on pages are
+kept per device in `storage.local` (`click`, `pageMenu`). For sites with their own setting, what worked last time is
 cached in `storage.local` so it can be applied before the page finishes
 loading. Sites without a setting leave nothing behind. Flips made in
-private windows last for the tab and are never saved.
+private windows or with "This tab only" are kept in memory
+(`storage.session`) until the tab closes and are never saved.
+
+`manifest.json` suggests the same keys for two commands on purpose. Before 2.0
+the shortcut was `_execute_action`, the browser's own "click the button"
+command. Chrome leaves the keys there for people who update, so their shortcut
+keeps working, and gives them to `flip` on new installs. If one of the two
+loses its suggested keys, an update takes the shortcut away.
 
 `flip.css` isn't added to every page. When a page needs flipping, the content
 script makes up a random attribute name for that page load, sets it on

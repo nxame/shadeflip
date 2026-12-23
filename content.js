@@ -14,12 +14,16 @@
   const CACHE = 'c:' + host;  // storage.local: how the site was last brought to
                               // its setting, kept only for sites with their own
 
+  // invert() amounts for Black, Dim and Soft. flip.css has the same numbers.
+  const LEVELS = [1, .94, .88];
+
   // Private window: changes last for the tab, nothing is saved.
   const isPrivate = !!api.extension?.inIncognitoContext;
 
   let want = 'off';       // what the user asked for on this site
   let mode = 'off';       // the setting for sites without their own
-  let held = false;       // changed in a private window: ignore saved settings
+  let held = false;       // set for this tab only: ignore saved settings
+  let level = 0;          // how dark an inverted page gets: index into LEVELS
   let ownSetting = false; // this site has its own entry, not just the default
   let how = '';           // what worked last: "" nothing needed or not known,
                           // "x" invert, "os" or an attribute change (JSON)
@@ -261,7 +265,7 @@
   function standIn(on) {
     if (on === standing) return;
     standing = on;
-    root.style.setProperty('filter', on ? 'invert(1) hue-rotate(180deg)' : '', on ? 'important' : '');
+    root.style.setProperty('filter', on ? `invert(${want === 'dark' ? LEVELS[level] : 1}) hue-rotate(180deg)` : '', on ? 'important' : '');
     if (!on && !root.style.length) root.removeAttribute('style');
     quiet();
   }
@@ -271,7 +275,7 @@
     // once per flip: afterwards flip.css's own paint would be in the way.
     if (!(on && flipped && canvasOnly)) canvasOnly = on && !!document.body && !bg(root) && !bg(document.body);
     flipped = on;
-    if (on) root.setAttribute(attr, canvasOnly ? 'canvas' : '');
+    if (on) root.setAttribute(attr, [canvasOnly && 'canvas', want === 'dark' && ['', 'dim', 'soft'][level]].filter(Boolean).join(' '));
     else root.removeAttribute(attr);
     if (on && !css) {
       css = 'asked';
@@ -290,9 +294,16 @@
   // skipping a Light that would change nothing on a page that is light as is.
   const next = (shown) => (want === 'light' ? 'dark' : want === 'dark' ? 'off' : shown === 'light' ? 'dark' : 'light');
 
+  // For the toolbar button and the menus. `flipped` tells them whether the
+  // Darkness levels do anything here.
+  const state = () => ({ host, want, flipped, held: held || isPrivate, isPrivate, level });
+
   function report(shown) {
-    api.runtime.sendMessage({ type: 'state', host, want, next: next(shown) }).catch(() => {});
+    api.runtime.sendMessage({ type: 'state', ...state(), next: next(shown) }).catch(() => {});
   }
+
+  // Kept in memory by background.js until the tab closes; null: forget it.
+  const hold = (value) => api.runtime.sendMessage({ type: 'hold', host, want: value }).catch(() => {});
 
   function remember() {
     if (isPrivate || held) return;
@@ -304,12 +315,13 @@
   }
 
   function save() {
-    if (isPrivate) return (held = true);
+    if (isPrivate) held = true;
+    if (held) return hold(want);
     ownSetting = want !== 'off' || mode !== 'off';
     // Off needs an entry only to hold out against "Dark/Light everywhere".
     (ownSetting ? api.storage.sync.set({ [SITE]: want }) : api.storage.sync.remove(SITE)).catch(() => {
       // Full list (512 items) or too many changes a minute.
-      api.runtime.sendMessage({ type: 'state', host, want, unsaved: true }).catch(() => {});
+      api.runtime.sendMessage({ type: 'state', ...state(), unsaved: true }).catch(() => {});
     });
   }
 
@@ -378,10 +390,12 @@
   const later = (ms = 250) => { clearTimeout(timer); timer = setTimeout(settle, ms); };
 
   const ready = (async () => {
+    const tabOnly = api.runtime.sendMessage({ type: 'held', host }).catch(() => null);
     const [sync, local] = await Promise.all([
-      api.storage.sync.get([SITE, 'mode']),
+      api.storage.sync.get([SITE, 'mode', 'level']),
       api.storage.local.get(CACHE),
     ]);
+    level = LEVELS[sync.level] ? sync.level : 0;
     ownSetting = SITE in sync;
     mode = sync.mode ?? 'off';
     want = sync[SITE] ?? mode;
@@ -399,6 +413,16 @@
       settle();
     }
     if (document.readyState !== 'complete') addEventListener('load', () => later(100), { once: true });
+
+    // Set for this tab only, before a reload. Saved settings don't wait for
+    // this answer, so pages without one start as fast as they can.
+    const now = await tabOnly;
+    if (!now) return;
+    held = true;
+    if (now !== want) {
+      want = now;
+      reset();
+    }
   })();
 
   // Pages that switch their own theme (attribute changes on html or body).
@@ -425,7 +449,14 @@
   }).observe(root, { attributes: true, attributeFilter: [attr] });
 
   api.storage.onChanged.addListener((changes, area) => {
-    if (area !== 'sync' || !(SITE in changes || 'mode' in changes)) return;
+    if (area !== 'sync') return;
+    if ('level' in changes) {
+      const now = changes.level.newValue;
+      level = LEVELS[now] ? now : 0;
+      if (flipped) invert(true);
+      report(want === 'off' ? last : want);
+    }
+    if (!(SITE in changes || 'mode' in changes)) return;
     api.storage.sync.get([SITE, 'mode']).then((s) => {
       mode = s.mode ?? 'off';
       if (held) return;
@@ -437,15 +468,25 @@
     });
   });
 
-  // Toolbar click / shortcut: step this site to its next setting.
+  // From the toolbar button, the shortcut and the menus. "toggle" steps this
+  // site to its next setting; "set" picks one, and whether it is for this tab
+  // only; "get" only asks.
   api.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
-    if (msg?.type !== 'toggle') return;
+    if (!['toggle', 'set', 'get'].includes(msg?.type)) return;
     ready.then(() => {
-      const l = document.body ? look() : 'light';
-      want = next(want === 'off' ? l : want);
-      save();
-      reset();
-      sendResponse(want);
+      if (msg.type !== 'get') {
+        const before = want;
+        if (msg.type === 'toggle') want = next(want === 'off' ? (document.body ? look() : 'light') : want);
+        else if (['light', 'dark', 'off'].includes(msg.want)) want = msg.want;
+        if (typeof msg.held === 'boolean' && msg.held !== held && !isPrivate) {
+          held = msg.held;
+          if (!held) hold(null);
+        }
+        save();
+        if (want !== before) reset();
+        else report(want === 'off' ? last : want);
+      }
+      sendResponse(state());
     });
     return true; // async response
   });
