@@ -2,7 +2,7 @@
 #world, #film { display: none; }
 .shot.shot.shot { min-height: 0; }
 .shot.shot .copy { position: static !important; height: auto; min-height: 0; opacity: 1 !important; }
-#tags, #keys .mouse, #keys .finger { display: none; } #list.list { display: block; }
+#tags, #where, #marks, #keys .mouse, #keys .finger { display: none; } #list.list { display: block; }
 .shot.right .copy { margin-left: clamp(16px, 5vw, 96px) !important; }
 .shot.shot .copy { padding-block: var(--s8) !important; }
 .shot.hero .copy { padding-top: 160px !important; }

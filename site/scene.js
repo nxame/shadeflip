@@ -30,7 +30,7 @@ export function createScene(canvas, { still = false } = {}) {
   const disc = new THREE.Group(); disc.position.copy(DISC); world.add(disc);
   const pr = [[.965, -6], [.965, 1], [.975, 2.2], [1.0, 3.2], [1.035, 5], [1.055, 5], [1.07, 3.5], [1.075, 1], [1.075, -6]].map(([r, z]) => new V2(r * R, z));
   add(new THREE.LatheGeometry(pr, 200).rotateX(Math.PI / 2), mat(S.METAL, { uC: { value: new THREE.Color(.42, .46, .54) }, uM: { value: 1 }, uE: { value: 0 } }, { side: THREE.DoubleSide }), disc);
-  const lampU = { uX: { value: 0 }, uBar: { value: 1 } };
+  const lampU = { uX: { value: 0 }, uBar: { value: 1 }, uCream: { value: 0 } };
   const lamp = add(new THREE.CircleGeometry(R * .97, 128), mat(S.LAMP, lampU), disc); lamp.name = 'disc';
 
   // Shapes with rounded corners
@@ -49,14 +49,16 @@ export function createScene(canvas, { still = false } = {}) {
     const a = add(face, pageMat(tex(page(i, false)), 1.32), g), b = add(face, pageMat(tex(page(i, true)), 1.15), g);
     a.position.z = .2; b.position.z = -.2; b.rotation.y = Math.PI; // clear of the frame at .17: any closer and the two flicker through each other from far away
     g.traverse(o => { o.userData.slab = i; });
-    let menu = null; if (MENUS.includes(i)) { menu = add(face, pageMat(tex(openMenu(i)), 1.32, { transparent: true, depthWrite: false }), a); menu.position.z = .035; menu.visible = false; }
+    let menu = null; if (MENUS.includes(i)) { menu = add(face, pageMat(tex(openMenu(i)), 1.32, { transparent: true, depthWrite: false }), a); menu.position.z = .035; menu.visible = false; menu.raycast = () => {}; }
     return { g, a, b, menu, ry, home: g.position.clone(), f: 0, dark: false, ang: 0, v: 0, to: 0, hover: 0, h: 0 };
   });
   // One site can come to the front. A pointer goes to its light and dark switch and a ring marks it.
-  const FRONT = { wide: new V3(-.6, 7.1, 27), tall: new V3(0, 7, 82) }; let front = -1, search = false, sT = 0;
+  const FRONT = { wide: new V3(-.6, 7.7, 28.5), tall: new V3(0, 7, 82) }; let front = -1, search = false, sT = 0, aside = 0;
+  // Meanwhile the others stand small in a row above it, so none is covered
+  const ROW = { wide: { x: 4.2, y: 17.4, z: 1, s: .44, c: -1.1 }, tall: { x: 4.9, y: 16.4, z: 1, s: .52, c: 0 } };
   const flat = (o = {}) => new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, ...o });
   const ptr = new THREE.Group(), mark = add(new THREE.RingGeometry(.84, 1, 64), flat({ color: new THREE.Color(1.5, .22, .02) }), ptr), wave = add(new THREE.RingGeometry(.9, 1, 64), flat({ color: new THREE.Color(1.5, .22, .02) }), ptr), arrow = add(new THREE.PlaneGeometry(.72, .72).translate(.27, -.31, 0), flat({ map: tex(pointer()) }), ptr);
-  mark.position.z = wave.position.z = .07; arrow.position.z = .1; ptr.visible = false; [mark, wave, arrow].forEach((m, i) => m.renderOrder = 3 + i);
+  mark.position.z = wave.position.z = .07; arrow.position.z = .1; ptr.visible = false; [mark, wave, arrow].forEach((m, i) => { m.renderOrder = 3 + i; m.raycast = () => {}; }); // clicks go through to the site
   function focus(i, find) { if (i === front && find === search) return; front = i; search = find; sT = 0; ptr.visible = false; if (find && SPOT[i]) slabs[i].a.add(ptr); }
 
   // One page taken apart
@@ -96,7 +98,7 @@ export function createScene(canvas, { still = false } = {}) {
     if (sym) { glyph(g, sym, cx, t ? cy - (big ? 26 : 20) : cy, 46); if (t) g.fillText(t, cx, cy + (big ? 40 : 34)); } else g.fillText(t, cx, cy);
   }
   const caps = {}, cap = w => caps[w] ||= block(w * KU - .24, KU - .24, 1.05, .36, .13).rotateX(-Math.PI / 2);
-  const capM = metal([.040, .048, .070], .22), litM = metal([1, .84, .58], .12, .42), tray = metal([.30, .33, .39], 1), boards = {};
+  const capM = metal([.040, .048, .070], .22), litM = metal([1, .84, .58], .12, .42), tray = metal([.74, .79, .88], .55, .10), boards = {};
   const halo = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), q = g.createRadialGradient(64, 64, 14, 64, 64, 64); q.addColorStop(0, 'rgba(255,196,110,.8)'); q.addColorStop(1, 'rgba(255,170,80,0)'); g.fillStyle = q; g.fillRect(0, 0, 128, 128); return tex(c); })();
   for (const os in LAY) {
     const b = new THREE.Group(), kd = []; keys.add(b); add(block(15 * KU + 1.5, 5 * KU + 1.5, .9, 1, .22).rotateX(-Math.PI / 2), tray, b).position.y = -.75;
@@ -145,7 +147,7 @@ export function createScene(canvas, { still = false } = {}) {
   // The toolbar button, big, with a site behind it. Both step through light, dark and off.
   const dev = new THREE.Group(); dev.position.set(150, 8.5, -20); world.add(dev);
   const lathe = (pts, n = 160) => new THREE.LatheGeometry(pts.map(([r, z]) => new V2(r, z)), n).rotateX(Math.PI / 2);
-  const chrome = metal([.56, .60, .68], 1), knob = new THREE.Group(), dl = { uX: { value: 2.2 }, uBar: { value: 0 } }; chrome.side = THREE.DoubleSide; dev.add(knob);
+  const chrome = metal([.56, .60, .68], 1), knob = new THREE.Group(), dl = { uX: { value: 2.2 }, uBar: { value: 0 }, uCream: { value: 1 } }; chrome.side = THREE.DoubleSide; dev.add(knob);
   add(lathe([[4.62, -.55], [4.62, .1], [4.72, .22], [4.8, .5], [5.05, .62], [5.28, .55], [5.4, .3], [5.42, -.1], [5.3, -.2], [5.3, -.32], [5.42, -.42], [5.42, -.6], [0, -.6]]), chrome, knob);
   add(new THREE.CircleGeometry(4.7, 128), mat(S.LAMP, dl), knob).position.z = .02;
   const win = new THREE.Group(); dev.add(win); { add(frame, steel, win); const a = add(face, pageMat(tex(page(0, false)), 1.32), win), b = add(face, pageMat(tex(page(0, true)), 1.15), win); a.position.z = .205; b.position.z = -.205; b.rotation.y = Math.PI; }
@@ -232,12 +234,13 @@ export function createScene(canvas, { still = false } = {}) {
     lampU.uX.value = xFrom + (xTo - xFrom) * ease(clamp(prog * 1.5)); lampU.uBar.value = barFrom + (barTo - barFrom) * e;
     U.uLamp.value = mode === 'light' ? 1 : mode === 'dark' ? .25 : .05;
     U.uFlash.value = mode === 'off' || prog === 1 ? 0 : Math.exp(-(((prog - .5) * 9) ** 2)) * (still ? 0 : 1);
+    aside += ((front >= 0 ? 1 : 0) - aside) * (still ? 1 : Math.min(1, dt * 5)); const row = ROW[portrait ? 'tall' : 'wide'], ak = ease(clamp(aside));
     slabs.forEach((s, i) => {
       s.v += ((s.to - s.ang) * 46 - s.v * 8.6) * dt; s.ang += s.v * dt; if (still) { s.ang = s.to; s.v = 0; }
       s.hover += (s.h - s.hover) * Math.min(1, dt * 9);
       s.f += ((i === front ? 1 : 0) - s.f) * (still ? 1 : Math.min(1, dt * 5)); const k = ease(clamp(s.f)), to = FRONT[portrait ? 'tall' : 'wide'];
-      s.g.position.lerpVectors(s.home, to, k); if (s.menu) { const o = search ? clamp(s.f * 5 - 4) : 0; s.menu.visible = o > .01 && !s.dark; s.menu.material.uniforms.uFade.value = o; }
-      s.g.rotation.y = s.ry * (1 - k) + s.ang + (still ? 0 : Math.sin(time * .5 + i) * .025); s.g.position.y += (still ? 0 : Math.sin(time * .7 + i * 1.7) * .13) + Math.abs(s.v) * .045 + s.hover * .28;
+      s.g.position.set((i - 3) * row.x + row.c, row.y, row.z).lerp(s.home, 1 - ak).lerp(to, k); s.g.scale.setScalar(1 + (row.s - 1) * ak * (1 - k)); if (s.menu) { const o = search ? clamp(s.f * 5 - 4) : 0; s.menu.visible = o > .01 && !s.dark; s.menu.material.uniforms.uFade.value = o; }
+      s.g.rotation.y = s.ry * (1 - ak) + s.ang + (still ? 0 : Math.sin(time * .5 + i) * .025); s.g.position.y += (still ? 0 : Math.sin(time * .7 + i * 1.7) * .13 * (1 - ak * .6)) + Math.abs(s.v) * .045 + s.hover * .28;
       s.a.material.uniforms.uHover.value = s.b.material.uniforms.uHover.value = s.hover;
     });
     if (front >= 0 && search && SPOT[front]) { // the pointer arrives, clicks, and the ring stays
@@ -251,7 +254,7 @@ export function createScene(canvas, { still = false } = {}) {
     // The page comes apart, turns over, and closes again, driven by scroll
     const x = view.ex, open = Math.sin(clamp(x) * Math.PI) ** .7, turn = ease(clamp((x - .28) / .3)), again = ease(clamp((x - .5) / .28));
     bgL.position.z = -open * 2.6; bgL.rotation.y = turn * Math.PI; txL.position.z = open * .2 + .12 * (1 - turn) + .12 * turn; txL.rotation.y = turn * Math.PI;
-    phL.position.set(PHX, PHY, open * 1.9 + .2); phL.rotation.y = (turn + again) * Math.PI; own.rotation.y = -.10 + (still ? 0 : Math.sin(time * .5) * .02) + ease(clamp(view.own)) * Math.PI; own.position.y = 13.8 + (still ? 0 : Math.sin(time * .6 + 1) * .12); ex.rotation.y = view.film ? 0 : -.10; ex.position.y = (view.film ? 6.4 : 5.1) + (still ? 0 : Math.sin(time * .6) * .12);
+    phL.position.set(PHX, PHY, open * 1.9 + .2); phL.rotation.y = (turn + again) * Math.PI; own.rotation.y = -.10 + (still ? 0 : Math.sin(time * .5) * .02) + ease(clamp(view.own)) * Math.PI; own.position.y = 13.8 + (still ? 0 : Math.sin(time * .6 + 1) * .12); ex.rotation.y = -.10; ex.position.y = 5.1 + (still ? 0 : Math.sin(time * .6) * .12);
     // The button changes its icon the way the disc in the arch does
     { const k = still ? 1 : Math.min(1, dt * 6), X = COVER[devMode]; dl.uX.value += (X - dl.uX.value) * k; dl.uBar.value += ((devMode === 'off' ? 1 : 0) - dl.uBar.value) * k; if (dl.uBar.value < .02) dl.uBar.value = 0;
       winV += (((devMode === 'dark' ? Math.PI : 0) - win.rotation.y) * 40 - winV * 9) * dt; win.rotation.y += winV * dt; if (still) win.rotation.y = devMode === 'dark' ? Math.PI : 0;
@@ -265,7 +268,7 @@ export function createScene(canvas, { still = false } = {}) {
     cam.projectionMatrix.elements[8] = -view.x; cam.projectionMatrix.elements[9] = -view.y; cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
     cam.position.copy(P); cam.up.set(0, 1, 0); cam.lookAt(T); cam.updateMatrixWorld();
     const near = (g, d) => Math.hypot(g.position.x - cam.position.x, g.position.z - cam.position.z) < d;
-    keys.visible = near(keys, portrait ? 104 : 62); ex.visible = near(ex, portrait ? 104 : 70); own.visible = ex.visible && !view.film; mon.visible = keys.visible; dev.visible = near(dev, portrait ? 104 : 72);
+    keys.visible = near(keys, portrait ? 104 : 62); ex.visible = near(ex, portrait ? 104 : 70); own.visible = ex.visible; mon.visible = keys.visible; dev.visible = near(dev, portrait ? 104 : 72);
     // Place the play button on screen: in the arch, or flying to its corner
     { const D0 = tmp.copy(P0).distanceTo(cam.position), foc = vh / 2 / Math.tan(cam.fov * Math.PI / 360), k = pb.dock, s = new V3().copy(P0).project(cam);
       const x = (s.x * .5 + .5) * vw, y = (.5 - s.y * .5) * vh, r0 = Math.min(foc * 21 / D0, 86) * 1.0, kk = ease(k);
@@ -321,8 +324,8 @@ export function createScene(canvas, { still = false } = {}) {
   return {
     pb, lens, glass, set blue(v) { U.uBlue.value = v; },
     slabs, view, dev, ex, own, cam, focus, setDev, resize, setMode, flip, press, ripple, pick, setHover, mouse, draw, step: frameStep,
-    get mode() { return mode; }, get portrait() { return portrait; }, get hover() { return hover; },
+    get front() { return front; }, get mode() { return mode; }, get portrait() { return portrait; }, get hover() { return hover; },
     set lite(v) { lite = v; }, get scale() { return scale; }, set scale(s) { scale = s; }, compile: () => gl.compile(world, cam)
   };
 }
-export { SITES };
+export { SITES, SPOT };

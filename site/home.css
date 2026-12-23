@@ -89,13 +89,13 @@ main { overflow-x: clip; }
 /* Play button. In the arch the canvas draws it and this is only the click area; in the corner this is the button. */
 #film { position: fixed; z-index: 6; left: 0; top: 0; padding: 0; border-radius: 50%; }
 #film i, #film svg { opacity: 0; } #film:focus-visible { border-radius: 50%; outline-offset: 6px; }
-#film span { position: absolute; left: 50%; top: calc(100% + 8px); transform: translateX(-50%); white-space: nowrap; font-size: var(--t1); font-weight: 600; padding: var(--s2) var(--s4); border-radius: 20px; background: rgb(var(--scrim) / .8); transition: opacity .25s; }
+#film span { position: absolute; left: 50%; top: calc(100% + 8px); transform: translateX(-50%); white-space: nowrap; font-size: var(--t2); font-weight: 650; padding: var(--s3) var(--s5); border-radius: 40px; background: rgb(var(--scrim) / .96); box-shadow: 0 8px 30px #0a1c4a4d, inset 0 0 0 1px var(--hair); transition: opacity .25s, box-shadow .2s; } #film:not(.docked):hover span { box-shadow: 0 8px 30px #0a1c4a4d, 0 0 0 2px #6f8dff; }
 #film.flying span { opacity: 0; }
 /* In the bar it has the same size, text and glass as Light, Dark and Off, with the rainbow around its icon */
 #film.docked { display: flex; align-items: center; gap: var(--s2); border-radius: 40px; background: rgb(var(--scrim) / .82); box-shadow: 0 6px 30px #0003, inset 0 0 0 1px var(--hair); transition: background .5s, box-shadow .2s; } #film.docked:hover { box-shadow: 0 6px 30px #0003, 0 0 0 2px #6f8dff; } #film.docked:focus-visible { border-radius: 40px; }
 #film.docked svg { opacity: 1; position: absolute; left: calc(var(--pad) + var(--ic) * .27); width: calc(var(--ic) * .5); fill: #fff; }
 #film.docked i { opacity: 1; flex: none; width: var(--ic); height: var(--ic); border-radius: 50%; background: radial-gradient(ellipse 60% 28% at 48% 22%, #ffffffb0, #fff0 80%), radial-gradient(circle closest-side, #0b1230 74%, #0b123000 80%), conic-gradient(#ff3b5c, #ffb02e, #6fe06a, #2fc4ff, #8a5bff, #ff3b5c); box-shadow: 0 0 14px #7a6bff80; }
-#film.docked span { position: static; transform: none; padding: 0; background: none; }
+#film.docked.docked span { position: static; transform: none; padding: 0; background: none; box-shadow: none; font-size: var(--t1); font-weight: 600; }
 .filming #film { visibility: hidden; } .no3d #film { display: none; }
 @media (max-aspect-ratio: 23/20) { .hero .copy::before { display: block; inset: 34% -40px 0; background: linear-gradient(rgb(var(--scrim) / 0), rgb(var(--scrim) / .82) 34%); } }
 /* A phone held sideways */
@@ -104,7 +104,7 @@ main { overflow-x: clip; }
   .shot:not(.end) .copy { max-width: 40vw; padding: var(--s3) var(--s4); }
   #list { display: none; }
   #switch { bottom: 8px; } #switch button { font-size: 0; gap: 0; padding: var(--s1); } #switch img { width: 34px; height: 34px; }
-  #film span { font-size: var(--t0); padding: var(--s1) var(--s3); }
+  #film span { font-size: var(--t1); padding: var(--s2) var(--s4); }
 }
 
 /* Header, badges and footer shared with the other pages */
@@ -165,7 +165,7 @@ footer { background: rgb(var(--scrim) / .62); -webkit-backdrop-filter: blur(26px
   /* The text fades out before it reaches the bar */
   body::after { content: ""; position: fixed; z-index: 4; inset: auto 0 0; height: 124px; background: linear-gradient(rgb(var(--scrim) / 0), rgb(var(--scrim) / .94) 46%); pointer-events: none; } .filming body::after { display: none; }
   #switch { left: var(--s3); padding: var(--s1); } #switch button, #switch button[aria-pressed=true] { font-size: 0; gap: 0; min-height: 44px; padding: var(--s1) 6px; } #switch img { width: 32px; height: 32px; }
-  #audio, #sound { height: 52px; width: 52px; } #audio { right: var(--s3); } #film span { font-size: var(--t0); }
+  #audio, #sound { height: 52px; width: 52px; } #audio { right: var(--s3); } #film.docked.docked span { font-size: var(--t0); }
   .shot .copy { padding-bottom: 122px !important; }
 }
 /* The store buttons are the strongest thing in the first view */
@@ -207,3 +207,13 @@ footer { background: rgb(var(--scrim) / .62); -webkit-backdrop-filter: blur(26px
   .shot.shot:not(.end):not(.hero) .copy h2 { font-size: var(--t3); } .shot:not(.end):not(.hero) .copy { padding-bottom: 104px !important; } #hunt-list button { min-height: 28px; } #hunt-list, #modes { margin-top: var(--s3); }
   #hunt .copy > p, #button .copy > p, #photos .copy > p:nth-of-type(2) { display: none; } #modes button { padding: var(--s1) var(--s2); }
 }
+/* Under the open site: where its switch is */
+#where { position: fixed; z-index: 1; inset: 0 auto auto 0; width: max-content; max-width: min(92vw, 620px); margin: 0; padding: var(--s2) var(--s5); border-radius: 26px; background: var(--btn); color: var(--btnink); font-size: var(--t2); font-weight: 650; line-height: 1.35; text-align: center; opacity: 0; transition: opacity .25s; } #where.on { opacity: 1; }
+@media (max-width: 759px), (max-height: 500px) { #where { padding: var(--s1) var(--s3); font-size: var(--t0); } #hunt .copy > p { display: none; } }
+/* The scene marker */
+#marks { position: fixed; z-index: 3; right: 0; top: 50%; transform: translateY(-50%); display: grid; }
+#marks button { position: relative; display: block; width: 44px; height: 24px; } #marks button::before { content: ""; position: absolute; right: 14px; top: 11px; width: 14px; height: 2px; border-radius: 2px; background: currentColor; opacity: .38; transition: width .2s, opacity .2s; }
+#marks .seen::before { opacity: .75; } #marks button:hover::before { width: 20px; opacity: 1; } #marks [aria-current]::before { width: 24px; height: 3px; opacity: 1; background: #1766dc; } html[data-mode=dark] #marks [aria-current]::before { background: #6db0ff; }
+#marks span { position: absolute; right: 48px; top: 50%; transform: translateY(-50%); padding: var(--s1) var(--s3); border-radius: 20px; background: var(--btn); color: var(--btnink); font-size: var(--t1); font-weight: 600; line-height: 1.4; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s; } #marks button:is(:hover, :focus-visible) span { opacity: 1; }
+.filming #marks, .no3d #marks, .filming #where { display: none; } @media (max-width: 759px), (max-height: 500px) { #marks { display: none; } }
+@media (max-aspect-ratio: 23/20) { #marks { top: 41%; } }

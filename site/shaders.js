@@ -124,7 +124,7 @@ void main(){
 
 // The lamp. The shadow plate slides across it; "off" adds the bar.
 export const LAMP = COMMON + /* glsl */`
-uniform float uX, uBar; varying vec2 vUv; varying vec3 vP;
+uniform float uX, uBar, uCream; varying vec2 vUv; varying vec3 vP;
 void main(){
   vec2 p=(vUv-.5)*2.; float r=length(p); vec3 m=modeW(vP);
   float grain=.97+.05*vn(p*90.)+.03*vn(p*vec2(8.,240.));
@@ -132,6 +132,8 @@ void main(){
   vec3 lamp = mix(cool(vec3(2.0,1.15,.46)), cool(vec3(3.1,2.45,1.55)), hot)*grain;
   lamp += cool(vec3(1.3,.75,.3))*smoothstep(.80,1.,r)*smoothstep(-.3,1.,dot(normalize(p+1e-4),normalize(vec2(.6,-.8))))*.7;
   lamp *= mix(1.,1.15,m.y)*(1.+uFlash*2.5);
+  // The toolbar button has the cream of the logo
+  lamp = mix(lamp, mix(vec3(.80,.52,.27), vec3(1.30,1.02,.70), hot), uCream);
   float s = length(p-vec2(uX, uX*.12))-.965, aa=fwidth(s);
   float cover = 1.-smoothstep(-aa,aa,s);
   lamp *= mix(1., .55+.45*smoothstep(0.,.13,s), step(-1.6,uX)*step(uX,1.6));      // contact shadow
