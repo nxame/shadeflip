@@ -80,7 +80,10 @@
 </header>
 <main>
 <h1>How it works, and why it's safe</h1>
-<p class="lede">Shadeflip is small enough to read in one sitting. This page describes what it changes on a site, what it saves, and what it uses each browser permission for.</p>
+<p class="lede">Shadeflip is small enough to read in one sitting. This page describes what it changes on a site, what it saves, and what it uses the browser permissions for.</p>
+<figure>
+  <img src="/img/button.jpg" width="1200" height="750" alt="The extension button with its dark icon, in front of an example news site in dark mode.">
+</figure>
 
 <h2>Summary</h2>
 <ul>
@@ -92,9 +95,9 @@
 
 <h2>What happens when you set a site</h2>
 <ol>
-  <li>You click the toolbar button or press <span class="alt-key"><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd></span>. Each press steps the site through light, dark and off, and the button's icon shows which one it is set to.</li>
+  <li>You click the toolbar button or press <span class="alt-key"><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd></span>. A press steps the site through light, dark and off, and the button's icon shows which one it is set to.</li>
   <li>Shadeflip checks the background of the page as a whole to tell whether it already looks dark or light. A dark banner, video player or footer doesn't count. The check runs on your device and reads colors only. It doesn't read the page's text.</li>
-  <li>If the page needs to change, Shadeflip tries the site's own theme first. It tells the page's style rules that you prefer dark or light, and it tries the settings sites use for themes, such as a <code>data-theme</code> attribute or a <code>dark</code> class. After each try it checks the page again and keeps the change only if the page now has the look you asked for and the text is readable.</li>
+  <li>If the page needs to change, Shadeflip tries the site's own theme first. It tells the page's style rules that you prefer dark or light, and it tries the settings sites use for themes, such as a <code>data-theme</code> attribute or a <code>dark</code> class. After a try it checks the page again and keeps the change only if the page now has the look you asked for and the text is readable.</li>
   <li>If the site has no theme that works, Shadeflip adds a single CSS filter that inverts the page's colors, then inverts photos, video and embeds again so they keep their real colors.</li>
   <li>Shadeflip saves your choice for that exact address, such as example.com, and applies it the next time the site loads, before the page appears. The setting doesn't apply to other addresses, including mail.example.com.</li>
 </ol>
@@ -105,14 +108,14 @@
 <p>Photos, video, canvases and embedded pages get the same filter a second time. Two inversions cancel out, so they show in their real colors on the inverted page.</p>
 
 <h2>What it stores</h2>
-<p>Shadeflip stores your default for all sites and a list of the sites you've set, each marked dark, light or off. For each site on that list, it also notes what worked last time, such as which of the site's theme settings it used, so the right color shows while the page loads. A site you step to off is removed from the list, unless you've made dark or light the default for all sites. Shadeflip doesn't save sites that you visit but haven't set.</p>
+<p>Shadeflip stores your default for all sites and a list of the sites you've set, marked dark, light or off. For the sites on that list, it also notes what worked last time, such as which of the site's theme settings it used, so the right color shows while the page loads. A site you step to off is removed from the list, unless you've made dark or light the default for all sites. Shadeflip doesn't save sites that you visit but haven't set.</p>
 <p>Your browser keeps your settings in its extension storage. If you use your browser's own sync, the browser may copy them to your other devices; Shadeflip itself never sends them anywhere. In a private window, a site you set stays that way until you close the tab, and Shadeflip saves nothing.</p>
 
 <h2>Why websites can't track you through it</h2>
-<p>To invert a page, Shadeflip marks it with an attribute. The attribute's name is random: Shadeflip makes up a new one on every page load and never stores it. Shadeflip also adds its CSS rules only to pages it inverts. As a result, a site has no known name to look for, and because nothing Shadeflip adds is the same on two sites or two visits, no site can use it to link your visits together.</p>
+<p>To invert a page, Shadeflip marks it with an attribute. The attribute's name is random: Shadeflip makes up a new one when a page loads and never stores it. Shadeflip also adds its CSS rules only to pages it inverts. As a result, a site has no known name to look for, and because nothing Shadeflip adds is the same on two sites or two visits, no site can use it to link your visits together.</p>
 <p>When Shadeflip uses a site's own theme, it changes the same settings the site's own switch changes. A site that looks for it could notice that its theme was switched from outside. That tells the site nothing about who you are and gives it nothing to follow you with.</p>
 
-<h2>What each permission is for</h2>
+<h2>What the permissions are for</h2>
 <ul>
   <li><b>Access to all websites.</b> To apply your choice as a page loads, before you see it, on any site you pick, without asking for permission site by site. Shadeflip reads only a page's address, its colors and its style rules. It doesn't read the page's text.</li>
   <li><b>Storage.</b> To save your settings.</li>

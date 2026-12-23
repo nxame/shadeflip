@@ -68,53 +68,54 @@ try { const nav = performance.getEntriesByType('navigation')[0]?.type; if (sessi
 <section class="shot hero" data-shot="hero">
   <div class="copy">
     <h1>Hell oder dunkel, <br>direkt über <br>die Tastatur</h1>
-    <p>Shadeflip ist eine kostenlose Erweiterung für Chrome und Firefox. Drück <kbd class="alt">Alt</kbd> <kbd>Shift</kbd> <kbd>D</kbd> und die Website, auf der du bist, wechselt.</p>
+    <p>Shadeflip ist eine kostenlose Browser-Erweiterung für Chrome und Firefox. Drück <kbd class="alt">Alt</kbd> <kbd>Shift</kbd> <kbd>D</kbd> oder klick auf die Schaltfläche, und die Website, auf der du bist, wechselt. Deine anderen Websites bleiben, wie sie sind.</p>
     <p class="stores"><a href="https://chromewebstore.google.com/detail/shadeflip/nbdfmpknchaboakjefemnlkfffjohkjk?hl=de"><img src="/chrome-web-store-dark.png" width="192" height="58" alt="Im Chrome Web Store erhältlich"></a><a href="https://addons.mozilla.org/firefox/addon/shadeflip/"><img src="/firefox-addons.svg" width="166" height="58" alt="Add-on für Firefox holen"></a></p>
+  </div>
+</section>
+
+<section class="shot right" id="hunt" data-shot="hunt">
+  <div class="copy">
+    <h2>Wo ist der Schalter für den Dunkelmodus?</h2>
+    <p>Viele Websites haben inzwischen einen, und bei allen ist er woanders.</p>
+    <ul id="hunt-list"></ul>
   </div>
 </section>
 
 <section class="shot right" id="keys" data-shot="keys">
   <div class="copy">
-    <h2>Ein Tastenkürzel für alle deine Websites</h2>
-    <p>Viele Websites haben inzwischen einen dunklen und einen hellen Modus. Zum Umschalten musst du zur Maus greifen und den Schalter suchen.</p>
-    <p>Mit der Erweiterung drückst du <kbd class="alt">Alt</kbd> <kbd>Shift</kbd> <kbd>D</kbd> und die Website wechselt. Sieht sie dunkel schlecht aus, drück noch mal und du bist zurück.</p>
-    <p>Probier es hier aus. Klick auf die Tasten im Kreis oder drück <kbd class="alt">Alt</kbd> <kbd>Shift</kbd> <kbd>D</kbd> auf dieser Seite. Du kannst auch <a href="/de/shortcut.html">andere Tasten wählen</a>.</p>
+    <h2>Stattdessen ein Tastenkürzel</h2>
+    <p>Du musst nicht wissen, wo der Schalter ist. Drück <kbd class="alt">Alt</kbd> <kbd>Shift</kbd> <kbd>D</kbd> oder klick auf die Schaltfläche der Erweiterung, und die Website wechselt.</p>
+    <p>Drück noch einmal für Aus, und die Website hat wieder ihre eigenen Farben.</p>
+    <p class="mouse">Probier es hier aus. Klick auf die Tasten im Kreis oder drück <kbd class="alt">Alt</kbd> <kbd>Shift</kbd> <kbd>D</kbd> auf dieser Seite. Du kannst auch <a href="/de/shortcut.html">andere Tasten wählen</a>.</p>
+    <p class="finger">Tipp auf die Tasten im Kreis, um es auszuprobieren. Das Tastenkürzel ist für Computer.</p>
   </div>
 </section>
 
 <section class="shot right" id="sites" data-shot="sites">
   <div class="copy">
-    <h2>Stell es Website für Website ein</h2>
-    <p>Lass eine Website dunkel und eine andere hell. Die Erweiterung merkt sich deine Wahl. Klick hier auf eine Website oder nimm die Liste.</p>
+    <h2>Eine Website umschalten, nicht den Computer</h2>
+    <p>Dein Computer ist auf dunkel gestellt, also sind es deine Websites auch. Dann scheint die Sonne auf den Bildschirm, oder eine Website sieht dunkel schlecht aus.</p>
+    <p>Schalte diese Website auf hell. Die anderen bleiben dunkel, und deine Systemeinstellung bleibt, wie sie ist. Klick auf eine Website, um es zu testen.</p>
     <ul id="list"></ul>
     <p id="count" class="note" aria-live="polite"></p>
   </div>
 </section>
 
-<section class="shot long" id="button" data-shot="button">
-  <div class="pin">
-    <div class="copy">
-      <h2>Hell, dunkel oder aus</h2>
-    <p>Die Schaltfläche in der Symbolleiste macht dasselbe wie das Tastenkürzel, und das Symbol zeigt, welcher Modus an ist. Scroll weiter, um hineinzuschauen.</p>
-    </div>
-    <ol id="parts">
-      <li data-part="ring"><b>Ring</b>Die Schaltfläche in deiner Symbolleiste</li>
-      <li data-part="bar"><b>Balken</b>Aus. Die Erweiterung lässt die Website in Ruhe</li>
-      <li data-part="plate"><b>Blende für dunkel</b>Sie schiebt sich vor das Licht</li>
-      <li data-part="lamp"><b>Anzeige für hell</b>Sie leuchtet im hellen Modus</li>
-      <li data-part="lights"><b>Die Erweiterung prüft die Seite</b>Passt die Website schon, ändert sich nichts</li>
-      <li data-part="base"><b>Speicher</b>Deine Wahl für hell oder dunkel wird in deinem Browser gespeichert</li>
-    </ol>
+<section class="shot" id="photos" data-shot="photos">
+  <div class="copy">
+    <h2>Das dunkle Design der Website kommt zuerst</h2>
+    <p>Dark Reader färbt eine Seite mit eigener Technik um. Diese Erweiterung schaltet das dunkle Design ein, das die Website schon hat.</p>
+    <p>Hat die Website keins, invertiert die Erweiterung die Farben und lässt Fotos und Videos, wie sie sind. Manche Markenfarben können etwas anders aussehen.</p>
+    <p>Der Download ist etwa 95 KB groß. Bei Dark Reader sind es etwa 830 KB. <a href="/de/dark-reader-alternative.html">Beide vergleichen</a>.</p>
   </div>
+  <ul id="tags" aria-hidden="true"><li>Hat ein eigenes dunkles Design</li><li>Hat kein dunkles Design</li></ul>
 </section>
 
-<section class="shot long" id="photos" data-shot="photos">
-  <div class="pin">
-    <div class="copy">
-      <h2>Das dunkle Design der Website kommt zuerst</h2>
-    <p>Hat die Website ein dunkles Design, schaltet die Erweiterung darauf um. Wenn nicht, invertiert die Erweiterung die Farben und lässt Fotos und Videos, wie sie sind.</p>
-    <p>Beim Invertieren können manche Markenfarben etwas anders aussehen. Die Erweiterung hat etwa 30 KB Code.</p>
-    </div>
+<section class="shot" id="button" data-shot="button">
+  <div class="copy">
+    <h2>Hell, dunkel oder aus</h2>
+    <p>Die Schaltfläche in der Symbolleiste macht dasselbe wie das Tastenkürzel, und ihr Symbol zeigt, in welchem Modus die Website ist.</p>
+    <ul id="modes"><li><button data-set="light" aria-pressed="true"><img src="/img/light.png" alt="" width="38" height="38"><b>Hell</b><span>Die Website ist hell</span></button></li><li><button data-set="dark" aria-pressed="false"><img src="/img/dark.png" alt="" width="38" height="38"><b>Dunkel</b><span>Die Website ist dunkel</span></button></li><li><button data-set="off" aria-pressed="false"><img src="/img/off.png" alt="" width="38" height="38"><b>Aus</b><span>Die Website behält ihre Farben</span></button></li></ul>
   </div>
 </section>
 
@@ -223,7 +224,7 @@ try { const nav = performance.getEntriesByType('navigation')[0]?.type; if (sessi
   <button id="hold"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/><path class="pl" d="M8 5v14l11-7z"/></svg><span>Pause</span></button>
   <button id="stop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Film schließen</span></button>
   <div id="track"><button id="back" aria-label="5 Sekunden zurück" title="5 Sekunden zurück"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.6a8 8 0 1 1-7.6 5.5M12 1.6 8.8 4.6 12 7.6"/><text x="12" y="16">5</text></svg></button><button id="ahead" aria-label="5 Sekunden vor" title="5 Sekunden vor"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="matrix(-1 0 0 1 24 0)"><path d="M12 4.6a8 8 0 1 1-7.6 5.5M12 1.6 8.8 4.6 12 7.6"/></g><text x="12" y="16">5</text></svg></button><input id="seek" type="range" min="0" max="36" step=".1" value="0" aria-label="Position im Film"><span id="clock">0:00 / 0:36</span></div></div>
-<script type="application/json" id="words">{"light": "Hell", "dark": "Dunkel", "count": "{n} von {m} Websites sind dunkel.", "mute": "Stummschalten", "unmute": "Ton einschalten", "play": "Abspielen", "pause": "Pause", "caps": ["Dunkel oder hell?", "Viele Websites haben beides", "Aber du musst den Schalter suchen", "Jetzt stellst du es pro Website ein", "Hell, dunkel oder aus", "Schalte über die Tastatur um", "Deine Fotos behalten ihre Farben", "Shadeflip|Kostenloser Dunkelmodus und heller Modus für Chrome und Firefox"]}</script>
+<script type="application/json" id="words">{"light": "Hell", "dark": "Dunkel", "count": "{n} von {m} Websites sind dunkel.", "mute": "Stummschalten", "unmute": "Ton einschalten", "play": "Abspielen", "pause": "Pause", "where": ["Symbol in der Kopfzeile", "Einstellungen, Design", "Auswahl im Menü", "Symbole in der Fußzeile", "Hinter deinem Bild", "Knopf am Rand", "Kein Schalter"], "clicks": ["1 Klick", "4 Klicks", "2 Klicks", "scrollen, 1 Klick", "3 Klicks", "2 Klicks", "keine Wahl"], "caps": ["Dunkel oder hell?", "Viele Websites haben beides", "Aber du musst den Schalter suchen", "Jetzt stellst du es pro Website ein", "Hell, dunkel oder aus", "Schalte über die Tastatur um", "Deine Fotos behalten ihre Farben", "Shadeflip|Kostenloser Dunkelmodus und heller Modus für Chrome und Firefox"]}</script>
 <script src="/keys.js"></script>
 <script type="module" src="/app.js"></script>
 <script src="/get.js"></script>

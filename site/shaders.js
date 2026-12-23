@@ -179,19 +179,19 @@ export const UP = Q + `void main(){ vec2 o=uPx; vec3 c=texture2D(tA,vUv+vec2(-o.
 export const RAYS = Q + `void main(){ vec2 d=(vUv-uK.xy)*uK.z/18.; vec2 u=vUv; vec3 c=vec3(0.); float w=1.,s=0.; for(int i=0;i<18;i++){ c+=texture2D(tA,clamp(u,0.,1.)).rgb*w; s+=w; w*=.94; u-=d; } gl_FragColor=vec4(c/s,1.); }`;
 export const FINAL = Q + `float h(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
 vec3 tone(vec3 c){ return clamp((c*(2.51*c+.03))/(c*(2.43*c+.59)+.14),0.,1.); }
-uniform sampler2D tG; uniform vec4 uGl[4]; uniform vec3 uTint; uniform float uTA, uPr; uniform vec2 uRes;
+uniform sampler2D tG; uniform vec4 uGl[4]; uniform float uGo[4]; uniform vec3 uTint; uniform float uTA, uPr; uniform vec2 uRes;
 float seen(vec3 c){ return max(c.r,max(c.g,c.b)); }
 vec3 grade(vec2 u, float soft){ vec3 c = mix(texture2D(tA,u).rgb, texture2D(tG,u).rgb, soft); c += texture2D(tB,u).rgb*uK.x+texture2D(tC,u).rgb*uK.y; return c; }
 void main(){ vec2 q=vUv-.5; float r=dot(q,q); vec2 o=q*r*.010; vec3 c=vec3(texture2D(tA,vUv+o).r,texture2D(tA,vUv).g,texture2D(tA,vUv-o).b);
   c+=texture2D(tB,vUv).rgb*uK.x+texture2D(tC,vUv).rgb*uK.y; float inside=0., rim=0., shade=1., wet=0.;
   // Liquid glass: each panel bends, softens and tints what is behind it, and splits the colours at its edge.
-  for(int i=0;i<4;i++){ vec2 h=uGl[i].zw; if(h.x<1.) continue; vec2 p=gl_FragCoord.xy/uPr-uGl[i].xy; float R=min(30.,h.y);
+  for(int i=0;i<4;i++){ vec2 h=uGl[i].zw; float O=uGo[i]; if(h.x<1.||O<.01) continue; vec2 p=gl_FragCoord.xy/uPr-uGl[i].xy; float R=min(30.,h.y);
     vec2 a=abs(p)-h+R; float d=length(max(a,0.))+min(max(a.x,a.y),0.)-R;
-    if(d>0.) shade*=1.-.20*exp(-d/20.); else {
+    if(d>0.) shade*=1.-.20*O*exp(-d/20.); else {
       vec2 n = max(a.x,a.y)>0. ? normalize(max(a,0.)+1e-4)*sign(p) : (a.x>a.y?vec2(sign(p.x),0.):vec2(0.,sign(p.y)));
       float e=clamp(1.+d/26.,0.,1.), b=e*e*e; vec2 k=-n*b*64./uRes; float soft=.96-.55*b;
-      c=vec3(grade(vUv+k*.88,soft).r, grade(vUv+k,soft).g, grade(vUv+k*1.12,soft).b);
-      inside=1.-b*.55; float l=dot(n,normalize(vec2(-.5,.86))); rim=smoothstep(-2.2,-.6,d)*(.30+.70*l*l)+b*b*.10; } }
+      c=mix(c,vec3(grade(vUv+k*.88,soft).r, grade(vUv+k,soft).g, grade(vUv+k*1.12,soft).b),O);
+      inside=(1.-b*.55)*O; float l=dot(n,normalize(vec2(-.5,.86))); rim=(smoothstep(-2.2,-.6,d)*(.30+.70*l*l)+b*b*.10)*O; } }
   c*=(1.-r*.55)*shade; c=tone(c*uK.z); c=pow(c,vec3(1./2.2)); c=mix(c,uTint,uTA*inside); c+=rim*vec3(.62,.66,.72);
   c+=(h(gl_FragCoord.xy+fract(uT)*571.)-.5)*.022; gl_FragColor=vec4(c*uK.w,1.); }`;
 

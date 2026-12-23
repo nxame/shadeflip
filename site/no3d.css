@@ -1,14 +1,11 @@
 /* The landing page without its 3D scene: for browsers that can't draw it, and with JavaScript off */
 #world, #film { display: none; }
 .shot.shot.shot { min-height: 0; }
-.shot.shot .copy, .pin { position: static; height: auto; min-height: 0; }
+.shot.shot .copy { position: static !important; height: auto; min-height: 0; opacity: 1 !important; }
+#tags, #keys .mouse, #keys .finger { display: none; } #list.list { display: block; }
+.shot.right .copy { margin-left: clamp(16px, 5vw, 96px) !important; }
 .shot.shot .copy { padding-block: var(--s8) !important; }
 .shot.hero .copy { padding-top: 160px !important; }
-#button.shot .copy { position: static; width: auto; max-width: 720px; transform: none; opacity: 1; padding-block: var(--s8) var(--s5) !important; }
-#button .pin { padding-bottom: var(--s8); }
-#button.shot #parts { position: static; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--s5); margin: 0 clamp(16px, 5vw, 96px); }
-#button.shot #parts li { position: static; width: auto; padding: 0; opacity: 1; font-size: var(--t1); }
-#button.shot #parts li::before, #button.shot #parts::before { display: none; }
 footer { background: var(--bg); }
 /* These need JavaScript */
-html:not(.no3d) :is(#switch, #audio, #list, #count) { display: none; }
+html:not(.no3d) :is(#switch, #audio, #list, #count, #hunt-list) { display: none; }

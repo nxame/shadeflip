@@ -74,6 +74,43 @@ const draw = {
     for (let i = 0; i < 19; i++) { const ind = [0, 1, 2, 2, 1, 0, 0, 1, 2, 3, 3, 2, 1][i % 13] * 44, q = 130 + 90 * Math.abs(Math.sin(i * 3)); box(g, P.line, 300, 200 + i * 31, 24, 11, 5); box(g, [P.fg, P.a, P.b, P.mute][(i * 7) % 4], 360 + ind, 200 + i * 31, q, 13, 6); box(g, P.mute, 384 + ind + q, 200 + i * 31, 120 + 260 * Math.abs(Math.cos(i * 5)), 13, 6); }
   }
 };
+// Where the seven sites keep their light and dark switch. The code site has none.
+const sun = (g, c, x, y, r) => { g.fillStyle = g.strokeStyle = c; g.lineWidth = r * .24; g.lineCap = 'round'; g.beginPath(); g.arc(x, y, r * .5, 0, 7); g.fill(); g.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; g.moveTo(x + Math.cos(a) * r * .8, y + Math.sin(a) * r * .8); g.lineTo(x + Math.cos(a) * r * 1.08, y + Math.sin(a) * r * 1.08); } g.stroke(); };
+const moon = (g, c, x, y, r) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, r * .95, .35, 4.36); g.arc(x + r * .42, y - r * .36, r * .74, 3.75, .96, true); g.fill(); };
+const screen = (g, c, x, y, r) => { g.strokeStyle = c; g.lineWidth = r * .2; g.beginPath(); g.roundRect(x - r, y - r * .8, r * 2, r * 1.3, 5); g.moveTo(x, y + r * .5); g.lineTo(x, y + r * .9); g.moveTo(x - r * .5, y + r * .95); g.lineTo(x + r * .5, y + r * .95); g.stroke(); };
+const menu = (g, P, x, y, w, h, r = 20) => { g.save(); g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 40; g.shadowOffsetY = 12; box(g, P.bg, x, y, w, h, r); g.restore(); g.strokeStyle = P.line; g.lineWidth = 3; g.beginPath(); g.roundRect(x, y, w, h, r); g.stroke(); };
+const radio = (g, P, on, x, y) => { g.strokeStyle = on ? P.b : P.mute; g.lineWidth = 4; g.beginPath(); g.arc(x, y, 15, 0, 7); g.stroke(); if (on) { g.fillStyle = P.b; g.beginPath(); g.arc(x, y, 8, 0, 7); g.fill(); } };
+// The point to click, in pixels of the page, and the size of the mark around it
+export const SPOT = [[1186, 134, 50], [560, 486, 46], [968, 262, 44], [1006, 748, 44], [886, 426, 46], [1204, 634, 46], null];
+// open: only the menu, for a layer over the page that opens when the site comes forward
+const control = {
+  news(g, P, dark) { box(g, P.soft, 1146, 94, 80, 80, 40); (dark ? sun : moon)(g, P.fg, 1186, 134, 24); },
+  mail(g, P, dark, open) {
+    if (!open) return;
+    g.fillStyle = dark ? 'rgba(0,0,0,.5)' : 'rgba(20,24,40,.28)'; g.fillRect(0, 72, W, H); menu(g, P, 300, 150, 740, 520, 26);
+    text(g, P.mute, 'Settings  ›  Appearance', 350, 226, 30, 600); text(g, P.fg, 'Theme', 350, 316, 50, 750);
+    ['Light', 'Dark', 'Use system setting'].forEach((t, i) => { const y = 402 + i * 84; if (i === +dark) box(g, P.soft, 330, y - 38, 680, 76, 16); radio(g, P, i === +dark, 372, y); text(g, P.fg, t, 412, y + 12, 35, i === +dark ? 700 : 500); });
+  },
+  docs(g, P, dark, open) {
+    if (!open) { box(g, P.soft, 900, 96, 320, 66, 14); text(g, P.fg, 'Theme: ' + (dark ? 'Dark' : 'Light'), 926, 140, 32, 650); g.strokeStyle = P.fg; g.lineWidth = 5; g.beginPath(); g.moveTo(1170, 124); g.lineTo(1182, 136); g.lineTo(1194, 124); g.stroke(); return; }
+    menu(g, P, 900, 172, 320, 232, 16); ['Light', 'Dark', 'System'].forEach((t, i) => { const y = 212 + i * 68; if (i === +dark) box(g, P.soft, 910, y - 30, 300, 62, 10); text(g, P.fg, t, 940, y + 11, 32, i === +dark ? 700 : 500); });
+  },
+  shop(g, P, dark) {
+    box(g, P.soft, 0, 690, W, 110, 0); box(g, P.line, 0, 690, W, 3, 0); [0, 1, 2].forEach(i => box(g, P.mute, 60 + i * 180, 740, 130, 13, 6));
+    box(g, P.bg, 900, 712, 316, 72, 36); box(g, P.line, dark ? 958 : 908, 718, 96, 60, 30); sun(g, P.fg, 936, 748, 19); moon(g, P.fg, 1006, 748, 19); screen(g, P.fg, 1076, 748, 19); text(g, P.mute, 'EN', 1136, 759, 29, 600);
+  },
+  video(g, P, dark, open) {
+    if (!open) { box(g, P.a, 1172, 84, 72, 72, 36); text(g, P.bg, 'A', 1194, 134, 40, 750); return; }
+    menu(g, P, 790, 170, 454, 400, 22);
+    ['Your channel', 'Settings', 'Language: English'].forEach((t, i) => text(g, P.fg, t, 884, [236, 306, 508][i], 32, 500)); [226, 296, 498].forEach(y => { g.strokeStyle = P.mute; g.lineWidth = 4; g.beginPath(); g.arc(840, y, 14, 0, 7); g.stroke(); });
+    box(g, P.soft, 802, 380, 430, 80, 14); moon(g, P.fg, 840, 420, 18); text(g, P.fg, 'Appearance: ' + (dark ? 'Dark' : 'Light'), 884, 431, 32, 700); g.strokeStyle = P.mute; g.lineWidth = 5; g.beginPath(); g.moveTo(1200, 408); g.lineTo(1212, 420); g.lineTo(1200, 432); g.stroke();
+  },
+  maps(g, P) {
+    menu(g, P, 1160, 390, 88, 292, 22); g.strokeStyle = P.fg; g.lineWidth = 6; g.beginPath(); g.moveTo(1186, 434); g.lineTo(1222, 434); g.moveTo(1204, 416); g.lineTo(1204, 452); g.moveTo(1186, 500); g.lineTo(1222, 500); g.stroke();
+    g.lineWidth = 5; g.beginPath(); g.moveTo(1204, 548); g.lineTo(1226, 562); g.lineTo(1204, 576); g.lineTo(1182, 562); g.closePath(); g.moveTo(1184, 576); g.lineTo(1204, 589); g.lineTo(1224, 576); g.stroke();
+    g.beginPath(); g.arc(1204, 634, 20, 0, 7); g.stroke(); g.fillStyle = P.fg; g.beginPath(); g.arc(1204, 634, 20, -Math.PI / 2, Math.PI / 2); g.fill();
+  }
+};
 function bar(g, P, host) {
   g.fillStyle = P.bar; g.fillRect(0, 0, W, 72); g.lineCap = 'round';
   if (OS === 'mac') [['#ff5f57', '#e0443e'], ['#febc2e', '#d99e1f'], ['#28c840', '#1aab29']].forEach(([c, e], n) => { g.fillStyle = c; g.strokeStyle = e; g.lineWidth = 2; g.beginPath(); g.arc(42 + n * 42, 36, 14, 0, 7); g.fill(); g.stroke(); });
@@ -90,17 +127,21 @@ function bar(g, P, host) {
 }
 export function page(i, dark) {
   const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'), P = dark ? D : L;
-  g.fillStyle = P.bg; g.fillRect(0, 0, W, H); draw[SITES[i].kind](g, P);
+  g.fillStyle = P.bg; g.fillRect(0, 0, W, H); draw[SITES[i].kind](g, P); control[SITES[i].kind]?.(g, P, dark);
   bar(g, P, SITES[i].host);
   return c;
 }
+export function openMenu(i) {
+  const c = document.createElement('canvas'); c.width = W; c.height = H; control[SITES[i].kind](c.getContext('2d'), L, false, true); return c;
+}
+export const MENUS = [1, 2, 4];
 // Two layers of one article, for the "how it darkens" scene: text only, on transparent.
 export function article(dark) {
   const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
   const P = dark ? { fg: '#f2f2f2', mute: '#8d8d8d', a: '#ff9d92' } : { fg: '#0d0d0d', mute: '#727272', a: '#c22f22' };
-  g.save(); g.beginPath(); g.roundRect(0, 0, W, H, 36); g.clip(); bar(g, dark ? D : L, SITES[0].host); g.restore();
-  text(g, P.a, 'The Example Times', 70, 142, 36, 800);
-  text(g, P.fg, 'Why screens', 70, 250, 72, 750); text(g, P.fg, 'feel brighter', 70, 330, 72, 750); text(g, P.fg, 'at night', 70, 410, 72, 750); lines(g, P, 70, 466, 480, 9, 33);
+  g.save(); g.beginPath(); g.roundRect(0, 0, W, H, 36); g.clip(); bar(g, dark ? D : L, 'blog.example.com'); g.restore();
+  text(g, P.a, 'The Example Blog', 70, 142, 36, 800);
+  text(g, P.fg, 'Two days', 70, 250, 72, 750); text(g, P.fg, 'in the hills', 70, 330, 72, 750); text(g, P.fg, 'by train', 70, 410, 72, 750); lines(g, P, 70, 466, 480, 9, 33);
   return c;
 }
 export function photoCanvas(inverted) {
@@ -108,8 +149,8 @@ export function photoCanvas(inverted) {
   if (inverted) { const s = photoCanvas(false); g.filter = 'invert(1) hue-rotate(180deg)'; g.drawImage(s, 0, 0); return c; }
   photo(g, 0, 0, 608, 320, 0); return c;
 }
-export function label(lines, w = 512, h = 512, px = 200, color = '#fff') {
-  const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.textAlign = 'center'; g.textBaseline = 'middle';
-  lines.forEach((s, i) => { g.fillStyle = color; g.font = F(Array.isArray(px) ? px[i] : px, 600); g.fillText(s, w / 2, h / 2 + (i - (lines.length - 1) / 2) * (Array.isArray(px) ? px[0] : px) * 1.35); });
-  return c;
+// The mouse pointer that looks for the switch
+export function pointer() {
+  const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.lineJoin = 'round'; g.beginPath(); [[14, 8], [14, 96], [36, 76], [52, 112], [70, 104], [54, 69], [84, 67]].forEach(([x, y]) => g.lineTo(x, y)); g.closePath();
+  g.strokeStyle = '#fff'; g.lineWidth = 12; g.stroke(); g.fillStyle = '#0b1230'; g.fill(); return c;
 }

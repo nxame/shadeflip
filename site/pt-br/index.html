@@ -68,53 +68,54 @@ try { const nav = performance.getEntriesByType('navigation')[0]?.type; if (sessi
 <section class="shot hero" data-shot="hero">
   <div class="copy">
     <h1>Troque entre claro <br>e escuro pelo <br>teclado</h1>
-    <p>Shadeflip é uma extensão gratuita para Chrome e Firefox. Pressione <kbd class="alt">Alt</kbd> <kbd>Shift</kbd> <kbd>D</kbd> e o site em que você está muda.</p>
+    <p>Shadeflip é uma extensão gratuita para Chrome e Firefox. Pressione <kbd class="alt">Alt</kbd> <kbd>Shift</kbd> <kbd>D</kbd> ou clique no botão dela e o site em que você está muda. Os outros sites ficam como estão.</p>
     <p class="stores"><a href="https://chromewebstore.google.com/detail/shadeflip/nbdfmpknchaboakjefemnlkfffjohkjk?hl=pt-BR"><img src="/chrome-web-store-dark.png" width="192" height="58" alt="Disponível na Chrome Web Store"></a><a href="https://addons.mozilla.org/firefox/addon/shadeflip/"><img src="/firefox-addons.svg" width="166" height="58" alt="Baixe o complemento para Firefox"></a></p>
+  </div>
+</section>
+
+<section class="shot right" id="hunt" data-shot="hunt">
+  <div class="copy">
+    <h2>Onde fica o botão do modo escuro?</h2>
+    <p>Muitos sites já têm um, e todos colocam em um lugar diferente.</p>
+    <ul id="hunt-list"></ul>
   </div>
 </section>
 
 <section class="shot right" id="keys" data-shot="keys">
   <div class="copy">
-    <h2>Um atalho para todos os seus sites</h2>
-    <p>Muitos sites já têm modo escuro e modo claro. Para trocar, você tem que pegar o mouse e procurar o botão.</p>
-    <p>Com a extensão, você pressiona <kbd class="alt">Alt</kbd> <kbd>Shift</kbd> <kbd>D</kbd> e o site muda. Se ficar ruim no escuro, pressione de novo e ele volta.</p>
-    <p>Teste aqui. Clique nas teclas do círculo ou pressione <kbd class="alt">Alt</kbd> <kbd>Shift</kbd> <kbd>D</kbd> nesta página. Você também pode <a href="/pt-br/shortcut.html">escolher outras teclas</a>.</p>
+    <h2>Em vez disso, um atalho</h2>
+    <p>Você não precisa saber onde fica o botão. Pressione <kbd class="alt">Alt</kbd> <kbd>Shift</kbd> <kbd>D</kbd> ou clique no botão da extensão e o site muda.</p>
+    <p>Pressione de novo para desativar, e o site volta às próprias cores.</p>
+    <p class="mouse">Teste aqui. Clique nas teclas do círculo ou pressione <kbd class="alt">Alt</kbd> <kbd>Shift</kbd> <kbd>D</kbd> nesta página. Você também pode <a href="/pt-br/shortcut.html">escolher outras teclas</a>.</p>
+    <p class="finger">Toque nas teclas do círculo para testar. O atalho é para computadores.</p>
   </div>
 </section>
 
 <section class="shot right" id="sites" data-shot="sites">
   <div class="copy">
-    <h2>Ajuste site por site</h2>
-    <p>Deixe um site escuro e outro claro. A extensão lembra o que você escolheu. Clique em um site ou use a lista.</p>
+    <h2>Mude um site, não o computador todo</h2>
+    <p>Seu computador está no modo escuro, então seus sites também estão. Aí o sol bate na tela, ou um site fica ruim no escuro.</p>
+    <p>Deixe esse site claro. Os outros continuam escuros, e a configuração do sistema não muda. Clique em um site para testar.</p>
     <ul id="list"></ul>
     <p id="count" class="note" aria-live="polite"></p>
   </div>
 </section>
 
-<section class="shot long" id="button" data-shot="button">
-  <div class="pin">
-    <div class="copy">
-      <h2>Claro, escuro ou desativado</h2>
-    <p>O botão na barra de ferramentas faz o mesmo que o atalho, e o ícone mostra em que modo você está. Continue rolando para ver o que tem dentro.</p>
-    </div>
-    <ol id="parts">
-      <li data-part="ring"><b>Anel</b>O botão na sua barra de ferramentas</li>
-      <li data-part="bar"><b>Barra</b>Desativado. A extensão não mexe no site</li>
-      <li data-part="plate"><b>Tampa do modo escuro</b>Desliza sobre a luz</li>
-      <li data-part="lamp"><b>Indicador do modo claro</b>Acende no modo claro</li>
-      <li data-part="lights"><b>A extensão verifica a página</b>Se o site já está assim, nada muda</li>
-      <li data-part="base"><b>Memória</b>Sua preferência de modo claro ou escuro fica salva no seu navegador</li>
-    </ol>
+<section class="shot" id="photos" data-shot="photos">
+  <div class="copy">
+    <h2>O tema escuro do próprio site vem primeiro</h2>
+    <p>O Dark Reader recolore a página com um mecanismo próprio. Esta extensão ativa o tema escuro que o site já tem.</p>
+    <p>Se o site não tem nenhum, a extensão inverte as cores e deixa as fotos e os vídeos como estão. Algumas cores de marca podem ficar um pouco diferentes.</p>
+    <p>O download tem cerca de 95 KB. O do Dark Reader tem cerca de 830 KB. <a href="/pt-br/dark-reader-alternative.html">Compare os dois</a>.</p>
   </div>
+  <ul id="tags" aria-hidden="true"><li>Tem o próprio tema escuro</li><li>Não tem tema escuro</li></ul>
 </section>
 
-<section class="shot long" id="photos" data-shot="photos">
-  <div class="pin">
-    <div class="copy">
-      <h2>O tema escuro do próprio site vem primeiro</h2>
-    <p>Se o site tem um tema escuro, a extensão muda para ele. Se não tem, a extensão inverte as cores e deixa as fotos e os vídeos como estão.</p>
-    <p>Ao inverter, algumas cores de marca podem ficar um pouco diferentes. A extensão tem cerca de 30 KB de código.</p>
-    </div>
+<section class="shot" id="button" data-shot="button">
+  <div class="copy">
+    <h2>Claro, escuro ou desativado</h2>
+    <p>O botão na barra de ferramentas faz o mesmo que o atalho, e o ícone mostra em que modo o site está.</p>
+    <ul id="modes"><li><button data-set="light" aria-pressed="true"><img src="/img/light.png" alt="" width="38" height="38"><b>Claro</b><span>O site fica claro</span></button></li><li><button data-set="dark" aria-pressed="false"><img src="/img/dark.png" alt="" width="38" height="38"><b>Escuro</b><span>O site fica escuro</span></button></li><li><button data-set="off" aria-pressed="false"><img src="/img/off.png" alt="" width="38" height="38"><b>Desativado</b><span>O site mantém as próprias cores</span></button></li></ul>
   </div>
 </section>
 
@@ -223,7 +224,7 @@ try { const nav = performance.getEntriesByType('navigation')[0]?.type; if (sessi
   <button id="hold"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/><path class="pl" d="M8 5v14l11-7z"/></svg><span>Pausar</span></button>
   <button id="stop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Fechar o vídeo</span></button>
   <div id="track"><button id="back" aria-label="Voltar 5 segundos" title="Voltar 5 segundos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.6a8 8 0 1 1-7.6 5.5M12 1.6 8.8 4.6 12 7.6"/><text x="12" y="16">5</text></svg></button><button id="ahead" aria-label="Avançar 5 segundos" title="Avançar 5 segundos"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="matrix(-1 0 0 1 24 0)"><path d="M12 4.6a8 8 0 1 1-7.6 5.5M12 1.6 8.8 4.6 12 7.6"/></g><text x="12" y="16">5</text></svg></button><input id="seek" type="range" min="0" max="36" step=".1" value="0" aria-label="Posição do vídeo"><span id="clock">0:00 / 0:36</span></div></div>
-<script type="application/json" id="words">{"light": "Claro", "dark": "Escuro", "count": "{n} de {m} sites estão no escuro.", "mute": "Silenciar", "unmute": "Ativar som", "play": "Reproduzir", "pause": "Pausar", "caps": ["Modo escuro ou modo claro?", "Muitos sites têm os dois", "Mas você tem que procurar o botão", "Agora você ajusta site por site", "Claro, escuro ou desativado", "Troque pelo teclado", "Suas fotos mantêm as cores", "Shadeflip|Modo escuro e modo claro grátis para Chrome e Firefox"]}</script>
+<script type="application/json" id="words">{"light": "Claro", "dark": "Escuro", "count": "{n} de {m} sites estão no escuro.", "mute": "Silenciar", "unmute": "Ativar som", "play": "Reproduzir", "pause": "Pausar", "where": ["Ícone no cabeçalho", "Configurações, Aparência", "Lista no menu", "Ícones no rodapé", "Atrás da sua foto", "Botão na lateral", "Sem botão"], "clicks": ["1 clique", "4 cliques", "2 cliques", "rolar, 1 clique", "3 cliques", "2 cliques", "sem opção"], "caps": ["Modo escuro ou modo claro?", "Muitos sites têm os dois", "Mas você tem que procurar o botão", "Agora você ajusta site por site", "Claro, escuro ou desativado", "Troque pelo teclado", "Suas fotos mantêm as cores", "Shadeflip|Modo escuro e modo claro grátis para Chrome e Firefox"]}</script>
 <script src="/keys.js"></script>
 <script type="module" src="/app.js"></script>
 <script src="/get.js"></script>
