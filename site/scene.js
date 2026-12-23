@@ -12,7 +12,7 @@ export const DISC = new V3(0, 62, -260), R = 95;
 export function createScene(canvas, { still = false } = {}) {
   const gl = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false, depth: false });
   gl.autoClear = true; gl.toneMapping = THREE.NoToneMapping; gl.outputColorSpace = THREE.LinearSRGBColorSpace;
-  const world = new THREE.Scene(), cam = new THREE.PerspectiveCamera(38, 1, .3, 4000), mir = new THREE.PerspectiveCamera();
+  const world = new THREE.Scene(), cam = new THREE.PerspectiveCamera(38, 1, 1, 4000), mir = new THREE.PerspectiveCamera();
   const U = { uT: { value: 0 }, uP: { value: 1 }, uA: { value: W3.off.clone() }, uB: { value: W3.off.clone() }, uDisc: { value: DISC }, uR: { value: R }, uLamp: { value: 0 }, uFlash: { value: 0 }, uBlue: { value: 0 } };
   const mat = (fragmentShader, u = {}, o = {}) => new THREE.ShaderMaterial({ vertexShader: S.V, fragmentShader, uniforms: { ...U, ...u }, ...o });
   const add = (g, m, parent = world) => { const x = new THREE.Mesh(g, m); parent.add(x); return x; };
@@ -47,7 +47,7 @@ export function createScene(canvas, { still = false } = {}) {
     const g = new THREE.Group(), [x, z, ry] = spots[k]; g.position.set(x, 3.9 + (k > 2 ? 6.9 : 0), z); world.add(g);
     add(frame, steel, g);
     const a = add(face, pageMat(tex(page(i, false)), 1.32), g), b = add(face, pageMat(tex(page(i, true)), 1.15), g);
-    a.position.z = .175; b.position.z = -.175; b.rotation.y = Math.PI;
+    a.position.z = .2; b.position.z = -.2; b.rotation.y = Math.PI; // clear of the frame at .17: any closer and the two flicker through each other from far away
     g.traverse(o => { o.userData.slab = i; });
     return { g, a, b, ry, y: g.position.y, dark: false, ang: 0, v: 0, to: 0, hover: 0, h: 0 };
   });
