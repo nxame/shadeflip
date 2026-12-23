@@ -209,7 +209,7 @@ footer { background: rgb(var(--scrim) / .62); -webkit-backdrop-filter: blur(26px
 }
 /* Under the open site: where its switch is */
 #where { position: fixed; z-index: 1; inset: 0 auto auto 0; width: max-content; max-width: min(92vw, 620px); margin: 0; padding: var(--s2) var(--s5); border-radius: 26px; background: var(--btn); color: var(--btnink); font-size: var(--t2); font-weight: 650; line-height: 1.35; text-align: center; opacity: 0; transition: opacity .25s; } #where.on { opacity: 1; }
-@media (max-width: 759px), (max-height: 500px) { #where { padding: var(--s1) var(--s3); font-size: var(--t0); } #hunt .copy > p { display: none; } }
+@media (max-width: 759px), (max-height: 500px) { #where { max-width: 96vw; padding: var(--s1) var(--s2); font-size: var(--t0); letter-spacing: -.01em; } #hunt .copy > p { display: none; } }
 /* The scene marker */
 #marks { position: fixed; z-index: 3; right: 0; top: 50%; transform: translateY(-50%); display: grid; }
 #marks button { position: relative; display: block; width: 44px; height: 24px; } #marks button::before { content: ""; position: absolute; right: 14px; top: 11px; width: 14px; height: 2px; border-radius: 2px; background: currentColor; opacity: .38; transition: width .2s, opacity .2s; }
