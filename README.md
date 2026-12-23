@@ -74,7 +74,7 @@ Click **Settings** in the menu, or right-click the toolbar button and choose
 **Shadeflip settings**. There you can set:
 
 - **Shadeflip is on / off:** off means no site is changed, whatever is set
-  below. Turn it on again here or in the menu.
+  below. Turn it on again here, in the menu or with the shortcut.
 - **Global setting:** Light or Dark for all websites, or only the sites in the
   list (default).
 - **Site settings:** the sites you've set, with Light, Dark or Off. A site's

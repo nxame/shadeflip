@@ -353,13 +353,19 @@
     else api.storage.local.remove(CACHE);
   }
 
-  function save() {
+  // `resume`: turn Shadeflip on again too, in the same write.
+  function save(resume) {
+    const on = resume && { paused: false };
     if (isPrivate) held = true;
-    if (held) return hold(want);
+    if (held) {
+      hold(want);
+      if (on) api.storage.sync.set(on).catch(() => {});
+      return;
+    }
     first ??= [saved];
     ownSetting = want !== 'off' || mode !== 'off';
     // Off needs an entry only to hold out against "Dark/Light everywhere".
-    (ownSetting ? api.storage.sync.set({ [SITE]: want }) : api.storage.sync.remove(SITE)).catch(() => {
+    (ownSetting ? api.storage.sync.set({ [SITE]: want, ...on }) : api.storage.sync.remove(SITE)).catch(() => {
       // Full list (512 items) or too many changes a minute.
       told = '';
       api.runtime.sendMessage({ type: 'state', ...state(), unsaved: true }).catch(() => {});
@@ -537,13 +543,16 @@
 
   // From the toolbar button, the shortcut and the menus. "toggle" steps this
   // site to its next setting; "set" picks one, and whether it is for this tab
-  // only; "get" only asks. The menu names the site it shows: if the tab has
+  // only; "get" only asks. While Shadeflip is off on all sites, "toggle" turns
+  // it on again and "set" does nothing. The menu names the site it shows: if the tab has
   // moved on to another one, nothing changes.
   api.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
     if (!['toggle', 'set', 'get'].includes(msg?.type)) return;
     ready.then(() => {
-      if (msg.type !== 'get' && !paused && (msg.host ?? host) === host) {
+      const resume = paused && msg.type === 'toggle';
+      if (msg.type !== 'get' && (!paused || resume) && (msg.host ?? host) === host) {
         const before = want;
+        paused = false;
         if (msg.type === 'toggle') want = next(want === 'off' ? (document.body ? look() : 'light') : want);
         else if (['light', 'dark', 'off'].includes(msg.want)) want = msg.want;
         if (typeof msg.held === 'boolean' && msg.held !== held && !isPrivate) {
@@ -551,7 +560,7 @@
           if (held) unsave();
           else hold(null);
         }
-        save();
+        save(resume);
         if (want !== before) reset();
         else report(want === 'off' ? last : want);
       }

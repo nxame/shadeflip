@@ -26,14 +26,12 @@ const toggle = (tab) => send(tab, { type: 'toggle' });
 // --- the toolbar button ------------------------------------------------------
 
 // A click opens the menu (popup.html) or, as before 2.0, flips the site. New
-// installs start with the menu; with nothing stored, a click flips. While
-// Shadeflip is off on all sites it opens the menu, which can turn it back on.
+// installs start with the menu; with nothing stored, a click flips.
 const POPUP = api.runtime.getURL('popup.html');
 async function button() {
-  const [{ click }, { paused }] = await Promise.all([api.storage.local.get('click'), api.storage.sync.get('paused')]);
-  const menu = click === 'menu' || !!paused;
-  await api.action.setPopup({ popup: menu ? POPUP : '' });
-  return menu;
+  const { click } = await api.storage.local.get('click');
+  await api.action.setPopup({ popup: click === 'menu' ? POPUP : '' });
+  return click === 'menu';
 }
 button();
 
@@ -218,10 +216,7 @@ if (api.contextMenus) {
   });
 }
 api.storage.onChanged.addListener((changes, area) => {
-  if (area === 'sync' && 'paused' in changes) {
-    button();
-    ask();
-  }
+  if (area === 'sync' && 'paused' in changes) ask();
   if (area !== 'local') return;
   if ('click' in changes) button();
   if ('pageMenu' in changes) menu();
