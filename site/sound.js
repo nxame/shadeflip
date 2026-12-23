@@ -1,5 +1,5 @@
 // The page's sounds are made in the browser with Web Audio. The film has its own finished track.
-let level = .6, ac, out, wet, place, placeWet, track, song, songAt, sea, seaTone, pads = {}, on = false, dead = false;
+let level = .55, ac, out, wet, place, placeWet, track, song, songAt, sea, seaTone, pads = {}, on = false, dead = false;
 const hz = n => 440 * 2 ** ((n - 69) / 12);
 const CHORD = { light: [38, 57, 62, 66, 69, 76], dark: [26, 38, 50, 53, 57, 64], off: [31, 43, 50, 55] };
 const SCALE = [62, 64, 66, 69, 71, 74, 76, 78];

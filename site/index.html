@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shadeflip - Dark Mode &amp; Light Mode for Firefox and Chrome</title>
-<meta name="description" content="Free dark mode and light mode extension for Chrome and Firefox. Set each website to dark, light or off in one click. Uses the site's own dark theme first.">
+<meta name="description" content="Free dark mode and light mode extension for Chrome and Firefox. Set any website to dark, light or off. Uses the site's own dark theme first.">
 <meta name="author" content="Adrian Noel">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Shadeflip - Dark Mode &amp; Light Mode">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Shadeflip - Dark Mode &amp; Light Mode for Firefox and Chrome">
-<meta property="og:description" content="Free dark mode and light mode extension for Chrome and Firefox. Set each website to dark, light or off in one click. Uses the site's own dark theme first.">
+<meta property="og:description" content="Free dark mode and light mode extension for Chrome and Firefox. Set any website to dark, light or off. Uses the site's own dark theme first.">
 <meta property="og:url" content="https://shadeflip.com/">
 <meta property="og:image" content="https://shadeflip.com/og-cover.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="Shadeflip. Flip light or dark mode from your keyboard with Alt or Option + Shift + D. An arch over the sea with sample websites in front of it, the left half in daylight and light mode, the right half at night and in dark mode.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Shadeflip - Dark Mode &amp; Light Mode for Firefox and Chrome">
-<meta name="twitter:description" content="Free dark mode and light mode extension for Chrome and Firefox. Set each website to dark, light or off in one click. Uses the site's own dark theme first.">
+<meta name="twitter:description" content="Free dark mode and light mode extension for Chrome and Firefox. Set any website to dark, light or off. Uses the site's own dark theme first.">
 <meta name="twitter:image" content="https://shadeflip.com/og-cover.jpg">
 <meta name="twitter:image:alt" content="Shadeflip. Flip light or dark mode from your keyboard with Alt or Option + Shift + D. An arch over the sea with sample websites in front of it, the left half in daylight and light mode, the right half at night and in dark mode.">
 <meta name="twitter:creator" content="@theadriannoel">
@@ -56,57 +56,60 @@ try { const nav = performance.getEntriesByType('navigation')[0]?.type; if (sessi
   <a class="dl" href="#get">Download</a>
 </header>
 
+<nav id="marks" aria-label="Scenes"></nav>
 <main id="top">
 <section class="shot hero" data-shot="hero">
   <div class="copy">
     <h1>Flip light or <br>dark mode from <br>your keyboard</h1>
-    <p>Shadeflip is a free browser extension for Chrome and Firefox. Press <kbd class="alt">Alt</kbd> <kbd>Shift</kbd> <kbd>D</kbd> and the site you're on flips.</p>
+    <p>Shadeflip is a free browser extension for Chrome and Firefox. Press <kbd class="alt">Alt</kbd> <kbd>Shift</kbd> <kbd>D</kbd> or click its button, and the site you're on flips. Your other sites stay as they are.</p>
     <p class="stores"><a href="https://chromewebstore.google.com/detail/shadeflip/nbdfmpknchaboakjefemnlkfffjohkjk"><img src="/chrome-web-store-dark.png" width="192" height="58" alt="Available in the Chrome Web Store"></a><a href="https://addons.mozilla.org/en-US/firefox/addon/shadeflip/"><img src="/firefox-addons.svg" width="166" height="58" alt="Get the add-on for Firefox"></a></p>
   </div>
 </section>
 
+<section class="shot right" id="hunt" data-shot="hunt">
+  <div class="copy">
+    <h2>Where is the dark mode switch?</h2>
+    <p>A lot of sites have one now, and they all put it somewhere else.</p>
+    <ul id="hunt-list"></ul>
+  </div>
+  <p id="where" aria-live="polite"></p>
+</section>
+
 <section class="shot right" id="keys" data-shot="keys">
   <div class="copy">
-    <h2>One shortcut for all your sites</h2>
-    <p>A lot of sites have dark and light mode now. To flip it, you have to grab the mouse and go find the switch.</p>
-    <p>With the extension you press <kbd class="alt">Alt</kbd> <kbd>Shift</kbd> <kbd>D</kbd> and the site flips. If dark looks bad, press it again and you're back.</p>
-    <p>Try it here. Click the keys in the circle, or press <kbd class="alt">Alt</kbd> <kbd>Shift</kbd> <kbd>D</kbd> on this page. You can <a href="/shortcut.html">pick other keys</a> too.</p>
+    <h2>One shortcut instead</h2>
+    <p>You don't have to know where the switch is. Press <kbd class="alt">Alt</kbd> <kbd>Shift</kbd> <kbd>D</kbd> or click the extension's button, and the site flips.</p>
+    <p>Press again for Off, and the site has its own colors back.</p>
+    <p class="mouse">Try it here. Click the keys in the circle, or press <kbd class="alt">Alt</kbd> <kbd>Shift</kbd> <kbd>D</kbd> on this page. You can <a href="/shortcut.html">pick other keys</a> too.</p>
+    <p class="finger">Tap the keys in the circle to try it. The shortcut is for computers.</p>
   </div>
 </section>
 
 <section class="shot right" id="sites" data-shot="sites">
   <div class="copy">
-    <h2>Set it site by site</h2>
-    <p>Keep one site dark and leave another one light. The extension remembers what you picked. Click a site here, or use the list.</p>
+    <h2>Flip one site, not your computer</h2>
+    <p>Your computer is set to dark, so your sites are dark too. Then the sun hits the screen, or one site looks bad in dark.</p>
+    <p>Flip that site to light. The rest stay dark, and your system setting stays as it is. Click a site to try it.</p>
     <ul id="list"></ul>
     <p id="count" class="note" aria-live="polite"></p>
   </div>
 </section>
 
-<section class="shot long" id="button" data-shot="button">
-  <div class="pin">
-    <div class="copy">
-      <h2>Light, dark or off</h2>
-    <p>The button in your toolbar does the same thing as the shortcut, and the icon shows which mode you're in. Keep scrolling to see what's inside.</p>
-    </div>
-    <ol id="parts">
-      <li data-part="ring"><b>Ring</b>The button in your toolbar</li>
-      <li data-part="bar"><b>Bar</b>Off. The extension leaves the site alone</li>
-      <li data-part="plate"><b>Dark mode cover</b>It slides over the light</li>
-      <li data-part="lamp"><b>Light mode indicator</b>It's on in light mode</li>
-      <li data-part="lights"><b>The extension checks the page</b>If the site already matches, nothing changes</li>
-      <li data-part="base"><b>Memory</b>Your preference for light or dark mode is saved in your browser</li>
-    </ol>
+<section class="shot" id="photos" data-shot="photos">
+  <div class="copy">
+    <h2>The site's own dark theme comes first</h2>
+    <p>Dark Reader recolors a page with its own engine. This extension turns on the dark theme the site already has.</p>
+    <p>If the site has none, the extension inverts the colors and leaves photos and videos as they are. Some brand colors can look a bit different.</p>
+    <p>It is about 95 KB to download. Dark Reader is about 830 KB. <a href="/dark-reader-alternative.html">Compare the two</a>.</p>
   </div>
+  <ul id="tags" aria-hidden="true"><li>Has its own dark theme</li><li>Has no dark theme</li></ul>
 </section>
 
-<section class="shot long" id="photos" data-shot="photos">
-  <div class="pin">
-    <div class="copy">
-      <h2>The site's own dark theme comes first</h2>
-    <p>If the site has a dark theme, the extension switches to it. If there isn't one, the extension inverts the colors and leaves photos and videos as they are.</p>
-    <p>Inverting can make some brand colors look a bit different. The extension is about 30 KB of code.</p>
-    </div>
+<section class="shot" id="button" data-shot="button">
+  <div class="copy">
+    <h2>Light, dark or off</h2>
+    <p>The button in your toolbar does the same thing as the shortcut, and its icon shows which mode the site is in.</p>
+    <ul id="modes"><li><button data-set="light" aria-pressed="true"><img src="/img/light.png" alt="" width="38" height="38"><b>Light</b><span>The site is light</span></button></li><li><button data-set="dark" aria-pressed="false"><img src="/img/dark.png" alt="" width="38" height="38"><b>Dark</b><span>The site is dark</span></button></li><li><button data-set="off" aria-pressed="false"><img src="/img/off.png" alt="" width="38" height="38"><b>Off</b><span>The site keeps its own colors</span></button></li></ul>
   </div>
 </section>
 
@@ -215,7 +218,7 @@ try { const nav = performance.getEntriesByType('navigation')[0]?.type; if (sessi
   <button id="hold"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/><path class="pl" d="M8 5v14l11-7z"/></svg><span>Pause</span></button>
   <button id="stop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Close the film</span></button>
   <div id="track"><button id="back" aria-label="Back 5 seconds" title="Back 5 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.6a8 8 0 1 1-7.6 5.5M12 1.6 8.8 4.6 12 7.6"/><text x="12" y="16">5</text></svg></button><button id="ahead" aria-label="Forward 5 seconds" title="Forward 5 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="matrix(-1 0 0 1 24 0)"><path d="M12 4.6a8 8 0 1 1-7.6 5.5M12 1.6 8.8 4.6 12 7.6"/></g><text x="12" y="16">5</text></svg></button><input id="seek" type="range" min="0" max="36" step=".1" value="0" aria-label="Film position"><span id="clock">0:00 / 0:36</span></div></div>
-<script type="application/json" id="words">{"light": "Light", "dark": "Dark", "count": "{n} of {m} sites are dark.", "mute": "Mute", "unmute": "Unmute", "play": "Play", "pause": "Pause", "caps": ["Dark mode or light mode?", "A lot of sites have both", "But you have to go find the switch", "Now you set it site by site", "Light, dark or off", "Flip it from your keyboard", "Your photos keep their colors", "Shadeflip|Free dark mode and light mode for Chrome and Firefox"]}</script>
+<script type="application/json" id="words">{"light": "Light", "dark": "Dark", "count": "{n} of {m} sites are dark.", "mute": "Mute", "unmute": "Unmute", "play": "Play", "pause": "Pause", "where": ["Icon in the header", "Settings, Appearance", "Dropdown in the menu", "Icons in the footer", "Behind your picture", "Button on the side", "No switch"], "clicks": ["1 click", "4 clicks", "2 clicks", "scroll, 1 click", "3 clicks", "2 clicks", "0 choices"], "caps": ["Dark mode or light mode?", "A lot of sites have both", "But you have to go find the switch", "Flip one site. The rest stay as they are", "Light, dark or off", "Flip it from your keyboard", "Your photos keep their colors", "Shadeflip|Free dark mode and light mode for Chrome and Firefox"], "tell": ["The moon in the header. 1 click.", "Settings, then Appearance, then Dark. 4 clicks.", "A Theme list in the menu. 2 clicks.", "Scroll down to the footer. 1 click.", "Click your picture, then Appearance. 3 clicks.", "A button on the side. 2 clicks.", "This one has no switch at all."], "start": "Start"}</script>
 <script src="/keys.js"></script>
 <script type="module" src="/app.js"></script>
 <script src="/get.js"></script>

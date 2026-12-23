@@ -24,6 +24,6 @@
     t.style.left = Math.max(half, Math.min(innerWidth - half, r.left + r.width / 2)) + 'px'; t.style.top = r.top - 14 + 'px'; t.onanimationend = () => t.remove();
     store(s => s.setItem('tried', 1));
   };
-  // Once per visit, for people with a keyboard
-  if (bar && matchMedia('(hover: hover) and (pointer: fine)').matches) setTimeout(() => { if (!store(s => s.getItem('tried')) && !document.documentElement.classList.contains('filming')) callout('', true); }, 4000);
+  // Once per visit, in the opening scene, for people with a keyboard
+  if (bar && matchMedia('(hover: hover) and (pointer: fine)').matches) setTimeout(() => { if (scrollY < innerHeight / 2 && !store(s => s.getItem('tried')) && !document.documentElement.classList.contains('filming')) callout('', true); }, 4000);
 })();

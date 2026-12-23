@@ -64,57 +64,60 @@ try { const nav = performance.getEntriesByType('navigation')[0]?.type; if (sessi
   <a class="dl" href="#get">Télécharger</a>
 </header>
 
+<nav id="marks" aria-label="Scènes"></nav>
 <main id="top">
 <section class="shot hero" data-shot="hero">
   <div class="copy">
     <h1>Passez du clair <br>au sombre depuis <br>le clavier</h1>
-    <p>Shadeflip est une extension gratuite pour Chrome et Firefox. Appuyez sur <kbd class="alt">Alt</kbd> <kbd>Shift</kbd> <kbd>D</kbd> et le site où vous êtes bascule.</p>
+    <p>Shadeflip est une extension gratuite pour Chrome et Firefox. Appuyez sur <kbd class="alt">Alt</kbd> <kbd>Shift</kbd> <kbd>D</kbd> ou cliquez sur son bouton, et le site où vous êtes change. Vos autres sites restent tels quels.</p>
     <p class="stores"><a href="https://chromewebstore.google.com/detail/shadeflip/nbdfmpknchaboakjefemnlkfffjohkjk?hl=fr"><img src="/chrome-web-store-dark.png" width="192" height="58" alt="Disponible sur le Chrome Web Store"></a><a href="https://addons.mozilla.org/firefox/addon/shadeflip/"><img src="/firefox-addons.svg" width="166" height="58" alt="Obtenir le module pour Firefox"></a></p>
   </div>
 </section>
 
+<section class="shot right" id="hunt" data-shot="hunt">
+  <div class="copy">
+    <h2>Où est le bouton du mode sombre ?</h2>
+    <p>Beaucoup de sites en ont un maintenant, et ils le mettent tous ailleurs.</p>
+    <ul id="hunt-list"></ul>
+  </div>
+  <p id="where" aria-live="polite"></p>
+</section>
+
 <section class="shot right" id="keys" data-shot="keys">
   <div class="copy">
-    <h2>Un raccourci pour tous vos sites</h2>
-    <p>Beaucoup de sites ont maintenant un mode sombre et un mode clair. Pour en changer, il faut prendre la souris et chercher le bouton.</p>
-    <p>Avec l'extension, vous appuyez sur <kbd class="alt">Alt</kbd> <kbd>Shift</kbd> <kbd>D</kbd> et le site bascule. Si le rendu sombre ne va pas, appuyez encore et vous revenez en arrière.</p>
-    <p>Essayez ici. Cliquez sur les touches dans le cercle ou appuyez sur <kbd class="alt">Alt</kbd> <kbd>Shift</kbd> <kbd>D</kbd> sur cette page. Vous pouvez aussi <a href="/fr/shortcut.html">choisir d'autres touches</a>.</p>
+    <h2>Un seul raccourci à la place</h2>
+    <p>Pas besoin de savoir où est le bouton. Appuyez sur <kbd class="alt">Alt</kbd> <kbd>Shift</kbd> <kbd>D</kbd> ou cliquez sur le bouton de l'extension, et le site change.</p>
+    <p>Appuyez encore pour désactiver, et le site retrouve ses couleurs.</p>
+    <p class="mouse">Essayez ici. Cliquez sur les touches dans le cercle, ou appuyez sur <kbd class="alt">Alt</kbd> <kbd>Shift</kbd> <kbd>D</kbd> sur cette page. Vous pouvez aussi <a href="/fr/shortcut.html">choisir d'autres touches</a>.</p>
+    <p class="finger">Touchez les touches dans le cercle pour essayer. Le raccourci est pour les ordinateurs.</p>
   </div>
 </section>
 
 <section class="shot right" id="sites" data-shot="sites">
   <div class="copy">
-    <h2>Réglez site par site</h2>
-    <p>Gardez un site sombre et un autre clair. L'extension retient votre choix. Cliquez sur un site ici ou utilisez la liste.</p>
+    <h2>Changez un site, pas tout l'ordinateur</h2>
+    <p>Votre ordinateur est en mode sombre, donc vos sites aussi. Puis le soleil tape sur l'écran, ou un site s'affiche mal en sombre.</p>
+    <p>Passez ce site en clair. Les autres restent sombres, et le réglage de votre système ne change pas. Cliquez sur un site pour essayer.</p>
     <ul id="list"></ul>
     <p id="count" class="note" aria-live="polite"></p>
   </div>
 </section>
 
-<section class="shot long" id="button" data-shot="button">
-  <div class="pin">
-    <div class="copy">
-      <h2>Clair, sombre ou désactivé</h2>
-    <p>Le bouton de la barre d'outils fait la même chose que le raccourci, et l'icône montre dans quel mode vous êtes. Continuez à défiler pour voir l'intérieur.</p>
-    </div>
-    <ol id="parts">
-      <li data-part="ring"><b>Anneau</b>Le bouton de votre barre d'outils</li>
-      <li data-part="bar"><b>Barre</b>Désactivé. L'extension ne touche pas au site</li>
-      <li data-part="plate"><b>Cache du mode sombre</b>Il glisse devant la lumière</li>
-      <li data-part="lamp"><b>Témoin du mode clair</b>Allumé en mode clair</li>
-      <li data-part="lights"><b>L'extension vérifie la page</b>Si le site correspond déjà, rien ne change</li>
-      <li data-part="base"><b>Mémoire</b>Votre préférence pour le mode clair ou sombre est enregistrée dans votre navigateur</li>
-    </ol>
+<section class="shot" id="photos" data-shot="photos">
+  <div class="copy">
+    <h2>Le thème sombre du site passe en premier</h2>
+    <p>Dark Reader recolore la page avec son propre moteur. Cette extension active le thème sombre que le site a déjà.</p>
+    <p>S'il n'en a pas, l'extension inverse les couleurs et laisse les photos et les vidéos telles quelles. Certaines couleurs de marque peuvent changer légèrement.</p>
+    <p>Le téléchargement fait environ 95 Ko. Celui de Dark Reader, environ 830 Ko. <a href="/fr/dark-reader-alternative.html">Comparer les deux</a>.</p>
   </div>
+  <ul id="tags" aria-hidden="true"><li>A son propre thème sombre</li><li>N'a pas de thème sombre</li></ul>
 </section>
 
-<section class="shot long" id="photos" data-shot="photos">
-  <div class="pin">
-    <div class="copy">
-      <h2>Le thème sombre du site passe en premier</h2>
-    <p>Si le site a un thème sombre, l'extension l'active. S'il n'en a pas, l'extension inverse les couleurs et laisse les photos et les vidéos telles quelles.</p>
-    <p>L'inversion peut modifier légèrement certaines couleurs de marque. L'extension pèse environ 30 Ko de code.</p>
-    </div>
+<section class="shot" id="button" data-shot="button">
+  <div class="copy">
+    <h2>Clair, sombre ou désactivé</h2>
+    <p>Le bouton de la barre d'outils fait la même chose que le raccourci, et son icône montre dans quel mode est le site.</p>
+    <ul id="modes"><li><button data-set="light" aria-pressed="true"><img src="/img/light.png" alt="" width="38" height="38"><b>Clair</b><span>Le site est clair</span></button></li><li><button data-set="dark" aria-pressed="false"><img src="/img/dark.png" alt="" width="38" height="38"><b>Sombre</b><span>Le site est sombre</span></button></li><li><button data-set="off" aria-pressed="false"><img src="/img/off.png" alt="" width="38" height="38"><b>Désactivé</b><span>Le site garde ses couleurs</span></button></li></ul>
   </div>
 </section>
 
@@ -223,7 +226,7 @@ try { const nav = performance.getEntriesByType('navigation')[0]?.type; if (sessi
   <button id="hold"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/><path class="pl" d="M8 5v14l11-7z"/></svg><span>Pause</span></button>
   <button id="stop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Fermer le film</span></button>
   <div id="track"><button id="back" aria-label="Reculer de 5 secondes" title="Reculer de 5 secondes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.6a8 8 0 1 1-7.6 5.5M12 1.6 8.8 4.6 12 7.6"/><text x="12" y="16">5</text></svg></button><button id="ahead" aria-label="Avancer de 5 secondes" title="Avancer de 5 secondes"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="matrix(-1 0 0 1 24 0)"><path d="M12 4.6a8 8 0 1 1-7.6 5.5M12 1.6 8.8 4.6 12 7.6"/></g><text x="12" y="16">5</text></svg></button><input id="seek" type="range" min="0" max="36" step=".1" value="0" aria-label="Position dans le film"><span id="clock">0:00 / 0:36</span></div></div>
-<script type="application/json" id="words">{"light": "Clair", "dark": "Sombre", "count": "{n} sites sur {m} sont en sombre.", "mute": "Couper le son", "unmute": "Activer le son", "play": "Lecture", "pause": "Pause", "caps": ["Mode sombre ou mode clair ?", "Beaucoup de sites ont les deux", "Mais il faut chercher le bouton", "Réglez maintenant site par site", "Clair, sombre ou désactivé", "Basculez depuis le clavier", "Vos photos gardent leurs couleurs", "Shadeflip|Mode sombre et mode clair gratuits pour Chrome et Firefox"]}</script>
+<script type="application/json" id="words">{"light": "Clair", "dark": "Sombre", "count": "{n} sites sur {m} sont en sombre.", "mute": "Couper le son", "unmute": "Activer le son", "play": "Lecture", "pause": "Pause", "where": ["Icône dans l'en-tête", "Réglages, Apparence", "Liste dans le menu", "Icônes en bas de page", "Derrière votre photo", "Bouton sur le côté", "Pas de bouton"], "clicks": ["1 clic", "4 clics", "2 clics", "défiler, 1 clic", "3 clics", "2 clics", "aucun choix"], "caps": ["Mode sombre ou mode clair ?", "Beaucoup de sites ont les deux", "Mais il faut chercher le bouton", "Basculez un site. Les autres ne changent pas", "Clair, sombre ou désactivé", "Basculez depuis le clavier", "Vos photos gardent leurs couleurs", "Shadeflip|Mode sombre et mode clair gratuits pour Chrome et Firefox"], "tell": ["La lune dans l'en-tête. 1 clic.", "Réglages, puis Apparence, puis Sombre. 4 clics.", "Une liste de thèmes dans le menu. 2 clics.", "Descendez jusqu'au pied de page. 1 clic.", "Cliquez sur votre photo, puis sur Apparence. 3 clics.", "Un bouton sur le côté. 2 clics.", "Ici, il n'y a pas de bouton."], "start": "Début"}</script>
 <script src="/keys.js"></script>
 <script type="module" src="/app.js"></script>
 <script src="/get.js"></script>

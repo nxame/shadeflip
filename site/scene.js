@@ -1,6 +1,6 @@
 import * as THREE from './lib/three.module.min.js';
 import * as S from './shaders.js';
-import { SITES, page, article, photoCanvas, label } from './pages.js';
+import { SITES, SPOT, MENUS, W, H, page, openMenu, article, photoCanvas, pointer } from './pages.js';
 
 const { Vector2: V2, Vector3: V3, Vector4: V4 } = THREE;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -30,7 +30,7 @@ export function createScene(canvas, { still = false } = {}) {
   const disc = new THREE.Group(); disc.position.copy(DISC); world.add(disc);
   const pr = [[.965, -6], [.965, 1], [.975, 2.2], [1.0, 3.2], [1.035, 5], [1.055, 5], [1.07, 3.5], [1.075, 1], [1.075, -6]].map(([r, z]) => new V2(r * R, z));
   add(new THREE.LatheGeometry(pr, 200).rotateX(Math.PI / 2), mat(S.METAL, { uC: { value: new THREE.Color(.42, .46, .54) }, uM: { value: 1 }, uE: { value: 0 } }, { side: THREE.DoubleSide }), disc);
-  const lampU = { uX: { value: 0 }, uBar: { value: 1 } };
+  const lampU = { uX: { value: 0 }, uBar: { value: 1 }, uCream: { value: 0 } };
   const lamp = add(new THREE.CircleGeometry(R * .97, 128), mat(S.LAMP, lampU), disc); lamp.name = 'disc';
 
   // Shapes with rounded corners
@@ -49,11 +49,20 @@ export function createScene(canvas, { still = false } = {}) {
     const a = add(face, pageMat(tex(page(i, false)), 1.32), g), b = add(face, pageMat(tex(page(i, true)), 1.15), g);
     a.position.z = .2; b.position.z = -.2; b.rotation.y = Math.PI; // clear of the frame at .17: any closer and the two flicker through each other from far away
     g.traverse(o => { o.userData.slab = i; });
-    return { g, a, b, ry, y: g.position.y, dark: false, ang: 0, v: 0, to: 0, hover: 0, h: 0 };
+    let menu = null; if (MENUS.includes(i)) { menu = add(face, pageMat(tex(openMenu(i)), 1.32, { transparent: true, depthWrite: false }), a); menu.position.z = .035; menu.visible = false; menu.raycast = () => {}; }
+    return { g, a, b, menu, ry, home: g.position.clone(), f: 0, dark: false, ang: 0, v: 0, to: 0, hover: 0, h: 0 };
   });
+  // One site can come to the front. A pointer goes to its light and dark switch and a ring marks it.
+  const FRONT = { wide: new V3(-.6, 7.7, 28.5), tall: new V3(0, 7, 82) }; let front = -1, search = false, sT = 0, aside = 0;
+  // Meanwhile the others stand small in a row above it, so none is covered
+  const ROW = { wide: { x: 4.2, y: 17.4, z: 1, s: .44, c: -1.1 }, tall: { x: 4.9, y: 16.4, z: 1, s: .52, c: 0 } };
+  const flat = (o = {}) => new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, ...o });
+  const ptr = new THREE.Group(), mark = add(new THREE.RingGeometry(.84, 1, 64), flat({ color: new THREE.Color(1.5, .22, .02) }), ptr), wave = add(new THREE.RingGeometry(.9, 1, 64), flat({ color: new THREE.Color(1.5, .22, .02) }), ptr), arrow = add(new THREE.PlaneGeometry(.72, .72).translate(.27, -.31, 0), flat({ map: tex(pointer()) }), ptr);
+  mark.position.z = wave.position.z = .07; arrow.position.z = .1; ptr.visible = false; [mark, wave, arrow].forEach((m, i) => { m.renderOrder = 3 + i; m.raycast = () => {}; }); // clicks go through to the site
+  function focus(i, find) { if (i === front && find === search) return; front = i; search = find; sT = 0; ptr.visible = false; if (find && SPOT[i]) slabs[i].a.add(ptr); }
 
   // One page taken apart
-  const ex = new THREE.Group(); ex.position.set(-111, 6.4, -8); world.add(ex);
+  const ex = new THREE.Group(); ex.position.set(75, 6.4, -8); world.add(ex);
   const paper = c => { const k = document.createElement('canvas'); k.width = k.height = 8; const g = k.getContext('2d'); g.fillStyle = c; g.fillRect(0, 0, 8, 8); return tex(k); };
   const EW = 10.4, EH = 6.5, two = (geo, f, b, G1, G2, o, cut, asp) => { const g = new THREE.Group(); ex.add(g); add(geo, pageMat(f, G1, o, cut, asp), g).position.z = .03; const k = add(geo, pageMat(b, G2, o, cut, asp), g); k.position.z = -.03; k.rotation.y = Math.PI; return g; };
   const eg = new THREE.PlaneGeometry(EW, EH);
@@ -62,6 +71,9 @@ export function createScene(canvas, { still = false } = {}) {
   const phL = two(new THREE.PlaneGeometry(4.75, 2.5), tex(photoCanvas(false)), tex(photoCanvas(true)), 1.25, 1.25, {}, 1, 320 / 608);
   bgL.renderOrder = 0; txL.children.forEach(c => c.renderOrder = 2);
   const PHX = 2.1, PHY = .5;
+  // The window above it is a site with its own dark theme, which turns over in one piece
+  const own = new THREE.Group(); own.position.set(75, 13.2, -8); world.add(own);
+  { const s = 1.182; own.scale.setScalar(s); add(frame, steel, own); const a = add(face, pageMat(tex(page(3, false)), 1.32), own), b = add(face, pageMat(tex(page(3, true)), 1.15), own); a.position.z = .205; b.position.z = -.205; b.rotation.y = Math.PI; }
 
   // A whole keyboard, one for Mac and one for Windows or Linux. The three keys of the shortcut are separate and lit.
   const keys = new THREE.Group(); keys.position.set(-78, 10, -8); keys.rotation.x = .8; keys.scale.setScalar(.55); world.add(keys);
@@ -86,7 +98,7 @@ export function createScene(canvas, { still = false } = {}) {
     if (sym) { glyph(g, sym, cx, t ? cy - (big ? 26 : 20) : cy, 46); if (t) g.fillText(t, cx, cy + (big ? 40 : 34)); } else g.fillText(t, cx, cy);
   }
   const caps = {}, cap = w => caps[w] ||= block(w * KU - .24, KU - .24, 1.05, .36, .13).rotateX(-Math.PI / 2);
-  const capM = metal([.040, .048, .070], .22), litM = metal([1, .84, .58], .12, .42), tray = metal([.30, .33, .39], 1), boards = {};
+  const capM = metal([.040, .048, .070], .22), litM = metal([1, .84, .58], .12, .42), tray = metal([.74, .79, .88], .55, .10), boards = {};
   const halo = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), q = g.createRadialGradient(64, 64, 14, 64, 64, 64); q.addColorStop(0, 'rgba(255,196,110,.8)'); q.addColorStop(1, 'rgba(255,170,80,0)'); g.fillStyle = q; g.fillRect(0, 0, 128, 128); return tex(c); })();
   for (const os in LAY) {
     const b = new THREE.Group(), kd = []; keys.add(b); add(block(15 * KU + 1.5, 5 * KU + 1.5, .9, 1, .22).rotateX(-Math.PI / 2), tray, b).position.y = -.75;
@@ -132,33 +144,15 @@ export function createScene(canvas, { still = false } = {}) {
   { const s = new THREE.Shape(); s.absarc(0, .9, 1.25, -.95, Math.PI + .95, false); s.lineTo(-1.05, -2.6); s.lineTo(1.05, -2.6); s.closePath(); add(new THREE.ShapeGeometry(s, 32), metal([.002, .003, .008], 0), lock).position.z = 3.3;
     const ring = add(new THREE.TorusGeometry(3.4, .28, 20, 96), silver, lock); ring.position.set(0, -.2, 3.3); }
 
-  // The button as a piece of hardware, for the teardown. Parts sit on one axis (z) and slide apart.
-  const dev = new THREE.Group(); dev.position.set(-215, 8.5, -20); world.add(dev);
+  // The toolbar button, big, with a site behind it. Both step through light, dark and off.
+  const dev = new THREE.Group(); dev.position.set(150, 8.5, -20); world.add(dev);
   const lathe = (pts, n = 160) => new THREE.LatheGeometry(pts.map(([r, z]) => new V2(r, z)), n).rotateX(Math.PI / 2);
-  const chrome = metal([.56, .60, .68], 1), dark = metal([.10, .115, .15], .75), brass = metal([.95, .72, .40], 1), cream = metal([.96, .90, .78], .12, .25);
-  chrome.side = dark.side = brass.side = THREE.DoubleSide;
-  const part = z => { const g = new THREE.Group(); dev.add(g); g.userData.z = z; return g; };
-  const parts = {
-    ring: part(12.5), bar: part(8), plate: part(4), lamp: part(-.5), lights: part(-5), base: part(-10)
-  };
-  add(lathe([[4.62, -.55], [4.62, .1], [4.72, .22], [4.8, .5], [5.05, .62], [5.28, .55], [5.4, .3], [5.42, -.1], [5.3, -.2], [5.3, -.32], [5.42, -.42], [5.42, -.6], [4.62, -.6]]), chrome, parts.ring);
-  const barM = add(block(8.2, .82, .42, .4, .1), cream, parts.bar); barM.rotation.z = Math.PI / 4;
-  [-1, 1].forEach(s => { const p = add(new THREE.CylinderGeometry(.16, .16, .9, 24).rotateX(Math.PI / 2), brass, parts.bar); p.position.set(s * 2.35, s * 2.35, -.5); });
-  add(lathe([[0, .1], [4.35, .1], [4.45, .02], [4.45, -.1], [4.35, -.16], [0, -.16]]), dark, parts.plate);
-  [0, 1, 2].forEach(i => add(lathe([[4.0 - i * .16, .1], [4.0 - i * .16, .135], [3.95 - i * .16, .135], [3.95 - i * .16, .1]]), chrome, parts.plate));
-  const railG = block(9.4, .34, .22, .12, .05); [-1, 1].forEach(s => { const r = add(railG, chrome, parts.plate); r.position.set(-.2, s * 3.1, -.36); });
-  const dl = { uX: { value: 9 }, uBar: { value: 0 } }; add(new THREE.CircleGeometry(4.5, 128), mat(S.LAMP, dl), parts.lamp).position.z = .13; add(lathe([[4.5, .12], [4.6, .05], [4.6, -.18], [4.5, -.25], [0, -.25]]), chrome, parts.lamp);
-  const ledN = 40, board = metal([.045, .10, .16], .35), led = metal([1.5, 1.05, .55], 0, .9);
-  add(lathe([[2.5, .08], [4.4, .08], [4.45, 0], [4.4, -.12], [2.5, -.12], [2.5, .08]]), board, parts.lights);
-  const leds = new THREE.Group(), lg = block(.3, .3, .16, .05, .03); parts.lights.add(leds);
-  for (let i = 0; i < ledN; i++) { const a = i / ledN * Math.PI * 2, r = i % 2 ? 3.95 : 3.35, m = add(lg, led, leds); m.position.set(Math.cos(a) * r, Math.sin(a) * r, .14); m.rotation.z = a; }
-  for (let i = 0; i < 64; i++) { const a = i / 64 * Math.PI * 2, m = add(new THREE.BoxGeometry(.34, .035, .02), brass, parts.lights); m.position.set(Math.cos(a) * 2.82, Math.sin(a) * 2.82, .09); m.rotation.z = a; }
-  add(lathe([[0, -.1], [4.5, -.1], [4.6, 0], [4.6, .8], [5.2, .8], [5.3, .7], [5.3, -.5], [5.1, -.75], [0, -.75]]), dark, parts.base);
-  const chip = add(block(2.2, 2.2, .3, .12, .06), metal([.03, .035, .05], .5), parts.base); chip.position.z = .1;
-  const chipL = add(new THREE.PlaneGeometry(1.7, 1.7), pageMat(tex(label(['per-site', 'memory'], 512, 512, [84, 84], '#f0d9a8')), 1.4, { transparent: true, depthWrite: false }, 0, 1), parts.base); chipL.position.z = .27;
-  for (let i = 0; i < 28; i++) { const a = i / 28 * Math.PI * 2, m = add(new THREE.BoxGeometry(.4, .16, .16), brass, parts.base); m.position.set(Math.cos(a) * 1.45 * Math.min(1 / Math.abs(Math.cos(a)), 1 / Math.abs(Math.sin(a)), 1.25), Math.sin(a) * 1.45 * Math.min(1 / Math.abs(Math.cos(a)), 1 / Math.abs(Math.sin(a)), 1.25), 0); m.rotation.z = Math.round(a / (Math.PI / 2)) * Math.PI / 2; }
-  for (let i = 0; i < 4; i++) { const a = Math.PI / 4 + i * Math.PI / 2, m = add(new THREE.CylinderGeometry(.24, .24, .4, 6).rotateX(Math.PI / 2), chrome, parts.base); m.position.set(Math.cos(a) * 3.6, Math.sin(a) * 3.6, .05); }
-  const CLOSED = { ring: .75, bar: .62, plate: .2, lamp: -.1, lights: -.45, base: -1 };
+  const chrome = metal([.56, .60, .68], 1), knob = new THREE.Group(), dl = { uX: { value: 2.2 }, uBar: { value: 0 }, uCream: { value: 1 } }; chrome.side = THREE.DoubleSide; dev.add(knob);
+  add(lathe([[4.62, -.55], [4.62, .1], [4.72, .22], [4.8, .5], [5.05, .62], [5.28, .55], [5.4, .3], [5.42, -.1], [5.3, -.2], [5.3, -.32], [5.42, -.42], [5.42, -.6], [0, -.6]]), chrome, knob);
+  add(new THREE.CircleGeometry(4.7, 128), mat(S.LAMP, dl), knob).position.z = .02;
+  const win = new THREE.Group(); dev.add(win); { add(frame, steel, win); const a = add(face, pageMat(tex(page(0, false)), 1.32), win), b = add(face, pageMat(tex(page(0, true)), 1.15), win); a.position.z = .205; b.position.z = -.205; b.rotation.y = Math.PI; }
+  dev.traverse(o => { o.userData.dev = true; }); let devMode = 'light', winV = 0; dev.mode = devMode;
+  function setDev(m) { if (m === devMode) return; if (devMode === 'light') dl.uX.value = -2.2; dev.mode = devMode = m; }
 
   // The play button, hanging in the arch
   const P0 = new V3(0, 84, -232), play = new THREE.Group(), pin = new THREE.Group(); world.add(play); play.add(pin);
@@ -184,7 +178,7 @@ export function createScene(canvas, { still = false } = {}) {
   const qs = new THREE.Scene(); qs.add(quad); const qc = new THREE.Camera();
   const pass = f => new THREE.ShaderMaterial({ vertexShader: S.QV, fragmentShader: f, depthTest: false, depthWrite: false, uniforms: { tA: { value: null }, tB: { value: null }, tC: { value: null }, uPx: { value: new V2() }, uK: { value: new V4() }, uT: U.uT } });
   const pD = pass(S.DOWN), pU = pass(S.UP), pR = pass(S.RAYS), pF = pass(S.FINAL);
-  Object.assign(pF.uniforms, { tG: { value: null }, uGl: { value: [0, 1, 2, 3].map(() => new V4()) }, uTint: { value: new V3() }, uTA: { value: .6 }, uPr: { value: 1 }, uRes: { value: new V2() } });
+  Object.assign(pF.uniforms, { tG: { value: null }, uGl: { value: [0, 1, 2, 3].map(() => new V4()) }, uGo: { value: [1, 1, 1, 1] }, uTint: { value: new V3() }, uTA: { value: .6 }, uPr: { value: 1 }, uRes: { value: new V2() } });
   const rt = (o = {}) => new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, depthBuffer: false, ...o });
   const main = rt({ depthBuffer: true, samples: 4 }), dn = [0, 1, 2, 3, 4, 5].map(() => rt()), up = [0, 1, 2, 3, 4].map(() => rt()), ra = [rt(), rt()], gb = [4, 8, 16, 8, 8].map(s => ({ s, t: rt() }));
   const blit = (p, a, target, b, c) => { p.uniforms.tA.value = a.texture; p.uniforms.uPx.value.set(1 / a.width, 1 / a.height); if (b) p.uniforms.tB.value = b.texture; if (c) p.uniforms.tC.value = c.texture; quad.material = p; gl.setRenderTarget(target); gl.render(qs, qc); };
@@ -215,7 +209,7 @@ export function createScene(canvas, { still = false } = {}) {
   function press(i, d) { kd[i].down = d; if (d) ripple(keys.position.x + kd[i].g.position.x, keys.position.z + 3, .7); }
 
   // Camera: p position, t target, f lens, x/y how far to push the picture aside for the text
-  const view = { p: new V3(0, 3, 130), t: new V3(0, 40, -260), f: 38, x: 0, y: 0, ex: 0, dev: 0, fade: 1, kb: 1 };
+  const view = { p: new V3(0, 3, 130), t: new V3(0, 40, -260), f: 38, x: 0, y: 0, ex: 0, own: 0, film: false, fade: 1, kb: 1 };
   const mouse = new V2(), ms = new V2(), P = new V3(), T = new V3(), tmp = new V3(), clip = new V4();
   let hover = null; const ray = new THREE.Raycaster();
   function pick(x, y) {
@@ -224,9 +218,9 @@ export function createScene(canvas, { still = false } = {}) {
       return k ? { type: 'key', i: k.object.userData.key } : null;
     }
     ray.setFromCamera(tmp2.set(x / vw * 2 - 1, 1 - y / vh * 2), cam);
-    const h = ray.intersectObjects([...slabs.map(s => s.g), ...kd.map(k => k.g), lamp, sea], true)[0];
+    const h = ray.intersectObjects([...slabs.filter(s => s.g.visible).map(s => s.g), ...(keys.visible ? kd.map(k => k.g) : []), ...(dev.visible ? [dev] : []), lamp, sea], true)[0];
     if (!h) return null; const u = h.object.userData;
-    if (u.slab !== undefined) return { type: 'slab', i: u.slab }; if (u.key !== undefined) return { type: 'key', i: u.key };
+    if (u.slab !== undefined) return { type: 'slab', i: u.slab }; if (u.key !== undefined) return { type: 'key', i: u.key }; if (u.dev) return { type: 'dev' };
     return { type: h.object === sea ? 'sea' : 'disc', p: h.point };
   }
   const tmp2 = new V2();
@@ -240,24 +234,32 @@ export function createScene(canvas, { still = false } = {}) {
     lampU.uX.value = xFrom + (xTo - xFrom) * ease(clamp(prog * 1.5)); lampU.uBar.value = barFrom + (barTo - barFrom) * e;
     U.uLamp.value = mode === 'light' ? 1 : mode === 'dark' ? .25 : .05;
     U.uFlash.value = mode === 'off' || prog === 1 ? 0 : Math.exp(-(((prog - .5) * 9) ** 2)) * (still ? 0 : 1);
+    aside += ((front >= 0 ? 1 : 0) - aside) * (still ? 1 : Math.min(1, dt * 5)); const row = ROW[portrait ? 'tall' : 'wide'], ak = ease(clamp(aside));
     slabs.forEach((s, i) => {
       s.v += ((s.to - s.ang) * 46 - s.v * 8.6) * dt; s.ang += s.v * dt; if (still) { s.ang = s.to; s.v = 0; }
       s.hover += (s.h - s.hover) * Math.min(1, dt * 9);
-      s.g.rotation.y = s.ry + s.ang + (still ? 0 : Math.sin(time * .5 + i) * .025); s.g.position.y = s.y + (still ? 0 : Math.sin(time * .7 + i * 1.7) * .13) + Math.abs(s.v) * .045 + s.hover * .28;
+      s.f += ((i === front ? 1 : 0) - s.f) * (still ? 1 : Math.min(1, dt * 5)); const k = ease(clamp(s.f)), to = FRONT[portrait ? 'tall' : 'wide'];
+      s.g.position.set((i - 3) * row.x + row.c, row.y, row.z).lerp(s.home, 1 - ak).lerp(to, k); s.g.scale.setScalar(1 + (row.s - 1) * ak * (1 - k)); if (s.menu) { const o = search ? clamp(s.f * 5 - 4) : 0; s.menu.visible = o > .01 && !s.dark; s.menu.material.uniforms.uFade.value = o; }
+      s.g.rotation.y = s.ry * (1 - ak) + s.ang + (still ? 0 : Math.sin(time * .5 + i) * .025); s.g.position.y += (still ? 0 : Math.sin(time * .7 + i * 1.7) * .13 * (1 - ak * .6)) + Math.abs(s.v) * .045 + s.hover * .28;
       s.a.material.uniforms.uHover.value = s.b.material.uniforms.uHover.value = s.hover;
     });
+    if (front >= 0 && search && SPOT[front]) { // the pointer arrives, clicks, and the ring stays
+      sT += dt; const [u, v, q] = SPOT[front], px = SW / W, tx = (u - W / 2) * px, ty = (H / 2 - v) * px, k = still ? 1 : ease(clamp((sT - .55) / .7)), on = still ? 1 : clamp((sT - 1.25) / .2), w = ((sT - 1.25) % 1.3) / 1.3;
+      ptr.visible = slabs[front].f > .6; arrow.position.x = tx * k + (1 - k) * -1.4; arrow.position.y = ty * k + (1 - k) * -1.6; mark.position.x = wave.position.x = tx; mark.position.y = wave.position.y = ty;
+      mark.scale.setScalar(q * px * (1.5 - .5 * on)); mark.material.opacity = on; wave.scale.setScalar(q * px * (1 + w * .9)); wave.material.opacity = still || sT < 1.25 ? 0 : (1 - w) * .8;
+    }
     kd.forEach(k => { k.v += ((k.down * .95 - k.d) * 900 - k.v * 38) * Math.min(dt, .02); k.d += k.v * Math.min(dt, .02); k.g.position.y = .5 - k.d * .62; });
     monV += ((monTo - mon.rotation.y) * 40 - monV * 8) * dt; mon.rotation.y += monV * dt; if (still) mon.rotation.y = monTo;
     rip.forEach(r => { if (r.z < 9) r.z += dt; });
     // The page comes apart, turns over, and closes again, driven by scroll
     const x = view.ex, open = Math.sin(clamp(x) * Math.PI) ** .7, turn = ease(clamp((x - .28) / .3)), again = ease(clamp((x - .5) / .28));
     bgL.position.z = -open * 2.6; bgL.rotation.y = turn * Math.PI; txL.position.z = open * .2 + .12 * (1 - turn) + .12 * turn; txL.rotation.y = turn * Math.PI;
-    phL.position.set(PHX, PHY, open * 1.9 + .2); phL.rotation.y = (turn + again) * Math.PI; ex.position.y = 6.4 + (still ? 0 : Math.sin(time * .6) * .12);
-    // The button comes apart along its axis and closes again
-    const dp = clamp(view.dev), pull = ease(clamp(dp / .34)) * (1 - ease(clamp((dp - .72) / .26)));
-    let pi = 0; for (const k in parts) { const lag = clamp(pull * 1.25 - .05 * pi++); parts[k].position.z = CLOSED[k] + (parts[k].userData.z - CLOSED[k]) * lag; }
-    dev.rotation.set(-.12 * pull, -.18 - pull * .86 + (1 - pull) * (dp - .5) * .5, 0); dev.position.y = 8.5 + (still ? 0 : Math.sin(time * .5) * .15);
-    leds.rotation.z = dp * 2; parts.plate.position.x = -pull * .0; dl.uX.value = 9;
+    phL.position.set(PHX, PHY, open * 1.9 + .2); phL.rotation.y = (turn + again) * Math.PI; own.rotation.y = -.10 + (still ? 0 : Math.sin(time * .5) * .02) + ease(clamp(view.own)) * Math.PI; own.position.y = 13.8 + (still ? 0 : Math.sin(time * .6 + 1) * .12); ex.rotation.y = -.10; ex.position.y = 5.1 + (still ? 0 : Math.sin(time * .6) * .12);
+    // The button changes its icon the way the disc in the arch does
+    { const k = still ? 1 : Math.min(1, dt * 6), X = COVER[devMode]; dl.uX.value += (X - dl.uX.value) * k; dl.uBar.value += ((devMode === 'off' ? 1 : 0) - dl.uBar.value) * k; if (dl.uBar.value < .02) dl.uBar.value = 0;
+      winV += (((devMode === 'dark' ? Math.PI : 0) - win.rotation.y) * 40 - winV * 9) * dt; win.rotation.y += winV * dt; if (still) win.rotation.y = devMode === 'dark' ? Math.PI : 0;
+      knob.rotation.set(still ? 0 : ms.y * .12, -.12 + (still ? 0 : Math.sin(time * .5) * .06 + ms.x * .15), 0); if (portrait) { win.position.set(1.2, 5.2, -5); win.scale.setScalar(1.55); knob.position.set(-1.6, -2.3, 0); knob.scale.setScalar(.7); } else { win.position.set(4.6, 2.4, -6); win.scale.setScalar(1.85); knob.position.set(-3.6, -2.7, 0); knob.scale.setScalar(.72); }
+      dev.position.y = 8.5 + (still ? 0 : Math.sin(time * .5) * .15); }
     // Camera
     ms.lerp(mouse, Math.min(1, dt * 2.4));
     P.copy(view.p); T.copy(view.t); const back = portrait ? 1.0 : 1;
@@ -266,7 +268,7 @@ export function createScene(canvas, { still = false } = {}) {
     cam.projectionMatrix.elements[8] = -view.x; cam.projectionMatrix.elements[9] = -view.y; cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
     cam.position.copy(P); cam.up.set(0, 1, 0); cam.lookAt(T); cam.updateMatrixWorld();
     const near = (g, d) => Math.hypot(g.position.x - cam.position.x, g.position.z - cam.position.z) < d;
-    keys.visible = near(keys, 90) && !(view.ex > 0 && view.ex < 1); ex.visible = near(ex, 62); mon.visible = keys.visible; dev.visible = near(dev, 100);
+    keys.visible = near(keys, portrait ? 104 : 62); ex.visible = near(ex, portrait ? 104 : 70); own.visible = ex.visible; mon.visible = keys.visible; dev.visible = near(dev, portrait ? 104 : 72);
     // Place the play button on screen: in the arch, or flying to its corner
     { const D0 = tmp.copy(P0).distanceTo(cam.position), foc = vh / 2 / Math.tan(cam.fov * Math.PI / 360), k = pb.dock, s = new V3().copy(P0).project(cam);
       const x = (s.x * .5 + .5) * vw, y = (.5 - s.y * .5) * vh, r0 = Math.min(foc * 21 / D0, 86) * 1.0, kk = ease(k);
@@ -318,12 +320,12 @@ export function createScene(canvas, { still = false } = {}) {
   }
   resize();
   // Panels are given in page pixels: [left, top, right, bottom]
-  function glass(rects, tint, amount) { pF.uniforms.uGl.value.forEach((g, i) => { const r = rects[i]; r ? g.set((r[0] + r[2]) / 2, vh - (r[1] + r[3]) / 2, (r[2] - r[0]) / 2, (r[3] - r[1]) / 2) : g.set(0, 0, 0, 0); }); pF.uniforms.uTint.value.set(...tint); pF.uniforms.uTA.value = amount; }
+  function glass(rects, tint, amount) { pF.uniforms.uGl.value.forEach((g, i) => { const r = rects[i]; r ? g.set((r[0] + r[2]) / 2, vh - (r[1] + r[3]) / 2, (r[2] - r[0]) / 2, (r[3] - r[1]) / 2) : g.set(0, 0, 0, 0); pF.uniforms.uGo.value[i] = r?.[4] ?? 1; }); pF.uniforms.uTint.value.set(...tint); pF.uniforms.uTA.value = amount; }
   return {
     pb, lens, glass, set blue(v) { U.uBlue.value = v; },
-    slabs, view, parts, dev, cam, resize, setMode, flip, press, ripple, pick, setHover, mouse, draw, step: frameStep,
-    get mode() { return mode; }, get portrait() { return portrait; }, get hover() { return hover; },
+    slabs, view, dev, ex, own, cam, focus, setDev, resize, setMode, flip, press, ripple, pick, setHover, mouse, draw, step: frameStep,
+    get front() { return front; }, get mode() { return mode; }, get portrait() { return portrait; }, get hover() { return hover; },
     set lite(v) { lite = v; }, get scale() { return scale; }, set scale(s) { scale = s; }, compile: () => gl.compile(world, cam)
   };
 }
-export { SITES };
+export { SITES, SPOT };

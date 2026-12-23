@@ -64,57 +64,60 @@ try { const nav = performance.getEntriesByType('navigation')[0]?.type; if (sessi
   <a class="dl" href="#get">ダウンロード</a>
 </header>
 
+<nav id="marks" aria-label="シーン"></nav>
 <main id="top">
 <section class="shot hero" data-shot="hero">
   <div class="copy">
     <h1>ライトとダークを <br>キーボードで <br>切り替え</h1>
-    <p>Shadeflip は Chrome と Firefox 用の無料の拡張機能です。<kbd class="alt">Alt</kbd> <kbd>Shift</kbd> <kbd>D</kbd> を押すと、今見ているサイトが切り替わります。</p>
+    <p>Shadeflip は Chrome と Firefox 用の無料のブラウザ拡張機能です。<kbd class="alt">Alt</kbd> <kbd>Shift</kbd> <kbd>D</kbd> を押すかボタンをクリックすると、今見ているサイトが切り替わります。ほかのサイトはそのままです。</p>
     <p class="stores"><a href="https://chromewebstore.google.com/detail/shadeflip/nbdfmpknchaboakjefemnlkfffjohkjk?hl=ja"><img src="/chrome-web-store-dark.png" width="192" height="58" alt="Chrome ウェブストアで入手"></a><a href="https://addons.mozilla.org/firefox/addon/shadeflip/"><img src="/firefox-addons.svg" width="166" height="58" alt="Firefox 向けアドオンを入手"></a></p>
   </div>
 </section>
 
+<section class="shot right" id="hunt" data-shot="hunt">
+  <div class="copy">
+    <h2>ダークモードのスイッチはどこ?</h2>
+    <p>スイッチのあるサイトは増えましたが、置き場所はどれも違います。</p>
+    <ul id="hunt-list"></ul>
+  </div>
+  <p id="where" aria-live="polite"></p>
+</section>
+
 <section class="shot right" id="keys" data-shot="keys">
   <div class="copy">
-    <h2>どのサイトでも同じショートカット</h2>
-    <p>ダークモードとライトモードがあるサイトは増えました。でも切り替えるには、マウスを持ってスイッチを探さなければなりません。</p>
-    <p>拡張機能があれば、<kbd class="alt">Alt</kbd> <kbd>Shift</kbd> <kbd>D</kbd> を押すだけでサイトが切り替わります。ダークで見づらければ、もう一度押せば元に戻ります。</p>
-    <p>ここで試せます。円の中のキーをクリックするか、このページで <kbd class="alt">Alt</kbd> <kbd>Shift</kbd> <kbd>D</kbd> を押してください。<a href="/ja/shortcut.html">別のキーを選ぶ</a>こともできます。</p>
+    <h2>ショートカットひとつで</h2>
+    <p>スイッチの場所を知らなくても大丈夫です。<kbd class="alt">Alt</kbd> <kbd>Shift</kbd> <kbd>D</kbd> を押すか拡張機能のボタンをクリックすると、サイトが切り替わります。</p>
+    <p>もう一度押すとオフになり、サイト本来の色に戻ります。</p>
+    <p class="mouse">ここで試せます。円の中のキーをクリックするか、このページで <kbd class="alt">Alt</kbd> <kbd>Shift</kbd> <kbd>D</kbd> を押してください。<a href="/ja/shortcut.html">別のキー</a>も選べます。</p>
+    <p class="finger">円の中のキーをタップして試せます。ショートカットはパソコン用です。</p>
   </div>
 </section>
 
 <section class="shot right" id="sites" data-shot="sites">
   <div class="copy">
-    <h2>サイトごとに設定</h2>
-    <p>あるサイトはダーク、別のサイトはライトのままにできます。選んだ設定は拡張機能が覚えています。ここでサイトをクリックするか、リストを使ってください。</p>
+    <h2>切り替えるのは、サイトひとつだけ</h2>
+    <p>パソコンがダーク設定なので、サイトもダークです。でも画面に日が当たったり、ダークでは見づらいサイトがあったりします。</p>
+    <p>そのサイトだけライトにできます。ほかはダークのままで、システムの設定も変わりません。サイトをクリックして試してください。</p>
     <ul id="list"></ul>
     <p id="count" class="note" aria-live="polite"></p>
   </div>
 </section>
 
-<section class="shot long" id="button" data-shot="button">
-  <div class="pin">
-    <div class="copy">
-      <h2>ライト、​ダーク、​オフ</h2>
-    <p>ツールバーのボタンはショートカットと同じ働きをします。今のモードはアイコンでわかります。スクロールすると中が見えます。</p>
-    </div>
-    <ol id="parts">
-      <li data-part="ring"><b>リング</b>ツールバーのボタン</li>
-      <li data-part="bar"><b>バー</b>オフ。サイトには何もしません</li>
-      <li data-part="plate"><b>ダークモードのカバー</b>ライトの上にかぶさります</li>
-      <li data-part="lamp"><b>ライトモードの表示灯</b>ライトモードで点灯します</li>
-      <li data-part="lights"><b>拡張機能がページを確認</b>サイトがすでに合っていれば何も変えません</li>
-      <li data-part="base"><b>メモリ</b>ライトかダークかの設定はブラウザに保存されます</li>
-    </ol>
+<section class="shot" id="photos" data-shot="photos">
+  <div class="copy">
+    <h2>サイト自身のダークテーマが優先</h2>
+    <p>Dark Reader は独自のエンジンでページの色を塗り替えます。この拡張機能は、サイトにもともとあるダークテーマをオンにします。</p>
+    <p>ダークテーマがなければ色を反転し、写真と動画はそのままにします。ブランドカラーが少し違って見えることがあります。</p>
+    <p>ダウンロードサイズは約 95 KB、Dark Reader は約 830 KB です。<a href="/ja/dark-reader-alternative.html">2 つを比較する</a></p>
   </div>
+  <ul id="tags" aria-hidden="true"><li>ダークテーマがあるサイト</li><li>ダークテーマがないサイト</li></ul>
 </section>
 
-<section class="shot long" id="photos" data-shot="photos">
-  <div class="pin">
-    <div class="copy">
-      <h2>サイト自身のダークテーマが優先</h2>
-    <p>サイトにダークテーマがあれば、拡張機能はそれに切り替えます。なければ色を反転し、写真と動画はそのままにします。</p>
-    <p>反転すると、ブランドカラーが少し違って見えることがあります。拡張機能のコードは約 30 KB です。</p>
-    </div>
+<section class="shot" id="button" data-shot="button">
+  <div class="copy">
+    <h2>ライト、​ダーク、​オフ</h2>
+    <p>ツールバーのボタンはショートカットと同じ働きをします。サイトのモードはアイコンでわかります。</p>
+    <ul id="modes"><li><button data-set="light" aria-pressed="true"><img src="/img/light.png" alt="" width="38" height="38"><b>ライト</b><span>サイトはライト</span></button></li><li><button data-set="dark" aria-pressed="false"><img src="/img/dark.png" alt="" width="38" height="38"><b>ダーク</b><span>サイトはダーク</span></button></li><li><button data-set="off" aria-pressed="false"><img src="/img/off.png" alt="" width="38" height="38"><b>オフ</b><span>サイト本来の色のまま</span></button></li></ul>
   </div>
 </section>
 
@@ -223,7 +226,7 @@ try { const nav = performance.getEntriesByType('navigation')[0]?.type; if (sessi
   <button id="hold"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/><path class="pl" d="M8 5v14l11-7z"/></svg><span>一時停止</span></button>
   <button id="stop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>動画を閉じる</span></button>
   <div id="track"><button id="back" aria-label="5 秒戻る" title="5 秒戻る"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.6a8 8 0 1 1-7.6 5.5M12 1.6 8.8 4.6 12 7.6"/><text x="12" y="16">5</text></svg></button><button id="ahead" aria-label="5 秒進む" title="5 秒進む"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="matrix(-1 0 0 1 24 0)"><path d="M12 4.6a8 8 0 1 1-7.6 5.5M12 1.6 8.8 4.6 12 7.6"/></g><text x="12" y="16">5</text></svg></button><input id="seek" type="range" min="0" max="36" step=".1" value="0" aria-label="動画の再生位置"><span id="clock">0:00 / 0:36</span></div></div>
-<script type="application/json" id="words">{"light": "ライト", "dark": "ダーク", "count": "{m} サイト中 {n} サイトがダーク", "mute": "ミュート", "unmute": "ミュート解除", "play": "再生", "pause": "一時停止", "caps": ["ダークモード？​ライトモード？", "両方​ある​サイトは​多い", "でも​スイッチを​探すのが​大変", "これからは​サイトごとに​設定", "ライト、​ダーク、​オフ", "キーボードで​切り替え", "写真の​色は​そのまま", "Shadeflip|Chrome と​Firefox 用の​無料​ダークモードと​ライトモード"]}</script>
+<script type="application/json" id="words">{"light": "ライト", "dark": "ダーク", "count": "{m} サイト中 {n} サイトがダーク", "mute": "ミュート", "unmute": "ミュート解除", "play": "再生", "pause": "一時停止", "where": ["ヘッダーのアイコン", "設定の「外観」", "メニューのリスト", "フッターのアイコン", "プロフィール画像の中", "横のボタン", "スイッチなし"], "clicks": ["1 クリック", "4 クリック", "2 クリック", "下まで移動、1 クリック", "3 クリック", "2 クリック", "選べない"], "caps": ["ダークモード？​ライトモード？", "両方​ある​サイトは​多い", "でも​スイッチを​探すのが​大変", "サイトを​ひとつだけ​切り替え。​ほかは​そのまま", "ライト、​ダーク、​オフ", "キーボードで​切り替え", "写真の​色は​そのまま", "Shadeflip|Chrome と​Firefox 用の​無料​ダークモードと​ライトモード"], "tell": ["ヘッダーの月のアイコン。1 クリック。", "設定、外観、ダークの順。4 クリック。", "メニューのテーマのリスト。2 クリック。", "フッターまでスクロール。1 クリック。", "プロフィール画像から「外観」へ。3 クリック。", "横のボタン。2 クリック。", "このサイトにはスイッチがありません。"], "start": "はじめ"}</script>
 <script src="/keys.js"></script>
 <script type="module" src="/app.js"></script>
 <script src="/get.js"></script>
