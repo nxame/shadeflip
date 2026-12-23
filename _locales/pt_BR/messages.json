@@ -126,7 +126,7 @@
     "message": "Este site tem um tema escuro próprio."
   },
   "whyPrivate": {
-    "message": "Janela privada: nada é salvo."
+    "message": "Janela privada: este site não é salvo."
   },
   "whyPage": {
     "message": "Os navegadores não deixam extensões mudarem esta página."

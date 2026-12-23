@@ -149,7 +149,8 @@ Settings live in `storage.sync` (one key per site, `s:<hostname>`, plus
 `mode` and `level`). What a click does and the right-click menu on pages are
 kept per device in `storage.local` (`click`, `pageMenu`). For sites with their own setting, what worked last time is
 cached in `storage.local` so it can be applied before the page finishes
-loading. Sites without a setting leave nothing behind. Flips made in
+loading. Only ordinary theme words are cached, no other text from the page.
+Sites without a setting leave nothing behind. Flips made in
 private windows or with "This tab only" are kept in memory
 (`storage.session`) until the tab closes and are never saved.
 

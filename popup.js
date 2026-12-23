@@ -22,6 +22,7 @@ function show() {
   const want = page?.want ?? 'off';
   const own = want === 'dark' && !page.flipped;
   document.body.dataset.s = want;
+  $('host').textContent = page?.host ?? '';
   scene(want, level);
   modes(page && want, !page);
   $('disc').disabled = !page;
@@ -37,10 +38,11 @@ function show() {
 const ask = (msg) => api.runtime.sendMessage({ type: 'send', tabId: tab.id, msg }).catch(() => null);
 
 async function change(what) {
+  const { host } = page;
   // Move at once; the page's answer corrects it.
   page = { ...page, ...what, ...(what.want === 'dark' && page.want !== 'dark' && { flipped: true }) };
   show();
-  page = await ask({ type: 'set', ...what }) ?? null;
+  page = await ask({ type: 'set', host, ...what }) ?? null;
   show();
 }
 
@@ -62,6 +64,5 @@ showKeys($('keys'));
   tab = tabs[0];
   level = [0, 1, 2].includes(sync.level) ? sync.level : 0;
   page = await ask({ type: 'get' }) ?? null;
-  $('host').textContent = page?.host ?? '';
   show();
 })();

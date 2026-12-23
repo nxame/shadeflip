@@ -20,6 +20,7 @@ async function send(tab, msg) {
     }
   }
 }
+const WANTS = ['light', 'dark', 'off'];
 const toggle = (tab) => send(tab, { type: 'toggle' });
 
 // --- the toolbar button ------------------------------------------------------
@@ -68,6 +69,9 @@ api.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     return true;
   }
   if (!sender.tab || sender.frameId) return;
+  // The browser says which site a message came from.
+  let host;
+  try { host = new URL(sender.url).hostname; } catch { return; }
 
   // A page is being flipped: add the flip rules.
   if (msg?.type === 'css') {
@@ -79,31 +83,32 @@ api.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   }
 
   if (msg?.type === 'held') {
-    held(sender.tab.id).then((sites) => sendResponse(sites[msg.host] ?? null));
+    held(sender.tab.id).then((sites) => sendResponse(Object.hasOwn(sites, host) ? sites[host] : null));
     return true;
   }
   if (msg?.type === 'hold') {
+    if (msg.want && !WANTS.includes(msg.want)) return;
     held(sender.tab.id, (sites) => {
-      if (msg.want) sites[msg.host] = msg.want;
-      else delete sites[msg.host];
+      if (msg.want) sites[host] = msg.want;
+      else delete sites[host];
     });
     return;
   }
 
   // Show what the site is set to on the toolbar button and in its tooltip.
-  if (msg?.type !== 'state') return;
+  if (msg?.type !== 'state' || !WANTS.includes(msg.want)) return;
   const t = (key, subs) => api.i18n.getMessage(key, subs);
   const name = { off: t('stateOff') || 'Off', dark: t('stateDark') || 'Dark', light: t('stateLight') || 'Light' };
-  if (!(msg.want in name)) return;
+  const next = name[WANTS.includes(msg.next) ? msg.next : 'light'];
   const tabId = sender.tab.id;
   api.action.setIcon({ tabId, path: { 16: `icons/${msg.want}-16.png`, 32: `icons/${msg.want}-32.png` } });
   api.storage.local.get('click').then(({ click }) => api.action.setTitle({
     tabId,
     title: msg.unsaved
       ? t('tipUnsaved') || "Shadeflip: couldn't save this site. The list may be full (512 sites)."
-      : click === 'menu' ? `Shadeflip: ${msg.host}, ${name[msg.want]}`
-        : t('tipState', [String(msg.host), name[msg.want], name[msg.next] ?? name.light])
-          || `Shadeflip for: ${msg.host} is ${name[msg.want]}. Click for ${name[msg.next] ?? name.light}.`,
+      : click === 'menu' ? `Shadeflip: ${host}, ${name[msg.want]}`
+        : t('tipState', [host, name[msg.want], next])
+          || `Shadeflip for: ${host} is ${name[msg.want]}. Click for ${next}.`,
   })).catch(() => {}); // the tab may be gone by now
   if (sender.tab.active) check(msg);
 });
@@ -138,7 +143,6 @@ api.runtime.onInstalled.addListener(async ({ reason, previousVersion }) => {
 // The same choices on the toolbar button ("b:") and on pages ("p:"), where
 // the browser puts them under one Shadeflip item. Made again at each browser
 // start so they follow a change of browser language.
-const WANTS = ['light', 'dark', 'off'];
 const WEB = ['http://*/*', 'https://*/*'];
 let menuJob = Promise.resolve();
 function menu() {

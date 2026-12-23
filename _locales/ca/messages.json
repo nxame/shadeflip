@@ -126,7 +126,7 @@
     "message": "Aquest lloc té el seu propi tema fosc."
   },
   "whyPrivate": {
-    "message": "Finestra privada: no es desa res."
+    "message": "Finestra privada: aquest lloc no es desa."
   },
   "whyPage": {
     "message": "Els navegadors no deixen que les extensions canviïn aquesta pàgina."

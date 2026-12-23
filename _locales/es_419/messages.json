@@ -126,7 +126,7 @@
     "message": "Este sitio tiene su propio tema oscuro."
   },
   "whyPrivate": {
-    "message": "Ventana privada: no se guarda nada."
+    "message": "Ventana privada: este sitio no se guarda."
   },
   "whyPage": {
     "message": "Los navegadores no dejan que las extensiones cambien esta página."

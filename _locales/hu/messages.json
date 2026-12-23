@@ -126,7 +126,7 @@
     "message": "Ennek a webhelynek saját sötét témája van."
   },
   "whyPrivate": {
-    "message": "Privát ablak: semmi sem lesz mentve."
+    "message": "Privát ablak: ez a webhely nem lesz mentve."
   },
   "whyPage": {
     "message": "A böngészők nem engedik, hogy bővítmények módosítsák ezt az oldalt."

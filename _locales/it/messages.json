@@ -126,7 +126,7 @@
     "message": "Questo sito ha un proprio tema scuro."
   },
   "whyPrivate": {
-    "message": "Finestra privata: non viene salvato nulla."
+    "message": "Finestra privata: questo sito non viene salvato."
   },
   "whyPage": {
     "message": "I browser non permettono alle estensioni di modificare questa pagina."

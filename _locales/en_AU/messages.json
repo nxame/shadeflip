@@ -126,7 +126,7 @@
     "message": "This site has its own dark theme."
   },
   "whyPrivate": {
-    "message": "Private window: nothing is saved."
+    "message": "Private window: this site isn't saved."
   },
   "whyPage": {
     "message": "Browsers don't let extensions change this page."

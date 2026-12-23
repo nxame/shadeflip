@@ -126,7 +126,7 @@
     "message": "Bu sitenin kendi koyu teması var."
   },
   "whyPrivate": {
-    "message": "Gizli pencere: hiçbir şey kaydedilmez."
+    "message": "Gizli pencere: bu site kaydedilmez."
   },
   "whyPage": {
     "message": "Tarayıcılar uzantıların bu sayfayı değiştirmesine izin vermez."

@@ -126,7 +126,7 @@
     "message": "Tento web má vlastní tmavý motiv."
   },
   "whyPrivate": {
-    "message": "Anonymní okno: nic se neukládá."
+    "message": "Anonymní okno: tento web se neukládá."
   },
   "whyPage": {
     "message": "Prohlížeče nedovolují rozšířením měnit tuto stránku."

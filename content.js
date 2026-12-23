@@ -44,6 +44,9 @@
   const attr = 'data-' + Array.from(crypto.getRandomValues(new Uint8Array(10)), (n) => String.fromCharCode(97 + n % 26)).join('');
   let css = '';         // flip rules: "" | "asked" | "in"
   let standing = false;
+  let told = '';        // last state sent to background.js
+  let saved;            // the site's own entry in storage.sync
+  let first = null;     // [that entry before it was changed from this page]
   const opposite = (look) => (look === 'dark' ? 'light' : 'dark');
   const quiet = () => watch.takeRecords(); // our change, not the page's
 
@@ -186,6 +189,37 @@
     });
   }
 
+  // Names of attributes that can hold a theme. Others are left alone.
+  const THEME = /^(?!on)(class|data-[\w-]+|[\w-]*(dark|light|night|day|theme|mode|scheme|appearance|skin)[\w-]*)$/i;
+
+  // The usual names sites key their themes on.
+  function usual() {
+    const o = opposite(want);
+    const ids = [[0, 'class', [[o], [want]]]];
+    for (const name of ['data-theme', 'data-bs-theme', 'data-color-mode', 'data-color-scheme', 'data-mode']) ids.push([0, name, want]);
+    if (want === 'dark') ids.push([0, 'dark', '']);
+    ids.push([1, 'class', [[o], [want]]]);
+    return ids.map((id) => JSON.stringify(id));
+  }
+
+  // Changes that may be kept for the next visit: made of ordinary theme words
+  // only, so a page can't keep text of its own with us. Private windows use
+  // only the usual ones.
+  const WORDS = /^(?:(?:dark|light|night|day|black|white|theme|mode|colou?r|scheme|appearance|skin|style|default|auto|root|site|page|app|body|html|ui|is|clientpref|user|bs|active|enabled)[ _-]*)*$/;
+  function keepable(id) {
+    if (id === 'x' || id === 'os' || usual().includes(id)) return true;
+    if (isPrivate || id.length > 120) return false;
+    try {
+      const [i, name, value] = JSON.parse(id);
+      const plain = (v) => v === null || (typeof v === 'string' && v.length <= 32 && WORDS.test(v));
+      return (i === 0 || i === 1) && (name === 'class'
+        ? value.length === 2 && value.flat().length <= 4 && value.flat().every(plain)
+        : plain(name.replace(/^data-/, '')) && plain(value));
+    } catch {
+      return false;
+    }
+  }
+
   // One change to the page's own theme. `id` is "os" or JSON [body?, name,
   // value]: an attribute on <html> or <body> to set (null: remove), or for
   // "class" the [names to drop, names to add].
@@ -194,7 +228,7 @@
       if (id === 'os') return os();
       const [i, name, value] = JSON.parse(id);
       const el = i ? document.body : root;
-      if (!el) return false;
+      if (!el || !THEME.test(name)) return false;
       if (name === 'class') {
         const gone = value[0].filter((t) => el.classList.contains(t));
         const put = value[1].filter((t) => !el.classList.contains(t));
@@ -251,10 +285,7 @@
       }
     }
     for (const id of named()) ids.add(id);
-    add(0, 'class', [[o], [want]]);
-    for (const name of ['data-theme', 'data-bs-theme', 'data-color-mode', 'data-color-scheme', 'data-mode']) add(0, name, want);
-    if (want === 'dark') add(0, 'dark', '');
-    add(1, 'class', [[o], [want]]);
+    for (const id of usual()) ids.add(id);
     return ids;
   }
 
@@ -299,7 +330,9 @@
   const state = () => ({ host, want, flipped, held: held || isPrivate, isPrivate, level });
 
   function report(shown) {
-    api.runtime.sendMessage({ type: 'state', ...state(), next: next(shown) }).catch(() => {});
+    const now = { type: 'state', ...state(), next: next(shown) };
+    if (told === (told = JSON.stringify(now))) return; // nothing new
+    api.runtime.sendMessage(now).catch(() => {});
   }
 
   // Kept in memory by background.js until the tab closes; null: forget it.
@@ -307,7 +340,7 @@
 
   function remember() {
     if (isPrivate || held) return;
-    const value = ownSetting && want !== 'off' && how ? want + ':' + how : undefined;
+    const value = ownSetting && want !== 'off' && how && keepable(how) ? want + ':' + how : undefined;
     if (value === cached) return;
     cached = value;
     if (value) api.storage.local.set({ [CACHE]: value });
@@ -317,12 +350,26 @@
   function save() {
     if (isPrivate) held = true;
     if (held) return hold(want);
+    first ??= [saved];
     ownSetting = want !== 'off' || mode !== 'off';
     // Off needs an entry only to hold out against "Dark/Light everywhere".
     (ownSetting ? api.storage.sync.set({ [SITE]: want }) : api.storage.sync.remove(SITE)).catch(() => {
       // Full list (512 items) or too many changes a minute.
+      told = '';
       api.runtime.sendMessage({ type: 'state', ...state(), unsaved: true }).catch(() => {});
     });
+  }
+
+  // "This tab only", picked after a change was saved from this page: put the
+  // saved setting back as it was before.
+  function unsave() {
+    if (!first) return;
+    const [old] = first;
+    ownSetting = old !== undefined;
+    (ownSetting ? api.storage.sync.set({ [SITE]: old }) : api.storage.sync.remove(SITE)).catch(() => {});
+    api.storage.local.remove(CACHE);
+    cached = undefined;
+    first = null;
   }
 
   function settle() {
@@ -396,6 +443,7 @@
       api.storage.local.get(CACHE),
     ]);
     level = LEVELS[sync.level] ? sync.level : 0;
+    saved = sync[SITE];
     ownSetting = SITE in sync;
     mode = sync.mode ?? 'off';
     want = sync[SITE] ?? mode;
@@ -403,7 +451,7 @@
     cached = local[CACHE];
     const [w, ...rest] = (cached ?? '').split(':');
     if (want !== 'off') {
-      if (rest.length && w === want) how = rest.join(':');
+      if (rest.length && w === want && keepable(rest.join(':'))) how = rest.join(':');
       if (how === 'x' || (!rest.length && w && w !== want)) invert(true); // 1.0.2 kept the page's look
       else if (how && use(how) !== false) done = how;
     }
@@ -444,8 +492,13 @@
   }, true);
 
   // Someone else removed our attribute (e.g. a framework rewrote <html>).
+  // A page that keeps doing it gets slower answers, so the tab can't hang.
+  let again = 0, timer3;
   new MutationObserver(() => {
-    if (flipped && !root.hasAttribute(attr)) invert(true);
+    if (!flipped || root.hasAttribute(attr)) return;
+    if (++again <= 10) return invert(true);
+    clearTimeout(timer3);
+    timer3 = setTimeout(() => flipped && invert(true), 500);
   }).observe(root, { attributes: true, attributeFilter: [attr] });
 
   api.storage.onChanged.addListener((changes, area) => {
@@ -459,10 +512,12 @@
     if (!(SITE in changes || 'mode' in changes)) return;
     api.storage.sync.get([SITE, 'mode']).then((s) => {
       mode = s.mode ?? 'off';
+      saved = s[SITE];
       if (held) return;
       ownSetting = SITE in s;
       const now = s[SITE] ?? mode;
       if (now === want) return remember();
+      first = null; // changed somewhere else
       want = now;
       reset();
     });
@@ -470,17 +525,19 @@
 
   // From the toolbar button, the shortcut and the menus. "toggle" steps this
   // site to its next setting; "set" picks one, and whether it is for this tab
-  // only; "get" only asks.
+  // only; "get" only asks. The menu names the site it shows: if the tab has
+  // moved on to another one, nothing changes.
   api.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
     if (!['toggle', 'set', 'get'].includes(msg?.type)) return;
     ready.then(() => {
-      if (msg.type !== 'get') {
+      if (msg.type !== 'get' && (msg.host ?? host) === host) {
         const before = want;
         if (msg.type === 'toggle') want = next(want === 'off' ? (document.body ? look() : 'light') : want);
         else if (['light', 'dark', 'off'].includes(msg.want)) want = msg.want;
         if (typeof msg.held === 'boolean' && msg.held !== held && !isPrivate) {
           held = msg.held;
-          if (!held) hold(null);
+          if (held) unsave();
+          else hold(null);
         }
         save();
         if (want !== before) reset();

@@ -126,7 +126,7 @@
     "message": "Webbplatsen har ett eget mörkt tema."
   },
   "whyPrivate": {
-    "message": "Privat fönster: inget sparas."
+    "message": "Privat fönster: den här webbplatsen sparas inte."
   },
   "whyPage": {
     "message": "Webbläsare låter inte tillägg ändra den här sidan."

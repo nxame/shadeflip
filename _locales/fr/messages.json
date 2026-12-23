@@ -126,7 +126,7 @@
     "message": "Ce site a son propre thème sombre."
   },
   "whyPrivate": {
-    "message": "Fenêtre privée : rien n'est enregistré."
+    "message": "Fenêtre privée : ce site n'est pas enregistré."
   },
   "whyPage": {
     "message": "Les navigateurs ne laissent pas les extensions modifier cette page."

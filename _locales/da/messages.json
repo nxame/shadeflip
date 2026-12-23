@@ -126,7 +126,7 @@
     "message": "Webstedet har sit eget mørke tema."
   },
   "whyPrivate": {
-    "message": "Privat vindue: intet gemmes."
+    "message": "Privat vindue: dette websted gemmes ikke."
   },
   "whyPage": {
     "message": "Browsere lader ikke udvidelser ændre denne side."

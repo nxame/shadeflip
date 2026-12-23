@@ -126,7 +126,7 @@
     "message": "Acest site are propria temă întunecată."
   },
   "whyPrivate": {
-    "message": "Fereastră privată: nu se salvează nimic."
+    "message": "Fereastră privată: acest site nu se salvează."
   },
   "whyPage": {
     "message": "Browserele nu lasă extensiile să modifice această pagină."

@@ -126,7 +126,7 @@
     "message": "Sivustolla on oma tumma teema."
   },
   "whyPrivate": {
-    "message": "Yksityinen ikkuna: mitään ei tallenneta."
+    "message": "Yksityinen ikkuna: tätä sivustoa ei tallenneta."
   },
   "whyPage": {
     "message": "Selaimet eivät anna laajennusten muuttaa tätä sivua."
