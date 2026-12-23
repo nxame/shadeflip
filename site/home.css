@@ -197,7 +197,8 @@ footer { background: rgb(var(--scrim) / .62); -webkit-backdrop-filter: blur(26px
 @media (max-aspect-ratio: 23/20) {
   .shot.shot:not(.end) .copy { width: auto; margin: 0 var(--s6); padding-bottom: 136px; } #hunt-list, #modes { margin-top: var(--s4); } #hunt-list button { min-height: 38px; } #modes button { padding: var(--s2); }
 }
-@media (max-width: 759px) { .shot.shot:not(.end) .copy { margin: 0 var(--s5); } #hunt-list button { min-height: 32px; font-size: var(--t0); } #modes b { font-size: var(--t1); } #modes span, #tags li { font-size: var(--t0); } #modes img { width: 32px; height: 32px; } .copy h2 { font-size: 28px; } }
+@media (max-width: 759px) and (max-aspect-ratio: 23/20) { .shot.shot:not(.end) .copy { margin: 0 var(--s5); } }
+@media (max-width: 759px) { #hunt-list button { min-height: 32px; font-size: var(--t0); } #modes b { font-size: var(--t1); } #modes span, #tags li { font-size: var(--t0); } #modes img { width: 32px; height: 32px; } .copy h2 { font-size: 28px; } }
 @media (max-height: 760px) and (min-aspect-ratio: 23/20) { #hunt-list button { min-height: 38px; } #hunt-list, #modes { margin-top: var(--s4); } #modes button { padding: var(--s2); } }
 @media (max-height: 500px) and (min-aspect-ratio: 23/20) { #hunt-list button { min-height: 25px; padding: 0 var(--s2); font-size: var(--t0); } #hunt-list, #modes { margin-top: var(--s2); } #hunt .copy > p, #modes span, #sites .note { display: none; } #modes img { width: 26px; height: 26px; grid-row: auto; } #modes button { padding: 2px var(--s2); } #tags li { font-size: var(--t0); } }
 /* Without room for the list, visitors click the sites in the scene. With the keyboard, the site that has focus still shows up here. */

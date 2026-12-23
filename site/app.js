@@ -90,9 +90,10 @@ let sy = scrollY, vel = 0;
 // On a short window, or with large text, a card can be taller than the space between the header and the bar.
 // Then it starts under the header, and its section gets longer by what is missing, so the page scrolls through the text first.
 function fit() {
-  if (!S) return; const top = $('.dl').getBoundingClientRect().bottom + 12, low = $('#switch').getBoundingClientRect().top - 12;
+  if (!S) return; const under = q => $(q).getBoundingClientRect().bottom + 12, low = $('#switch').getBoundingClientRect().top - 12;
   stage.forEach(s => {
-    const c = s.copy, was = c.style.transform; c.style.transform = 'none'; c.style.justifyContent = ''; c.style.removeProperty('padding-top');
+    const c = s.copy, was = c.style.transform, top = s.k === 'hero' ? Math.max(under('.dl'), under('.view')) : under('.dl'); // small phones hide the second row of the header after the opening
+    c.style.transform = 'none'; c.style.justifyContent = ''; c.style.removeProperty('padding-top');
     const r = [...c.children].map(e => e.getBoundingClientRect()).filter(e => e.height), a = Math.min(...r.map(e => e.top)), b = Math.max(...r.map(e => e.bottom)), out = a < top - 1 || b > low + 1;
     s.more = out ? Math.max(0, Math.ceil(b - a - low + top)) : 0; s.el.style.minHeight = s.more ? `calc(100svh + ${s.more}px)` : '';
     if (out) { c.style.justifyContent = 'flex-start'; c.style.setProperty('padding-top', top + 'px', 'important'); } c.style.transform = was;
