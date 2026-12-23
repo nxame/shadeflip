@@ -14,27 +14,6 @@
   "optTitle": {
     "message": "Setări Shadeflip"
   },
-  "optElsewhere": {
-    "message": "Peste tot în rest"
-  },
-  "optElsewhereHelp": {
-    "message": "Pentru site-urile care nu sunt în lista de mai jos."
-  },
-  "optModeOff": {
-    "message": "Oprit: lasă site-urile așa cum sunt"
-  },
-  "optModeDark": {
-    "message": "Întunecat peste tot"
-  },
-  "optModeLight": {
-    "message": "Luminos peste tot"
-  },
-  "optSites": {
-    "message": "Site-uri"
-  },
-  "optSitesHelp": {
-    "message": "Setarea unui site are întotdeauna prioritate. Dă clic pe butonul din bara de instrumente pe un site ca să îl adaugi. Dacă folosești comutatorul luminos/întunecat al site-ului, aici trece pe Oprit."
-  },
   "stateDark": {
     "message": "Întunecat"
   },
@@ -56,9 +35,6 @@
   "optShortcut": {
     "message": "Scurtătură"
   },
-  "optShortcutText": {
-    "message": "$1 trece site-ul curent prin Luminos, Întunecat și Oprit."
-  },
   "optChangeShortcut": {
     "message": "Schimbă scurtătura"
   },
@@ -67,12 +43,6 @@
   },
   "optShortcutHelp": {
     "message": "Deschide about:addons, dă clic pe roata dințată, apoi pe „Gestionează comenzile rapide ale extensiilor”."
-  },
-  "optAbout": {
-    "message": "Despre"
-  },
-  "optRateText": {
-    "message": "Dacă Shadeflip îți este util, o evaluare îi ajută pe alții să îl găsească."
   },
   "optRateLink": {
     "message": "Evaluează Shadeflip"
@@ -114,10 +84,7 @@
     "message": "Mereu"
   },
   "rememberTab": {
-    "message": "Doar fila aceasta"
-  },
-  "flipKeys": {
-    "message": "Comută fără acest meniu"
+    "message": "Până închizi fila"
   },
   "whyPick": {
     "message": "Alege Întunecat ca să schimbi asta."
@@ -131,12 +98,6 @@
   "whyPage": {
     "message": "Browserele nu lasă extensiile să modifice această pagină."
   },
-  "optDarknessHelp": {
-    "message": "Pentru site-urile pe care Shadeflip le inversează. Site-urile cu temă întunecată proprie își păstrează culorile."
-  },
-  "optClick": {
-    "message": "Când dai clic pe butonul din bară"
-  },
   "optClickMenu": {
     "message": "Deschide meniul"
   },
@@ -146,11 +107,80 @@
   "optPageMenu": {
     "message": "Shadeflip în meniul de clic dreapta din pagini"
   },
-  "optShow": {
-    "message": "Afișează"
+  "globalTitle": {
+    "message": "Setare globală"
   },
-  "optHide": {
-    "message": "Ascunde"
+  "globalLight": {
+    "message": "Face luminoase toate site-urile, în afară de cele de mai jos."
+  },
+  "globalDark": {
+    "message": "Face întunecate toate site-urile, în afară de cele de mai jos."
+  },
+  "globalNone": {
+    "message": "Shadeflip schimbă doar site-urile de mai jos."
+  },
+  "onlyBelow": {
+    "message": "Doar cele de mai jos"
+  },
+  "isOn": {
+    "message": "Shadeflip este pornit."
+  },
+  "isOff": {
+    "message": "Shadeflip este oprit."
+  },
+  "stateOn": {
+    "message": "Pornit"
+  },
+  "turnOn": {
+    "message": "Pornește"
+  },
+  "siteTitle": {
+    "message": "Setări pe site"
+  },
+  "siteHelp": {
+    "message": "Aceste site-uri nu urmează setarea globală."
+  },
+  "levelTitle": {
+    "message": "Cât de întunecat e Întunecat?"
+  },
+  "levelHelp": {
+    "message": "Pentru site-uri care nu au propria temă întunecată."
+  },
+  "levelBlackHelp": {
+    "message": "Negru pur"
+  },
+  "levelDimHelp": {
+    "message": "Aproape negru"
+  },
+  "levelSoftHelp": {
+    "message": "Gri închis"
+  },
+  "clickTitle": {
+    "message": "Butonul din bară"
+  },
+  "clickHelp": {
+    "message": "Ce face un clic."
+  },
+  "pageMenuTitle": {
+    "message": "Meniu de clic dreapta"
+  },
+  "rateTitle": {
+    "message": "Îți place Shadeflip?"
+  },
+  "rateHelp": {
+    "message": "O evaluare îi ajută pe alții să îl găsească."
+  },
+  "noteOff": {
+    "message": "Shadeflip nu schimbă acest site."
+  },
+  "noteLight": {
+    "message": "Păstrează acest site luminos."
+  },
+  "noteDark": {
+    "message": "Păstrează acest site întunecat."
+  },
+  "optFollow": {
+    "message": "Urmărește $1"
   },
   "lang": {
     "message": "ro"

@@ -14,27 +14,6 @@
   "optTitle": {
     "message": "Shadeflip સેટિંગ્સ"
   },
-  "optElsewhere": {
-    "message": "બાકીની બધી સાઇટ"
-  },
-  "optElsewhereHelp": {
-    "message": "નીચેની યાદીમાં ન હોય તેવી સાઇટ માટે."
-  },
-  "optModeOff": {
-    "message": "બંધ: સાઇટને જેમ છે તેમ રહેવા દો"
-  },
-  "optModeDark": {
-    "message": "બધે ડાર્ક"
-  },
-  "optModeLight": {
-    "message": "બધે લાઇટ"
-  },
-  "optSites": {
-    "message": "સાઇટ"
-  },
-  "optSitesHelp": {
-    "message": "સાઇટની પોતાની સેટિંગને હંમેશા પ્રાથમિકતા મળે છે. સાઇટ ઉમેરવા માટે તે સાઇટ પર ટૂલબાર બટન પર ક્લિક કરો. જો તમે સાઇટની પોતાની લાઇટ/ડાર્ક સ્વિચ વાપરો, તો અહીં તે બંધ પર સેટ થાય છે."
-  },
   "stateDark": {
     "message": "ડાર્ક"
   },
@@ -56,9 +35,6 @@
   "optShortcut": {
     "message": "શૉર્ટકટ"
   },
-  "optShortcutText": {
-    "message": "$1 હાલની સાઇટને લાઇટ, ડાર્ક અને બંધ વચ્ચે બદલે છે."
-  },
   "optChangeShortcut": {
     "message": "શૉર્ટકટ બદલો"
   },
@@ -67,12 +43,6 @@
   },
   "optShortcutHelp": {
     "message": "about:addons ખોલો, ગિયર આઇકન પર ક્લિક કરો, પછી \"એક્સ્ટેંશન શૉર્ટકટ મેનેજ કરો\" પસંદ કરો."
-  },
-  "optAbout": {
-    "message": "વિશે"
-  },
-  "optRateText": {
-    "message": "જો Shadeflip તમને ઉપયોગી લાગે, તો રેટિંગ બીજા લોકોને તે શોધવામાં મદદ કરે છે."
   },
   "optRateLink": {
     "message": "Shadeflip ને રેટ કરો"
@@ -114,10 +84,7 @@
     "message": "હંમેશાં"
   },
   "rememberTab": {
-    "message": "ફક્ત આ ટૅબ"
-  },
-  "flipKeys": {
-    "message": "આ મેનૂ વિના બદલો"
+    "message": "ટેબ બંધ થાય ત્યાં સુધી"
   },
   "whyPick": {
     "message": "આ બદલવા માટે ડાર્ક પસંદ કરો."
@@ -131,12 +98,6 @@
   "whyPage": {
     "message": "બ્રાઉઝર એક્સ્ટેન્શનને આ પેજ બદલવા દેતા નથી."
   },
-  "optDarknessHelp": {
-    "message": "જે સાઇટના રંગ Shadeflip ઊલટાવે છે તેના માટે. પોતાની ડાર્ક થીમ ધરાવતી સાઇટ પોતાના રંગ જાળવે છે."
-  },
-  "optClick": {
-    "message": "ટૂલબારના બટન પર ક્લિક કરો ત્યારે"
-  },
   "optClickMenu": {
     "message": "મેનૂ ખોલો"
   },
@@ -146,11 +107,80 @@
   "optPageMenu": {
     "message": "પેજના રાઇટ-ક્લિક મેનૂમાં Shadeflip"
   },
-  "optShow": {
-    "message": "બતાવો"
+  "globalTitle": {
+    "message": "ગ્લોબલ સેટિંગ"
   },
-  "optHide": {
-    "message": "છુપાવો"
+  "globalLight": {
+    "message": "નીચેની સાઇટ સિવાય બધી વેબસાઇટ લાઇટ કરે છે."
+  },
+  "globalDark": {
+    "message": "નીચેની સાઇટ સિવાય બધી વેબસાઇટ ડાર્ક કરે છે."
+  },
+  "globalNone": {
+    "message": "Shadeflip ફક્ત નીચેની સાઇટ બદલે છે."
+  },
+  "onlyBelow": {
+    "message": "ફક્ત નીચેની સાઇટ"
+  },
+  "isOn": {
+    "message": "Shadeflip ચાલુ છે."
+  },
+  "isOff": {
+    "message": "Shadeflip બંધ છે."
+  },
+  "stateOn": {
+    "message": "ચાલુ"
+  },
+  "turnOn": {
+    "message": "ચાલુ કરો"
+  },
+  "siteTitle": {
+    "message": "સાઇટ સેટિંગ"
+  },
+  "siteHelp": {
+    "message": "આ સાઇટ પર ગ્લોબલ સેટિંગ લાગુ પડતી નથી."
+  },
+  "levelTitle": {
+    "message": "ડાર્ક કેટલું ડાર્ક?"
+  },
+  "levelHelp": {
+    "message": "જે સાઇટની પોતાની ડાર્ક થીમ નથી તેના માટે."
+  },
+  "levelBlackHelp": {
+    "message": "પૂરું કાળું"
+  },
+  "levelDimHelp": {
+    "message": "લગભગ કાળું"
+  },
+  "levelSoftHelp": {
+    "message": "ઘેરો રાખોડી"
+  },
+  "clickTitle": {
+    "message": "ટૂલબાર બટન"
+  },
+  "clickHelp": {
+    "message": "એક ક્લિકથી શું થાય છે."
+  },
+  "pageMenuTitle": {
+    "message": "રાઇટ-ક્લિક મેનૂ"
+  },
+  "rateTitle": {
+    "message": "Shadeflip ગમે છે?"
+  },
+  "rateHelp": {
+    "message": "રેટિંગ બીજા લોકોને તે શોધવામાં મદદ કરે છે."
+  },
+  "noteOff": {
+    "message": "Shadeflip આ સાઇટમાં કંઈ બદલતું નથી."
+  },
+  "noteLight": {
+    "message": "આ સાઇટને લાઇટ રાખે છે."
+  },
+  "noteDark": {
+    "message": "આ સાઇટને ડાર્ક રાખે છે."
+  },
+  "optFollow": {
+    "message": "$1 ને ફોલો કરો"
   },
   "lang": {
     "message": "gu"

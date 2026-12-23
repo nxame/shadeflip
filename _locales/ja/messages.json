@@ -14,27 +14,6 @@
   "optTitle": {
     "message": "Shadeflip の設定"
   },
-  "optElsewhere": {
-    "message": "その他すべてのサイト"
-  },
-  "optElsewhereHelp": {
-    "message": "下のリストにないサイトに適用されます。"
-  },
-  "optModeOff": {
-    "message": "オフ: サイトをそのままにする"
-  },
-  "optModeDark": {
-    "message": "すべてダーク"
-  },
-  "optModeLight": {
-    "message": "すべてライト"
-  },
-  "optSites": {
-    "message": "サイト"
-  },
-  "optSitesHelp": {
-    "message": "サイトごとの設定が常に優先されます。追加するには、そのサイトでツールバーのボタンをクリックします。サイト自身のライト/ダーク切り替えを使うと、ここではオフになります。"
-  },
   "stateDark": {
     "message": "ダーク"
   },
@@ -56,9 +35,6 @@
   "optShortcut": {
     "message": "ショートカット"
   },
-  "optShortcutText": {
-    "message": "$1 で現在のサイトをライト、ダーク、オフの順に切り替えます。"
-  },
   "optChangeShortcut": {
     "message": "ショートカットを変更"
   },
@@ -67,12 +43,6 @@
   },
   "optShortcutHelp": {
     "message": "about:addons を開き、歯車アイコンをクリックして「拡張機能のショートカットキーの管理」を選びます。"
-  },
-  "optAbout": {
-    "message": "情報"
-  },
-  "optRateText": {
-    "message": "Shadeflip が役に立ったら、評価をいただけるとほかの人が見つけやすくなります。"
   },
   "optRateLink": {
     "message": "Shadeflip を評価"
@@ -114,10 +84,7 @@
     "message": "常に"
   },
   "rememberTab": {
-    "message": "このタブのみ"
-  },
-  "flipKeys": {
-    "message": "メニューを開かずに切り替え"
+    "message": "タブを閉じるまで"
   },
   "whyPick": {
     "message": "変更するには「ダーク」を選んでください。"
@@ -131,12 +98,6 @@
   "whyPage": {
     "message": "ブラウザの制限により、拡張機能はこのページを変更できません。"
   },
-  "optDarknessHelp": {
-    "message": "Shadeflip が色を反転するサイト用です。独自のダークテーマがあるサイトの色は変わりません。"
-  },
-  "optClick": {
-    "message": "ツールバーのボタンをクリックしたとき"
-  },
   "optClickMenu": {
     "message": "メニューを開く"
   },
@@ -146,11 +107,80 @@
   "optPageMenu": {
     "message": "ページの右クリックメニューの Shadeflip"
   },
-  "optShow": {
-    "message": "表示"
+  "globalTitle": {
+    "message": "全体の設定"
   },
-  "optHide": {
-    "message": "非表示"
+  "globalLight": {
+    "message": "下のサイトを除き、すべてのウェブサイトをライトにします。"
+  },
+  "globalDark": {
+    "message": "下のサイトを除き、すべてのウェブサイトをダークにします。"
+  },
+  "globalNone": {
+    "message": "Shadeflip は下のサイトだけを変更します。"
+  },
+  "onlyBelow": {
+    "message": "下のサイトのみ"
+  },
+  "isOn": {
+    "message": "Shadeflip はオンです。"
+  },
+  "isOff": {
+    "message": "Shadeflip はオフです。"
+  },
+  "stateOn": {
+    "message": "オン"
+  },
+  "turnOn": {
+    "message": "オンにする"
+  },
+  "siteTitle": {
+    "message": "サイトごとの設定"
+  },
+  "siteHelp": {
+    "message": "これらのサイトに全体の設定は適用されません。"
+  },
+  "levelTitle": {
+    "message": "ダークの暗さ"
+  },
+  "levelHelp": {
+    "message": "独自のダークテーマがないサイトに使われます。"
+  },
+  "levelBlackHelp": {
+    "message": "真っ黒"
+  },
+  "levelDimHelp": {
+    "message": "ほぼ黒"
+  },
+  "levelSoftHelp": {
+    "message": "濃いグレー"
+  },
+  "clickTitle": {
+    "message": "ツールバーのボタン"
+  },
+  "clickHelp": {
+    "message": "1 回クリックしたときの動作。"
+  },
+  "pageMenuTitle": {
+    "message": "右クリックメニュー"
+  },
+  "rateTitle": {
+    "message": "Shadeflip を気に入りましたか？"
+  },
+  "rateHelp": {
+    "message": "評価をいただけると、ほかの人が見つけやすくなります。"
+  },
+  "noteOff": {
+    "message": "Shadeflip はこのサイトを変更しません。"
+  },
+  "noteLight": {
+    "message": "このサイトをライトに保ちます。"
+  },
+  "noteDark": {
+    "message": "このサイトをダークに保ちます。"
+  },
+  "optFollow": {
+    "message": "$1 をフォロー"
   },
   "lang": {
     "message": "ja"

@@ -50,9 +50,9 @@ a { color: inherit; text-underline-offset: 3px; }
 /* Small choices: a moon or a dot, and a word. */
 .pick { display: flex; flex-wrap: wrap; gap: 0 18px; }
 .pick button { display: flex; align-items: center; gap: 7px; min-height: 44px; color: var(--dim); text-align: start; transition: color .2s; }
-.pick button:hover:enabled, .pick [aria-pressed=true] { color: var(--ink); }
+.pick button:hover:enabled:not([aria-disabled=true]), .pick [aria-pressed=true] { color: var(--ink); }
 .pick [aria-pressed=true] { font-weight: 680; }
-.pick button:disabled { opacity: .45; }
+.pick button:disabled, .pick [aria-disabled=true] { opacity: .55; }
 .dots button::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px currentColor; }
 .dots [aria-pressed=true]::before { background: var(--on); box-shadow: 0 0 10px var(--on); }
 .pick svg { flex: none; width: 20px; height: 20px; overflow: visible; }
@@ -60,8 +60,8 @@ a { color: inherit; text-underline-offset: 3px; }
 .pick path { fill: #ffe3b0; }
 .pick [aria-pressed=true] svg { filter: drop-shadow(0 0 6px var(--on)); }
 
-.why { margin: 0; font-size: 14px; font-weight: 560; color: var(--why); }
-.why:empty { display: none; }
+.note { margin: 0; font-size: 14px; color: var(--dim); }
+.why { font-weight: 560; color: var(--why); }
 .keys { display: inline-flex; flex-wrap: wrap; gap: 5px; }
 kbd { display: grid; place-items: center; min-width: 30px; height: 29px; padding: 0 8px; border-radius: 7px; background: linear-gradient(#34363d, #15161a); box-shadow: inset 0 1px #ffffff40, 0 2px 0 #000, 0 3px 7px #0006; color: #fff; font: 600 14px/1 system-ui, sans-serif; }
 

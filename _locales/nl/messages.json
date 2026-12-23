@@ -14,27 +14,6 @@
   "optTitle": {
     "message": "Shadeflip-instellingen"
   },
-  "optElsewhere": {
-    "message": "Overal elders"
-  },
-  "optElsewhereHelp": {
-    "message": "Voor sites die niet in de lijst hieronder staan."
-  },
-  "optModeOff": {
-    "message": "Uit: sites laten zoals ze zijn"
-  },
-  "optModeDark": {
-    "message": "Overal donker"
-  },
-  "optModeLight": {
-    "message": "Overal licht"
-  },
-  "optSites": {
-    "message": "Sites"
-  },
-  "optSitesHelp": {
-    "message": "De instelling van een site gaat altijd voor. Klik op een site op de werkbalkknop om die toe te voegen. Als je de eigen licht/donker-schakelaar van een site gebruikt, staat die hier op Uit."
-  },
   "stateDark": {
     "message": "Donker"
   },
@@ -56,9 +35,6 @@
   "optShortcut": {
     "message": "Sneltoets"
   },
-  "optShortcutText": {
-    "message": "$1 schakelt de huidige site tussen Licht, Donker en Uit."
-  },
   "optChangeShortcut": {
     "message": "Sneltoets wijzigen"
   },
@@ -67,12 +43,6 @@
   },
   "optShortcutHelp": {
     "message": "Open about:addons, klik op het tandwiel en daarna op \"Sneltoetsen voor extensies beheren\"."
-  },
-  "optAbout": {
-    "message": "Over"
-  },
-  "optRateText": {
-    "message": "Als je iets aan Shadeflip hebt, helpt een beoordeling anderen om het te vinden."
   },
   "optRateLink": {
     "message": "Shadeflip beoordelen"
@@ -114,10 +84,7 @@
     "message": "Altijd"
   },
   "rememberTab": {
-    "message": "Alleen dit tabblad"
-  },
-  "flipKeys": {
-    "message": "Omschakelen zonder dit menu"
+    "message": "Tot het tabblad dichtgaat"
   },
   "whyPick": {
     "message": "Kies Donker om dit te wijzigen."
@@ -131,12 +98,6 @@
   "whyPage": {
     "message": "Browsers laten extensies deze pagina niet wijzigen."
   },
-  "optDarknessHelp": {
-    "message": "Voor sites die Shadeflip omkeert. Sites met een eigen donker thema houden hun eigen kleuren."
-  },
-  "optClick": {
-    "message": "Als je op de knop in de werkbalk klikt"
-  },
   "optClickMenu": {
     "message": "Het menu openen"
   },
@@ -146,11 +107,80 @@
   "optPageMenu": {
     "message": "Shadeflip in het rechtermuisknopmenu op pagina's"
   },
-  "optShow": {
-    "message": "Tonen"
+  "globalTitle": {
+    "message": "Algemene instelling"
   },
-  "optHide": {
-    "message": "Verbergen"
+  "globalLight": {
+    "message": "Maakt alle websites licht, behalve de sites hieronder."
+  },
+  "globalDark": {
+    "message": "Maakt alle websites donker, behalve de sites hieronder."
+  },
+  "globalNone": {
+    "message": "Shadeflip verandert alleen de sites hieronder."
+  },
+  "onlyBelow": {
+    "message": "Alleen sites hieronder"
+  },
+  "isOn": {
+    "message": "Shadeflip staat aan."
+  },
+  "isOff": {
+    "message": "Shadeflip staat uit."
+  },
+  "stateOn": {
+    "message": "Aan"
+  },
+  "turnOn": {
+    "message": "Aanzetten"
+  },
+  "siteTitle": {
+    "message": "Instellingen per site"
+  },
+  "siteHelp": {
+    "message": "Voor deze sites geldt de algemene instelling niet."
+  },
+  "levelTitle": {
+    "message": "Hoe donker is Donker?"
+  },
+  "levelHelp": {
+    "message": "Voor sites zonder eigen donker thema."
+  },
+  "levelBlackHelp": {
+    "message": "Helemaal zwart"
+  },
+  "levelDimHelp": {
+    "message": "Bijna zwart"
+  },
+  "levelSoftHelp": {
+    "message": "Donkergrijs"
+  },
+  "clickTitle": {
+    "message": "Werkbalkknop"
+  },
+  "clickHelp": {
+    "message": "Wat één klik doet."
+  },
+  "pageMenuTitle": {
+    "message": "Rechtermuisknopmenu"
+  },
+  "rateTitle": {
+    "message": "Vind je Shadeflip fijn?"
+  },
+  "rateHelp": {
+    "message": "Een beoordeling helpt anderen om het te vinden."
+  },
+  "noteOff": {
+    "message": "Shadeflip verandert deze site niet."
+  },
+  "noteLight": {
+    "message": "Houdt deze site licht."
+  },
+  "noteDark": {
+    "message": "Houdt deze site donker."
+  },
+  "optFollow": {
+    "message": "Volg $1"
   },
   "lang": {
     "message": "nl"

@@ -26,12 +26,14 @@ const toggle = (tab) => send(tab, { type: 'toggle' });
 // --- the toolbar button ------------------------------------------------------
 
 // A click opens the menu (popup.html) or, as before 2.0, flips the site. New
-// installs start with the menu; with nothing stored, a click flips.
+// installs start with the menu; with nothing stored, a click flips. While
+// Shadeflip is off on all sites it opens the menu, which can turn it back on.
 const POPUP = api.runtime.getURL('popup.html');
 async function button() {
-  const { click } = await api.storage.local.get('click');
-  await api.action.setPopup({ popup: click === 'menu' ? POPUP : '' });
-  return click === 'menu';
+  const [{ click }, { paused }] = await Promise.all([api.storage.local.get('click'), api.storage.sync.get('paused')]);
+  const menu = click === 'menu' || !!paused;
+  await api.action.setPopup({ popup: menu ? POPUP : '' });
+  return menu;
 }
 button();
 
@@ -106,6 +108,7 @@ api.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     tabId,
     title: msg.unsaved
       ? t('tipUnsaved') || "Shadeflip: couldn't save this site. The list may be full (512 sites)."
+      : msg.paused ? t('isOff') || 'Shadeflip is off.'
       : click === 'menu' ? `Shadeflip: ${host}, ${name[msg.want]}`
         : t('tipState', [host, name[msg.want], next])
           || `Shadeflip for: ${host} is ${name[msg.want]}. Click for ${next}.`,
@@ -134,6 +137,10 @@ api.runtime.onInstalled.addListener(async ({ reason, previousVersion }) => {
   const [sync, local] = await Promise.all([api.storage.sync.get(null), api.storage.local.get(null)]);
   const stale = Object.keys(local).filter((k) => k.startsWith('c:') && !(('s:' + k.slice(2)) in sync));
   api.storage.local.remove([...stale, 'attr']); // attr: a 1.0.2 test build's name
+  // Off means something only against "all websites light" or "dark".
+  if (!sync.mode || sync.mode === 'off') {
+    api.storage.sync.remove(Object.keys(sync).filter((k) => k.startsWith('s:') && sync[k] === 'off'));
+  }
 
   menu();
 });
@@ -143,6 +150,10 @@ api.runtime.onInstalled.addListener(async ({ reason, previousVersion }) => {
 // The same choices on the toolbar button ("b:") and on pages ("p:"), where
 // the browser puts them under one Shadeflip item. Made again at each browser
 // start so they follow a change of browser language.
+// The store this copy came from. ui.js has the same.
+const RATE = POPUP.startsWith('moz-extension:')
+  ? 'https://addons.mozilla.org/firefox/addon/shadeflip/reviews/'
+  : 'https://chromewebstore.google.com/detail/shadeflip/nbdfmpknchaboakjefemnlkfffjohkjk/reviews';
 const WEB = ['http://*/*', 'https://*/*'];
 let menuJob = Promise.resolve();
 function menu() {
@@ -161,20 +172,26 @@ function menu() {
       add({ ...at, id: `${p}:level`, title: t('darkness', 'Darkness'), enabled: false });
       const levels = [t('levelBlack', 'Black'), t('levelDim', 'Dim'), t('levelSoft', 'Soft')];
       levels.forEach((title, i) => add({ ...at, id: `${p}:${i}`, type: 'radio', title, parentId: `${p}:level`, checked: !i }));
+      if (p === 'p') {
+        add({ ...at, id: 'line', type: 'separator' });
+        add({ ...at, id: 'p:options', title: t('settings', 'Settings') });
+        add({ ...at, id: 'p:rate', title: t('optRateLink', 'Rate Shadeflip') });
+      }
     }
     add({ id: 'options', title: t('optTitle', 'Shadeflip settings'), contexts: ['action'] });
+    add({ id: 'rate', title: t('optRateLink', 'Rate Shadeflip'), contexts: ['action'] });
   }).then(ask, () => {});
 }
 
 // Tick what the tab in front is set to.
-function check({ want = 'off', flipped = false, level = 0 }) {
+function check({ want = 'off', flipped = false, level = 0, paused = false }) {
   if (!api.contextMenus) return;
   menuJob = menuJob.then(async () => {
     const { pageMenu } = await api.storage.local.get('pageMenu');
     const set = (id, change) => Promise.resolve(api.contextMenus.update(id, change)).catch(() => {});
     for (const p of pageMenu ? ['b', 'p'] : ['b']) {
       await Promise.all([
-        ...WANTS.map((w) => set(`${p}:${w}`, { checked: w === want })),
+        ...WANTS.map((w) => set(`${p}:${w}`, { checked: w === want, enabled: !paused })),
         ...[0, 1, 2].map((l) => set(`${p}:${l}`, { checked: l === level })),
         set(`${p}:level`, { enabled: want === 'dark' && flipped }),
       ]);
@@ -192,14 +209,19 @@ if (api.contextMenus) {
   api.windows?.onFocusChanged.addListener((id) => { if (id !== api.windows.WINDOW_ID_NONE) ask(); });
   api.contextMenus.onClicked.addListener(async (info, tab) => {
     const id = String(info.menuItemId);
-    if (id === 'options') return api.runtime.openOptionsPage();
-    const pick = id.slice(2);
+    const pick = id.replace(/^[bp]:/, '');
+    if (pick === 'options') return api.runtime.openOptionsPage();
+    if (pick === 'rate') return api.tabs.create({ url: RATE });
     if (WANTS.includes(pick)) await send(tab, { type: 'set', want: pick });
     else await api.storage.sync.set({ level: +pick });
     ask(); // the browser has ticked the item even where nothing could change
   });
 }
 api.storage.onChanged.addListener((changes, area) => {
+  if (area === 'sync' && 'paused' in changes) {
+    button();
+    ask();
+  }
   if (area !== 'local') return;
   if ('click' in changes) button();
   if ('pageMenu' in changes) menu();

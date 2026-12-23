@@ -14,27 +14,6 @@
   "optTitle": {
     "message": "Shadeflip beállítások"
   },
-  "optElsewhere": {
-    "message": "Minden más webhelyen"
-  },
-  "optElsewhereHelp": {
-    "message": "Azokra a webhelyekre, amelyek nincsenek az alábbi listán."
-  },
-  "optModeOff": {
-    "message": "Ki: a webhelyek maradjanak, ahogy vannak"
-  },
-  "optModeDark": {
-    "message": "Mindenhol sötét"
-  },
-  "optModeLight": {
-    "message": "Mindenhol világos"
-  },
-  "optSites": {
-    "message": "Webhelyek"
-  },
-  "optSitesHelp": {
-    "message": "A webhely saját beállítása mindig elsőbbséget élvez. Webhely hozzáadásához kattints rajta az eszköztár gombjára. Ha a webhely saját világos/sötét kapcsolóját használod, itt Ki állapotba kerül."
-  },
   "stateDark": {
     "message": "Sötét"
   },
@@ -56,9 +35,6 @@
   "optShortcut": {
     "message": "Gyorsbillentyű"
   },
-  "optShortcutText": {
-    "message": "$1 az aktuális webhelyet váltja a Világos, Sötét és Ki között."
-  },
   "optChangeShortcut": {
     "message": "Gyorsbillentyű módosítása"
   },
@@ -67,12 +43,6 @@
   },
   "optShortcutHelp": {
     "message": "Nyisd meg az about:addons oldalt, kattints a fogaskerékre, majd a „Kiegészítők gyorsbillentyűinek kezelése” pontra."
-  },
-  "optAbout": {
-    "message": "Névjegy"
-  },
-  "optRateText": {
-    "message": "Ha hasznos számodra a Shadeflip, egy értékelés segít másoknak megtalálni."
   },
   "optRateLink": {
     "message": "Shadeflip értékelése"
@@ -114,10 +84,7 @@
     "message": "Mindig"
   },
   "rememberTab": {
-    "message": "Csak ez a lap"
-  },
-  "flipKeys": {
-    "message": "Váltás a menü nélkül"
+    "message": "A lap bezárásáig"
   },
   "whyPick": {
     "message": "A módosításhoz válaszd ezt: Sötét."
@@ -131,12 +98,6 @@
   "whyPage": {
     "message": "A böngészők nem engedik, hogy bővítmények módosítsák ezt az oldalt."
   },
-  "optDarknessHelp": {
-    "message": "Azokhoz a webhelyekhez, amelyek színeit a Shadeflip megfordítja. A saját sötét témájú webhelyek megtartják a színeiket."
-  },
-  "optClick": {
-    "message": "Ha az eszköztár gombjára kattintasz"
-  },
   "optClickMenu": {
     "message": "Menü megnyitása"
   },
@@ -146,11 +107,80 @@
   "optPageMenu": {
     "message": "Shadeflip az oldalak jobb gombos menüjében"
   },
-  "optShow": {
-    "message": "Megjelenítés"
+  "globalTitle": {
+    "message": "Általános beállítás"
   },
-  "optHide": {
-    "message": "Elrejtés"
+  "globalLight": {
+    "message": "Minden webhelyet világossá tesz, az alábbiak kivételével."
+  },
+  "globalDark": {
+    "message": "Minden webhelyet sötétté tesz, az alábbiak kivételével."
+  },
+  "globalNone": {
+    "message": "A Shadeflip csak az alábbi webhelyeket módosítja."
+  },
+  "onlyBelow": {
+    "message": "Csak az alábbiak"
+  },
+  "isOn": {
+    "message": "A Shadeflip be van kapcsolva."
+  },
+  "isOff": {
+    "message": "A Shadeflip ki van kapcsolva."
+  },
+  "stateOn": {
+    "message": "Be"
+  },
+  "turnOn": {
+    "message": "Bekapcsolás"
+  },
+  "siteTitle": {
+    "message": "Webhelyek beállításai"
+  },
+  "siteHelp": {
+    "message": "Ezekre a webhelyekre nem vonatkozik az általános beállítás."
+  },
+  "levelTitle": {
+    "message": "Mennyire sötét a Sötét?"
+  },
+  "levelHelp": {
+    "message": "Olyan webhelyekhez, amelyeknek nincs saját sötét témájuk."
+  },
+  "levelBlackHelp": {
+    "message": "Teljesen fekete"
+  },
+  "levelDimHelp": {
+    "message": "Majdnem fekete"
+  },
+  "levelSoftHelp": {
+    "message": "Sötétszürke"
+  },
+  "clickTitle": {
+    "message": "Eszköztárgomb"
+  },
+  "clickHelp": {
+    "message": "Mit csinál egy kattintás."
+  },
+  "pageMenuTitle": {
+    "message": "Jobb gombos menü"
+  },
+  "rateTitle": {
+    "message": "Tetszik a Shadeflip?"
+  },
+  "rateHelp": {
+    "message": "Egy értékelés segít másoknak megtalálni."
+  },
+  "noteOff": {
+    "message": "A Shadeflip nem módosítja ezt a webhelyet."
+  },
+  "noteLight": {
+    "message": "Világosan tartja ezt a webhelyet."
+  },
+  "noteDark": {
+    "message": "Sötéten tartja ezt a webhelyet."
+  },
+  "optFollow": {
+    "message": "$1 követése"
   },
   "lang": {
     "message": "hu"

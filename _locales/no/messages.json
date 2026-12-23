@@ -14,27 +14,6 @@
   "optTitle": {
     "message": "Innstillinger for Shadeflip"
   },
-  "optElsewhere": {
-    "message": "Alle andre steder"
-  },
-  "optElsewhereHelp": {
-    "message": "For nettsteder som ikke står i listen nedenfor."
-  },
-  "optModeOff": {
-    "message": "Av: la nettsteder være som de er"
-  },
-  "optModeDark": {
-    "message": "Mørk overalt"
-  },
-  "optModeLight": {
-    "message": "Lys overalt"
-  },
-  "optSites": {
-    "message": "Nettsteder"
-  },
-  "optSitesHelp": {
-    "message": "Et nettsteds egen innstilling gjelder alltid først. Klikk på knappen i verktøylinjen på et nettsted for å legge det til. Hvis du bruker nettstedets egen lys/mørk-bryter, settes det til Av her."
-  },
   "stateDark": {
     "message": "Mørk"
   },
@@ -56,9 +35,6 @@
   "optShortcut": {
     "message": "Hurtigtast"
   },
-  "optShortcutText": {
-    "message": "$1 bytter det gjeldende nettstedet mellom Lys, Mørk og Av."
-  },
   "optChangeShortcut": {
     "message": "Endre hurtigtast"
   },
@@ -67,12 +43,6 @@
   },
   "optShortcutHelp": {
     "message": "Åpne about:addons, klikk på tannhjulet og deretter på «Behandle snarveier for utvidelser»."
-  },
-  "optAbout": {
-    "message": "Om"
-  },
-  "optRateText": {
-    "message": "Hvis du har nytte av Shadeflip, hjelper en vurdering andre med å finne det."
   },
   "optRateLink": {
     "message": "Vurder Shadeflip"
@@ -114,10 +84,7 @@
     "message": "Alltid"
   },
   "rememberTab": {
-    "message": "Bare denne fanen"
-  },
-  "flipKeys": {
-    "message": "Bytt uten denne menyen"
+    "message": "Til fanen lukkes"
   },
   "whyPick": {
     "message": "Velg Mørk for å endre dette."
@@ -131,12 +98,6 @@
   "whyPage": {
     "message": "Nettlesere lar ikke utvidelser endre denne siden."
   },
-  "optDarknessHelp": {
-    "message": "For nettsteder Shadeflip inverterer. Nettsteder med eget mørkt tema beholder sine egne farger."
-  },
-  "optClick": {
-    "message": "Når du klikker på knappen på verktøylinjen"
-  },
   "optClickMenu": {
     "message": "Åpne menyen"
   },
@@ -146,11 +107,80 @@
   "optPageMenu": {
     "message": "Shadeflip i høyreklikkmenyen på sider"
   },
-  "optShow": {
-    "message": "Vis"
+  "globalTitle": {
+    "message": "Global innstilling"
   },
-  "optHide": {
-    "message": "Skjul"
+  "globalLight": {
+    "message": "Gjør alle nettsteder lyse, bortsett fra dem nedenfor."
+  },
+  "globalDark": {
+    "message": "Gjør alle nettsteder mørke, bortsett fra dem nedenfor."
+  },
+  "globalNone": {
+    "message": "Shadeflip endrer bare nettstedene nedenfor."
+  },
+  "onlyBelow": {
+    "message": "Bare dem nedenfor"
+  },
+  "isOn": {
+    "message": "Shadeflip er på."
+  },
+  "isOff": {
+    "message": "Shadeflip er av."
+  },
+  "stateOn": {
+    "message": "På"
+  },
+  "turnOn": {
+    "message": "Slå på"
+  },
+  "siteTitle": {
+    "message": "Innstillinger for nettsteder"
+  },
+  "siteHelp": {
+    "message": "Disse nettstedene følger ikke den globale innstillingen."
+  },
+  "levelTitle": {
+    "message": "Hvor mørk er Mørk?"
+  },
+  "levelHelp": {
+    "message": "Brukes på nettsteder uten eget mørkt tema."
+  },
+  "levelBlackHelp": {
+    "message": "Helt svart"
+  },
+  "levelDimHelp": {
+    "message": "Nesten svart"
+  },
+  "levelSoftHelp": {
+    "message": "Mørkegrå"
+  },
+  "clickTitle": {
+    "message": "Knapp på verktøylinjen"
+  },
+  "clickHelp": {
+    "message": "Hva ett klikk gjør."
+  },
+  "pageMenuTitle": {
+    "message": "Høyreklikkmeny"
+  },
+  "rateTitle": {
+    "message": "Liker du Shadeflip?"
+  },
+  "rateHelp": {
+    "message": "En vurdering hjelper andre med å finne det."
+  },
+  "noteOff": {
+    "message": "Shadeflip endrer ikke dette nettstedet."
+  },
+  "noteLight": {
+    "message": "Holder nettstedet lyst."
+  },
+  "noteDark": {
+    "message": "Holder nettstedet mørkt."
+  },
+  "optFollow": {
+    "message": "Følg $1"
   },
   "lang": {
     "message": "no"

@@ -1,50 +1,65 @@
-const setMode = choices('mode', (mode) => api.storage.sync.set({ mode }));
 const setLevel = choices('level', (v) => api.storage.sync.set({ level: +v }));
 const setClick = choices('click', (click) => api.storage.local.set({ click }));
-const setPageMenu = choices('page-menu', (v) => api.storage.local.set({ pageMenu: v === 'true' }));
-let newWant = 'dark';
-const setNew = choices('new-want', (v) => setNew(newWant = v));
-setNew(newWant);
 $('page-menu-section').hidden = !api.contextMenus; // Firefox for Android
 
 let mode = 'off';
+async function pickMode(want) {
+  await api.storage.sync.set({ mode: want });
+  if (want !== 'off') return;
+  // Off entries only hold out against "all websites light" or "dark".
+  const all = await api.storage.sync.get(null);
+  api.storage.sync.remove(Object.keys(all).filter((k) => k.startsWith('s:') && all[k] === 'off'));
+}
+const setMode = choices('mode', pickMode);
 const scene = eclipse({
   canvas: $('sky'),
   disc: $('disc'),
-  onPick: (want) => api.storage.sync.set({ mode: want }),
-  onStep: () => api.storage.sync.set({ mode: WANTS[(WANTS.indexOf(mode) + 1) % 3] }),
+  onPick: pickMode,
+  onStep: () => pickMode(WANTS[(WANTS.indexOf(mode) + 1) % 3]),
 });
 
+let newWant = 'dark';
+const setNew = choices('new-want', (v) => setNew(newWant = v));
+setNew(newWant);
+
 const LABELS = { light: t('stateLight') || 'Light', dark: t('stateDark') || 'Dark', off: t('stateOff') || 'Off' };
+const ON = t('stateOn') || 'On';
 const MODES = {
-  light: t('optModeLight') || 'Light everywhere',
-  dark: t('optModeDark') || 'Dark everywhere',
-  off: t('optModeOff') || 'Off: leave sites as they are',
+  light: t('globalLight') || 'Turns all websites light, except the sites below.',
+  dark: t('globalDark') || 'Turns all websites dark, except the sites below.',
+  off: t('globalNone') || 'Shadeflip changes only the sites below.',
 };
-{
-  // The sentence around the key combination; the keys go where $1 is.
-  const [before, after] = (t('optShortcutText', '\u0001') || '').split('\u0001');
-  if (after !== undefined) $('shortcut-text').replaceChildren(before, $('shortcut'), after);
-}
+$('follow').textContent = t('optFollow', '@theadriannoel') || 'Follow @theadriannoel';
 $('version').textContent = `Shadeflip ${api.runtime.getManifest().version}`;
 
+$('power').onclick = () => ($('power').ariaChecked === 'true' ? api.storage.sync.set({ paused: true }) : api.storage.sync.remove('paused'));
+$('page-menu').onclick = () => api.storage.local.set({ pageMenu: $('page-menu').ariaChecked !== 'true' });
+
+const el = (tag, props, ...kids) => {
+  const e = Object.assign(document.createElement(tag), props);
+  e.append(...kids);
+  return e;
+};
+
 function row(key, value) {
-  const li = document.createElement('li');
-  const host = Object.assign(document.createElement('span'), { textContent: key.slice(2) });
-  const pick = Object.assign(document.createElement('div'), { className: 'pick dots', role: 'group', ariaLabel: key.slice(2) });
+  const name = key.slice(2);
+  const pick = el('div', { className: 'seg', role: 'group', ariaLabel: name });
   for (const want of WANTS) {
-    const b = Object.assign(document.createElement('button'), { ariaPressed: want === value });
+    if (want === 'off' && mode === 'off') continue; // already so without an entry
+    const b = el('button', { ariaPressed: want === value, textContent: LABELS[want] });
     b.dataset.v = want;
-    b.append(Object.assign(document.createElement('span'), { textContent: LABELS[want] }));
     b.onclick = () => api.storage.sync.set({ [key]: want });
     pick.append(b);
   }
-  const remove = Object.assign(document.createElement('button'), { textContent: t('optRemove') || 'Remove' });
+  const remove = el('button', { className: 'x', textContent: '×', title: t('optRemove') || 'Remove', ariaLabel: `${t('optRemove') || 'Remove'}: ${name}` });
   remove.onclick = () => {
     api.storage.sync.remove(key);
-    api.storage.local.remove('c:' + key.slice(2));
+    api.storage.local.remove('c:' + name);
   };
-  li.append(host, pick, remove);
+  const host = el('span', { className: 'host' }, name);
+  if (value === 'off') host.append(el('small', { textContent: t('noteOff') || 'Shadeflip leaves this site alone.' }));
+  const li = el('li', {}, el('span', { className: 'dot' }), host, pick, remove);
+  li.dataset.w = value;
   return li;
 }
 
@@ -52,18 +67,30 @@ async function render() {
   const [all, local] = await Promise.all([api.storage.sync.get(null), api.storage.local.get(['click', 'pageMenu'])]);
   mode = WANTS.includes(all.mode) ? all.mode : 'off';
   const level = [0, 1, 2].includes(all.level) ? all.level : 0;
-  document.body.dataset.s = mode;
-  scene(mode, level);
-  setMode(mode);
+  const on = !all.paused;
+  document.body.dataset.s = on ? mode : 'off';
+  document.body.classList.toggle('paused', !on);
+  scene(on ? mode : 'off', level);
+  $('power').ariaChecked = on;
+  $('power-text').textContent = on ? t('isOn') || 'Shadeflip is on.' : t('isOff') || 'Shadeflip is off.';
+  setMode(mode, !on);
+  $('disc').disabled = !on;
   $('mode-text').textContent = MODES[mode];
   setLevel(level);
   setClick(local.click === 'menu' ? 'menu' : 'flip');
-  setPageMenu(!!local.pageMenu);
+  $('page-menu').ariaChecked = !!local.pageMenu;
+  $('page-menu-text').textContent = local.pageMenu ? ON : LABELS.off;
+
+  $('site-text').textContent = mode === 'off' ? '' : t('siteHelp') || 'These sites ignore the global setting.';
+  $('new-want').querySelector('[data-v=off]').hidden = mode === 'off';
+  if (mode === 'off' && newWant === 'off') setNew(newWant = 'dark');
 
   // Redrawing the list must not lose the keyboard's place in it.
   const list = $('sites');
   const at = [...list.querySelectorAll('button')].indexOf(document.activeElement);
-  list.replaceChildren(...Object.keys(all).filter((k) => k.startsWith('s:')).sort().map((k) => row(k, all[k])));
+  const sites = Object.keys(all).filter((k) => k.startsWith('s:') && !(mode === 'off' && all[k] === 'off')).sort();
+  $('count').textContent = sites.length;
+  list.replaceChildren(...sites.map((k) => row(k, all[k])));
   if (at >= 0) list.querySelectorAll('button')[at]?.focus();
   showKeys($('shortcut'));
 }
@@ -90,11 +117,6 @@ $('shortcuts').onclick = async (e) => {
   $('shortcut-help').hidden = false;
 };
 addEventListener('focus', () => showKeys($('shortcut'))); // back from changing it
-
-// The rating link goes to the store this copy came from.
-if (api.runtime.getURL('').startsWith('moz-extension:')) {
-  $('rate').href = 'https://addons.mozilla.org/firefox/addon/shadeflip/reviews/';
-}
 
 api.storage.onChanged.addListener((_, area) => (area === 'sync' || area === 'local') && render());
 render();

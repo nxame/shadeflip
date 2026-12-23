@@ -8,10 +8,14 @@ main { position: relative; padding: 22px 20px 14px; }
 .row { display: flex; align-items: center; justify-content: space-between; gap: 0 14px; min-height: 46px; font-size: 14.5px; }
 .row > span:first-child { color: var(--dim); }
 .row .pick { justify-content: flex-end; }
-#why { padding-bottom: 6px; }
+#note { padding: 2px 0 6px; text-align: center; }
+.paused .row:not(.foot) { display: none; }
+#turn-on { display: block; min-height: 40px; margin: 2px auto 8px; padding: 0 20px; border-radius: 20px; background: var(--ink); color: var(--deep); font-weight: 650; }
 #private { text-align: end; }
 .row .pick button { min-height: 36px; }
 .foot { margin-top: 0; font-size: 13.5px; }
+.short { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
 .foot .keys { flex: none; }
+.foot a:hover { color: var(--ink); }
 /* Firefox for Android opens the menu as a page. */
 @media (min-width: 420px) { body { margin: 0 auto; } }

@@ -14,27 +14,6 @@
   "optTitle": {
     "message": "Shadeflip nustatymai"
   },
-  "optElsewhere": {
-    "message": "Visur kitur"
-  },
-  "optElsewhereHelp": {
-    "message": "Svetainėms, kurių nėra toliau pateiktame sąraše."
-  },
-  "optModeOff": {
-    "message": "Išjungta: palikti svetaines tokias, kokios yra"
-  },
-  "optModeDark": {
-    "message": "Tamsus visur"
-  },
-  "optModeLight": {
-    "message": "Šviesus visur"
-  },
-  "optSites": {
-    "message": "Svetainės"
-  },
-  "optSitesHelp": {
-    "message": "Svetainės nustatymas visada turi pirmenybę. Norėdami pridėti svetainę, joje spustelėkite įrankių juostos mygtuką. Jei naudojate pačios svetainės šviesaus ir tamsaus režimo jungiklį, čia ji nustatoma į Išjungta."
-  },
   "stateDark": {
     "message": "Tamsus"
   },
@@ -56,9 +35,6 @@
   "optShortcut": {
     "message": "Spartusis klavišas"
   },
-  "optShortcutText": {
-    "message": "$1 perjungia dabartinę svetainę tarp Šviesus, Tamsus ir Išjungta."
-  },
   "optChangeShortcut": {
     "message": "Keisti spartųjį klavišą"
   },
@@ -67,12 +43,6 @@
   },
   "optShortcutHelp": {
     "message": "Atverkite about:addons, spustelėkite krumpliaratį, tada „Tvarkyti priedų sparčiuosius klavišus“."
-  },
-  "optAbout": {
-    "message": "Apie"
-  },
-  "optRateText": {
-    "message": "Jei Shadeflip jums naudingas, įvertinimas padeda kitiems jį rasti."
   },
   "optRateLink": {
     "message": "Įvertinti Shadeflip"
@@ -114,10 +84,7 @@
     "message": "Visada"
   },
   "rememberTab": {
-    "message": "Tik ši kortelė"
-  },
-  "flipKeys": {
-    "message": "Perjungti be meniu"
+    "message": "Kol uždarysite kortelę"
   },
   "whyPick": {
     "message": "Norėdami tai pakeisti, pasirinkite „Tamsus“."
@@ -131,12 +98,6 @@
   "whyPage": {
     "message": "Naršyklės neleidžia plėtiniams keisti šio puslapio."
   },
-  "optDarknessHelp": {
-    "message": "Svetainėms, kurių spalvas Shadeflip apverčia. Svetainės su sava tamsia tema išlaiko savo spalvas."
-  },
-  "optClick": {
-    "message": "Kai spustelite mygtuką įrankių juostoje"
-  },
   "optClickMenu": {
     "message": "Atidaryti meniu"
   },
@@ -146,11 +107,80 @@
   "optPageMenu": {
     "message": "Shadeflip puslapių dešiniojo klavišo meniu"
   },
-  "optShow": {
-    "message": "Rodyti"
+  "globalTitle": {
+    "message": "Bendras nustatymas"
   },
-  "optHide": {
-    "message": "Slėpti"
+  "globalLight": {
+    "message": "Visas svetaines padaro šviesias, išskyrus toliau nurodytas."
+  },
+  "globalDark": {
+    "message": "Visas svetaines padaro tamsias, išskyrus toliau nurodytas."
+  },
+  "globalNone": {
+    "message": "Shadeflip keičia tik toliau nurodytas svetaines."
+  },
+  "onlyBelow": {
+    "message": "Tik toliau nurodytos"
+  },
+  "isOn": {
+    "message": "Shadeflip įjungtas."
+  },
+  "isOff": {
+    "message": "Shadeflip išjungtas."
+  },
+  "stateOn": {
+    "message": "Įjungta"
+  },
+  "turnOn": {
+    "message": "Įjungti"
+  },
+  "siteTitle": {
+    "message": "Svetainių nustatymai"
+  },
+  "siteHelp": {
+    "message": "Šioms svetainėms bendras nustatymas negalioja."
+  },
+  "levelTitle": {
+    "message": "Kiek tamsus yra Tamsus?"
+  },
+  "levelHelp": {
+    "message": "Svetainėms, kurios neturi savo tamsios temos."
+  },
+  "levelBlackHelp": {
+    "message": "Visiškai juoda"
+  },
+  "levelDimHelp": {
+    "message": "Beveik juoda"
+  },
+  "levelSoftHelp": {
+    "message": "Tamsiai pilka"
+  },
+  "clickTitle": {
+    "message": "Įrankių juostos mygtukas"
+  },
+  "clickHelp": {
+    "message": "Ką daro vienas spustelėjimas."
+  },
+  "pageMenuTitle": {
+    "message": "Dešiniojo klavišo meniu"
+  },
+  "rateTitle": {
+    "message": "Ar patinka Shadeflip?"
+  },
+  "rateHelp": {
+    "message": "Įvertinimas padeda kitiems jį rasti."
+  },
+  "noteOff": {
+    "message": "Shadeflip šios svetainės nekeičia."
+  },
+  "noteLight": {
+    "message": "Palaiko šią svetainę šviesią."
+  },
+  "noteDark": {
+    "message": "Palaiko šią svetainę tamsią."
+  },
+  "optFollow": {
+    "message": "Sekti $1"
   },
   "lang": {
     "message": "lt"

@@ -14,27 +14,6 @@
   "optTitle": {
     "message": "Shadeflip ക്രമീകരണങ്ങൾ"
   },
-  "optElsewhere": {
-    "message": "മറ്റെല്ലാ സൈറ്റുകളും"
-  },
-  "optElsewhereHelp": {
-    "message": "താഴെയുള്ള പട്ടികയിൽ ഇല്ലാത്ത സൈറ്റുകൾക്ക്."
-  },
-  "optModeOff": {
-    "message": "ഓഫ്: സൈറ്റുകൾ ഉള്ളതുപോലെ വിടുക"
-  },
-  "optModeDark": {
-    "message": "എല്ലായിടത്തും ഡാർക്ക്"
-  },
-  "optModeLight": {
-    "message": "എല്ലായിടത്തും ലൈറ്റ്"
-  },
-  "optSites": {
-    "message": "സൈറ്റുകൾ"
-  },
-  "optSitesHelp": {
-    "message": "ഒരു സൈറ്റിന്റെ സ്വന്തം ക്രമീകരണത്തിനാണ് എപ്പോഴും മുൻഗണന. ഒരു സൈറ്റ് ചേർക്കാൻ ആ സൈറ്റിൽ ടൂൾബാർ ബട്ടൺ ക്ലിക്ക് ചെയ്യുക. സൈറ്റിന്റെ സ്വന്തം ലൈറ്റ്/ഡാർക്ക് സ്വിച്ച് ഉപയോഗിച്ചാൽ ഇവിടെ അത് ഓഫ് ആയി സജ്ജമാകും."
-  },
   "stateDark": {
     "message": "ഡാർക്ക്"
   },
@@ -56,9 +35,6 @@
   "optShortcut": {
     "message": "കുറുക്കുവഴി"
   },
-  "optShortcutText": {
-    "message": "$1 നിലവിലെ സൈറ്റിനെ ലൈറ്റ്, ഡാർക്ക്, ഓഫ് എന്നിവയ്ക്കിടയിൽ മാറ്റുന്നു."
-  },
   "optChangeShortcut": {
     "message": "കുറുക്കുവഴി മാറ്റുക"
   },
@@ -67,12 +43,6 @@
   },
   "optShortcutHelp": {
     "message": "about:addons തുറന്ന് ഗിയർ ഐക്കൺ ക്ലിക്ക് ചെയ്യുക, തുടർന്ന് \"എക്സ്റ്റൻഷൻ കുറുക്കുവഴികൾ നിയന്ത്രിക്കുക\" തിരഞ്ഞെടുക്കുക."
-  },
-  "optAbout": {
-    "message": "വിവരം"
-  },
-  "optRateText": {
-    "message": "Shadeflip നിങ്ങൾക്ക് ഉപകാരപ്പെടുന്നുണ്ടെങ്കിൽ, ഒരു റേറ്റിംഗ് മറ്റുള്ളവർക്ക് ഇത് കണ്ടെത്താൻ സഹായിക്കും."
   },
   "optRateLink": {
     "message": "Shadeflip റേറ്റ് ചെയ്യുക"
@@ -114,10 +84,7 @@
     "message": "എപ്പോഴും"
   },
   "rememberTab": {
-    "message": "ഈ ടാബ് മാത്രം"
-  },
-  "flipKeys": {
-    "message": "ഈ മെനു ഇല്ലാതെ മാറ്റുക"
+    "message": "ടാബ് അടയ്ക്കുന്നതുവരെ"
   },
   "whyPick": {
     "message": "ഇത് മാറ്റാൻ ഡാർക്ക് തിരഞ്ഞെടുക്കുക."
@@ -131,12 +98,6 @@
   "whyPage": {
     "message": "ഈ പേജ് മാറ്റാൻ ബ്രൗസറുകൾ വിപുലീകരണങ്ങളെ അനുവദിക്കുന്നില്ല."
   },
-  "optDarknessHelp": {
-    "message": "Shadeflip നിറം മറിക്കുന്ന സൈറ്റുകൾക്ക്. സ്വന്തം ഡാർക്ക് തീം ഉള്ള സൈറ്റുകളുടെ നിറം മാറില്ല."
-  },
-  "optClick": {
-    "message": "ടൂൾബാർ ബട്ടണിൽ ക്ലിക്ക് ചെയ്യുമ്പോൾ"
-  },
   "optClickMenu": {
     "message": "മെനു തുറക്കുക"
   },
@@ -146,11 +107,80 @@
   "optPageMenu": {
     "message": "പേജുകളിലെ റൈറ്റ്-ക്ലിക്ക് മെനുവിൽ Shadeflip"
   },
-  "optShow": {
-    "message": "കാണിക്കുക"
+  "globalTitle": {
+    "message": "പൊതു ക്രമീകരണം"
   },
-  "optHide": {
-    "message": "മറയ്ക്കുക"
+  "globalLight": {
+    "message": "താഴെയുള്ള സൈറ്റുകൾ ഒഴികെ എല്ലാ വെബ്‌സൈറ്റുകളും ലൈറ്റ് ആക്കുന്നു."
+  },
+  "globalDark": {
+    "message": "താഴെയുള്ള സൈറ്റുകൾ ഒഴികെ എല്ലാ വെബ്‌സൈറ്റുകളും ഡാർക്ക് ആക്കുന്നു."
+  },
+  "globalNone": {
+    "message": "Shadeflip താഴെയുള്ള സൈറ്റുകൾ മാത്രം മാറ്റുന്നു."
+  },
+  "onlyBelow": {
+    "message": "താഴെയുള്ളവ മാത്രം"
+  },
+  "isOn": {
+    "message": "Shadeflip ഓണാണ്."
+  },
+  "isOff": {
+    "message": "Shadeflip ഓഫാണ്."
+  },
+  "stateOn": {
+    "message": "ഓൺ"
+  },
+  "turnOn": {
+    "message": "ഓണാക്കുക"
+  },
+  "siteTitle": {
+    "message": "സൈറ്റ് ക്രമീകരണങ്ങൾ"
+  },
+  "siteHelp": {
+    "message": "ഈ സൈറ്റുകൾക്ക് പൊതു ക്രമീകരണം ബാധകമല്ല."
+  },
+  "levelTitle": {
+    "message": "ഡാർക്ക് എത്ര ഡാർക്ക്?"
+  },
+  "levelHelp": {
+    "message": "സ്വന്തം ഡാർക്ക് തീം ഇല്ലാത്ത സൈറ്റുകൾക്ക്."
+  },
+  "levelBlackHelp": {
+    "message": "പൂർണ്ണ കറുപ്പ്"
+  },
+  "levelDimHelp": {
+    "message": "ഏതാണ്ട് കറുപ്പ്"
+  },
+  "levelSoftHelp": {
+    "message": "കടും ചാരനിറം"
+  },
+  "clickTitle": {
+    "message": "ടൂൾബാർ ബട്ടൺ"
+  },
+  "clickHelp": {
+    "message": "ഒരു ക്ലിക്ക് ചെയ്യുന്നത്."
+  },
+  "pageMenuTitle": {
+    "message": "റൈറ്റ്-ക്ലിക്ക് മെനു"
+  },
+  "rateTitle": {
+    "message": "Shadeflip ഇഷ്ടമായോ?"
+  },
+  "rateHelp": {
+    "message": "ഒരു റേറ്റിംഗ് മറ്റുള്ളവർക്ക് ഇത് കണ്ടെത്താൻ സഹായിക്കും."
+  },
+  "noteOff": {
+    "message": "Shadeflip ഈ സൈറ്റ് മാറ്റുന്നില്ല."
+  },
+  "noteLight": {
+    "message": "ഈ സൈറ്റ് ലൈറ്റ് ആയി നിലനിർത്തുന്നു."
+  },
+  "noteDark": {
+    "message": "ഈ സൈറ്റ് ഡാർക്ക് ആയി നിലനിർത്തുന്നു."
+  },
+  "optFollow": {
+    "message": "$1 ഫോളോ ചെയ്യുക"
   },
   "lang": {
     "message": "ml"

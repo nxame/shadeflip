@@ -14,27 +14,6 @@
   "optTitle": {
     "message": "Inställningar för Shadeflip"
   },
-  "optElsewhere": {
-    "message": "Alla andra webbplatser"
-  },
-  "optElsewhereHelp": {
-    "message": "För webbplatser som inte finns i listan nedan."
-  },
-  "optModeOff": {
-    "message": "Av: lämna webbplatser som de är"
-  },
-  "optModeDark": {
-    "message": "Mörkt överallt"
-  },
-  "optModeLight": {
-    "message": "Ljust överallt"
-  },
-  "optSites": {
-    "message": "Webbplatser"
-  },
-  "optSitesHelp": {
-    "message": "En webbplats egen inställning gäller alltid först. Klicka på knappen i verktygsfältet på en webbplats för att lägga till den. Om du använder webbplatsens egen ljus/mörk-knapp ställs den in på Av här."
-  },
   "stateDark": {
     "message": "Mörkt"
   },
@@ -56,9 +35,6 @@
   "optShortcut": {
     "message": "Kortkommando"
   },
-  "optShortcutText": {
-    "message": "$1 växlar den aktuella webbplatsen mellan Ljust, Mörkt och Av."
-  },
   "optChangeShortcut": {
     "message": "Ändra kortkommando"
   },
@@ -67,12 +43,6 @@
   },
   "optShortcutHelp": {
     "message": "Öppna about:addons, klicka på kugghjulet och sedan på \"Hantera kortkommandon för tillägg\"."
-  },
-  "optAbout": {
-    "message": "Om"
-  },
-  "optRateText": {
-    "message": "Om du har nytta av Shadeflip hjälper ett betyg andra att hitta det."
   },
   "optRateLink": {
     "message": "Betygsätt Shadeflip"
@@ -114,10 +84,7 @@
     "message": "Alltid"
   },
   "rememberTab": {
-    "message": "Bara den här fliken"
-  },
-  "flipKeys": {
-    "message": "Växla utan menyn"
+    "message": "Tills fliken stängs"
   },
   "whyPick": {
     "message": "Välj Mörkt för att ändra detta."
@@ -131,12 +98,6 @@
   "whyPage": {
     "message": "Webbläsare låter inte tillägg ändra den här sidan."
   },
-  "optDarknessHelp": {
-    "message": "För webbplatser som Shadeflip inverterar. Webbplatser med eget mörkt tema behåller sina färger."
-  },
-  "optClick": {
-    "message": "När du klickar på knappen i verktygsfältet"
-  },
   "optClickMenu": {
     "message": "Öppna menyn"
   },
@@ -146,11 +107,80 @@
   "optPageMenu": {
     "message": "Shadeflip i högerklicksmenyn på sidor"
   },
-  "optShow": {
-    "message": "Visa"
+  "globalTitle": {
+    "message": "Global inställning"
   },
-  "optHide": {
-    "message": "Dölj"
+  "globalLight": {
+    "message": "Gör alla webbplatser ljusa, utom dem nedanför."
+  },
+  "globalDark": {
+    "message": "Gör alla webbplatser mörka, utom dem nedanför."
+  },
+  "globalNone": {
+    "message": "Shadeflip ändrar bara webbplatserna nedanför."
+  },
+  "onlyBelow": {
+    "message": "Bara dem nedanför"
+  },
+  "isOn": {
+    "message": "Shadeflip är på."
+  },
+  "isOff": {
+    "message": "Shadeflip är av."
+  },
+  "stateOn": {
+    "message": "På"
+  },
+  "turnOn": {
+    "message": "Slå på"
+  },
+  "siteTitle": {
+    "message": "Inställningar per webbplats"
+  },
+  "siteHelp": {
+    "message": "De här webbplatserna följer inte den globala inställningen."
+  },
+  "levelTitle": {
+    "message": "Hur mörkt är Mörkt?"
+  },
+  "levelHelp": {
+    "message": "För webbplatser utan eget mörkt tema."
+  },
+  "levelBlackHelp": {
+    "message": "Helt svart"
+  },
+  "levelDimHelp": {
+    "message": "Nästan svart"
+  },
+  "levelSoftHelp": {
+    "message": "Mörkgrått"
+  },
+  "clickTitle": {
+    "message": "Knapp i verktygsfältet"
+  },
+  "clickHelp": {
+    "message": "Vad ett klick gör."
+  },
+  "pageMenuTitle": {
+    "message": "Högerklicksmeny"
+  },
+  "rateTitle": {
+    "message": "Gillar du Shadeflip?"
+  },
+  "rateHelp": {
+    "message": "Ett betyg hjälper andra att hitta det."
+  },
+  "noteOff": {
+    "message": "Shadeflip ändrar inte den här webbplatsen."
+  },
+  "noteLight": {
+    "message": "Håller webbplatsen ljus."
+  },
+  "noteDark": {
+    "message": "Håller webbplatsen mörk."
+  },
+  "optFollow": {
+    "message": "Följ $1"
   },
   "lang": {
     "message": "sv"

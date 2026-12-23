@@ -14,27 +14,6 @@
   "optTitle": {
     "message": "Shadeflip ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
   },
-  "optElsewhere": {
-    "message": "ಉಳಿದ ಎಲ್ಲಾ ಸೈಟ್‌ಗಳು"
-  },
-  "optElsewhereHelp": {
-    "message": "ಕೆಳಗಿನ ಪಟ್ಟಿಯಲ್ಲಿ ಇಲ್ಲದ ಸೈಟ್‌ಗಳಿಗಾಗಿ."
-  },
-  "optModeOff": {
-    "message": "ಆಫ್: ಸೈಟ್‌ಗಳನ್ನು ಇದ್ದಂತೆಯೇ ಬಿಡಿ"
-  },
-  "optModeDark": {
-    "message": "ಎಲ್ಲೆಡೆ ಡಾರ್ಕ್"
-  },
-  "optModeLight": {
-    "message": "ಎಲ್ಲೆಡೆ ಲೈಟ್"
-  },
-  "optSites": {
-    "message": "ಸೈಟ್‌ಗಳು"
-  },
-  "optSitesHelp": {
-    "message": "ಸೈಟ್‌ನ ಸ್ವಂತ ಸೆಟ್ಟಿಂಗ್‌ಗೆ ಯಾವಾಗಲೂ ಆದ್ಯತೆ. ಸೈಟ್ ಸೇರಿಸಲು ಆ ಸೈಟ್‌ನಲ್ಲಿ ಟೂಲ್‌ಬಾರ್ ಬಟನ್ ಕ್ಲಿಕ್ ಮಾಡಿ. ಸೈಟ್‌ನ ಸ್ವಂತ ಲೈಟ್/ಡಾರ್ಕ್ ಸ್ವಿಚ್ ಬಳಸಿದರೆ, ಇಲ್ಲಿ ಅದು ಆಫ್ ಎಂದು ಸೆಟ್ ಆಗುತ್ತದೆ."
-  },
   "stateDark": {
     "message": "ಡಾರ್ಕ್"
   },
@@ -56,9 +35,6 @@
   "optShortcut": {
     "message": "ಶಾರ್ಟ್‌ಕಟ್"
   },
-  "optShortcutText": {
-    "message": "$1 ಪ್ರಸ್ತುತ ಸೈಟ್ ಅನ್ನು ಲೈಟ್, ಡಾರ್ಕ್ ಮತ್ತು ಆಫ್ ನಡುವೆ ಬದಲಿಸುತ್ತದೆ."
-  },
   "optChangeShortcut": {
     "message": "ಶಾರ್ಟ್‌ಕಟ್ ಬದಲಿಸಿ"
   },
@@ -67,12 +43,6 @@
   },
   "optShortcutHelp": {
     "message": "about:addons ತೆರೆಯಿರಿ, ಗೇರ್ ಐಕಾನ್ ಕ್ಲಿಕ್ ಮಾಡಿ, ನಂತರ \"ವಿಸ್ತರಣೆ ಶಾರ್ಟ್‌ಕಟ್‌ಗಳನ್ನು ನಿರ್ವಹಿಸಿ\" ಆಯ್ಕೆಮಾಡಿ."
-  },
-  "optAbout": {
-    "message": "ಕುರಿತು"
-  },
-  "optRateText": {
-    "message": "Shadeflip ನಿಮಗೆ ಉಪಯುಕ್ತವಾಗಿದ್ದರೆ, ರೇಟಿಂಗ್ ಇತರರು ಇದನ್ನು ಹುಡುಕಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ."
   },
   "optRateLink": {
     "message": "Shadeflip ಗೆ ರೇಟಿಂಗ್ ನೀಡಿ"
@@ -114,10 +84,7 @@
     "message": "ಯಾವಾಗಲೂ"
   },
   "rememberTab": {
-    "message": "ಈ ಟ್ಯಾಬ್ ಮಾತ್ರ"
-  },
-  "flipKeys": {
-    "message": "ಈ ಮೆನು ಇಲ್ಲದೆ ಬದಲಿಸಿ"
+    "message": "ಟ್ಯಾಬ್ ಮುಚ್ಚುವವರೆಗೆ"
   },
   "whyPick": {
     "message": "ಇದನ್ನು ಬದಲಿಸಲು ಡಾರ್ಕ್ ಆಯ್ಕೆಮಾಡಿ."
@@ -131,12 +98,6 @@
   "whyPage": {
     "message": "ಈ ಪುಟವನ್ನು ಬದಲಿಸಲು ಬ್ರೌಸರ್‌ಗಳು ವಿಸ್ತರಣೆಗಳಿಗೆ ಅನುಮತಿಸುವುದಿಲ್ಲ."
   },
-  "optDarknessHelp": {
-    "message": "Shadeflip ಬಣ್ಣ ತಿರುಗಿಸುವ ಸೈಟ್‌ಗಳಿಗೆ. ಸ್ವಂತ ಡಾರ್ಕ್ ಥೀಮ್ ಇರುವ ಸೈಟ್‌ಗಳ ಬಣ್ಣ ಹಾಗೆಯೇ ಇರುತ್ತದೆ."
-  },
-  "optClick": {
-    "message": "ಟೂಲ್‌ಬಾರ್ ಬಟನ್ ಕ್ಲಿಕ್ ಮಾಡಿದಾಗ"
-  },
   "optClickMenu": {
     "message": "ಮೆನು ತೆರೆಯಿರಿ"
   },
@@ -146,11 +107,80 @@
   "optPageMenu": {
     "message": "ಪುಟಗಳ ಬಲ-ಕ್ಲಿಕ್ ಮೆನುವಿನಲ್ಲಿ Shadeflip"
   },
-  "optShow": {
-    "message": "ತೋರಿಸಿ"
+  "globalTitle": {
+    "message": "ಜಾಗತಿಕ ಸೆಟ್ಟಿಂಗ್"
   },
-  "optHide": {
-    "message": "ಮರೆಮಾಡಿ"
+  "globalLight": {
+    "message": "ಕೆಳಗಿನ ಸೈಟ್‌ಗಳನ್ನು ಬಿಟ್ಟು ಎಲ್ಲಾ ವೆಬ್‌ಸೈಟ್‌ಗಳನ್ನು ಲೈಟ್ ಮಾಡುತ್ತದೆ."
+  },
+  "globalDark": {
+    "message": "ಕೆಳಗಿನ ಸೈಟ್‌ಗಳನ್ನು ಬಿಟ್ಟು ಎಲ್ಲಾ ವೆಬ್‌ಸೈಟ್‌ಗಳನ್ನು ಡಾರ್ಕ್ ಮಾಡುತ್ತದೆ."
+  },
+  "globalNone": {
+    "message": "Shadeflip ಕೆಳಗಿನ ಸೈಟ್‌ಗಳನ್ನು ಮಾತ್ರ ಬದಲಾಯಿಸುತ್ತದೆ."
+  },
+  "onlyBelow": {
+    "message": "ಕೆಳಗಿನ ಸೈಟ್‌ಗಳು ಮಾತ್ರ"
+  },
+  "isOn": {
+    "message": "Shadeflip ಆನ್ ಆಗಿದೆ."
+  },
+  "isOff": {
+    "message": "Shadeflip ಆಫ್ ಆಗಿದೆ."
+  },
+  "stateOn": {
+    "message": "ಆನ್"
+  },
+  "turnOn": {
+    "message": "ಆನ್ ಮಾಡಿ"
+  },
+  "siteTitle": {
+    "message": "ಸೈಟ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
+  },
+  "siteHelp": {
+    "message": "ಈ ಸೈಟ್‌ಗಳಿಗೆ ಜಾಗತಿಕ ಸೆಟ್ಟಿಂಗ್ ಅನ್ವಯಿಸುವುದಿಲ್ಲ."
+  },
+  "levelTitle": {
+    "message": "ಡಾರ್ಕ್ ಎಷ್ಟು ಡಾರ್ಕ್?"
+  },
+  "levelHelp": {
+    "message": "ಸ್ವಂತ ಡಾರ್ಕ್ ಥೀಮ್ ಇಲ್ಲದ ಸೈಟ್‌ಗಳಿಗೆ."
+  },
+  "levelBlackHelp": {
+    "message": "ಪೂರ್ಣ ಕಪ್ಪು"
+  },
+  "levelDimHelp": {
+    "message": "ಬಹುತೇಕ ಕಪ್ಪು"
+  },
+  "levelSoftHelp": {
+    "message": "ಗಾಢ ಬೂದು"
+  },
+  "clickTitle": {
+    "message": "ಟೂಲ್‌ಬಾರ್ ಬಟನ್"
+  },
+  "clickHelp": {
+    "message": "ಒಂದು ಕ್ಲಿಕ್ ಏನು ಮಾಡುತ್ತದೆ."
+  },
+  "pageMenuTitle": {
+    "message": "ಬಲ-ಕ್ಲಿಕ್ ಮೆನು"
+  },
+  "rateTitle": {
+    "message": "Shadeflip ಇಷ್ಟವಾಯಿತೇ?"
+  },
+  "rateHelp": {
+    "message": "ರೇಟಿಂಗ್ ಇತರರು ಇದನ್ನು ಹುಡುಕಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ."
+  },
+  "noteOff": {
+    "message": "Shadeflip ಈ ಸೈಟ್ ಅನ್ನು ಬದಲಾಯಿಸುವುದಿಲ್ಲ."
+  },
+  "noteLight": {
+    "message": "ಈ ಸೈಟ್ ಅನ್ನು ಲೈಟ್ ಆಗಿ ಇರಿಸುತ್ತದೆ."
+  },
+  "noteDark": {
+    "message": "ಈ ಸೈಟ್ ಅನ್ನು ಡಾರ್ಕ್ ಆಗಿ ಇರಿಸುತ್ತದೆ."
+  },
+  "optFollow": {
+    "message": "$1 ಅನ್ನು ಫಾಲೋ ಮಾಡಿ"
   },
   "lang": {
     "message": "kn"

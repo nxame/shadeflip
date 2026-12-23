@@ -14,27 +14,6 @@
   "optTitle": {
     "message": "Ustawienia Shadeflip"
   },
-  "optElsewhere": {
-    "message": "Wszędzie indziej"
-  },
-  "optElsewhereHelp": {
-    "message": "Dla witryn, których nie ma na liście poniżej."
-  },
-  "optModeOff": {
-    "message": "Wyłączony: zostaw witryny bez zmian"
-  },
-  "optModeDark": {
-    "message": "Ciemny wszędzie"
-  },
-  "optModeLight": {
-    "message": "Jasny wszędzie"
-  },
-  "optSites": {
-    "message": "Witryny"
-  },
-  "optSitesHelp": {
-    "message": "Ustawienie witryny zawsze ma pierwszeństwo. Kliknij przycisk na pasku narzędzi na witrynie, aby ją dodać. Jeśli użyjesz własnego przełącznika jasny/ciemny witryny, tutaj zostanie ustawiona na Wyłączony."
-  },
   "stateDark": {
     "message": "Ciemny"
   },
@@ -56,9 +35,6 @@
   "optShortcut": {
     "message": "Skrót"
   },
-  "optShortcutText": {
-    "message": "$1 przełącza bieżącą witrynę między Jasny, Ciemny i Wyłączony."
-  },
   "optChangeShortcut": {
     "message": "Zmień skrót"
   },
@@ -67,12 +43,6 @@
   },
   "optShortcutHelp": {
     "message": "Otwórz about:addons, kliknij koło zębate, a potem „Zarządzaj skrótami rozszerzeń”."
-  },
-  "optAbout": {
-    "message": "Informacje"
-  },
-  "optRateText": {
-    "message": "Jeśli Shadeflip Ci się przydaje, ocena pomoże innym go znaleźć."
   },
   "optRateLink": {
     "message": "Oceń Shadeflip"
@@ -114,10 +84,7 @@
     "message": "Zawsze"
   },
   "rememberTab": {
-    "message": "Tylko ta karta"
-  },
-  "flipKeys": {
-    "message": "Przełącz bez tego menu"
+    "message": "Do zamknięcia karty"
   },
   "whyPick": {
     "message": "Wybierz Ciemny, aby to zmienić."
@@ -131,12 +98,6 @@
   "whyPage": {
     "message": "Przeglądarki nie pozwalają rozszerzeniom zmieniać tej strony."
   },
-  "optDarknessHelp": {
-    "message": "Dla stron, których kolory Shadeflip odwraca. Strony z własnym ciemnym motywem zachowują swoje kolory."
-  },
-  "optClick": {
-    "message": "Po kliknięciu przycisku na pasku narzędzi"
-  },
   "optClickMenu": {
     "message": "Otwórz menu"
   },
@@ -146,11 +107,80 @@
   "optPageMenu": {
     "message": "Shadeflip w menu prawego przycisku na stronach"
   },
-  "optShow": {
-    "message": "Pokaż"
+  "globalTitle": {
+    "message": "Ustawienie ogólne"
   },
-  "optHide": {
-    "message": "Ukryj"
+  "globalLight": {
+    "message": "Rozjaśnia wszystkie witryny oprócz tych poniżej."
+  },
+  "globalDark": {
+    "message": "Przyciemnia wszystkie witryny oprócz tych poniżej."
+  },
+  "globalNone": {
+    "message": "Shadeflip zmienia tylko witryny poniżej."
+  },
+  "onlyBelow": {
+    "message": "Tylko witryny poniżej"
+  },
+  "isOn": {
+    "message": "Shadeflip jest włączony."
+  },
+  "isOff": {
+    "message": "Shadeflip jest wyłączony."
+  },
+  "stateOn": {
+    "message": "Włączone"
+  },
+  "turnOn": {
+    "message": "Włącz"
+  },
+  "siteTitle": {
+    "message": "Ustawienia witryn"
+  },
+  "siteHelp": {
+    "message": "Tych witryn nie dotyczy ustawienie ogólne."
+  },
+  "levelTitle": {
+    "message": "Jak ciemny jest Ciemny?"
+  },
+  "levelHelp": {
+    "message": "Dla witryn, które nie mają własnego ciemnego motywu."
+  },
+  "levelBlackHelp": {
+    "message": "Czysta czerń"
+  },
+  "levelDimHelp": {
+    "message": "Prawie czarny"
+  },
+  "levelSoftHelp": {
+    "message": "Ciemnoszary"
+  },
+  "clickTitle": {
+    "message": "Przycisk na pasku"
+  },
+  "clickHelp": {
+    "message": "Co robi jedno kliknięcie."
+  },
+  "pageMenuTitle": {
+    "message": "Menu prawego przycisku"
+  },
+  "rateTitle": {
+    "message": "Podoba Ci się Shadeflip?"
+  },
+  "rateHelp": {
+    "message": "Ocena pomoże innym go znaleźć."
+  },
+  "noteOff": {
+    "message": "Shadeflip nie zmienia tej witryny."
+  },
+  "noteLight": {
+    "message": "Utrzymuje tę witrynę jasną."
+  },
+  "noteDark": {
+    "message": "Utrzymuje tę witrynę ciemną."
+  },
+  "optFollow": {
+    "message": "Obserwuj $1"
   },
   "lang": {
     "message": "pl"

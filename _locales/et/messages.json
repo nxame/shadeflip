@@ -14,27 +14,6 @@
   "optTitle": {
     "message": "Shadeflipi seaded"
   },
-  "optElsewhere": {
-    "message": "Kõikjal mujal"
-  },
-  "optElsewhereHelp": {
-    "message": "Saitidele, mida allolevas loendis pole."
-  },
-  "optModeOff": {
-    "message": "Väljas: jäta saidid nii, nagu need on"
-  },
-  "optModeDark": {
-    "message": "Tume kõikjal"
-  },
-  "optModeLight": {
-    "message": "Hele kõikjal"
-  },
-  "optSites": {
-    "message": "Saidid"
-  },
-  "optSitesHelp": {
-    "message": "Saidi enda seade on alati esikohal. Saidi lisamiseks klõpsa sellel olles tööriistariba nuppu. Kui kasutad saidi enda heleda/tumeda lülitit, seatakse see siin olekusse Väljas."
-  },
   "stateDark": {
     "message": "Tume"
   },
@@ -56,9 +35,6 @@
   "optShortcut": {
     "message": "Kiirklahv"
   },
-  "optShortcutText": {
-    "message": "$1 lülitab praegust saiti olekute Hele, Tume ja Väljas vahel."
-  },
   "optChangeShortcut": {
     "message": "Muuda kiirklahvi"
   },
@@ -67,12 +43,6 @@
   },
   "optShortcutHelp": {
     "message": "Ava about:addons, klõpsa hammasrattal ja seejärel „Halda laienduste kiirklahve“."
-  },
-  "optAbout": {
-    "message": "Teave"
-  },
-  "optRateText": {
-    "message": "Kui Shadeflipist on sulle kasu, aitab hinnang teistel seda leida."
   },
   "optRateLink": {
     "message": "Hinda Shadeflipi"
@@ -114,10 +84,7 @@
     "message": "Alati"
   },
   "rememberTab": {
-    "message": "Ainult see kaart"
-  },
-  "flipKeys": {
-    "message": "Vaheta ilma menüüta"
+    "message": "Kuni kaart suletakse"
   },
   "whyPick": {
     "message": "Selle muutmiseks vali Tume."
@@ -131,12 +98,6 @@
   "whyPage": {
     "message": "Brauserid ei luba laiendustel seda lehte muuta."
   },
-  "optDarknessHelp": {
-    "message": "Saitidele, mille värvid Shadeflip ümber pöörab. Oma tumeda teemaga saidid jätavad oma värvid alles."
-  },
-  "optClick": {
-    "message": "Kui klõpsad tööriistariba nuppu"
-  },
   "optClickMenu": {
     "message": "Ava menüü"
   },
@@ -146,11 +107,80 @@
   "optPageMenu": {
     "message": "Shadeflip lehtede paremklõpsumenüüs"
   },
-  "optShow": {
-    "message": "Näita"
+  "globalTitle": {
+    "message": "Üldine seade"
   },
-  "optHide": {
-    "message": "Peida"
+  "globalLight": {
+    "message": "Muudab kõik saidid heledaks, välja arvatud allolevad."
+  },
+  "globalDark": {
+    "message": "Muudab kõik saidid tumedaks, välja arvatud allolevad."
+  },
+  "globalNone": {
+    "message": "Shadeflip muudab ainult allolevaid saite."
+  },
+  "onlyBelow": {
+    "message": "Ainult allolevad"
+  },
+  "isOn": {
+    "message": "Shadeflip on sees."
+  },
+  "isOff": {
+    "message": "Shadeflip on väljas."
+  },
+  "stateOn": {
+    "message": "Sees"
+  },
+  "turnOn": {
+    "message": "Lülita sisse"
+  },
+  "siteTitle": {
+    "message": "Saitide seaded"
+  },
+  "siteHelp": {
+    "message": "Nendele saitidele üldine seade ei kehti."
+  },
+  "levelTitle": {
+    "message": "Kui tume on Tume?"
+  },
+  "levelHelp": {
+    "message": "Saitidele, millel pole oma tumedat teemat."
+  },
+  "levelBlackHelp": {
+    "message": "Täiesti must"
+  },
+  "levelDimHelp": {
+    "message": "Peaaegu must"
+  },
+  "levelSoftHelp": {
+    "message": "Tumehall"
+  },
+  "clickTitle": {
+    "message": "Tööriistariba nupp"
+  },
+  "clickHelp": {
+    "message": "Mida üks klõps teeb."
+  },
+  "pageMenuTitle": {
+    "message": "Paremklõpsumenüü"
+  },
+  "rateTitle": {
+    "message": "Kas Shadeflip meeldib sulle?"
+  },
+  "rateHelp": {
+    "message": "Hinnang aitab teistel seda leida."
+  },
+  "noteOff": {
+    "message": "Shadeflip seda saiti ei muuda."
+  },
+  "noteLight": {
+    "message": "Hoiab selle saidi heledana."
+  },
+  "noteDark": {
+    "message": "Hoiab selle saidi tumedana."
+  },
+  "optFollow": {
+    "message": "Jälgi: $1"
   },
   "lang": {
     "message": "et"

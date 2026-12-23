@@ -14,27 +14,6 @@
   "optTitle": {
     "message": "Paramètres de Shadeflip"
   },
-  "optElsewhere": {
-    "message": "Partout ailleurs"
-  },
-  "optElsewhereHelp": {
-    "message": "Pour les sites qui ne sont pas dans la liste ci-dessous."
-  },
-  "optModeOff": {
-    "message": "Désactivé : laisser les sites tels quels"
-  },
-  "optModeDark": {
-    "message": "Sombre partout"
-  },
-  "optModeLight": {
-    "message": "Clair partout"
-  },
-  "optSites": {
-    "message": "Sites"
-  },
-  "optSitesHelp": {
-    "message": "Le réglage d'un site l'emporte toujours. Cliquez sur le bouton de la barre d'outils sur un site pour l'ajouter. Si vous utilisez le bouton clair/sombre d'un site, il passe ici sur Désactivé."
-  },
   "stateDark": {
     "message": "Sombre"
   },
@@ -56,9 +35,6 @@
   "optShortcut": {
     "message": "Raccourci"
   },
-  "optShortcutText": {
-    "message": "$1 fait passer le site actuel entre Clair, Sombre et Désactivé."
-  },
   "optChangeShortcut": {
     "message": "Modifier le raccourci"
   },
@@ -67,12 +43,6 @@
   },
   "optShortcutHelp": {
     "message": "Ouvrez about:addons, cliquez sur la roue dentée, puis sur « Gérer les raccourcis d'extensions »."
-  },
-  "optAbout": {
-    "message": "À propos"
-  },
-  "optRateText": {
-    "message": "Si Shadeflip vous est utile, une note aide d'autres personnes à le trouver."
   },
   "optRateLink": {
     "message": "Noter Shadeflip"
@@ -114,10 +84,7 @@
     "message": "Toujours"
   },
   "rememberTab": {
-    "message": "Cet onglet seulement"
-  },
-  "flipKeys": {
-    "message": "Basculer sans ce menu"
+    "message": "Jusqu'à fermer l'onglet"
   },
   "whyPick": {
     "message": "Choisissez Sombre pour modifier ce réglage."
@@ -131,12 +98,6 @@
   "whyPage": {
     "message": "Les navigateurs ne laissent pas les extensions modifier cette page."
   },
-  "optDarknessHelp": {
-    "message": "Pour les sites que Shadeflip inverse. Les sites qui ont leur propre thème sombre gardent leurs couleurs."
-  },
-  "optClick": {
-    "message": "Quand vous cliquez sur le bouton de la barre d'outils"
-  },
   "optClickMenu": {
     "message": "Ouvrir le menu"
   },
@@ -146,11 +107,80 @@
   "optPageMenu": {
     "message": "Shadeflip dans le menu du clic droit des pages"
   },
-  "optShow": {
-    "message": "Afficher"
+  "globalTitle": {
+    "message": "Réglage global"
   },
-  "optHide": {
-    "message": "Masquer"
+  "globalLight": {
+    "message": "Met tous les sites en clair, sauf les sites ci-dessous."
+  },
+  "globalDark": {
+    "message": "Met tous les sites en sombre, sauf les sites ci-dessous."
+  },
+  "globalNone": {
+    "message": "Shadeflip ne change que les sites ci-dessous."
+  },
+  "onlyBelow": {
+    "message": "Sites ci-dessous seulement"
+  },
+  "isOn": {
+    "message": "Shadeflip est activé."
+  },
+  "isOff": {
+    "message": "Shadeflip est désactivé."
+  },
+  "stateOn": {
+    "message": "Activé"
+  },
+  "turnOn": {
+    "message": "Activer"
+  },
+  "siteTitle": {
+    "message": "Réglages par site"
+  },
+  "siteHelp": {
+    "message": "Ces sites ne suivent pas le réglage global."
+  },
+  "levelTitle": {
+    "message": "Sombre à quel point ?"
+  },
+  "levelHelp": {
+    "message": "Pour les sites qui n'ont pas leur propre thème sombre."
+  },
+  "levelBlackHelp": {
+    "message": "Noir pur"
+  },
+  "levelDimHelp": {
+    "message": "Presque noir"
+  },
+  "levelSoftHelp": {
+    "message": "Gris foncé"
+  },
+  "clickTitle": {
+    "message": "Bouton de la barre"
+  },
+  "clickHelp": {
+    "message": "Ce que fait un clic."
+  },
+  "pageMenuTitle": {
+    "message": "Menu du clic droit"
+  },
+  "rateTitle": {
+    "message": "Vous aimez Shadeflip ?"
+  },
+  "rateHelp": {
+    "message": "Une note aide d'autres personnes à le trouver."
+  },
+  "noteOff": {
+    "message": "Shadeflip ne change pas ce site."
+  },
+  "noteLight": {
+    "message": "Garde ce site en clair."
+  },
+  "noteDark": {
+    "message": "Garde ce site en sombre."
+  },
+  "optFollow": {
+    "message": "Suivre $1"
   },
   "lang": {
     "message": "fr"

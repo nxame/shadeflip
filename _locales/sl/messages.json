@@ -14,27 +14,6 @@
   "optTitle": {
     "message": "Nastavitve za Shadeflip"
   },
-  "optElsewhere": {
-    "message": "Povsod drugod"
-  },
-  "optElsewhereHelp": {
-    "message": "Za spletna mesta, ki niso na spodnjem seznamu."
-  },
-  "optModeOff": {
-    "message": "Izklopljeno: pusti spletna mesta, kot so"
-  },
-  "optModeDark": {
-    "message": "Temno povsod"
-  },
-  "optModeLight": {
-    "message": "Svetlo povsod"
-  },
-  "optSites": {
-    "message": "Spletna mesta"
-  },
-  "optSitesHelp": {
-    "message": "Nastavitev spletnega mesta ima vedno prednost. Na spletnem mestu kliknite gumb v orodni vrstici, da ga dodate. Če uporabite lastno stikalo svetlo/temno na spletnem mestu, se tukaj nastavi na Izklopljeno."
-  },
   "stateDark": {
     "message": "Temno"
   },
@@ -56,9 +35,6 @@
   "optShortcut": {
     "message": "Bližnjica"
   },
-  "optShortcutText": {
-    "message": "$1 preklaplja trenutno spletno mesto med Svetlo, Temno in Izklopljeno."
-  },
   "optChangeShortcut": {
     "message": "Spremeni bližnjico"
   },
@@ -67,12 +43,6 @@
   },
   "optShortcutHelp": {
     "message": "Odprite about:addons, kliknite zobnik in nato »Upravljanje bližnjic razširitev«."
-  },
-  "optAbout": {
-    "message": "O razširitvi"
-  },
-  "optRateText": {
-    "message": "Če vam Shadeflip koristi, ocena pomaga drugim, da ga najdejo."
   },
   "optRateLink": {
     "message": "Ocenite Shadeflip"
@@ -114,10 +84,7 @@
     "message": "Vedno"
   },
   "rememberTab": {
-    "message": "Samo ta zavihek"
-  },
-  "flipKeys": {
-    "message": "Preklop brez tega menija"
+    "message": "Do zaprtja zavihka"
   },
   "whyPick": {
     "message": "Za spremembo izberite Temno."
@@ -131,12 +98,6 @@
   "whyPage": {
     "message": "Brskalniki razširitvam ne dovolijo spreminjati te strani."
   },
-  "optDarknessHelp": {
-    "message": "Za mesta, ki jim Shadeflip obrne barve. Mesta z lastno temno temo obdržijo svoje barve."
-  },
-  "optClick": {
-    "message": "Ko kliknete gumb v orodni vrstici"
-  },
   "optClickMenu": {
     "message": "Odpri meni"
   },
@@ -146,11 +107,80 @@
   "optPageMenu": {
     "message": "Shadeflip v meniju desnega klika na straneh"
   },
-  "optShow": {
-    "message": "Pokaži"
+  "globalTitle": {
+    "message": "Splošna nastavitev"
   },
-  "optHide": {
-    "message": "Skrij"
+  "globalLight": {
+    "message": "Posvetli vsa spletna mesta, razen spodnjih."
+  },
+  "globalDark": {
+    "message": "Potemni vsa spletna mesta, razen spodnjih."
+  },
+  "globalNone": {
+    "message": "Shadeflip spreminja le spodnja mesta."
+  },
+  "onlyBelow": {
+    "message": "Samo spodnja mesta"
+  },
+  "isOn": {
+    "message": "Shadeflip je vklopljen."
+  },
+  "isOff": {
+    "message": "Shadeflip je izklopljen."
+  },
+  "stateOn": {
+    "message": "Vklopljeno"
+  },
+  "turnOn": {
+    "message": "Vklopi"
+  },
+  "siteTitle": {
+    "message": "Nastavitve mest"
+  },
+  "siteHelp": {
+    "message": "Za ta mesta splošna nastavitev ne velja."
+  },
+  "levelTitle": {
+    "message": "Kako temno je Temno?"
+  },
+  "levelHelp": {
+    "message": "Za mesta brez lastne temne teme."
+  },
+  "levelBlackHelp": {
+    "message": "Povsem črna"
+  },
+  "levelDimHelp": {
+    "message": "Skoraj črna"
+  },
+  "levelSoftHelp": {
+    "message": "Temno siva"
+  },
+  "clickTitle": {
+    "message": "Gumb v orodni vrstici"
+  },
+  "clickHelp": {
+    "message": "Kaj naredi en klik."
+  },
+  "pageMenuTitle": {
+    "message": "Meni desnega klika"
+  },
+  "rateTitle": {
+    "message": "Vam je Shadeflip všeč?"
+  },
+  "rateHelp": {
+    "message": "Ocena pomaga drugim, da ga najdejo."
+  },
+  "noteOff": {
+    "message": "Shadeflip tega mesta ne spreminja."
+  },
+  "noteLight": {
+    "message": "Ohranja to mesto svetlo."
+  },
+  "noteDark": {
+    "message": "Ohranja to mesto temno."
+  },
+  "optFollow": {
+    "message": "Sledite $1"
   },
   "lang": {
     "message": "sl"

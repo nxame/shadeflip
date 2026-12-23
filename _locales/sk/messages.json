@@ -14,27 +14,6 @@
   "optTitle": {
     "message": "Nastavenia Shadeflip"
   },
-  "optElsewhere": {
-    "message": "Všade inde"
-  },
-  "optElsewhereHelp": {
-    "message": "Pre weby, ktoré nie sú v zozname nižšie."
-  },
-  "optModeOff": {
-    "message": "Vypnuté: nechať weby tak, ako sú"
-  },
-  "optModeDark": {
-    "message": "Tmavý všade"
-  },
-  "optModeLight": {
-    "message": "Svetlý všade"
-  },
-  "optSites": {
-    "message": "Weby"
-  },
-  "optSitesHelp": {
-    "message": "Nastavenie webu má vždy prednosť. Web pridáte kliknutím na tlačidlo na paneli. Keď použijete vlastný prepínač svetlý/tmavý na webe, nastaví sa tu na Vypnuté."
-  },
   "stateDark": {
     "message": "Tmavý"
   },
@@ -56,9 +35,6 @@
   "optShortcut": {
     "message": "Skratka"
   },
-  "optShortcutText": {
-    "message": "$1 prepína aktuálny web medzi Svetlý, Tmavý a Vypnuté."
-  },
   "optChangeShortcut": {
     "message": "Zmeniť skratku"
   },
@@ -67,12 +43,6 @@
   },
   "optShortcutHelp": {
     "message": "Otvorte about:addons, kliknite na ozubené koliesko a potom na „Spravovať skratky rozšírení“."
-  },
-  "optAbout": {
-    "message": "O rozšírení"
-  },
-  "optRateText": {
-    "message": "Ak je vám Shadeflip užitočný, hodnotenie pomôže ostatným nájsť ho."
   },
   "optRateLink": {
     "message": "Ohodnotiť Shadeflip"
@@ -114,10 +84,7 @@
     "message": "Vždy"
   },
   "rememberTab": {
-    "message": "Iba táto karta"
-  },
-  "flipKeys": {
-    "message": "Prepnúť bez ponuky"
+    "message": "Do zatvorenia karty"
   },
   "whyPick": {
     "message": "Ak to chcete zmeniť, vyberte Tmavý."
@@ -131,12 +98,6 @@
   "whyPage": {
     "message": "Prehliadače nedovoľujú rozšíreniam meniť túto stránku."
   },
-  "optDarknessHelp": {
-    "message": "Pre weby, ktorým Shadeflip obracia farby. Weby s vlastným tmavým motívom si ponechajú svoje farby."
-  },
-  "optClick": {
-    "message": "Po kliknutí na tlačidlo na paneli"
-  },
   "optClickMenu": {
     "message": "Otvoriť ponuku"
   },
@@ -146,11 +107,80 @@
   "optPageMenu": {
     "message": "Shadeflip v ponuke pravého tlačidla na stránkach"
   },
-  "optShow": {
-    "message": "Zobraziť"
+  "globalTitle": {
+    "message": "Globálne nastavenie"
   },
-  "optHide": {
-    "message": "Skryť"
+  "globalLight": {
+    "message": "Zosvetlí všetky weby okrem tých nižšie."
+  },
+  "globalDark": {
+    "message": "Stmaví všetky weby okrem tých nižšie."
+  },
+  "globalNone": {
+    "message": "Shadeflip mení len weby nižšie."
+  },
+  "onlyBelow": {
+    "message": "Len weby nižšie"
+  },
+  "isOn": {
+    "message": "Shadeflip je zapnutý."
+  },
+  "isOff": {
+    "message": "Shadeflip je vypnutý."
+  },
+  "stateOn": {
+    "message": "Zapnuté"
+  },
+  "turnOn": {
+    "message": "Zapnúť"
+  },
+  "siteTitle": {
+    "message": "Nastavenia webov"
+  },
+  "siteHelp": {
+    "message": "Pre tieto weby globálne nastavenie neplatí."
+  },
+  "levelTitle": {
+    "message": "Aký tmavý je Tmavý?"
+  },
+  "levelHelp": {
+    "message": "Pre weby, ktoré nemajú vlastný tmavý motív."
+  },
+  "levelBlackHelp": {
+    "message": "Čisto čierna"
+  },
+  "levelDimHelp": {
+    "message": "Takmer čierna"
+  },
+  "levelSoftHelp": {
+    "message": "Tmavosivá"
+  },
+  "clickTitle": {
+    "message": "Tlačidlo na paneli"
+  },
+  "clickHelp": {
+    "message": "Čo urobí jedno kliknutie."
+  },
+  "pageMenuTitle": {
+    "message": "Ponuka pravého tlačidla"
+  },
+  "rateTitle": {
+    "message": "Páči sa vám Shadeflip?"
+  },
+  "rateHelp": {
+    "message": "Hodnotenie pomôže ostatným nájsť ho."
+  },
+  "noteOff": {
+    "message": "Shadeflip tento web nemení."
+  },
+  "noteLight": {
+    "message": "Drží tento web svetlý."
+  },
+  "noteDark": {
+    "message": "Drží tento web tmavý."
+  },
+  "optFollow": {
+    "message": "Sledovať $1"
   },
   "lang": {
     "message": "sk"

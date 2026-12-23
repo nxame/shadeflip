@@ -26,7 +26,9 @@ current site steps through Light, Dark and Off. Other sites stay as they were.
   Dark, nothing happens.
 - **Three levels of dark.** Black, Dim or Soft, for the sites Shadeflip
   inverts. Sites with their own dark theme keep their own colours.
-- **This tab only.** Change a site for one tab without saving it.
+- **Until the tab closes.** Change a site for one tab without saving it.
+- **One off switch.** Turn Shadeflip off on all sites and back on later. Your
+  list of sites is kept.
 - **Shows the state.** The toolbar icon tells you whether the site is set to
   Light, Dark or Off.
 - **Small.** Plain JavaScript, no dependencies, no build step, no tracking, no
@@ -71,15 +73,18 @@ your Shadeflip choice, Shadeflip sets that site to Off.
 Click **Settings** in the menu, or right-click the toolbar button and choose
 **Shadeflip settings**. There you can set:
 
-- **Everywhere else:** Off (default), Dark everywhere, or Light everywhere, for
-  sites you haven't set.
-- **Sites:** every site you've flipped, with Dark / Light / Off. A site's own
-  choice always beats the "everywhere else" setting.
-- **Darkness:** Black (default), Dim or Soft.
-- **When you click the toolbar button:** open the menu, or flip the site. New
+- **Shadeflip is on / off:** off means no site is changed, whatever is set
+  below. Turn it on again here or in the menu.
+- **Global setting:** Light or Dark for all websites, or only the sites in the
+  list (default).
+- **Site settings:** the sites you've set, with Light, Dark or Off. A site's
+  own choice always beats the global setting. Off is kept only while the global
+  setting is Light or Dark.
+- **How dark is Dark?** Black (default), Dim or Soft.
+- **Toolbar button:** a click opens the menu, or flips the site. New
   installs open the menu. If you had Shadeflip before 2.0, a click still flips.
-- **Shadeflip in the right-click menu on pages:** show or hide. It is hidden
-  if you had Shadeflip before 2.0.
+- **Right-click menu:** Shadeflip in the right-click menu on pages, on or off.
+  It is off if you had Shadeflip before 2.0.
 - **Shortcut:** a link to change it. Dark Reader uses the same default
   shortcut, so turn Dark Reader off or rebind one of them.
 
@@ -146,12 +151,12 @@ tab page), so the button does nothing there.
 | `_locales/` | The name, summary, tooltips, menu and settings page text in each language |
 
 Settings live in `storage.sync` (one key per site, `s:<hostname>`, plus
-`mode` and `level`). What a click does and the right-click menu on pages are
+`mode`, `level` and `paused`). What a click does and the right-click menu on pages are
 kept per device in `storage.local` (`click`, `pageMenu`). For sites with their own setting, what worked last time is
 cached in `storage.local` so it can be applied before the page finishes
 loading. Only names from a short fixed list are cached, never text from the page.
 Sites without a setting leave nothing behind. Flips made in
-private windows or with "This tab only" are kept in memory
+private windows or with "Until tab closes" are kept in memory
 (`storage.session`) until the tab closes and are never saved.
 
 `manifest.json` suggests the same keys for two commands on purpose. Before 2.0

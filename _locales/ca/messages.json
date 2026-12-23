@@ -14,27 +14,6 @@
   "optTitle": {
     "message": "Configuració de Shadeflip"
   },
-  "optElsewhere": {
-    "message": "A la resta de llocs"
-  },
-  "optElsewhereHelp": {
-    "message": "Per als llocs que no són a la llista de sota."
-  },
-  "optModeOff": {
-    "message": "Desactivat: deixa els llocs tal com són"
-  },
-  "optModeDark": {
-    "message": "Fosc a tot arreu"
-  },
-  "optModeLight": {
-    "message": "Clar a tot arreu"
-  },
-  "optSites": {
-    "message": "Llocs"
-  },
-  "optSitesHelp": {
-    "message": "La configuració d'un lloc sempre té prioritat. Fes clic al botó de la barra d'eines en un lloc per afegir-lo. Si fas servir l'interruptor clar/fosc del mateix lloc, aquí passa a Desactivat."
-  },
   "stateDark": {
     "message": "Fosc"
   },
@@ -56,9 +35,6 @@
   "optShortcut": {
     "message": "Drecera"
   },
-  "optShortcutText": {
-    "message": "$1 canvia el lloc actual entre Clar, Fosc i Desactivat."
-  },
   "optChangeShortcut": {
     "message": "Canvia la drecera"
   },
@@ -67,12 +43,6 @@
   },
   "optShortcutHelp": {
     "message": "Obre about:addons, fes clic a l'engranatge i després a «Gestiona les dreceres de les extensions»."
-  },
-  "optAbout": {
-    "message": "Quant a"
-  },
-  "optRateText": {
-    "message": "Si Shadeflip et resulta útil, una valoració ajuda altres persones a trobar-lo."
   },
   "optRateLink": {
     "message": "Valora Shadeflip"
@@ -114,10 +84,7 @@
     "message": "Sempre"
   },
   "rememberTab": {
-    "message": "Només aquesta pestanya"
-  },
-  "flipKeys": {
-    "message": "Canvia sense aquest menú"
+    "message": "Fins que tanquis la pestanya"
   },
   "whyPick": {
     "message": "Trieu Fosc per canviar això."
@@ -131,12 +98,6 @@
   "whyPage": {
     "message": "Els navegadors no deixen que les extensions canviïn aquesta pàgina."
   },
-  "optDarknessHelp": {
-    "message": "Per als llocs que Shadeflip inverteix. Els llocs amb tema fosc propi mantenen els seus colors."
-  },
-  "optClick": {
-    "message": "Quan feu clic al botó de la barra d'eines"
-  },
   "optClickMenu": {
     "message": "Obre el menú"
   },
@@ -146,11 +107,80 @@
   "optPageMenu": {
     "message": "Shadeflip al menú del botó dret de les pàgines"
   },
-  "optShow": {
-    "message": "Mostra"
+  "globalTitle": {
+    "message": "Configuració global"
   },
-  "optHide": {
-    "message": "Amaga"
+  "globalLight": {
+    "message": "Posa en clar tots els llocs web, excepte els de sota."
+  },
+  "globalDark": {
+    "message": "Posa en fosc tots els llocs web, excepte els de sota."
+  },
+  "globalNone": {
+    "message": "Shadeflip només canvia els llocs de sota."
+  },
+  "onlyBelow": {
+    "message": "Només els de sota"
+  },
+  "isOn": {
+    "message": "Shadeflip està activat."
+  },
+  "isOff": {
+    "message": "Shadeflip està desactivat."
+  },
+  "stateOn": {
+    "message": "Activat"
+  },
+  "turnOn": {
+    "message": "Activa"
+  },
+  "siteTitle": {
+    "message": "Configuració per lloc"
+  },
+  "siteHelp": {
+    "message": "Aquests llocs no segueixen la configuració global."
+  },
+  "levelTitle": {
+    "message": "Com de fosc és Fosc?"
+  },
+  "levelHelp": {
+    "message": "Per a llocs que no tenen un tema fosc propi."
+  },
+  "levelBlackHelp": {
+    "message": "Negre pur"
+  },
+  "levelDimHelp": {
+    "message": "Gairebé negre"
+  },
+  "levelSoftHelp": {
+    "message": "Gris fosc"
+  },
+  "clickTitle": {
+    "message": "Botó de la barra"
+  },
+  "clickHelp": {
+    "message": "Què fa un clic."
+  },
+  "pageMenuTitle": {
+    "message": "Menú del botó dret"
+  },
+  "rateTitle": {
+    "message": "T'agrada Shadeflip?"
+  },
+  "rateHelp": {
+    "message": "Una valoració ajuda altres persones a trobar-lo."
+  },
+  "noteOff": {
+    "message": "Shadeflip no canvia aquest lloc."
+  },
+  "noteLight": {
+    "message": "Manté aquest lloc en clar."
+  },
+  "noteDark": {
+    "message": "Manté aquest lloc en fosc."
+  },
+  "optFollow": {
+    "message": "Segueix $1"
   },
   "lang": {
     "message": "ca"

@@ -18,16 +18,24 @@ for (const el of document.querySelectorAll('[data-i18n-label]')) {
 // system's font throughout, so no word mixes two.
 document.documentElement.classList.toggle('archivo', !/[^\0-ÿ–‘’“”„…]/.test(document.body.textContent));
 
+// The rating link goes to the store this copy came from. background.js has
+// the same.
+$('rate').href = api.runtime.getURL('').startsWith('moz-extension:')
+  ? 'https://addons.mozilla.org/firefox/addon/shadeflip/reviews/'
+  : 'https://chromewebstore.google.com/detail/shadeflip/nbdfmpknchaboakjefemnlkfffjohkjk/reviews';
+
 const WANTS = ['light', 'dark', 'off'];
 
 // A row of buttons, <button data-v="...">, of which one is picked.
 function choices(id, onPick) {
   const buttons = [...$(id).querySelectorAll('[data-v]')];
   for (const b of buttons) b.onclick = () => onPick(b.dataset.v);
-  return (value, disabled = false) => {
+  // `why`: grayed out, but a click still says why.
+  return (value, disabled = false, why = false) => {
     for (const b of buttons) {
       b.ariaPressed = b.dataset.v === String(value);
       b.disabled = disabled;
+      b.ariaDisabled = why;
     }
   };
 }

@@ -3,9 +3,12 @@
 let tab;
 let page = null; // what content.js last said, null where Shadeflip can't work
 let level = 0;
+let paused = false; // Shadeflip is off on all sites
 
 const modes = choices('modes', (want) => change({ want }));
 const levels = choices('level', (v) => {
+  if (page?.want !== 'dark') return note(t('whyPick') || 'Pick Dark to change this.', true);
+  if (!page.flipped) return note(t('whyOwn') || 'This site has its own dark theme.', true);
   level = +v;
   api.storage.sync.set({ level });
   show();
@@ -18,19 +21,32 @@ const scene = eclipse({
   onStep: () => change({ want: WANTS[(WANTS.indexOf(page.want) + 1) % 3] }),
 });
 
+const NOTES = {
+  light: t('noteLight') || 'Keeps this site light.',
+  dark: t('noteDark') || 'Keeps this site dark.',
+  off: t('noteOff') || 'Shadeflip leaves this site alone.',
+};
+function note(text, why = false) {
+  $('note').textContent = text;
+  $('note').classList.toggle('why', why);
+}
+
 function show() {
-  const want = page?.want ?? 'off';
+  const want = (!paused && page?.want) || 'off';
+  const none = !page || paused;
   const own = want === 'dark' && !page.flipped;
   document.body.dataset.s = want;
   $('host').textContent = page?.host ?? '';
   scene(want, level);
-  modes(page && want, !page);
-  $('disc').disabled = !page;
-  levels(own ? -1 : level, want !== 'dark' || own);
-  $('why').textContent = !page ? t('whyPage') || "Browsers don't let extensions change this page."
-    : own ? t('whyOwn') || 'This site has its own dark theme.'
-      : want !== 'dark' ? t('whyPick') || 'Pick Dark to change this.' : '';
-  keep(page?.held ?? false, !page);
+  modes(!none && want, none);
+  $('disc').disabled = none;
+  levels(own ? -1 : level, none, want !== 'dark' || own);
+  if (paused) note(t('isOff') || 'Shadeflip is off.', true);
+  else if (!page) note(t('whyPage') || "Browsers don't let extensions change this page.", true);
+  else note(own ? t('whyOwn') || 'This site has its own dark theme.' : NOTES[want]);
+  $('turn-on').hidden = !paused;
+  document.body.classList.toggle('paused', paused);
+  keep(page?.held ?? false, none);
   $('keep').hidden = !!page?.isPrivate;
   $('private').hidden = !page?.isPrivate;
 }
@@ -53,6 +69,13 @@ api.runtime.onMessage.addListener((msg, sender) => {
   show();
 });
 
+$('turn-on').onclick = () => api.storage.sync.remove('paused');
+api.storage.onChanged.addListener((changes, area) => {
+  if (area !== 'sync' || !('paused' in changes)) return;
+  paused = !!changes.paused.newValue;
+  show(); // the page sends its new state by itself
+});
+
 $('settings').onclick = async () => {
   await api.runtime.openOptionsPage();
   close();
@@ -60,9 +83,10 @@ $('settings').onclick = async () => {
 
 showKeys($('keys'));
 (async () => {
-  const [tabs, sync] = await Promise.all([api.tabs.query({ active: true, currentWindow: true }), api.storage.sync.get('level')]);
+  const [tabs, sync] = await Promise.all([api.tabs.query({ active: true, currentWindow: true }), api.storage.sync.get(['level', 'paused'])]);
   tab = tabs[0];
   level = [0, 1, 2].includes(sync.level) ? sync.level : 0;
+  paused = !!sync.paused;
   page = await ask({ type: 'get' }) ?? null;
   show();
 })();

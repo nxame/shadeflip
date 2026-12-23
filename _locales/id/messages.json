@@ -14,27 +14,6 @@
   "optTitle": {
     "message": "Pengaturan Shadeflip"
   },
-  "optElsewhere": {
-    "message": "Di tempat lain"
-  },
-  "optElsewhereHelp": {
-    "message": "Untuk situs yang tidak ada dalam daftar di bawah."
-  },
-  "optModeOff": {
-    "message": "Nonaktif: biarkan situs apa adanya"
-  },
-  "optModeDark": {
-    "message": "Gelap di mana saja"
-  },
-  "optModeLight": {
-    "message": "Terang di mana saja"
-  },
-  "optSites": {
-    "message": "Situs"
-  },
-  "optSitesHelp": {
-    "message": "Pengaturan sebuah situs selalu diutamakan. Klik tombol di bilah alat saat berada di situs untuk menambahkannya. Jika Anda memakai tombol terang/gelap milik situs itu sendiri, di sini situs tersebut menjadi Nonaktif."
-  },
   "stateDark": {
     "message": "Gelap"
   },
@@ -56,9 +35,6 @@
   "optShortcut": {
     "message": "Pintasan"
   },
-  "optShortcutText": {
-    "message": "$1 mengganti situs saat ini antara Terang, Gelap, dan Nonaktif."
-  },
   "optChangeShortcut": {
     "message": "Ubah pintasan"
   },
@@ -67,12 +43,6 @@
   },
   "optShortcutHelp": {
     "message": "Buka about:addons, klik ikon roda gigi, lalu \"Kelola Pintasan Ekstensi\"."
-  },
-  "optAbout": {
-    "message": "Tentang"
-  },
-  "optRateText": {
-    "message": "Jika Shadeflip berguna bagi Anda, penilaian membantu orang lain menemukannya."
   },
   "optRateLink": {
     "message": "Beri nilai Shadeflip"
@@ -114,10 +84,7 @@
     "message": "Selalu"
   },
   "rememberTab": {
-    "message": "Hanya tab ini"
-  },
-  "flipKeys": {
-    "message": "Ganti tanpa menu ini"
+    "message": "Sampai tab ditutup"
   },
   "whyPick": {
     "message": "Pilih Gelap untuk mengubah ini."
@@ -131,12 +98,6 @@
   "whyPage": {
     "message": "Browser tidak mengizinkan ekstensi mengubah halaman ini."
   },
-  "optDarknessHelp": {
-    "message": "Untuk situs yang warnanya dibalik Shadeflip. Situs dengan tema gelap sendiri tetap memakai warnanya."
-  },
-  "optClick": {
-    "message": "Saat Anda mengeklik tombol di toolbar"
-  },
   "optClickMenu": {
     "message": "Buka menu"
   },
@@ -146,11 +107,80 @@
   "optPageMenu": {
     "message": "Shadeflip di menu klik kanan pada halaman"
   },
-  "optShow": {
-    "message": "Tampilkan"
+  "globalTitle": {
+    "message": "Pengaturan global"
   },
-  "optHide": {
-    "message": "Sembunyikan"
+  "globalLight": {
+    "message": "Membuat semua situs web terang, kecuali situs di bawah."
+  },
+  "globalDark": {
+    "message": "Membuat semua situs web gelap, kecuali situs di bawah."
+  },
+  "globalNone": {
+    "message": "Shadeflip hanya mengubah situs di bawah."
+  },
+  "onlyBelow": {
+    "message": "Hanya situs di bawah"
+  },
+  "isOn": {
+    "message": "Shadeflip aktif."
+  },
+  "isOff": {
+    "message": "Shadeflip nonaktif."
+  },
+  "stateOn": {
+    "message": "Aktif"
+  },
+  "turnOn": {
+    "message": "Aktifkan"
+  },
+  "siteTitle": {
+    "message": "Pengaturan situs"
+  },
+  "siteHelp": {
+    "message": "Situs ini tidak mengikuti pengaturan global."
+  },
+  "levelTitle": {
+    "message": "Seberapa gelap Gelap itu?"
+  },
+  "levelHelp": {
+    "message": "Untuk situs yang tidak punya tema gelap sendiri."
+  },
+  "levelBlackHelp": {
+    "message": "Hitam pekat"
+  },
+  "levelDimHelp": {
+    "message": "Hampir hitam"
+  },
+  "levelSoftHelp": {
+    "message": "Abu-abu tua"
+  },
+  "clickTitle": {
+    "message": "Tombol toolbar"
+  },
+  "clickHelp": {
+    "message": "Yang terjadi saat diklik sekali."
+  },
+  "pageMenuTitle": {
+    "message": "Menu klik kanan"
+  },
+  "rateTitle": {
+    "message": "Suka Shadeflip?"
+  },
+  "rateHelp": {
+    "message": "Penilaian membantu orang lain menemukannya."
+  },
+  "noteOff": {
+    "message": "Shadeflip tidak mengubah situs ini."
+  },
+  "noteLight": {
+    "message": "Menjaga situs ini tetap terang."
+  },
+  "noteDark": {
+    "message": "Menjaga situs ini tetap gelap."
+  },
+  "optFollow": {
+    "message": "Ikuti $1"
   },
   "lang": {
     "message": "id"

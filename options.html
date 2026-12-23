@@ -8,76 +8,85 @@
 <link rel="stylesheet" href="options.css">
 </head>
 <body data-s="off">
-<canvas id="sky" aria-hidden="true"></canvas>
-<header><span class="word" role="img" aria-label="Shadeflip"></span><h1 data-i18n="settings">Settings</h1></header>
-<button id="disc" tabindex="-1" aria-hidden="true"></button>
+<header>
+  <h1 class="word" data-i18n-label="optTitle" aria-label="Shadeflip settings"></h1>
+  <nav>
+    <a href="https://shadeflip.com/" target="_blank" rel="noopener noreferrer">shadeflip.com</a>
+    <a class="follow" href="https://x.com/theadriannoel" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.2 2.3h3.3l-7.2 8.2 8.5 11.2h-6.7l-5.2-6.8-6 6.8H1.6l7.7-8.8L1.2 2.3H8l4.7 6.2zm-1.1 17.5h1.8L7 4.1H5z"/></svg><span id="follow">Follow @theadriannoel</span></a>
+  </nav>
+</header>
 <main>
-<section>
-  <div class="modes" id="mode" role="group" aria-labelledby="h-mode">
-    <button data-v="light" data-i18n="stateLight">Light</button>
-    <button data-v="dark" data-i18n="stateDark">Dark</button>
-    <button data-v="off" data-i18n="stateOff">Off</button>
-    <i></i>
-  </div>
-  <h2 id="h-mode" data-i18n="optElsewhere">Everywhere else</h2>
-  <p><strong id="mode-text"></strong><br><span data-i18n="optElsewhereHelp">For sites that aren't in the list below.</span></p>
-</section>
-
-<section>
-  <h2 data-i18n="optSites">Sites</h2>
-  <p data-i18n="optSitesHelp">A site's own setting always wins. Click the toolbar button on a site to add it. Using a site's own light or dark switch sets it to Off here.</p>
-  <ul id="sites"></ul>
-  <form id="add">
-    <input type="text" id="new-host" placeholder="example.com" spellcheck="false" autocapitalize="none" autocomplete="off" aria-label="example.com">
-    <div class="pick dots" id="new-want" role="group">
-      <button type="button" data-v="light"><span data-i18n="stateLight">Light</span></button>
-      <button type="button" data-v="dark"><span data-i18n="stateDark">Dark</span></button>
-      <button type="button" data-v="off"><span data-i18n="stateOff">Off</span></button>
+  <section class="card wide global">
+    <div>
+      <div class="line power"><button class="switch" id="power" role="switch" aria-labelledby="power-text"><i></i></button><strong id="power-text"></strong></div>
+      <h2 id="h-mode" data-i18n="globalTitle">Global setting</h2>
+      <p id="mode-text"></p>
+      <div class="seg big" id="mode" role="group" aria-labelledby="h-mode" aria-describedby="mode-text">
+        <button data-v="light" data-i18n="stateLight">Light</button>
+        <button data-v="dark" data-i18n="stateDark">Dark</button>
+        <button data-v="off" data-i18n="onlyBelow">Only sites below</button>
+      </div>
     </div>
-    <button class="go" data-i18n="optAdd">Add</button>
-  </form>
-  <p class="why" id="add-error" data-i18n="optSaveError" hidden>Couldn't save. The list may be full (512 sites); try removing some.</p>
-</section>
+    <div class="window"><canvas id="sky" aria-hidden="true"></canvas><button id="disc" tabindex="-1" aria-hidden="true"></button></div>
+  </section>
 
-<section>
-  <h2 id="h-level" data-i18n="darkness">Darkness</h2>
-  <p data-i18n="optDarknessHelp">For sites Shadeflip inverts. Sites with their own dark theme keep their own colors.</p>
-  <div class="pick" id="level" role="group" aria-labelledby="h-level">
-      <button data-v="0"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg><span data-i18n="levelBlack">Black</span></button>
-      <button data-v="1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 0 20A14 14 0 0 0 12 2z"/></svg><span data-i18n="levelDim">Dim</span></button>
-      <button data-v="2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 0 20z"/></svg><span data-i18n="levelSoft">Soft</span></button>
-  </div>
-</section>
+  <section class="card wide">
+    <h2><span data-i18n="siteTitle">Site settings</span> <b id="count"></b></h2>
+    <p id="site-text"></p>
+    <ul id="sites"></ul>
+    <form id="add">
+      <input type="text" id="new-host" placeholder="example.com" spellcheck="false" autocapitalize="none" autocomplete="off" aria-label="example.com">
+      <div class="seg" id="new-want" role="group">
+        <button type="button" data-v="light" data-i18n="stateLight">Light</button>
+        <button type="button" data-v="dark" data-i18n="stateDark">Dark</button>
+        <button type="button" data-v="off" data-i18n="stateOff">Off</button>
+      </div>
+      <button class="go" data-i18n="optAdd">Add</button>
+    </form>
+    <p class="why" id="add-error" data-i18n="optSaveError" hidden>Couldn't save. The list may be full (512 sites); try removing some.</p>
+  </section>
 
-<section>
-  <h2 id="h-click" data-i18n="optClick">When you click the toolbar button</h2>
-  <div class="pick dots" id="click" role="group" aria-labelledby="h-click">
-    <button data-v="menu"><span data-i18n="optClickMenu">Open the menu</span></button>
-    <button data-v="flip"><span data-i18n="optClickFlip">Flip the site</span></button>
-  </div>
-</section>
+  <section class="card wide">
+    <h2 id="h-level" data-i18n="levelTitle">How dark is Dark?</h2>
+    <p data-i18n="levelHelp">Used on sites that have no dark theme of their own.</p>
+    <div class="tiles" id="level" role="group" aria-labelledby="h-level">
+      <button data-v="0"><span class="page"><i></i><i></i><i></i></span><strong data-i18n="levelBlack">Black</strong><small data-i18n="levelBlackHelp">Pure black</small></button>
+      <button data-v="1"><span class="page"><i></i><i></i><i></i></span><strong data-i18n="levelDim">Dim</strong><small data-i18n="levelDimHelp">Almost black</small></button>
+      <button data-v="2"><span class="page"><i></i><i></i><i></i></span><strong data-i18n="levelSoft">Soft</strong><small data-i18n="levelSoftHelp">Dark gray</small></button>
+    </div>
+  </section>
 
-<section id="page-menu-section">
-  <h2 id="h-page" data-i18n="optPageMenu">Shadeflip in the right-click menu on pages</h2>
-  <div class="pick dots" id="page-menu" role="group" aria-labelledby="h-page">
-    <button data-v="true"><span data-i18n="optShow">Show</span></button>
-    <button data-v="false"><span data-i18n="optHide">Hide</span></button>
-  </div>
-</section>
+  <section class="card">
+    <h2 id="h-click" data-i18n="clickTitle">Toolbar button</h2>
+    <p data-i18n="clickHelp">What one click does.</p>
+    <div class="seg plain" id="click" role="group" aria-labelledby="h-click">
+      <button data-v="menu" data-i18n="optClickMenu">Open the menu</button>
+      <button data-v="flip" data-i18n="optClickFlip">Flip the site</button>
+    </div>
+  </section>
 
-<section>
-  <h2 data-i18n="optShortcut">Shortcut</h2>
-  <p id="shortcut-text"><span class="keys" id="shortcut"></span> steps the current site through Light, Dark and Off.</p>
-  <p><a href="#" id="shortcuts" data-i18n="optChangeShortcut">Change shortcut</a></p>
-  <p id="shortcut-help" hidden></p>
-</section>
+  <section class="card">
+    <h2 data-i18n="optShortcut">Shortcut</h2>
+    <p data-i18n="commandDescription">Step the current site through Light, Dark and Off</p>
+    <div class="line"><span class="keys" id="shortcut"></span><a href="#" id="shortcuts" data-i18n="optChangeShortcut">Change shortcut</a></div>
+    <p id="shortcut-help" role="status" hidden></p>
+  </section>
 
-<section>
-  <h2 data-i18n="optAbout">About</h2>
-<p><span data-i18n="optRateText">If Shadeflip is useful to you, a rating helps other people find it.</span> <a id="rate" data-i18n="optRateLink" href="https://chromewebstore.google.com/detail/shadeflip/nbdfmpknchaboakjefemnlkfffjohkjk/reviews" target="_blank" rel="noopener noreferrer">Rate Shadeflip</a></p>
-<p><a href="https://shadeflip.com/support.html" target="_blank" rel="noopener noreferrer" data-i18n="optHelp">Help</a> · <a href="https://shadeflip.com/changelog.html" target="_blank" rel="noopener noreferrer" data-i18n="optWhatsNew">What's new</a> · <a href="https://shadeflip.com/translate.html" target="_blank" rel="noopener noreferrer" data-i18n="optFixTranslation">Fix a translation</a></p>
-  <p id="version"></p>
-</section>
+  <section class="card" id="page-menu-section">
+    <h2 id="h-page" data-i18n="pageMenuTitle">Right-click menu</h2>
+    <p data-i18n="optPageMenu">Shadeflip in the right-click menu on pages</p>
+    <div class="line"><button class="switch" id="page-menu" role="switch" aria-labelledby="h-page"><i></i></button><span id="page-menu-text" aria-hidden="true"></span></div>
+  </section>
+
+  <section class="rate wide">
+    <div><h2 data-i18n="rateTitle">Do you like Shadeflip?</h2><p data-i18n="rateHelp">A rating helps other people find it.</p></div>
+    <a class="go" id="rate" data-i18n="optRateLink" target="_blank" rel="noopener noreferrer">Rate Shadeflip</a>
+  </section>
+
+  <footer class="wide">
+    <span><a href="https://shadeflip.com/support.html" target="_blank" rel="noopener noreferrer" data-i18n="optHelp">Help</a><a href="https://shadeflip.com/changelog.html" target="_blank" rel="noopener noreferrer" data-i18n="optWhatsNew">What's new</a><a href="https://shadeflip.com/translate.html" target="_blank" rel="noopener noreferrer" data-i18n="optFixTranslation">Fix a translation</a></span>
+    <span id="version"></span>
+  </footer>
 </main>
 <script src="ui.js"></script>
 <script src="scene.js"></script>

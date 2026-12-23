@@ -14,27 +14,6 @@
   "optTitle": {
     "message": "Shadeflip подешавања"
   },
-  "optElsewhere": {
-    "message": "Свуда другде"
-  },
-  "optElsewhereHelp": {
-    "message": "За сајтове који нису на листи испод."
-  },
-  "optModeOff": {
-    "message": "Искључено: остави сајтове какви јесу"
-  },
-  "optModeDark": {
-    "message": "Тамно свуда"
-  },
-  "optModeLight": {
-    "message": "Светло свуда"
-  },
-  "optSites": {
-    "message": "Сајтови"
-  },
-  "optSitesHelp": {
-    "message": "Подешавање сајта увек има предност. Кликните на дугме на траци са алаткама док сте на сајту да бисте га додали. Ако користите сопствени прекидач светло/тамно на сајту, овде прелази на Искључено."
-  },
   "stateDark": {
     "message": "Тамно"
   },
@@ -56,9 +35,6 @@
   "optShortcut": {
     "message": "Пречица"
   },
-  "optShortcutText": {
-    "message": "$1 пребацује тренутни сајт између Светло, Тамно и Искључено."
-  },
   "optChangeShortcut": {
     "message": "Промени пречицу"
   },
@@ -67,12 +43,6 @@
   },
   "optShortcutHelp": {
     "message": "Отворите about:addons, кликните на зупчаник, па на „Управљај пречицама додатака“."
-  },
-  "optAbout": {
-    "message": "О додатку"
-  },
-  "optRateText": {
-    "message": "Ако вам је Shadeflip користан, оцена помаже другима да га пронађу."
   },
   "optRateLink": {
     "message": "Оцените Shadeflip"
@@ -114,10 +84,7 @@
     "message": "Увек"
   },
   "rememberTab": {
-    "message": "Само ова картица"
-  },
-  "flipKeys": {
-    "message": "Промени без менија"
+    "message": "До затварања картице"
   },
   "whyPick": {
     "message": "Изаберите „Тамно“ да бисте ово променили."
@@ -131,12 +98,6 @@
   "whyPage": {
     "message": "Прегледачи не дозвољавају проширењима да мењају ову страницу."
   },
-  "optDarknessHelp": {
-    "message": "За сајтове којима Shadeflip обрће боје. Сајтови са сопственом тамном темом задржавају своје боје."
-  },
-  "optClick": {
-    "message": "Када кликнете на дугме на траци"
-  },
   "optClickMenu": {
     "message": "Отвори мени"
   },
@@ -146,11 +107,80 @@
   "optPageMenu": {
     "message": "Shadeflip у менију десног клика на страницама"
   },
-  "optShow": {
-    "message": "Прикажи"
+  "globalTitle": {
+    "message": "Опште подешавање"
   },
-  "optHide": {
-    "message": "Сакриј"
+  "globalLight": {
+    "message": "Све сајтове чини светлим, осим сајтова испод."
+  },
+  "globalDark": {
+    "message": "Све сајтове чини тамним, осим сајтова испод."
+  },
+  "globalNone": {
+    "message": "Shadeflip мења само сајтове испод."
+  },
+  "onlyBelow": {
+    "message": "Само сајтови испод"
+  },
+  "isOn": {
+    "message": "Shadeflip је укључен."
+  },
+  "isOff": {
+    "message": "Shadeflip је искључен."
+  },
+  "stateOn": {
+    "message": "Укључено"
+  },
+  "turnOn": {
+    "message": "Укључи"
+  },
+  "siteTitle": {
+    "message": "Подешавања сајтова"
+  },
+  "siteHelp": {
+    "message": "За ове сајтове не важи опште подешавање."
+  },
+  "levelTitle": {
+    "message": "Колико је тамно Тамно?"
+  },
+  "levelHelp": {
+    "message": "За сајтове који немају сопствену тамну тему."
+  },
+  "levelBlackHelp": {
+    "message": "Потпуно црно"
+  },
+  "levelDimHelp": {
+    "message": "Скоро црно"
+  },
+  "levelSoftHelp": {
+    "message": "Тамносиво"
+  },
+  "clickTitle": {
+    "message": "Дугме на траци"
+  },
+  "clickHelp": {
+    "message": "Шта ради један клик."
+  },
+  "pageMenuTitle": {
+    "message": "Мени десног клика"
+  },
+  "rateTitle": {
+    "message": "Свиђа вам се Shadeflip?"
+  },
+  "rateHelp": {
+    "message": "Оцена помаже другима да га пронађу."
+  },
+  "noteOff": {
+    "message": "Shadeflip не мења овај сајт."
+  },
+  "noteLight": {
+    "message": "Држи овај сајт светлим."
+  },
+  "noteDark": {
+    "message": "Држи овај сајт тамним."
+  },
+  "optFollow": {
+    "message": "Прати $1"
   },
   "lang": {
     "message": "sr"

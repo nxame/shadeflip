@@ -23,6 +23,7 @@
   let want = 'off';       // what the user asked for on this site
   let mode = 'off';       // the setting for sites without their own
   let held = false;       // set for this tab only: ignore saved settings
+  let paused = false;     // Shadeflip is off on all sites; settings are kept
   let level = 0;          // how dark an inverted page gets: index into LEVELS
   let ownSetting = false; // this site has its own entry, not just the default
   let how = '';           // what worked last: "" nothing needed or not known,
@@ -332,7 +333,7 @@
 
   // For the toolbar button and the menus. `flipped` tells them whether the
   // Darkness levels do anything here.
-  const state = () => ({ host, want, flipped, held: held || isPrivate, isPrivate, level });
+  const state = () => ({ host, want, flipped, held: held || isPrivate, isPrivate, level, paused });
 
   function report(shown) {
     const now = { type: 'state', ...state(), next: next(shown) };
@@ -344,7 +345,7 @@
   const hold = (value) => api.runtime.sendMessage({ type: 'hold', host, want: value }).catch(() => {});
 
   function remember() {
-    if (isPrivate || held) return;
+    if (isPrivate || held || paused) return;
     const value = ownSetting && want !== 'off' && how && keepable(how) ? want + ':' + how : undefined;
     if (value === cached) return;
     cached = value;
@@ -441,17 +442,20 @@
   let timer, timer2;
   const later = (ms = 250) => { clearTimeout(timer); timer = setTimeout(settle, ms); };
 
+  const askHeld = () => api.runtime.sendMessage({ type: 'held', host }).catch(() => null);
+
   const ready = (async () => {
-    const tabOnly = api.runtime.sendMessage({ type: 'held', host }).catch(() => null);
+    const tabOnly = askHeld();
     const [sync, local] = await Promise.all([
-      api.storage.sync.get([SITE, 'mode', 'level']),
+      api.storage.sync.get([SITE, 'mode', 'level', 'paused']),
       api.storage.local.get(CACHE),
     ]);
     level = LEVELS[sync.level] ? sync.level : 0;
     saved = sync[SITE];
     ownSetting = SITE in sync;
     mode = sync.mode ?? 'off';
-    want = sync[SITE] ?? mode;
+    paused = !!sync.paused;
+    want = paused ? 'off' : sync[SITE] ?? mode;
     // Early, from what worked last time, to avoid a flash before the page renders.
     cached = local[CACHE];
     const [w, ...rest] = (cached ?? '').split(':');
@@ -472,7 +476,7 @@
     const now = await tabOnly;
     if (!now) return;
     held = true;
-    if (now !== want) {
+    if (!paused && now !== want) {
       want = now;
       reset();
     }
@@ -514,14 +518,17 @@
       if (flipped) invert(true);
       report(want === 'off' ? last : want);
     }
-    if (!(SITE in changes || 'mode' in changes)) return;
-    api.storage.sync.get([SITE, 'mode']).then((s) => {
+    if (!(SITE in changes || 'mode' in changes || 'paused' in changes)) return;
+    Promise.all([api.storage.sync.get([SITE, 'mode', 'paused']), held && askHeld()]).then(([s, forTab]) => {
       mode = s.mode ?? 'off';
       saved = s[SITE];
-      if (held) return;
-      ownSetting = SITE in s;
-      const now = s[SITE] ?? mode;
-      if (now === want) return remember();
+      paused = !!s.paused;
+      if (!held) ownSetting = SITE in s;
+      const now = paused ? 'off' : (held && forTab) || (s[SITE] ?? mode);
+      if (now === want) {
+        remember();
+        return report(want === 'off' ? last : want);
+      }
       first = null; // changed somewhere else
       want = now;
       reset();
@@ -535,7 +542,7 @@
   api.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
     if (!['toggle', 'set', 'get'].includes(msg?.type)) return;
     ready.then(() => {
-      if (msg.type !== 'get' && (msg.host ?? host) === host) {
+      if (msg.type !== 'get' && !paused && (msg.host ?? host) === host) {
         const before = want;
         if (msg.type === 'toggle') want = next(want === 'off' ? (document.body ? look() : 'light') : want);
         else if (['light', 'dark', 'off'].includes(msg.want)) want = msg.want;

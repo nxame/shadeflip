@@ -14,27 +14,6 @@
   "optTitle": {
     "message": "Shadeflip settings"
   },
-  "optElsewhere": {
-    "message": "Everywhere else"
-  },
-  "optElsewhereHelp": {
-    "message": "For sites that aren't in the list below."
-  },
-  "optModeOff": {
-    "message": "Off: leave sites as they are"
-  },
-  "optModeDark": {
-    "message": "Dark everywhere"
-  },
-  "optModeLight": {
-    "message": "Light everywhere"
-  },
-  "optSites": {
-    "message": "Sites"
-  },
-  "optSitesHelp": {
-    "message": "A site's own setting always wins. Click the toolbar button on a site to add it. Using a site's own light or dark switch sets it to Off here."
-  },
   "stateDark": {
     "message": "Dark"
   },
@@ -56,9 +35,6 @@
   "optShortcut": {
     "message": "Shortcut"
   },
-  "optShortcutText": {
-    "message": "$1 steps the current site through Light, Dark and Off."
-  },
   "optChangeShortcut": {
     "message": "Change shortcut"
   },
@@ -67,12 +43,6 @@
   },
   "optShortcutHelp": {
     "message": "Open about:addons, click the gear icon, then \"Manage Extension Shortcuts\"."
-  },
-  "optAbout": {
-    "message": "About"
-  },
-  "optRateText": {
-    "message": "If Shadeflip is useful to you, a rating helps other people find it."
   },
   "optRateLink": {
     "message": "Rate Shadeflip"
@@ -114,10 +84,7 @@
     "message": "Always"
   },
   "rememberTab": {
-    "message": "This tab only"
-  },
-  "flipKeys": {
-    "message": "Flip without this menu"
+    "message": "Until tab closes"
   },
   "whyPick": {
     "message": "Pick Dark to change this."
@@ -131,12 +98,6 @@
   "whyPage": {
     "message": "Browsers don't let extensions change this page."
   },
-  "optDarknessHelp": {
-    "message": "For sites Shadeflip inverts. Sites with their own dark theme keep their own colors."
-  },
-  "optClick": {
-    "message": "When you click the toolbar button"
-  },
   "optClickMenu": {
     "message": "Open the menu"
   },
@@ -146,11 +107,80 @@
   "optPageMenu": {
     "message": "Shadeflip in the right-click menu on pages"
   },
-  "optShow": {
-    "message": "Show"
+  "globalTitle": {
+    "message": "Global setting"
   },
-  "optHide": {
-    "message": "Hide"
+  "globalLight": {
+    "message": "Turns all websites light, except the sites below."
+  },
+  "globalDark": {
+    "message": "Turns all websites dark, except the sites below."
+  },
+  "globalNone": {
+    "message": "Shadeflip changes only the sites below."
+  },
+  "onlyBelow": {
+    "message": "Only sites below"
+  },
+  "isOn": {
+    "message": "Shadeflip is on."
+  },
+  "isOff": {
+    "message": "Shadeflip is off."
+  },
+  "stateOn": {
+    "message": "On"
+  },
+  "turnOn": {
+    "message": "Turn on"
+  },
+  "siteTitle": {
+    "message": "Site settings"
+  },
+  "siteHelp": {
+    "message": "These sites ignore the global setting."
+  },
+  "levelTitle": {
+    "message": "How dark is Dark?"
+  },
+  "levelHelp": {
+    "message": "Used on sites that have no dark theme of their own."
+  },
+  "levelBlackHelp": {
+    "message": "Pure black"
+  },
+  "levelDimHelp": {
+    "message": "Almost black"
+  },
+  "levelSoftHelp": {
+    "message": "Dark gray"
+  },
+  "clickTitle": {
+    "message": "Toolbar button"
+  },
+  "clickHelp": {
+    "message": "What one click does."
+  },
+  "pageMenuTitle": {
+    "message": "Right-click menu"
+  },
+  "rateTitle": {
+    "message": "Do you like Shadeflip?"
+  },
+  "rateHelp": {
+    "message": "A rating helps other people find it."
+  },
+  "noteOff": {
+    "message": "Shadeflip leaves this site alone."
+  },
+  "noteLight": {
+    "message": "Keeps this site light."
+  },
+  "noteDark": {
+    "message": "Keeps this site dark."
+  },
+  "optFollow": {
+    "message": "Follow $1"
   },
   "lang": {
     "message": "en-US"

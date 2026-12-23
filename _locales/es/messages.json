@@ -14,27 +14,6 @@
   "optTitle": {
     "message": "Ajustes de Shadeflip"
   },
-  "optElsewhere": {
-    "message": "En el resto de sitios"
-  },
-  "optElsewhereHelp": {
-    "message": "Para los sitios que no están en la lista de abajo."
-  },
-  "optModeOff": {
-    "message": "Desactivado: dejar los sitios como están"
-  },
-  "optModeDark": {
-    "message": "Oscuro en todas partes"
-  },
-  "optModeLight": {
-    "message": "Claro en todas partes"
-  },
-  "optSites": {
-    "message": "Sitios"
-  },
-  "optSitesHelp": {
-    "message": "El ajuste de un sitio siempre tiene prioridad. Haz clic en el botón de la barra de herramientas en un sitio para añadirlo. Si usas el interruptor claro/oscuro del propio sitio, aquí pasa a Desactivado."
-  },
   "stateDark": {
     "message": "Oscuro"
   },
@@ -56,9 +35,6 @@
   "optShortcut": {
     "message": "Atajo"
   },
-  "optShortcutText": {
-    "message": "$1 cambia el sitio actual entre Claro, Oscuro y Desactivado."
-  },
   "optChangeShortcut": {
     "message": "Cambiar atajo"
   },
@@ -67,12 +43,6 @@
   },
   "optShortcutHelp": {
     "message": "Abre about:addons, haz clic en el engranaje y luego en «Administrar atajos de extensiones»."
-  },
-  "optAbout": {
-    "message": "Acerca de"
-  },
-  "optRateText": {
-    "message": "Si Shadeflip te resulta útil, una valoración ayuda a que otras personas lo encuentren."
   },
   "optRateLink": {
     "message": "Valorar Shadeflip"
@@ -114,10 +84,7 @@
     "message": "Siempre"
   },
   "rememberTab": {
-    "message": "Solo esta pestaña"
-  },
-  "flipKeys": {
-    "message": "Cambiar sin este menú"
+    "message": "Hasta cerrar la pestaña"
   },
   "whyPick": {
     "message": "Elige Oscuro para cambiar esto."
@@ -131,12 +98,6 @@
   "whyPage": {
     "message": "Los navegadores no dejan que las extensiones cambien esta página."
   },
-  "optDarknessHelp": {
-    "message": "Para los sitios que Shadeflip invierte. Los sitios con tema oscuro propio conservan sus colores."
-  },
-  "optClick": {
-    "message": "Al hacer clic en el botón de la barra"
-  },
   "optClickMenu": {
     "message": "Abrir el menú"
   },
@@ -146,11 +107,80 @@
   "optPageMenu": {
     "message": "Shadeflip en el menú del clic derecho de las páginas"
   },
-  "optShow": {
-    "message": "Mostrar"
+  "globalTitle": {
+    "message": "Ajuste global"
   },
-  "optHide": {
-    "message": "Ocultar"
+  "globalLight": {
+    "message": "Pone en claro todos los sitios web, excepto los de abajo."
+  },
+  "globalDark": {
+    "message": "Pone en oscuro todos los sitios web, excepto los de abajo."
+  },
+  "globalNone": {
+    "message": "Shadeflip solo cambia los sitios de abajo."
+  },
+  "onlyBelow": {
+    "message": "Solo los de abajo"
+  },
+  "isOn": {
+    "message": "Shadeflip está activado."
+  },
+  "isOff": {
+    "message": "Shadeflip está desactivado."
+  },
+  "stateOn": {
+    "message": "Activado"
+  },
+  "turnOn": {
+    "message": "Activar"
+  },
+  "siteTitle": {
+    "message": "Ajustes por sitio"
+  },
+  "siteHelp": {
+    "message": "Estos sitios no siguen el ajuste global."
+  },
+  "levelTitle": {
+    "message": "¿Cómo de oscuro es Oscuro?"
+  },
+  "levelHelp": {
+    "message": "Para sitios que no tienen su propio tema oscuro."
+  },
+  "levelBlackHelp": {
+    "message": "Negro puro"
+  },
+  "levelDimHelp": {
+    "message": "Casi negro"
+  },
+  "levelSoftHelp": {
+    "message": "Gris oscuro"
+  },
+  "clickTitle": {
+    "message": "Botón de la barra"
+  },
+  "clickHelp": {
+    "message": "Qué hace un clic."
+  },
+  "pageMenuTitle": {
+    "message": "Menú del clic derecho"
+  },
+  "rateTitle": {
+    "message": "¿Te gusta Shadeflip?"
+  },
+  "rateHelp": {
+    "message": "Una valoración ayuda a que otras personas lo encuentren."
+  },
+  "noteOff": {
+    "message": "Shadeflip no cambia este sitio."
+  },
+  "noteLight": {
+    "message": "Mantiene este sitio en claro."
+  },
+  "noteDark": {
+    "message": "Mantiene este sitio en oscuro."
+  },
+  "optFollow": {
+    "message": "Seguir a $1"
   },
   "lang": {
     "message": "es"
