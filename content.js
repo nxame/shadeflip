@@ -202,22 +202,27 @@
     return ids.map((id) => JSON.stringify(id));
   }
 
-  // Changes that may be kept for the next visit: made of ordinary theme words
-  // only, so a page can't keep text of its own with us. Private windows use
-  // only the usual ones.
-  const WORDS = /^(?:(?:dark|light|night|day|black|white|theme|mode|colou?r|scheme|appearance|skin|style|default|auto|root|site|page|app|body|html|ui|is|clientpref|user|bs|active|enabled)[ _-]*)*$/;
+  // Changes that may be kept for the next visit. A short fixed list, about a
+  // hundred for each look, so a page can't leave an ID of its own with us.
+  // Private windows use only the usual ones. Other themes are found again
+  // after each load.
+  const NAMES = ['data-theme', 'data-bs-theme', 'data-color-mode', 'data-color-scheme', 'data-mode', 'data-scheme', 'data-appearance', 'theme', 'mode', 'color-scheme'];
   function keepable(id) {
     if (id === 'x' || id === 'os' || usual().includes(id)) return true;
-    if (isPrivate || id.length > 120) return false;
-    try {
-      const [i, name, value] = JSON.parse(id);
-      const plain = (v) => v === null || (typeof v === 'string' && v.length <= 32 && WORDS.test(v));
-      return (i === 0 || i === 1) && (name === 'class'
-        ? value.length === 2 && value.flat().length <= 4 && value.flat().every(plain)
-        : plain(name.replace(/^data-/, '')) && plain(value));
-    } catch {
-      return false;
+    if (isPrivate) return false;
+    const o = opposite(want);
+    const words = want === 'dark' ? ['dark', 'night'] : ['light', 'day'];
+    const ids = [[0, o, null]];
+    for (const i of [0, 1]) {
+      for (const w of words) for (const name of NAMES) ids.push([i, name, w]);
+      for (const w of words) {
+        for (const s of ['*', 'theme-*', 'mode-*', '*-theme', '*-mode', 'skin-theme-clientpref-*']) {
+          const put = s.replace('*', w), gone = s.replace('*', o);
+          ids.push([i, 'class', [[], [put]]], [i, 'class', [[gone], [put]]], [i, 'class', [[gone], []]]);
+        }
+      }
     }
+    return ids.some((x) => JSON.stringify(x) === id);
   }
 
   // One change to the page's own theme. `id` is "os" or JSON [body?, name,
