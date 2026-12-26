@@ -56,9 +56,6 @@
   "optFixTranslation": {
     "message": "Paranda tõlget"
   },
-  "tipState": {
-    "message": "Shadeflip: $1 on olekus $2. Klõpsa, et valida $3."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: seda saiti ei saanud salvestada. Loend võib olla täis (512 saiti)."
   },
@@ -97,12 +94,6 @@
   },
   "whyPage": {
     "message": "Brauserid ei luba laiendustel seda lehte muuta."
-  },
-  "optClickMenu": {
-    "message": "Ava menüü"
-  },
-  "optClickFlip": {
-    "message": "Vaheta saiti"
   },
   "optPageMenu": {
     "message": "Shadeflip lehtede paremklõpsumenüüs"
@@ -154,12 +145,6 @@
   },
   "levelSoftHelp": {
     "message": "Tumehall"
-  },
-  "clickTitle": {
-    "message": "Tööriistariba nupp"
-  },
-  "clickHelp": {
-    "message": "Mida üks klõps teeb."
   },
   "pageMenuTitle": {
     "message": "Paremklõpsumenüü"

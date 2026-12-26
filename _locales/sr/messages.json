@@ -56,9 +56,6 @@
   "optFixTranslation": {
     "message": "Исправите превод"
   },
-  "tipState": {
-    "message": "Shadeflip: $1 је на $2. Кликните за $3."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: овај сајт није могао да се сачува. Листа је можда пуна (512 сајтова)."
   },
@@ -97,12 +94,6 @@
   },
   "whyPage": {
     "message": "Прегледачи не дозвољавају проширењима да мењају ову страницу."
-  },
-  "optClickMenu": {
-    "message": "Отвори мени"
-  },
-  "optClickFlip": {
-    "message": "Промени сајт"
   },
   "optPageMenu": {
     "message": "Shadeflip у менију десног клика на страницама"
@@ -154,12 +145,6 @@
   },
   "levelSoftHelp": {
     "message": "Тамносиво"
-  },
-  "clickTitle": {
-    "message": "Дугме на траци"
-  },
-  "clickHelp": {
-    "message": "Шта ради један клик."
   },
   "pageMenuTitle": {
     "message": "Мени десног клика"

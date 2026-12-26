@@ -56,9 +56,6 @@
   "optFixTranslation": {
     "message": "Corriger une traduction"
   },
-  "tipState": {
-    "message": "Shadeflip: $1 est sur $2. Cliquez pour $3."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: impossible d'enregistrer ce site. La liste est peut-être pleine (512 sites)."
   },
@@ -97,12 +94,6 @@
   },
   "whyPage": {
     "message": "Les navigateurs ne laissent pas les extensions modifier cette page."
-  },
-  "optClickMenu": {
-    "message": "Ouvrir le menu"
-  },
-  "optClickFlip": {
-    "message": "Basculer le site"
   },
   "optPageMenu": {
     "message": "Shadeflip dans le menu du clic droit des pages"
@@ -154,12 +145,6 @@
   },
   "levelSoftHelp": {
     "message": "Gris foncé"
-  },
-  "clickTitle": {
-    "message": "Bouton de la barre"
-  },
-  "clickHelp": {
-    "message": "Ce que fait un clic."
   },
   "pageMenuTitle": {
     "message": "Menu du clic droit"

@@ -56,9 +56,6 @@
   "optFixTranslation": {
     "message": "修正翻译"
   },
-  "tipState": {
-    "message": "Shadeflip：$1 当前为$2。点击切换为$3。"
-  },
   "tipUnsaved": {
     "message": "Shadeflip：无法保存此网站。列表可能已满（512 个网站）。"
   },
@@ -97,12 +94,6 @@
   },
   "whyPage": {
     "message": "浏览器不允许扩展程序更改此页面。"
-  },
-  "optClickMenu": {
-    "message": "打开菜单"
-  },
-  "optClickFlip": {
-    "message": "切换网站"
   },
   "optPageMenu": {
     "message": "网页右键菜单中的 Shadeflip"
@@ -154,12 +145,6 @@
   },
   "levelSoftHelp": {
     "message": "深灰"
-  },
-  "clickTitle": {
-    "message": "工具栏按钮"
-  },
-  "clickHelp": {
-    "message": "点击一次的作用。"
   },
   "pageMenuTitle": {
     "message": "右键菜单"

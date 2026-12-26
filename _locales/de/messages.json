@@ -56,9 +56,6 @@
   "optFixTranslation": {
     "message": "Übersetzung korrigieren"
   },
-  "tipState": {
-    "message": "Shadeflip: $1 ist auf $2 gestellt. Klicken für $3."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: Diese Website konnte nicht gespeichert werden. Die Liste ist vielleicht voll (512 Websites)."
   },
@@ -97,12 +94,6 @@
   },
   "whyPage": {
     "message": "Browser lassen Erweiterungen diese Seite nicht ändern."
-  },
-  "optClickMenu": {
-    "message": "Menü öffnen"
-  },
-  "optClickFlip": {
-    "message": "Website umschalten"
   },
   "optPageMenu": {
     "message": "Shadeflip im Rechtsklickmenü auf Seiten"
@@ -154,12 +145,6 @@
   },
   "levelSoftHelp": {
     "message": "Dunkelgrau"
-  },
-  "clickTitle": {
-    "message": "Symbolleiste"
-  },
-  "clickHelp": {
-    "message": "Was ein Klick bewirkt."
   },
   "pageMenuTitle": {
     "message": "Rechtsklickmenü"

@@ -56,9 +56,6 @@
   "optFixTranslation": {
     "message": "ಅನುವಾದ ಸರಿಪಡಿಸಿ"
   },
-  "tipState": {
-    "message": "Shadeflip: $1 ಈಗ $2 ನಲ್ಲಿದೆ. $3 ಗಾಗಿ ಕ್ಲಿಕ್ ಮಾಡಿ."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: ಈ ಸೈಟ್ ಉಳಿಸಲು ಆಗಲಿಲ್ಲ. ಪಟ್ಟಿ ತುಂಬಿರಬಹುದು (512 ಸೈಟ್‌ಗಳು)."
   },
@@ -97,12 +94,6 @@
   },
   "whyPage": {
     "message": "ಈ ಪುಟವನ್ನು ಬದಲಿಸಲು ಬ್ರೌಸರ್‌ಗಳು ವಿಸ್ತರಣೆಗಳಿಗೆ ಅನುಮತಿಸುವುದಿಲ್ಲ."
-  },
-  "optClickMenu": {
-    "message": "ಮೆನು ತೆರೆಯಿರಿ"
-  },
-  "optClickFlip": {
-    "message": "ಸೈಟ್ ಬದಲಿಸಿ"
   },
   "optPageMenu": {
     "message": "ಪುಟಗಳ ಬಲ-ಕ್ಲಿಕ್ ಮೆನುವಿನಲ್ಲಿ Shadeflip"
@@ -154,12 +145,6 @@
   },
   "levelSoftHelp": {
     "message": "ಗಾಢ ಬೂದು"
-  },
-  "clickTitle": {
-    "message": "ಟೂಲ್‌ಬಾರ್ ಬಟನ್"
-  },
-  "clickHelp": {
-    "message": "ಒಂದು ಕ್ಲಿಕ್ ಏನು ಮಾಡುತ್ತದೆ."
   },
   "pageMenuTitle": {
     "message": "ಬಲ-ಕ್ಲಿಕ್ ಮೆನು"

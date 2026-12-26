@@ -56,9 +56,6 @@
   "optFixTranslation": {
     "message": "Betulkan terjemahan"
   },
-  "tipState": {
-    "message": "Shadeflip: $1 ditetapkan kepada $2. Klik untuk $3."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: laman ini tidak dapat disimpan. Senarai mungkin penuh (512 laman)."
   },
@@ -97,12 +94,6 @@
   },
   "whyPage": {
     "message": "Pelayar tidak membenarkan sambungan mengubah halaman ini."
-  },
-  "optClickMenu": {
-    "message": "Buka menu"
-  },
-  "optClickFlip": {
-    "message": "Tukar laman"
   },
   "optPageMenu": {
     "message": "Shadeflip dalam menu klik kanan pada halaman"
@@ -154,12 +145,6 @@
   },
   "levelSoftHelp": {
     "message": "Kelabu gelap"
-  },
-  "clickTitle": {
-    "message": "Butang bar alat"
-  },
-  "clickHelp": {
-    "message": "Apa yang dibuat oleh satu klik."
   },
   "pageMenuTitle": {
     "message": "Menu klik kanan"

@@ -56,9 +56,6 @@
   "optFixTranslation": {
     "message": "Fordítás javítása"
   },
-  "tipState": {
-    "message": "Shadeflip: $1 beállítása $2. Kattints ehhez: $3."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: ezt a webhelyet nem sikerült menteni. Lehet, hogy a lista megtelt (512 webhely)."
   },
@@ -97,12 +94,6 @@
   },
   "whyPage": {
     "message": "A böngészők nem engedik, hogy bővítmények módosítsák ezt az oldalt."
-  },
-  "optClickMenu": {
-    "message": "Menü megnyitása"
-  },
-  "optClickFlip": {
-    "message": "Webhely váltása"
   },
   "optPageMenu": {
     "message": "Shadeflip az oldalak jobb gombos menüjében"
@@ -154,12 +145,6 @@
   },
   "levelSoftHelp": {
     "message": "Sötétszürke"
-  },
-  "clickTitle": {
-    "message": "Eszköztárgomb"
-  },
-  "clickHelp": {
-    "message": "Mit csinál egy kattintás."
   },
   "pageMenuTitle": {
     "message": "Jobb gombos menü"

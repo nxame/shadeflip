@@ -56,9 +56,6 @@
   "optFixTranslation": {
     "message": "Sửa bản dịch"
   },
-  "tipState": {
-    "message": "Shadeflip: $1 đang là $2. Nhấp để chuyển sang $3."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: không lưu được trang này. Danh sách có thể đã đầy (512 trang)."
   },
@@ -97,12 +94,6 @@
   },
   "whyPage": {
     "message": "Trình duyệt không cho tiện ích thay đổi trang này."
-  },
-  "optClickMenu": {
-    "message": "Mở menu"
-  },
-  "optClickFlip": {
-    "message": "Chuyển trang web"
   },
   "optPageMenu": {
     "message": "Shadeflip trong menu chuột phải trên trang"
@@ -154,12 +145,6 @@
   },
   "levelSoftHelp": {
     "message": "Xám đậm"
-  },
-  "clickTitle": {
-    "message": "Nút trên thanh công cụ"
-  },
-  "clickHelp": {
-    "message": "Một lần nhấp sẽ làm gì."
   },
   "pageMenuTitle": {
     "message": "Menu chuột phải"

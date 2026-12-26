@@ -56,9 +56,6 @@
   "optFixTranslation": {
     "message": "Поправете превод"
   },
-  "tipState": {
-    "message": "Shadeflip: $1 е на $2. Щракнете за $3."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: този сайт не можа да бъде записан. Списъкът може да е пълен (512 сайта)."
   },
@@ -97,12 +94,6 @@
   },
   "whyPage": {
     "message": "Браузърите не позволяват на разширения да променят тази страница."
-  },
-  "optClickMenu": {
-    "message": "Отваряне на менюто"
-  },
-  "optClickFlip": {
-    "message": "Превключване на сайта"
   },
   "optPageMenu": {
     "message": "Shadeflip в менюто с десен бутон на страниците"
@@ -154,12 +145,6 @@
   },
   "levelSoftHelp": {
     "message": "Тъмносиво"
-  },
-  "clickTitle": {
-    "message": "Бутон в лентата"
-  },
-  "clickHelp": {
-    "message": "Какво прави едно щракване."
   },
   "pageMenuTitle": {
     "message": "Меню с десен бутон"

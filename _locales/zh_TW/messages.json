@@ -56,9 +56,6 @@
   "optFixTranslation": {
     "message": "修正翻譯"
   },
-  "tipState": {
-    "message": "Shadeflip：$1 目前為$2。點選即可切換為$3。"
-  },
   "tipUnsaved": {
     "message": "Shadeflip：無法儲存此網站。清單可能已滿（512 個網站）。"
   },
@@ -97,12 +94,6 @@
   },
   "whyPage": {
     "message": "瀏覽器不允許擴充功能變更此頁面。"
-  },
-  "optClickMenu": {
-    "message": "開啟選單"
-  },
-  "optClickFlip": {
-    "message": "切換網站"
   },
   "optPageMenu": {
     "message": "網頁右鍵選單中的 Shadeflip"
@@ -154,12 +145,6 @@
   },
   "levelSoftHelp": {
     "message": "深灰"
-  },
-  "clickTitle": {
-    "message": "工具列按鈕"
-  },
-  "clickHelp": {
-    "message": "按一下的作用。"
   },
   "pageMenuTitle": {
     "message": "右鍵選單"

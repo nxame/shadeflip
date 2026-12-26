@@ -56,9 +56,6 @@
   "optFixTranslation": {
     "message": "Corregeix una traducció"
   },
-  "tipState": {
-    "message": "Shadeflip: $1 està en $2. Fes clic per a $3."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: no s'ha pogut desar aquest lloc. Pot ser que la llista sigui plena (512 llocs)."
   },
@@ -97,12 +94,6 @@
   },
   "whyPage": {
     "message": "Els navegadors no deixen que les extensions canviïn aquesta pàgina."
-  },
-  "optClickMenu": {
-    "message": "Obre el menú"
-  },
-  "optClickFlip": {
-    "message": "Canvia el lloc"
   },
   "optPageMenu": {
     "message": "Shadeflip al menú del botó dret de les pàgines"
@@ -154,12 +145,6 @@
   },
   "levelSoftHelp": {
     "message": "Gris fosc"
-  },
-  "clickTitle": {
-    "message": "Botó de la barra"
-  },
-  "clickHelp": {
-    "message": "Què fa un clic."
   },
   "pageMenuTitle": {
     "message": "Menú del botó dret"

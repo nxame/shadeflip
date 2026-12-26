@@ -81,7 +81,17 @@ $('settings').onclick = async () => {
   close();
 };
 
-showKeys($('keys'));
+// People who had 1.x in Chrome have their keys on the click, which now opens
+// this menu. Only they can move them, on the browser's own page.
+showKeys($('keys')).then((set) => {
+  if (set || !api.commands) return;
+  $('keys').hidden = true;
+  $('set-keys').hidden = false;
+});
+$('set-keys').onclick = async () => {
+  if (!await openShortcuts()) await api.runtime.openOptionsPage();
+  close();
+};
 (async () => {
   const [tabs, sync] = await Promise.all([api.tabs.query({ active: true, currentWindow: true }), api.storage.sync.get(['level', 'paused'])]);
   tab = tabs[0];

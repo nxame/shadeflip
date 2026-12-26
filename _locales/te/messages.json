@@ -56,9 +56,6 @@
   "optFixTranslation": {
     "message": "అనువాదాన్ని సరిచేయండి"
   },
-  "tipState": {
-    "message": "Shadeflip: $1 ఇప్పుడు $2 లో ఉంది. $3 కోసం క్లిక్ చేయండి."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: ఈ సైట్‌ను సేవ్ చేయడం కుదరలేదు. జాబితా నిండి ఉండవచ్చు (512 సైట్‌లు)."
   },
@@ -97,12 +94,6 @@
   },
   "whyPage": {
     "message": "ఈ పేజీని మార్చడానికి బ్రౌజర్‌లు ఎక్స్‌టెన్షన్‌లను అనుమతించవు."
-  },
-  "optClickMenu": {
-    "message": "మెనూ తెరవండి"
-  },
-  "optClickFlip": {
-    "message": "సైట్‌ను మార్చండి"
   },
   "optPageMenu": {
     "message": "పేజీల రైట్-క్లిక్ మెనూలో Shadeflip"
@@ -154,12 +145,6 @@
   },
   "levelSoftHelp": {
     "message": "ముదురు బూడిద"
-  },
-  "clickTitle": {
-    "message": "టూల్‌బార్ బటన్"
-  },
-  "clickHelp": {
-    "message": "ఒక క్లిక్ ఏం చేస్తుంది."
   },
   "pageMenuTitle": {
     "message": "రైట్-క్లిక్ మెనూ"

@@ -335,8 +335,8 @@
   // Darkness levels do anything here.
   const state = () => ({ host, want, flipped, held: held || isPrivate, isPrivate, level, paused });
 
-  function report(shown) {
-    const now = { type: 'state', ...state(), next: next(shown) };
+  function report() {
+    const now = { type: 'state', ...state() };
     if (told === (told = JSON.stringify(now))) return; // nothing new
     api.runtime.sendMessage(now).catch(() => {});
   }
@@ -402,7 +402,7 @@
       invert(false);
       last = look();
       remember();
-      return report(last);
+      return report();
     }
 
     if (l !== want && done) {
@@ -431,7 +431,7 @@
     invert(l !== want);
     last = l;
     remember();
-    report(want);
+    report();
   }
 
   // A new setting: start over from the page as the site gives it.
@@ -522,7 +522,7 @@
       const now = changes.level.newValue;
       level = LEVELS[now] ? now : 0;
       if (flipped) invert(true);
-      report(want === 'off' ? last : want);
+      report();
     }
     if (!(SITE in changes || 'mode' in changes || 'paused' in changes)) return;
     Promise.all([api.storage.sync.get([SITE, 'mode', 'paused']), held && askHeld()]).then(([s, forTab]) => {
@@ -533,7 +533,7 @@
       const now = paused ? 'off' : (held && forTab) || (s[SITE] ?? mode);
       if (now === want) {
         remember();
-        return report(want === 'off' ? last : want);
+        return report();
       }
       if (SITE in changes) first = null; // changed somewhere else
       want = now;
@@ -562,7 +562,7 @@
         }
         save(resume);
         if (want !== before) reset();
-        else report(want === 'off' ? last : want);
+        else report();
       }
       sendResponse(state());
     });

@@ -56,9 +56,6 @@
   "optFixTranslation": {
     "message": "Fix a translation"
   },
-  "tipState": {
-    "message": "Shadeflip for: $1 is $2. Click for $3."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: couldn't save this site. The list may be full (512 sites)."
   },
@@ -97,12 +94,6 @@
   },
   "whyPage": {
     "message": "Browsers don't let extensions change this page."
-  },
-  "optClickMenu": {
-    "message": "Open the menu"
-  },
-  "optClickFlip": {
-    "message": "Flip the site"
   },
   "optPageMenu": {
     "message": "Shadeflip in the right-click menu on pages"
@@ -154,12 +145,6 @@
   },
   "levelSoftHelp": {
     "message": "Dark gray"
-  },
-  "clickTitle": {
-    "message": "Toolbar button"
-  },
-  "clickHelp": {
-    "message": "What one click does."
   },
   "pageMenuTitle": {
     "message": "Right-click menu"

@@ -23,26 +23,8 @@ async function send(tab, msg) {
 const WANTS = ['light', 'dark', 'off'];
 const toggle = (tab) => send(tab, { type: 'toggle' });
 
-// --- the toolbar button ------------------------------------------------------
-
-// A click opens the menu (popup.html) or, as before 2.0, flips the site. New
-// installs start with the menu; with nothing stored, a click flips.
-const POPUP = api.runtime.getURL('popup.html');
-async function button() {
-  const { click } = await api.storage.local.get('click');
-  await api.action.setPopup({ popup: click === 'menu' ? POPUP : '' });
-  return click === 'menu';
-}
-button();
-
-// Fires only while no popup is set.
-api.action.onClicked.addListener(async (tab) => {
-  // The browser has just started and the popup wasn't back yet.
-  if (await button()) return api.action.openPopup?.().catch(() => {});
-  toggle(tab);
-});
-
-// The shortcut always flips, whatever a click does.
+// A click on the toolbar button opens the menu (popup.html, in the manifest).
+// The shortcut steps the site without it.
 api.commands?.onCommand.addListener(async (command, tab) => {
   if (command !== 'flip') return;
   toggle(tab ?? (await api.tabs.query({ active: true, lastFocusedWindow: true }))[0]);
@@ -99,24 +81,19 @@ api.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg?.type !== 'state' || !WANTS.includes(msg.want)) return;
   const t = (key, subs) => api.i18n.getMessage(key, subs);
   const name = { off: t('stateOff') || 'Off', dark: t('stateDark') || 'Dark', light: t('stateLight') || 'Light' };
-  const next = name[WANTS.includes(msg.next) ? msg.next : 'light'];
   const tabId = sender.tab.id;
   api.action.setIcon({ tabId, path: { 16: `icons/${msg.want}-16.png`, 32: `icons/${msg.want}-32.png` } });
-  api.storage.local.get('click').then(({ click }) => api.action.setTitle({
+  api.action.setTitle({
     tabId,
     title: msg.unsaved
       ? t('tipUnsaved') || "Shadeflip: couldn't save this site. The list may be full (512 sites)."
       : msg.paused ? t('isOff') || 'Shadeflip is off.'
-      : click === 'menu' ? `Shadeflip: ${host}, ${name[msg.want]}`
-        : t('tipState', [host, name[msg.want], next])
-          || `Shadeflip for: ${host} is ${name[msg.want]}. Click for ${next}.`,
-  })).catch(() => {}); // the tab may be gone by now
+        : `Shadeflip: ${host}, ${name[msg.want]}`,
+  })?.catch(() => {}); // the tab may be gone by now
   if (sender.tab.active) check(msg);
 });
 
 api.runtime.onInstalled.addListener(async ({ reason, previousVersion }) => {
-  if (reason === 'install') await api.storage.local.set({ click: 'menu', pageMenu: true });
-
   // Before 2.0 the shortcut was the browser's own "click the button" command.
   // The manifest gives both commands the same keys: Chrome then leaves them on
   // the click for people who had 1.x, and gives them to "flip" on new
@@ -149,7 +126,7 @@ api.runtime.onInstalled.addListener(async ({ reason, previousVersion }) => {
 // the browser puts them under one Shadeflip item. Made again at each browser
 // start so they follow a change of browser language.
 // The store this copy came from. ui.js has the same.
-const RATE = POPUP.startsWith('moz-extension:')
+const RATE = api.runtime.getURL('').startsWith('moz-extension:')
   ? 'https://addons.mozilla.org/firefox/addon/shadeflip/reviews/'
   : 'https://chromewebstore.google.com/detail/shadeflip/nbdfmpknchaboakjefemnlkfffjohkjk/reviews';
 const WEB = ['http://*/*', 'https://*/*'];
@@ -159,7 +136,7 @@ function menu() {
   // One at a time: install and startup can both fire.
   menuJob = menuJob.then(async () => {
     const t = (key, or) => api.i18n.getMessage(key) || or;
-    const { pageMenu } = await api.storage.local.get('pageMenu');
+    const { pageMenu = true } = await api.storage.local.get('pageMenu');
     await api.contextMenus.removeAll();
     const add = (item) => api.contextMenus.create(item, () => api.runtime.lastError);
     for (const p of pageMenu ? ['b', 'p'] : ['b']) {
@@ -185,7 +162,7 @@ function menu() {
 function check({ want = 'off', flipped = false, level = 0, paused = false }) {
   if (!api.contextMenus) return;
   menuJob = menuJob.then(async () => {
-    const { pageMenu } = await api.storage.local.get('pageMenu');
+    const { pageMenu = true } = await api.storage.local.get('pageMenu');
     const set = (id, change) => Promise.resolve(api.contextMenus.update(id, change)).catch(() => {});
     for (const p of pageMenu ? ['b', 'p'] : ['b']) {
       await Promise.all([
@@ -218,6 +195,5 @@ if (api.contextMenus) {
 api.storage.onChanged.addListener((changes, area) => {
   if (area === 'sync' && 'paused' in changes) ask();
   if (area !== 'local') return;
-  if ('click' in changes) button();
   if ('pageMenu' in changes) menu();
 });

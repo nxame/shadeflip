@@ -56,9 +56,6 @@
   "optFixTranslation": {
     "message": "Opraviť preklad"
   },
-  "tipState": {
-    "message": "Shadeflip: $1 má nastavené $2. Kliknutím zvolíte $3."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: tento web sa nepodarilo uložiť. Zoznam môže byť plný (512 webov)."
   },
@@ -97,12 +94,6 @@
   },
   "whyPage": {
     "message": "Prehliadače nedovoľujú rozšíreniam meniť túto stránku."
-  },
-  "optClickMenu": {
-    "message": "Otvoriť ponuku"
-  },
-  "optClickFlip": {
-    "message": "Prepnúť web"
   },
   "optPageMenu": {
     "message": "Shadeflip v ponuke pravého tlačidla na stránkach"
@@ -154,12 +145,6 @@
   },
   "levelSoftHelp": {
     "message": "Tmavosivá"
-  },
-  "clickTitle": {
-    "message": "Tlačidlo na paneli"
-  },
-  "clickHelp": {
-    "message": "Čo urobí jedno kliknutie."
   },
   "pageMenuTitle": {
     "message": "Ponuka pravého tlačidla"

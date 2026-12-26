@@ -56,9 +56,6 @@
   "optFixTranslation": {
     "message": "અનુવાદ સુધારો"
   },
-  "tipState": {
-    "message": "Shadeflip: $1 હાલ $2 પર છે. $3 માટે ક્લિક કરો."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: આ સાઇટ સેવ થઈ શકી નહીં. યાદી ભરાઈ ગઈ હોઈ શકે (512 સાઇટ)."
   },
@@ -97,12 +94,6 @@
   },
   "whyPage": {
     "message": "બ્રાઉઝર એક્સ્ટેન્શનને આ પેજ બદલવા દેતા નથી."
-  },
-  "optClickMenu": {
-    "message": "મેનૂ ખોલો"
-  },
-  "optClickFlip": {
-    "message": "સાઇટ બદલો"
   },
   "optPageMenu": {
     "message": "પેજના રાઇટ-ક્લિક મેનૂમાં Shadeflip"
@@ -154,12 +145,6 @@
   },
   "levelSoftHelp": {
     "message": "ઘેરો રાખોડી"
-  },
-  "clickTitle": {
-    "message": "ટૂલબાર બટન"
-  },
-  "clickHelp": {
-    "message": "એક ક્લિકથી શું થાય છે."
   },
   "pageMenuTitle": {
     "message": "રાઇટ-ક્લિક મેનૂ"

@@ -16,6 +16,7 @@ main { position: relative; padding: 22px 20px 14px; }
 .foot { margin-top: 0; font-size: 13.5px; }
 .short { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
 .foot .keys { flex: none; }
+#set-keys { min-height: 29px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .foot a:hover { color: var(--ink); }
 /* Firefox for Android opens the menu as a page. */
 @media (min-width: 420px) { body { margin: 0 auto; } }

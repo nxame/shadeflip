@@ -18,9 +18,11 @@ for (const el of document.querySelectorAll('[data-i18n-label]')) {
 // system's font throughout, so no word mixes two.
 document.documentElement.classList.toggle('archivo', !/[^\0-ÿ–‘’“”„…]/.test(document.body.textContent));
 
+// Chrome has `browser` too these days, so that can't tell the two apart.
+const firefox = api.runtime.getURL('').startsWith('moz-extension:');
 // The rating link goes to the store this copy came from. background.js has
 // the same.
-$('rate').href = api.runtime.getURL('').startsWith('moz-extension:')
+$('rate').href = firefox
   ? 'https://addons.mozilla.org/firefox/addon/shadeflip/reviews/'
   : 'https://chromewebstore.google.com/detail/shadeflip/nbdfmpknchaboakjefemnlkfffjohkjk/reviews';
 
@@ -45,13 +47,20 @@ function choices(id, onPick) {
 const mac = /^(Mac|iP)/.test(navigator.userAgentData?.platform ?? navigator.platform);
 const SYMBOLS = { Alt: '⌥', Option: '⌥', Shift: '⇧', Command: '⌘', Ctrl: '⌘', MacCtrl: '⌃' };
 async function showKeys(el) {
-  const [cmds, { click }] = await Promise.all([api.commands?.getAll() ?? [], api.storage.local.get('click')]);
-  const key = (name) => cmds.find((c) => c.name === name)?.shortcut;
-  // Someone who chose their own keys before 2.0 may have them on the button.
-  const text = key('flip') || (click !== 'menu' && key('_execute_action')) || '';
+  const cmds = await api.commands?.getAll() ?? [];
+  const text = cmds.find((c) => c.name === 'flip')?.shortcut ?? '';
   const keys = text.split('+').flatMap((k) => k.match(/[⌃⌥⇧⌘]|[^⌃⌥⇧⌘]+/g) ?? []);
   el.replaceChildren(...keys.map((k) => Object.assign(document.createElement('kbd'), { textContent: (mac && SYMBOLS[k]) || k })));
   if (!keys.length) el.textContent = t('optShortcutNotSet') || 'not set';
+  return !!keys.length;
+}
+
+// The browser's own page for changing it. False: this browser has no way there.
+async function openShortcuts() {
+  if (api.commands?.openShortcutSettings) await api.commands.openShortcutSettings();
+  else if (!firefox) await api.tabs.create({ url: 'chrome://extensions/shortcuts' });
+  else return false;
+  return true;
 }
 
 // "Light", "Dark" and "Off" are long words in some languages: one size for

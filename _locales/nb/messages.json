@@ -56,9 +56,6 @@
   "optFixTranslation": {
     "message": "Rett en oversettelse"
   },
-  "tipState": {
-    "message": "Shadeflip: $1 er satt til $2. Klikk for $3."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: kunne ikke lagre dette nettstedet. Listen kan være full (512 nettsteder)."
   },
@@ -97,12 +94,6 @@
   },
   "whyPage": {
     "message": "Nettlesere lar ikke utvidelser endre denne siden."
-  },
-  "optClickMenu": {
-    "message": "Åpne menyen"
-  },
-  "optClickFlip": {
-    "message": "Bytt nettstedet"
   },
   "optPageMenu": {
     "message": "Shadeflip i høyreklikkmenyen på sider"
@@ -154,12 +145,6 @@
   },
   "levelSoftHelp": {
     "message": "Mørkegrå"
-  },
-  "clickTitle": {
-    "message": "Knapp på verktøylinjen"
-  },
-  "clickHelp": {
-    "message": "Hva ett klikk gjør."
   },
   "pageMenuTitle": {
     "message": "Høyreklikkmeny"

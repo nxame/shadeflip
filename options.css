@@ -12,7 +12,7 @@ nav a:first-child:hover { text-decoration: underline; }
 .follow { display: flex; align-items: center; gap: 9px; height: 40px; padding: 0 17px 0 14px; border-radius: 20px; background: var(--ink); color: var(--deep); }
 .follow svg { width: 15px; height: 15px; fill: currentColor; }
 
-main { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding-bottom: 40px; }
+main { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; padding-bottom: 40px; }
 .wide { grid-column: 1 / -1; }
 .card { display: flex; flex-direction: column; padding: 24px 26px 26px; border: 1px solid var(--line); border-radius: 22px; background: var(--card); }
 .card > :last-child { margin-top: auto; }
@@ -42,8 +42,6 @@ p:empty { display: none; }
 .seg [data-v=off][aria-pressed=true] { background: #4a5160; box-shadow: none; }
 .big { padding: 6px; border-radius: 18px; }
 .big button { min-width: 122px; min-height: 50px; border-radius: 13px; font-size: 17px; font-weight: 700; }
-.plain { display: grid; }
-.plain button { min-height: 40px; padding: 2px 8px; }
 .switch { flex: none; width: 56px; height: 32px; padding: 4px; border-radius: 16px; background: #6b7382; transition: background .2s; }
 .switch i { display: block; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform .2s; }
 .switch[aria-checked=true] { background: #2947d6; }

@@ -81,10 +81,8 @@ Click **Settings** in the menu, or right-click the toolbar button and choose
   own choice always beats the global setting. Off is kept only while the global
   setting is Light or Dark.
 - **How dark is Dark?** Black (default), Dim or Soft.
-- **Toolbar button:** a click opens the menu, or flips the site. New
-  installs open the menu. If you had Shadeflip before 2.0, a click still flips.
-- **Right-click menu:** Shadeflip in the right-click menu on pages, on or off.
-  It is off if you had Shadeflip before 2.0.
+- **Right-click menu:** Shadeflip in the right-click menu on pages, on
+  (default) or off.
 - **Shortcut:** a link to change it. Dark Reader uses the same default
   shortcut, so turn Dark Reader off or rebind one of them.
 
@@ -151,8 +149,8 @@ tab page), so the button does nothing there.
 | `_locales/` | The name, summary, tooltips, menu and settings page text in each language |
 
 Settings live in `storage.sync` (one key per site, `s:<hostname>`, plus
-`mode`, `level` and `paused`). What a click does and the right-click menu on pages are
-kept per device in `storage.local` (`click`, `pageMenu`). For sites with their own setting, what worked last time is
+`mode`, `level` and `paused`). The right-click menu on pages is
+kept per device in `storage.local` (`pageMenu`). For sites with their own setting, what worked last time is
 cached in `storage.local` so it can be applied before the page finishes
 loading. Only names from a short fixed list are cached, never text from the page.
 Sites without a setting leave nothing behind. Flips made in
@@ -161,9 +159,11 @@ private windows or with "Until tab closes" are kept in memory
 
 `manifest.json` suggests the same keys for two commands on purpose. Before 2.0
 the shortcut was `_execute_action`, the browser's own "click the button"
-command. Chrome leaves the keys there for people who update, so their shortcut
-keeps working, and gives them to `flip` on new installs. If one of the two
-loses its suggested keys, an update takes the shortcut away.
+command. Chrome gives the keys to `flip` on new installs but leaves them on the
+click for people who update, so their shortcut opens the menu until they move
+the keys on `chrome://extensions/shortcuts`. The menu links there for them.
+Firefox moves the keys by itself. If one of the two commands loses its
+suggested keys, an update in Chrome takes the shortcut away.
 
 `flip.css` isn't added to every page. When a page needs flipping, the content
 script makes up a random attribute name for that page load, sets it on

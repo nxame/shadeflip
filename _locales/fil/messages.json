@@ -56,9 +56,6 @@
   "optFixTranslation": {
     "message": "Ayusin ang isang salin"
   },
-  "tipState": {
-    "message": "Shadeflip: $2 ang $1. I-click para sa $3."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: hindi na-save ang site na ito. Maaaring puno na ang listahan (512 site)."
   },
@@ -97,12 +94,6 @@
   },
   "whyPage": {
     "message": "Hindi pinapayagan ng mga browser na baguhin ng extension ang page na ito."
-  },
-  "optClickMenu": {
-    "message": "Buksan ang menu"
-  },
-  "optClickFlip": {
-    "message": "Ilipat ang site"
   },
   "optPageMenu": {
     "message": "Shadeflip sa right-click menu ng mga page"
@@ -154,12 +145,6 @@
   },
   "levelSoftHelp": {
     "message": "Madilim na gray"
-  },
-  "clickTitle": {
-    "message": "Button sa toolbar"
-  },
-  "clickHelp": {
-    "message": "Ang ginagawa ng isang click."
   },
   "pageMenuTitle": {
     "message": "Right-click menu"

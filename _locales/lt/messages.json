@@ -56,9 +56,6 @@
   "optFixTranslation": {
     "message": "Pataisyti vertimą"
   },
-  "tipState": {
-    "message": "Shadeflip: $1 nustatyta $2. Spustelėkite, kad būtų $3."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: šios svetainės išsaugoti nepavyko. Sąrašas gali būti pilnas (512 svetainių)."
   },
@@ -97,12 +94,6 @@
   },
   "whyPage": {
     "message": "Naršyklės neleidžia plėtiniams keisti šio puslapio."
-  },
-  "optClickMenu": {
-    "message": "Atidaryti meniu"
-  },
-  "optClickFlip": {
-    "message": "Perjungti svetainę"
   },
   "optPageMenu": {
     "message": "Shadeflip puslapių dešiniojo klavišo meniu"
@@ -154,12 +145,6 @@
   },
   "levelSoftHelp": {
     "message": "Tamsiai pilka"
-  },
-  "clickTitle": {
-    "message": "Įrankių juostos mygtukas"
-  },
-  "clickHelp": {
-    "message": "Ką daro vienas spustelėjimas."
   },
   "pageMenuTitle": {
     "message": "Dešiniojo klavišo meniu"

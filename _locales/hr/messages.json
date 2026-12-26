@@ -56,9 +56,6 @@
   "optFixTranslation": {
     "message": "Ispravite prijevod"
   },
-  "tipState": {
-    "message": "Shadeflip: $1 je na $2. Kliknite za $3."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: ovo web-mjesto nije se moglo spremiti. Popis je možda pun (512 web-mjesta)."
   },
@@ -97,12 +94,6 @@
   },
   "whyPage": {
     "message": "Preglednici ne dopuštaju proširenjima da mijenjaju ovu stranicu."
-  },
-  "optClickMenu": {
-    "message": "Otvori izbornik"
-  },
-  "optClickFlip": {
-    "message": "Promijeni stranicu"
   },
   "optPageMenu": {
     "message": "Shadeflip u izborniku desnog klika na stranicama"
@@ -154,12 +145,6 @@
   },
   "levelSoftHelp": {
     "message": "Tamnosivo"
-  },
-  "clickTitle": {
-    "message": "Gumb na alatnoj traci"
-  },
-  "clickHelp": {
-    "message": "Što radi jedan klik."
   },
   "pageMenuTitle": {
     "message": "Izbornik desnog klika"

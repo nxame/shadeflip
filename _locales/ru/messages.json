@@ -56,9 +56,6 @@
   "optFixTranslation": {
     "message": "Исправить перевод"
   },
-  "tipState": {
-    "message": "Shadeflip: $1, режим: $2. Нажмите, чтобы выбрать: $3."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: не удалось сохранить этот сайт. Возможно, список заполнен (512 сайтов)."
   },
@@ -97,12 +94,6 @@
   },
   "whyPage": {
     "message": "Браузеры не дают расширениям менять эту страницу."
-  },
-  "optClickMenu": {
-    "message": "Открыть меню"
-  },
-  "optClickFlip": {
-    "message": "Переключить сайт"
   },
   "optPageMenu": {
     "message": "Shadeflip в меню правой кнопки на страницах"
@@ -154,12 +145,6 @@
   },
   "levelSoftHelp": {
     "message": "Тёмно-серый"
-  },
-  "clickTitle": {
-    "message": "Кнопка на панели"
-  },
-  "clickHelp": {
-    "message": "Что делает одно нажатие."
   },
   "pageMenuTitle": {
     "message": "Меню правой кнопки"

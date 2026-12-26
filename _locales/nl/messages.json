@@ -56,9 +56,6 @@
   "optFixTranslation": {
     "message": "Een vertaling verbeteren"
   },
-  "tipState": {
-    "message": "Shadeflip: $1 staat op $2. Klik voor $3."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: deze site kon niet worden opgeslagen. De lijst is misschien vol (512 sites)."
   },
@@ -97,12 +94,6 @@
   },
   "whyPage": {
     "message": "Browsers laten extensies deze pagina niet wijzigen."
-  },
-  "optClickMenu": {
-    "message": "Het menu openen"
-  },
-  "optClickFlip": {
-    "message": "De site omschakelen"
   },
   "optPageMenu": {
     "message": "Shadeflip in het rechtermuisknopmenu op pagina's"
@@ -154,12 +145,6 @@
   },
   "levelSoftHelp": {
     "message": "Donkergrijs"
-  },
-  "clickTitle": {
-    "message": "Werkbalkknop"
-  },
-  "clickHelp": {
-    "message": "Wat één klik doet."
   },
   "pageMenuTitle": {
     "message": "Rechtermuisknopmenu"

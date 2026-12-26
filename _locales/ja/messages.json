@@ -56,9 +56,6 @@
   "optFixTranslation": {
     "message": "翻訳を修正"
   },
-  "tipState": {
-    "message": "Shadeflip: $1 は$2です。クリックで$3に切り替え。"
-  },
   "tipUnsaved": {
     "message": "Shadeflip: このサイトを保存できませんでした。リストがいっぱいの可能性があります (512 サイト)。"
   },
@@ -97,12 +94,6 @@
   },
   "whyPage": {
     "message": "ブラウザの制限により、拡張機能はこのページを変更できません。"
-  },
-  "optClickMenu": {
-    "message": "メニューを開く"
-  },
-  "optClickFlip": {
-    "message": "サイトを切り替える"
   },
   "optPageMenu": {
     "message": "ページの右クリックメニューの Shadeflip"
@@ -154,12 +145,6 @@
   },
   "levelSoftHelp": {
     "message": "濃いグレー"
-  },
-  "clickTitle": {
-    "message": "ツールバーのボタン"
-  },
-  "clickHelp": {
-    "message": "1 回クリックしたときの動作。"
   },
   "pageMenuTitle": {
     "message": "右クリックメニュー"

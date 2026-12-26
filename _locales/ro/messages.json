@@ -56,9 +56,6 @@
   "optFixTranslation": {
     "message": "Corectează o traducere"
   },
-  "tipState": {
-    "message": "Shadeflip: $1 este pe $2. Clic pentru $3."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: acest site nu a putut fi salvat. Lista poate fi plină (512 site-uri)."
   },
@@ -97,12 +94,6 @@
   },
   "whyPage": {
     "message": "Browserele nu lasă extensiile să modifice această pagină."
-  },
-  "optClickMenu": {
-    "message": "Deschide meniul"
-  },
-  "optClickFlip": {
-    "message": "Comută site-ul"
   },
   "optPageMenu": {
     "message": "Shadeflip în meniul de clic dreapta din pagini"
@@ -154,12 +145,6 @@
   },
   "levelSoftHelp": {
     "message": "Gri închis"
-  },
-  "clickTitle": {
-    "message": "Butonul din bară"
-  },
-  "clickHelp": {
-    "message": "Ce face un clic."
   },
   "pageMenuTitle": {
     "message": "Meniu de clic dreapta"

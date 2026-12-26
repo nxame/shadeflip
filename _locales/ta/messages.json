@@ -56,9 +56,6 @@
   "optFixTranslation": {
     "message": "மொழிபெயர்ப்பைத் திருத்து"
   },
-  "tipState": {
-    "message": "Shadeflip: $1 இப்போது $2 நிலையில் உள்ளது. $3 க்கு கிளிக் செய்யவும்."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: இந்தத் தளத்தைச் சேமிக்க முடியவில்லை. பட்டியல் நிரம்பியிருக்கலாம் (512 தளங்கள்)."
   },
@@ -97,12 +94,6 @@
   },
   "whyPage": {
     "message": "இந்தப் பக்கத்தை மாற்ற உலாவிகள் நீட்டிப்புகளை அனுமதிப்பதில்லை."
-  },
-  "optClickMenu": {
-    "message": "மெனுவைத் திற"
-  },
-  "optClickFlip": {
-    "message": "தளத்தை மாற்று"
   },
   "optPageMenu": {
     "message": "பக்கங்களின் வலது கிளிக் மெனுவில் Shadeflip"
@@ -154,12 +145,6 @@
   },
   "levelSoftHelp": {
     "message": "அடர் சாம்பல்"
-  },
-  "clickTitle": {
-    "message": "கருவிப்பட்டி பொத்தான்"
-  },
-  "clickHelp": {
-    "message": "ஒரு கிளிக் செய்வது."
   },
   "pageMenuTitle": {
     "message": "வலது கிளிக் மெனு"

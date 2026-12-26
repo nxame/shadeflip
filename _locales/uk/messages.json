@@ -56,9 +56,6 @@
   "optFixTranslation": {
     "message": "Виправити переклад"
   },
-  "tipState": {
-    "message": "Shadeflip: $1, режим: $2. Натисніть, щоб вибрати: $3."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: не вдалося зберегти цей сайт. Можливо, список заповнений (512 сайтів)."
   },
@@ -97,12 +94,6 @@
   },
   "whyPage": {
     "message": "Браузери не дозволяють розширенням змінювати цю сторінку."
-  },
-  "optClickMenu": {
-    "message": "Відкрити меню"
-  },
-  "optClickFlip": {
-    "message": "Перемкнути сайт"
   },
   "optPageMenu": {
     "message": "Shadeflip у меню правої кнопки на сторінках"
@@ -154,12 +145,6 @@
   },
   "levelSoftHelp": {
     "message": "Темно-сірий"
-  },
-  "clickTitle": {
-    "message": "Кнопка на панелі"
-  },
-  "clickHelp": {
-    "message": "Що робить одне натискання."
   },
   "pageMenuTitle": {
     "message": "Меню правої кнопки"

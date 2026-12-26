@@ -56,9 +56,6 @@
   "optFixTranslation": {
     "message": "Διορθώστε μια μετάφραση"
   },
-  "tipState": {
-    "message": "Shadeflip: το $1 είναι σε $2. Κάντε κλικ για $3."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: δεν ήταν δυνατή η αποθήκευση αυτού του ιστότοπου. Η λίστα ίσως είναι γεμάτη (512 ιστότοποι)."
   },
@@ -97,12 +94,6 @@
   },
   "whyPage": {
     "message": "Τα προγράμματα περιήγησης δεν επιτρέπουν σε επεκτάσεις να αλλάξουν αυτή τη σελίδα."
-  },
-  "optClickMenu": {
-    "message": "Άνοιγμα μενού"
-  },
-  "optClickFlip": {
-    "message": "Εναλλαγή ιστότοπου"
   },
   "optPageMenu": {
     "message": "Το Shadeflip στο μενού δεξιού κλικ στις σελίδες"
@@ -154,12 +145,6 @@
   },
   "levelSoftHelp": {
     "message": "Σκούρο γκρι"
-  },
-  "clickTitle": {
-    "message": "Κουμπί γραμμής εργαλείων"
-  },
-  "clickHelp": {
-    "message": "Τι κάνει ένα κλικ."
   },
   "pageMenuTitle": {
     "message": "Μενού δεξιού κλικ"

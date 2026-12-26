@@ -56,9 +56,6 @@
   "optFixTranslation": {
     "message": "Korjaa käännös"
   },
-  "tipState": {
-    "message": "Shadeflip: $1 on tilassa $2. Napsauta: $3."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: tätä sivustoa ei voitu tallentaa. Luettelo voi olla täynnä (512 sivustoa)."
   },
@@ -97,12 +94,6 @@
   },
   "whyPage": {
     "message": "Selaimet eivät anna laajennusten muuttaa tätä sivua."
-  },
-  "optClickMenu": {
-    "message": "Avaa valikko"
-  },
-  "optClickFlip": {
-    "message": "Vaihda sivuston tilaa"
   },
   "optPageMenu": {
     "message": "Shadeflip sivujen hiiren kakkospainikkeen valikossa"
@@ -154,12 +145,6 @@
   },
   "levelSoftHelp": {
     "message": "Tummanharmaa"
-  },
-  "clickTitle": {
-    "message": "Työkalupalkin painike"
-  },
-  "clickHelp": {
-    "message": "Mitä yksi napsautus tekee."
   },
   "pageMenuTitle": {
     "message": "Kakkospainikkeen valikko"

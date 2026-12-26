@@ -56,9 +56,6 @@
   "optFixTranslation": {
     "message": "अनुवाद ठीक करें"
   },
-  "tipState": {
-    "message": "Shadeflip: $1 अभी $2 पर है। $3 के लिए क्लिक करें।"
-  },
   "tipUnsaved": {
     "message": "Shadeflip: यह साइट सेव नहीं हो सकी। सूची भर गई हो सकती है (512 साइटें)।"
   },
@@ -97,12 +94,6 @@
   },
   "whyPage": {
     "message": "ब्राउज़र एक्सटेंशन को यह पेज बदलने नहीं देते।"
-  },
-  "optClickMenu": {
-    "message": "मेन्यू खोलें"
-  },
-  "optClickFlip": {
-    "message": "साइट बदलें"
   },
   "optPageMenu": {
     "message": "पेज के राइट-क्लिक मेन्यू में Shadeflip"
@@ -154,12 +145,6 @@
   },
   "levelSoftHelp": {
     "message": "गहरा ग्रे"
-  },
-  "clickTitle": {
-    "message": "टूलबार बटन"
-  },
-  "clickHelp": {
-    "message": "एक क्लिक से क्या होता है।"
   },
   "pageMenuTitle": {
     "message": "राइट-क्लिक मेन्यू"

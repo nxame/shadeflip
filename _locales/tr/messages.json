@@ -56,9 +56,6 @@
   "optFixTranslation": {
     "message": "Bir çeviriyi düzelt"
   },
-  "tipState": {
-    "message": "Shadeflip: $1 şu an $2. $3 için tıklayın."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: bu site kaydedilemedi. Liste dolmuş olabilir (512 site)."
   },
@@ -97,12 +94,6 @@
   },
   "whyPage": {
     "message": "Tarayıcılar uzantıların bu sayfayı değiştirmesine izin vermez."
-  },
-  "optClickMenu": {
-    "message": "Menüyü aç"
-  },
-  "optClickFlip": {
-    "message": "Siteyi değiştir"
   },
   "optPageMenu": {
     "message": "Sayfalardaki sağ tık menüsünde Shadeflip"
@@ -154,12 +145,6 @@
   },
   "levelSoftHelp": {
     "message": "Koyu gri"
-  },
-  "clickTitle": {
-    "message": "Araç çubuğu düğmesi"
-  },
-  "clickHelp": {
-    "message": "Bir tıklamanın yaptığı iş."
   },
   "pageMenuTitle": {
     "message": "Sağ tık menüsü"

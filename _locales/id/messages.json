@@ -56,9 +56,6 @@
   "optFixTranslation": {
     "message": "Perbaiki terjemahan"
   },
-  "tipState": {
-    "message": "Shadeflip: $1 diatur ke $2. Klik untuk $3."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: situs ini tidak dapat disimpan. Daftar mungkin penuh (512 situs)."
   },
@@ -97,12 +94,6 @@
   },
   "whyPage": {
     "message": "Browser tidak mengizinkan ekstensi mengubah halaman ini."
-  },
-  "optClickMenu": {
-    "message": "Buka menu"
-  },
-  "optClickFlip": {
-    "message": "Ganti situs"
   },
   "optPageMenu": {
     "message": "Shadeflip di menu klik kanan pada halaman"
@@ -154,12 +145,6 @@
   },
   "levelSoftHelp": {
     "message": "Abu-abu tua"
-  },
-  "clickTitle": {
-    "message": "Tombol toolbar"
-  },
-  "clickHelp": {
-    "message": "Yang terjadi saat diklik sekali."
   },
   "pageMenuTitle": {
     "message": "Menu klik kanan"

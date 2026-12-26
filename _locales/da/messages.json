@@ -56,9 +56,6 @@
   "optFixTranslation": {
     "message": "Ret en oversættelse"
   },
-  "tipState": {
-    "message": "Shadeflip: $1 er sat til $2. Klik for $3."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: dette websted kunne ikke gemmes. Listen er måske fuld (512 websteder)."
   },
@@ -97,12 +94,6 @@
   },
   "whyPage": {
     "message": "Browsere lader ikke udvidelser ændre denne side."
-  },
-  "optClickMenu": {
-    "message": "Åbn menuen"
-  },
-  "optClickFlip": {
-    "message": "Skift webstedet"
   },
   "optPageMenu": {
     "message": "Shadeflip i højrekliksmenuen på sider"
@@ -154,12 +145,6 @@
   },
   "levelSoftHelp": {
     "message": "Mørkegrå"
-  },
-  "clickTitle": {
-    "message": "Knap på værktøjslinjen"
-  },
-  "clickHelp": {
-    "message": "Hvad ét klik gør."
   },
   "pageMenuTitle": {
     "message": "Højrekliksmenu"

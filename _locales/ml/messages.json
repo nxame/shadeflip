@@ -56,9 +56,6 @@
   "optFixTranslation": {
     "message": "വിവർത്തനം തിരുത്തുക"
   },
-  "tipState": {
-    "message": "Shadeflip: $1 ഇപ്പോൾ $2 ആണ്. $3 ആക്കാൻ ക്ലിക്ക് ചെയ്യുക."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: ഈ സൈറ്റ് സേവ് ചെയ്യാനായില്ല. പട്ടിക നിറഞ്ഞിരിക്കാം (512 സൈറ്റുകൾ)."
   },
@@ -97,12 +94,6 @@
   },
   "whyPage": {
     "message": "ഈ പേജ് മാറ്റാൻ ബ്രൗസറുകൾ വിപുലീകരണങ്ങളെ അനുവദിക്കുന്നില്ല."
-  },
-  "optClickMenu": {
-    "message": "മെനു തുറക്കുക"
-  },
-  "optClickFlip": {
-    "message": "സൈറ്റ് മാറ്റുക"
   },
   "optPageMenu": {
     "message": "പേജുകളിലെ റൈറ്റ്-ക്ലിക്ക് മെനുവിൽ Shadeflip"
@@ -154,12 +145,6 @@
   },
   "levelSoftHelp": {
     "message": "കടും ചാരനിറം"
-  },
-  "clickTitle": {
-    "message": "ടൂൾബാർ ബട്ടൺ"
-  },
-  "clickHelp": {
-    "message": "ഒരു ക്ലിക്ക് ചെയ്യുന്നത്."
   },
   "pageMenuTitle": {
     "message": "റൈറ്റ്-ക്ലിക്ക് മെനു"

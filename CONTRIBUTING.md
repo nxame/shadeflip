@@ -28,12 +28,11 @@ stores and the browser show:
 | `actionTitle` | The toolbar button's tooltip before a site is set | Keep it short |
 | `commandDescription` | The shortcut's label on the browser's shortcuts page | Keep it short |
 
-The rest is the settings page (entries starting with `opt`, `global`, `site`,
-`click` or `rate`), the menu (`settings`, `darkness`, `turnOn`, and entries
-starting with `level`, `remember`, `note` or `why`), the state names (entries
-starting with `state` or `is`) and the tooltip once a site is set (`tipState`,
-`tipUnsaved`). Keep `$1`, `$2` and `$3` in the text as they are. The extension
-puts the site, a state name or an account name there.
+The rest is the settings page (entries starting with `opt`, `global`, `site`
+or `rate`), the menu (`settings`, `darkness`, `turnOn`, and entries starting
+with `level`, `remember`, `note` or `why`), the state names (entries starting
+with `state` or `is`) and a tooltip (`tipUnsaved`). Keep `$1` in the text as it
+is. The extension puts an account name there.
 Leave `lang` alone: it is the language code of the file.
 
 Use the words your language's browsers use for "dark mode" and "light mode".

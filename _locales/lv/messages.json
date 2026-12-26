@@ -56,9 +56,6 @@
   "optFixTranslation": {
     "message": "Labot tulkojumu"
   },
-  "tipState": {
-    "message": "Shadeflip: $1 ir iestatīts uz $2. Noklikšķiniet, lai izvēlētos $3."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: šo vietni neizdevās saglabāt. Saraksts var būt pilns (512 vietnes)."
   },
@@ -97,12 +94,6 @@
   },
   "whyPage": {
     "message": "Pārlūki neļauj paplašinājumiem mainīt šo lapu."
-  },
-  "optClickMenu": {
-    "message": "Atvērt izvēlni"
-  },
-  "optClickFlip": {
-    "message": "Pārslēgt vietni"
   },
   "optPageMenu": {
     "message": "Shadeflip lapu labā klikšķa izvēlnē"
@@ -154,12 +145,6 @@
   },
   "levelSoftHelp": {
     "message": "Tumši pelēks"
-  },
-  "clickTitle": {
-    "message": "Rīkjoslas poga"
-  },
-  "clickHelp": {
-    "message": "Ko dara viens klikšķis."
   },
   "pageMenuTitle": {
     "message": "Labā klikšķa izvēlne"

@@ -56,9 +56,6 @@
   "optFixTranslation": {
     "message": "แก้ไขคำแปล"
   },
-  "tipState": {
-    "message": "Shadeflip: $1 ตั้งเป็น $2 คลิกเพื่อเปลี่ยนเป็น $3"
-  },
   "tipUnsaved": {
     "message": "Shadeflip: บันทึกเว็บไซต์นี้ไม่ได้ รายการอาจเต็มแล้ว (512 เว็บไซต์)"
   },
@@ -97,12 +94,6 @@
   },
   "whyPage": {
     "message": "เบราว์เซอร์ไม่อนุญาตให้ส่วนขยายเปลี่ยนหน้านี้"
-  },
-  "optClickMenu": {
-    "message": "เปิดเมนู"
-  },
-  "optClickFlip": {
-    "message": "สลับเว็บไซต์"
   },
   "optPageMenu": {
     "message": "Shadeflip ในเมนูคลิกขวาบนหน้าเว็บ"
@@ -154,12 +145,6 @@
   },
   "levelSoftHelp": {
     "message": "เทาเข้ม"
-  },
-  "clickTitle": {
-    "message": "ปุ่มบนแถบเครื่องมือ"
-  },
-  "clickHelp": {
-    "message": "คลิกหนึ่งครั้งแล้วเกิดอะไร"
   },
   "pageMenuTitle": {
     "message": "เมนูคลิกขวา"

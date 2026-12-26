@@ -1,5 +1,4 @@
 const setLevel = choices('level', (v) => api.storage.sync.set({ level: +v }));
-const setClick = choices('click', (click) => api.storage.local.set({ click }));
 $('page-menu-section').hidden = !api.contextMenus; // Firefox for Android
 
 let mode = 'off';
@@ -64,7 +63,7 @@ function row(key, value) {
 }
 
 async function render() {
-  const [all, local] = await Promise.all([api.storage.sync.get(null), api.storage.local.get(['click', 'pageMenu'])]);
+  const [all, local] = await Promise.all([api.storage.sync.get(null), api.storage.local.get('pageMenu')]);
   mode = WANTS.includes(all.mode) ? all.mode : 'off';
   const level = [0, 1, 2].includes(all.level) ? all.level : 0;
   const on = !all.paused;
@@ -77,9 +76,8 @@ async function render() {
   $('disc').disabled = !on;
   $('mode-text').textContent = MODES[mode];
   setLevel(level);
-  setClick(local.click === 'menu' ? 'menu' : 'flip');
-  $('page-menu').ariaChecked = !!local.pageMenu;
-  $('page-menu-text').textContent = local.pageMenu ? ON : LABELS.off;
+  $('page-menu').ariaChecked = local.pageMenu !== false;
+  $('page-menu-text').textContent = local.pageMenu !== false ? ON : LABELS.off;
 
   $('site-text').textContent = mode === 'off' ? '' : t('siteHelp') || 'These sites ignore the global setting.';
   $('new-want').querySelector('[data-v=off]').hidden = mode === 'off';
@@ -110,8 +108,7 @@ $('add').onsubmit = (e) => {
 
 $('shortcuts').onclick = async (e) => {
   e.preventDefault();
-  if (api.commands?.openShortcutSettings) return api.commands.openShortcutSettings();
-  if (!globalThis.browser) return api.tabs.create({ url: 'chrome://extensions/shortcuts' });
+  if (await openShortcuts()) return;
   $('shortcut-help').textContent = t('optShortcutHelp')
     || 'Open about:addons, click the gear icon, then "Manage Extension Shortcuts".';
   $('shortcut-help').hidden = false;
