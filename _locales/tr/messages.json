@@ -74,15 +74,6 @@
   "levelSoft": {
     "message": "Yumuşak"
   },
-  "remember": {
-    "message": "Hatırla"
-  },
-  "rememberAlways": {
-    "message": "Her zaman"
-  },
-  "rememberTab": {
-    "message": "Sekme kapanana kadar"
-  },
   "whyPick": {
     "message": "Bunu değiştirmek için Koyu seçin."
   },

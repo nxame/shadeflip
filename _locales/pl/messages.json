@@ -74,15 +74,6 @@
   "levelSoft": {
     "message": "Łagodny"
   },
-  "remember": {
-    "message": "Zapamiętaj"
-  },
-  "rememberAlways": {
-    "message": "Zawsze"
-  },
-  "rememberTab": {
-    "message": "Do zamknięcia karty"
-  },
   "whyPick": {
     "message": "Wybierz Ciemny, aby to zmienić."
   },

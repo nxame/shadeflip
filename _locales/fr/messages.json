@@ -74,15 +74,6 @@
   "levelSoft": {
     "message": "Doux"
   },
-  "remember": {
-    "message": "Mémoriser"
-  },
-  "rememberAlways": {
-    "message": "Toujours"
-  },
-  "rememberTab": {
-    "message": "Jusqu'à fermer l'onglet"
-  },
   "whyPick": {
     "message": "Choisissez Sombre pour modifier ce réglage."
   },

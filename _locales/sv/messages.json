@@ -74,15 +74,6 @@
   "levelSoft": {
     "message": "Mjukt"
   },
-  "remember": {
-    "message": "Kom ihåg"
-  },
-  "rememberAlways": {
-    "message": "Alltid"
-  },
-  "rememberTab": {
-    "message": "Tills fliken stängs"
-  },
   "whyPick": {
     "message": "Välj Mörkt för att ändra detta."
   },

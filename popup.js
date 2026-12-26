@@ -13,7 +13,6 @@ const levels = choices('level', (v) => {
   api.storage.sync.set({ level });
   show();
 });
-const keep = choices('keep', (v) => change({ held: v === 'true' }));
 const scene = eclipse({
   canvas: $('sky'),
   disc: $('disc'),
@@ -46,8 +45,6 @@ function show() {
   else note(own ? t('whyOwn') || 'This site has its own dark theme.' : NOTES[want]);
   $('turn-on').hidden = !paused;
   document.body.classList.toggle('paused', paused);
-  keep(page?.held ?? false, none);
-  $('keep').hidden = !!page?.isPrivate;
   $('private').hidden = !page?.isPrivate;
 }
 

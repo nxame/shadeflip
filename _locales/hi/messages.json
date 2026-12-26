@@ -74,15 +74,6 @@
   "levelSoft": {
     "message": "हल्का"
   },
-  "remember": {
-    "message": "याद रखें"
-  },
-  "rememberAlways": {
-    "message": "हमेशा"
-  },
-  "rememberTab": {
-    "message": "टैब बंद होने तक"
-  },
   "whyPick": {
     "message": "इसे बदलने के लिए डार्क चुनें।"
   },

@@ -48,7 +48,7 @@ const mac = /^(Mac|iP)/.test(navigator.userAgentData?.platform ?? navigator.plat
 const SYMBOLS = { Alt: '⌥', Option: '⌥', Shift: '⇧', Command: '⌘', Ctrl: '⌘', MacCtrl: '⌃' };
 async function showKeys(el) {
   const cmds = await api.commands?.getAll() ?? [];
-  const text = cmds.find((c) => c.name === 'flip')?.shortcut ?? '';
+  const text = cmds.find((c) => c.name === '_execute_action')?.shortcut ?? '';
   const keys = text.split('+').flatMap((k) => k.match(/[⌃⌥⇧⌘]|[^⌃⌥⇧⌘]+/g) ?? []);
   el.replaceChildren(...keys.map((k) => Object.assign(document.createElement('kbd'), { textContent: (mac && SYMBOLS[k]) || k })));
   if (!keys.length) el.textContent = t('optShortcutNotSet') || 'not set';

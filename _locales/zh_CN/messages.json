@@ -74,15 +74,6 @@
   "levelSoft": {
     "message": "柔和"
   },
-  "remember": {
-    "message": "记住"
-  },
-  "rememberAlways": {
-    "message": "始终"
-  },
-  "rememberTab": {
-    "message": "直到关闭标签页"
-  },
   "whyPick": {
     "message": "选择“深色”后才能更改。"
   },

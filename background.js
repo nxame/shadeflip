@@ -24,23 +24,30 @@ const WANTS = ['light', 'dark', 'off'];
 const toggle = (tab) => send(tab, { type: 'toggle' });
 
 // A click on the toolbar button opens the menu (popup.html, in the manifest).
-// The shortcut steps the site without it.
-api.commands?.onCommand.addListener(async (command, tab) => {
-  if (command !== 'flip') return;
-  toggle(tab ?? (await api.tabs.query({ active: true, lastFocusedWindow: true }))[0]);
-});
+// The shortcut is `_execute_action`, which browsers treat as that same click.
+// In Firefox content.js takes the keys before that happens. In Chrome the
+// click comes here instead, and content.js has said if keys are held.
+let keysAt = 0;
+if (!api.runtime.getURL('').startsWith('moz-extension:') && api.action.openPopup) {
+  api.action.setPopup({ popup: '' });
+  api.action.onClicked.addListener((tab) => {
+    if (Date.now() - keysAt < 2000) return toggle(tab);
+    api.action.setPopup({ popup: 'popup.html' });
+    api.action.openPopup().catch(() => {}).then(() => api.action.setPopup({ popup: '' }));
+  });
+}
 
-// --- settings for one tab ----------------------------------------------------
+// --- private windows ---------------------------------------------------------
 
-// "This tab only" and private windows: { host: want } per tab, in memory,
-// gone when the tab closes. One change at a time, so none is lost.
+// What was picked there: { host: want } per tab, in memory, gone when the tab
+// closes. One change at a time, so none is lost.
 let job = Promise.resolve();
 const held = (tabId, change) => (job = job.then(async () => {
   const key = 't' + tabId;
   const sites = (await api.storage.session.get(key))[key] ?? {};
   if (!change) return sites;
   change(sites);
-  await (Object.keys(sites).length ? api.storage.session.set({ [key]: sites }) : api.storage.session.remove(key));
+  await api.storage.session.set({ [key]: sites });
 }).catch(() => ({})));
 api.tabs.onRemoved.addListener((tabId) => { job = job.then(() => api.storage.session.remove('t' + tabId)).catch(() => {}); });
 
@@ -64,16 +71,20 @@ api.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     return true; // async response
   }
 
+  if (msg?.type === 'held-keys') {
+    keysAt = msg.down ? Date.now() : 0;
+    return;
+  }
+  if (msg?.type === 'keys') {
+    (api.commands?.getAll() ?? Promise.resolve([])).then((all) => sendResponse(all.find((c) => c.name === '_execute_action')?.shortcut ?? ''));
+    return true;
+  }
   if (msg?.type === 'held') {
     held(sender.tab.id).then((sites) => sendResponse(Object.hasOwn(sites, host) ? sites[host] : null));
     return true;
   }
   if (msg?.type === 'hold') {
-    if (msg.want && !WANTS.includes(msg.want)) return;
-    held(sender.tab.id, (sites) => {
-      if (msg.want) sites[host] = msg.want;
-      else delete sites[host];
-    });
+    if (sender.tab.incognito && WANTS.includes(msg.want)) held(sender.tab.id, (sites) => { sites[host] = msg.want; });
     return;
   }
 

@@ -74,15 +74,6 @@
   "levelSoft": {
     "message": "Мягкий"
   },
-  "remember": {
-    "message": "Запомнить"
-  },
-  "rememberAlways": {
-    "message": "Всегда"
-  },
-  "rememberTab": {
-    "message": "До закрытия вкладки"
-  },
   "whyPick": {
     "message": "Чтобы изменить, выберите «Тёмный»."
   },

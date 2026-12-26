@@ -74,15 +74,6 @@
   "levelSoft": {
     "message": "மென்மை"
   },
-  "remember": {
-    "message": "நினைவில் கொள்"
-  },
-  "rememberAlways": {
-    "message": "எப்போதும்"
-  },
-  "rememberTab": {
-    "message": "தாவலை மூடும் வரை"
-  },
   "whyPick": {
     "message": "இதை மாற்ற டார்க் என்பதைத் தேர்ந்தெடுக்கவும்."
   },

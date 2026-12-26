@@ -74,15 +74,6 @@
   "levelSoft": {
     "message": "Pehmeä"
   },
-  "remember": {
-    "message": "Muista"
-  },
-  "rememberAlways": {
-    "message": "Aina"
-  },
-  "rememberTab": {
-    "message": "Kunnes välilehti suljetaan"
-  },
   "whyPick": {
     "message": "Muuta tätä valitsemalla Tumma."
   },

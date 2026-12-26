@@ -22,7 +22,7 @@
 
   let want = 'off';       // what the user asked for on this site
   let mode = 'off';       // the setting for sites without their own
-  let held = false;       // set for this tab only: ignore saved settings
+  let held = false;       // changed in a private window: ignore saved settings
   let paused = false;     // Shadeflip is off on all sites; settings are kept
   let level = 0;          // how dark an inverted page gets: index into LEVELS
   let ownSetting = false; // this site has its own entry, not just the default
@@ -46,8 +46,6 @@
   let css = '';         // flip rules: "" | "asked" | "in"
   let standing = false;
   let told = '';        // last state sent to background.js
-  let saved;            // the site's own entry in storage.sync
-  let first = null;     // [that entry before it was changed from this page]
   const opposite = (look) => (look === 'dark' ? 'light' : 'dark');
   const quiet = () => watch.takeRecords(); // our change, not the page's
 
@@ -332,7 +330,7 @@
 
   // For the toolbar button and the menus. `flipped` tells them whether the
   // Darkness levels do anything here.
-  const state = () => ({ host, want, flipped, held: held || isPrivate, isPrivate, level, paused });
+  const state = () => ({ host, want, flipped, isPrivate, level, paused });
 
   function report() {
     const now = { type: 'state', ...state() };
@@ -340,7 +338,7 @@
     api.runtime.sendMessage(now).catch(() => {});
   }
 
-  // Kept in memory by background.js until the tab closes; null: forget it.
+  // Kept in memory by background.js until the tab closes.
   const hold = (value) => api.runtime.sendMessage({ type: 'hold', host, want: value }).catch(() => {});
 
   function remember() {
@@ -361,7 +359,6 @@
       if (on) api.storage.sync.set(on).catch(() => {});
       return;
     }
-    first ??= [saved];
     ownSetting = want !== 'off' || mode !== 'off';
     // Off needs an entry only to hold out against "Dark/Light everywhere".
     (ownSetting ? api.storage.sync.set({ [SITE]: want, ...on }) : api.storage.sync.remove(SITE)).catch(() => {
@@ -369,18 +366,6 @@
       told = '';
       api.runtime.sendMessage({ type: 'state', ...state(), unsaved: true }).catch(() => {});
     });
-  }
-
-  // "This tab only", picked after a change was saved from this page: put the
-  // saved setting back as it was before.
-  function unsave() {
-    if (!first) return;
-    const [old] = first;
-    ownSetting = old !== undefined;
-    (ownSetting ? api.storage.sync.set({ [SITE]: old }) : api.storage.sync.remove(SITE)).catch(() => {});
-    api.storage.local.remove(CACHE);
-    cached = undefined;
-    first = null;
   }
 
   function settle() {
@@ -450,13 +435,12 @@
   const askHeld = () => api.runtime.sendMessage({ type: 'held', host }).catch(() => null);
 
   const ready = (async () => {
-    const tabOnly = askHeld();
+    const before = isPrivate && askHeld();
     const [sync, local] = await Promise.all([
       api.storage.sync.get([SITE, 'mode', 'level', 'paused']),
       api.storage.local.get(CACHE),
     ]);
     level = LEVELS[sync.level] ? sync.level : 0;
-    saved = sync[SITE];
     ownSetting = SITE in sync;
     mode = sync.mode ?? 'off';
     paused = !!sync.paused;
@@ -476,9 +460,8 @@
     }
     if (document.readyState !== 'complete') addEventListener('load', () => later(100), { once: true });
 
-    // Set for this tab only, before a reload. Saved settings don't wait for
-    // this answer, so pages without one start as fast as they can.
-    const now = await tabOnly;
+    // Set in this private window, before a reload.
+    const now = await before;
     if (!now) return;
     held = true;
     if (!paused && now !== want) {
@@ -526,7 +509,6 @@
     if (!(SITE in changes || 'mode' in changes || 'paused' in changes)) return;
     Promise.all([api.storage.sync.get([SITE, 'mode', 'paused']), held && askHeld()]).then(([s, forTab]) => {
       mode = s.mode ?? 'off';
-      saved = s[SITE];
       paused = !!s.paused;
       if (!held) ownSetting = SITE in s;
       const now = paused ? 'off' : (held && forTab) || (s[SITE] ?? mode);
@@ -534,37 +516,66 @@
         remember();
         return report();
       }
-      if (SITE in changes) first = null; // changed somewhere else
       want = now;
       reset();
     });
   });
 
-  // From the toolbar button, the shortcut and the menus. "toggle" steps this
-  // site to its next setting; "set" picks one, and whether it is for this tab
-  // only; "get" only asks. While Shadeflip is off on all sites, "toggle" turns
-  // it on again and "set" does nothing. The menu names the site it shows: if the tab has
-  // moved on to another one, nothing changes.
+  // From the shortcut and the menus. "toggle" steps this site to its next
+  // setting; "set" picks one; "get" only asks. While Shadeflip is off on all
+  // sites, "toggle" turns it on again and "set" does nothing. The menu names
+  // the site it shows: if the tab has moved on to another one, nothing changes.
+  const act = (msg) => ready.then(() => {
+    const resume = paused && msg.type === 'toggle';
+    if (msg.type !== 'get' && (!paused || resume) && (msg.host ?? host) === host) {
+      const before = want;
+      paused = false;
+      if (msg.type === 'toggle') want = next();
+      else if (['light', 'dark', 'off'].includes(msg.want)) want = msg.want;
+      save(resume);
+      if (want !== before) reset();
+      else report();
+    }
+    return state();
+  });
   api.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
     if (!['toggle', 'set', 'get'].includes(msg?.type)) return;
-    ready.then(() => {
-      const resume = paused && msg.type === 'toggle';
-      if (msg.type !== 'get' && (!paused || resume) && (msg.host ?? host) === host) {
-        const before = want;
-        paused = false;
-        if (msg.type === 'toggle') want = next();
-        else if (['light', 'dark', 'off'].includes(msg.want)) want = msg.want;
-        if (typeof msg.held === 'boolean' && msg.held !== held && !isPrivate) {
-          held = msg.held;
-          if (held) unsave();
-          else hold(null);
-        }
-        save(resume);
-        if (want !== before) reset();
-        else report();
-      }
-      sendResponse(state());
-    });
+    act(msg).then(sendResponse);
     return true; // async response
   });
+
+  // --- the shortcut ----------------------------------------------------------
+
+  // To the browser the shortcut is a click on the toolbar button, and a click
+  // opens the menu. Firefox shows the keys to the page first, so take them here.
+  if (api.runtime.getURL('').startsWith('moz-extension:')) {
+    const CODES = { Comma: 188, Period: 190, Space: 32, PageUp: 33, PageDown: 34, End: 35, Home: 36, Left: 37, Up: 38, Right: 39, Down: 40, Insert: 45, Delete: 46 };
+    const mac = navigator.platform.startsWith('Mac');
+    let keys = [];
+    const ask = () => api.runtime.sendMessage({ type: 'keys' }).then((s) => (keys = s ? s.split('+') : []), () => {});
+    ask();
+    document.addEventListener('visibilitychange', () => document.hidden || ask()); // it may have been changed
+    addEventListener('keydown', (e) => {
+      const key = keys.at(-1);
+      if (!key || !e.isTrusted) return;
+      const code = CODES[key] ?? (/^F\d+$/.test(key) ? 111 + +key.slice(1) : key.charCodeAt(0));
+      const has = (...names) => names.some((n) => keys.includes(n));
+      if (e.keyCode !== code || (key.length > 1 && !CODES[key] && !/^F\d+$/.test(key))
+        || e.altKey !== has('Alt') || e.shiftKey !== has('Shift')
+        || e.ctrlKey !== (mac ? has('MacCtrl') : has('Ctrl')) || e.metaKey !== (mac && has('Ctrl', 'Command'))) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (!e.repeat) act({ type: 'toggle' });
+    }, true);
+  } else {
+    // Chrome keeps the last key to itself, but shows the page the ones held
+    // with it. background.js then knows that a "click" is the shortcut.
+    const tell = (e) => {
+      if (!e.isTrusted || !['Alt', 'Shift', 'Control', 'Meta'].includes(e.key)) return;
+      const down = e.type === 'keydown' && (e.altKey || e.ctrlKey || e.metaKey);
+      api.runtime.sendMessage({ type: 'held-keys', down }).catch(() => {});
+    };
+    addEventListener('keydown', tell, true);
+    addEventListener('keyup', tell, true);
+  }
 })();

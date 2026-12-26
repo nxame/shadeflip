@@ -74,15 +74,6 @@
   "levelSoft": {
     "message": "Απαλό"
   },
-  "remember": {
-    "message": "Απομνημόνευση"
-  },
-  "rememberAlways": {
-    "message": "Πάντα"
-  },
-  "rememberTab": {
-    "message": "Μέχρι να κλείσει η καρτέλα"
-  },
   "whyPick": {
     "message": "Επιλέξτε Σκούρο για να το αλλάξετε."
   },

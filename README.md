@@ -26,7 +26,6 @@ current site steps through Light, Dark and Off. Other sites stay as they were.
   Dark, nothing happens.
 - **Three levels of dark.** Black, Dim or Soft, for the sites Shadeflip
   inverts. Sites with their own dark theme keep their own colours.
-- **Until the tab closes.** Change a site for one tab without saving it.
 - **One off switch.** Turn Shadeflip off on all sites and back on later. Your
   list of sites is kept.
 - **Shows the state.** The toolbar icon tells you whether the site is set to
@@ -154,13 +153,16 @@ kept per device in `storage.local` (`pageMenu`). For sites with their own settin
 cached in `storage.local` so it can be applied before the page finishes
 loading. Only names from a short fixed list are cached, never text from the page.
 Sites without a setting leave nothing behind. Flips made in
-private windows or with "Until tab closes" are kept in memory
+private windows are kept in memory
 (`storage.session`) until the tab closes and are never saved.
 
-Before 2.0 the shortcut was `_execute_action`, the browser's own "click the
-button" command. Now it is `flip`. In Chrome, people who update from 1.x have
-no shortcut until they set one (the menu links to the page for it) or until
-the next update, when Chrome assigns the suggested keys.
+The shortcut is `_execute_action`, the browser's own "click the button"
+command, so shortcuts people have set stay. A click opens the menu, and the
+shortcut must not. Firefox shows the keys to the page first, so `content.js`
+takes them there. In Chrome `content.js` tells `background.js` when Alt, Ctrl or
+Command is held, and a click that arrives then steps the site. When the page
+doesn't have the keyboard (the address bar, for example), the shortcut opens
+the menu.
 
 `flip.css` isn't added to every page. When a page needs flipping, the content
 script makes up a random attribute name for that page load, sets it on

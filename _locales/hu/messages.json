@@ -74,15 +74,6 @@
   "levelSoft": {
     "message": "Lágy"
   },
-  "remember": {
-    "message": "Megjegyzés"
-  },
-  "rememberAlways": {
-    "message": "Mindig"
-  },
-  "rememberTab": {
-    "message": "A lap bezárásáig"
-  },
   "whyPick": {
     "message": "A módosításhoz válaszd ezt: Sötét."
   },

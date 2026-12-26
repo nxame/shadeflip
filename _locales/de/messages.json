@@ -74,15 +74,6 @@
   "levelSoft": {
     "message": "Sanft"
   },
-  "remember": {
-    "message": "Merken"
-  },
-  "rememberAlways": {
-    "message": "Immer"
-  },
-  "rememberTab": {
-    "message": "Bis der Tab zugeht"
-  },
   "whyPick": {
     "message": "Wähle Dunkel, um das zu ändern."
   },

@@ -30,7 +30,7 @@ stores and the browser show:
 
 The rest is the settings page (entries starting with `opt`, `global`, `site`
 or `rate`), the menu (`settings`, `darkness`, `turnOn`, and entries starting
-with `level`, `remember`, `note` or `why`), the state names (entries starting
+with `level`, `note` or `why`), the state names (entries starting
 with `state` or `is`) and a tooltip (`tipUnsaved`). Keep `$1` in the text as it
 is. The extension puts an account name there.
 Leave `lang` alone: it is the language code of the file.

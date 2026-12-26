@@ -74,15 +74,6 @@
   "levelSoft": {
     "message": "Pehme"
   },
-  "remember": {
-    "message": "Jäta meelde"
-  },
-  "rememberAlways": {
-    "message": "Alati"
-  },
-  "rememberTab": {
-    "message": "Kuni kaart suletakse"
-  },
   "whyPick": {
     "message": "Selle muutmiseks vali Tume."
   },

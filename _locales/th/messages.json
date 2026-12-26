@@ -74,15 +74,6 @@
   "levelSoft": {
     "message": "นุ่มนวล"
   },
-  "remember": {
-    "message": "จดจำ"
-  },
-  "rememberAlways": {
-    "message": "เสมอ"
-  },
-  "rememberTab": {
-    "message": "จนกว่าจะปิดแท็บ"
-  },
   "whyPick": {
     "message": "เลือกมืดเพื่อเปลี่ยนค่านี้"
   },

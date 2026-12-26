@@ -83,16 +83,6 @@
   "levelSoft": {
     "message": "Soft"
   },
-  "remember": {
-    "message": "Remember"
-  },
-  "rememberAlways": {
-    "message": "Always"
-  },
-  "rememberTab": {
-    "message": "Until tab closes",
-    "description": "Follows the label \"Remember\". Short."
-  },
   "whyPick": {
     "message": "Pick Dark to change this."
   },

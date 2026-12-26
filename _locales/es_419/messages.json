@@ -74,15 +74,6 @@
   "levelSoft": {
     "message": "Suave"
   },
-  "remember": {
-    "message": "Recordar"
-  },
-  "rememberAlways": {
-    "message": "Siempre"
-  },
-  "rememberTab": {
-    "message": "Hasta cerrar la pestaña"
-  },
   "whyPick": {
     "message": "Elige Oscuro para cambiar esto."
   },

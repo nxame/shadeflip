@@ -74,15 +74,6 @@
   "levelSoft": {
     "message": "ソフト"
   },
-  "remember": {
-    "message": "記憶"
-  },
-  "rememberAlways": {
-    "message": "常に"
-  },
-  "rememberTab": {
-    "message": "タブを閉じるまで"
-  },
   "whyPick": {
     "message": "変更するには「ダーク」を選んでください。"
   },
