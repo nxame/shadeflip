@@ -93,20 +93,7 @@ api.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (sender.tab.active) check(msg);
 });
 
-api.runtime.onInstalled.addListener(async ({ reason, previousVersion }) => {
-  // Before 2.0 the shortcut was the browser's own "click the button" command.
-  // The manifest gives both commands the same keys: Chrome then leaves them on
-  // the click for people who had 1.x, and gives them to "flip" on new
-  // installs. Without that, an update would take the shortcut away. Firefox
-  // sets both, so clear the click there, moving any keys someone chose.
-  if (api.commands?.update) {
-    if (reason === 'update' && previousVersion?.startsWith('1.')) {
-      const old = (await api.commands.getAll()).find((c) => c.name === '_execute_action')?.shortcut;
-      await api.commands.update({ name: 'flip', shortcut: old ?? '' });
-    }
-    if (reason !== 'browser_update') await api.commands.update({ name: '_execute_action', shortcut: '' });
-  }
-
+api.runtime.onInstalled.addListener(async () => {
   // Brightness notes are kept only for sites with their own setting. Drop
   // any that earlier versions saved for every site visited.
   const [sync, local] = await Promise.all([api.storage.sync.get(null), api.storage.local.get(null)]);

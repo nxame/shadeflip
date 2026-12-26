@@ -157,13 +157,10 @@ Sites without a setting leave nothing behind. Flips made in
 private windows or with "Until tab closes" are kept in memory
 (`storage.session`) until the tab closes and are never saved.
 
-`manifest.json` suggests the same keys for two commands on purpose. Before 2.0
-the shortcut was `_execute_action`, the browser's own "click the button"
-command. Chrome gives the keys to `flip` on new installs but leaves them on the
-click for people who update, so their shortcut opens the menu until they move
-the keys on `chrome://extensions/shortcuts`. The menu links there for them.
-Firefox moves the keys by itself. If one of the two commands loses its
-suggested keys, an update in Chrome takes the shortcut away.
+Before 2.0 the shortcut was `_execute_action`, the browser's own "click the
+button" command. Now it is `flip`. In Chrome, people who update from 1.x have
+no shortcut until they set one (the menu links to the page for it) or until
+the next update, when Chrome assigns the suggested keys.
 
 `flip.css` isn't added to every page. When a page needs flipping, the content
 script makes up a random attribute name for that page load, sets it on

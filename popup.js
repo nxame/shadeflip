@@ -81,8 +81,7 @@ $('settings').onclick = async () => {
   close();
 };
 
-// People who had 1.x in Chrome have their keys on the click, which now opens
-// this menu. Only they can move them, on the browser's own page.
+// No shortcut set: link to where it can be.
 showKeys($('keys')).then((set) => {
   if (set || !api.commands) return;
   $('keys').hidden = true;
