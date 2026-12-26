@@ -14,27 +14,6 @@
   "optTitle": {
     "message": "Postavke za Shadeflip"
   },
-  "optElsewhere": {
-    "message": "Svugdje drugdje"
-  },
-  "optElsewhereHelp": {
-    "message": "Za web-mjesta koja nisu na popisu u nastavku."
-  },
-  "optModeOff": {
-    "message": "Isključeno: ostavi web-mjesta kakva jesu"
-  },
-  "optModeDark": {
-    "message": "Tamno svugdje"
-  },
-  "optModeLight": {
-    "message": "Svijetlo svugdje"
-  },
-  "optSites": {
-    "message": "Web-mjesta"
-  },
-  "optSitesHelp": {
-    "message": "Postavka web-mjesta uvijek ima prednost. Kliknite gumb na alatnoj traci dok ste na web-mjestu da biste ga dodali. Ako koristite vlastiti prekidač svijetlo/tamno na web-mjestu, ovdje prelazi na Isključeno."
-  },
   "stateDark": {
     "message": "Tamno"
   },
@@ -56,9 +35,6 @@
   "optShortcut": {
     "message": "Prečac"
   },
-  "optShortcutText": {
-    "message": "$1 prebacuje trenutačno web-mjesto između Svijetlo, Tamno i Isključeno."
-  },
   "optChangeShortcut": {
     "message": "Promijeni prečac"
   },
@@ -67,12 +43,6 @@
   },
   "optShortcutHelp": {
     "message": "Otvorite about:addons, kliknite zupčanik, zatim „Upravljanje prečacima proširenja“."
-  },
-  "optAbout": {
-    "message": "O proširenju"
-  },
-  "optRateText": {
-    "message": "Ako vam je Shadeflip koristan, ocjena pomaže drugima da ga pronađu."
   },
   "optRateLink": {
     "message": "Ocijenite Shadeflip"
@@ -86,11 +56,119 @@
   "optFixTranslation": {
     "message": "Ispravite prijevod"
   },
-  "tipState": {
-    "message": "Shadeflip: $1 je na $2. Kliknite za $3."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: ovo web-mjesto nije se moglo spremiti. Popis je možda pun (512 web-mjesta)."
+  },
+  "settings": {
+    "message": "Postavke"
+  },
+  "darkness": {
+    "message": "Tamnoća"
+  },
+  "levelBlack": {
+    "message": "Crno"
+  },
+  "levelDim": {
+    "message": "Prigušeno"
+  },
+  "levelSoft": {
+    "message": "Meko"
+  },
+  "whyPick": {
+    "message": "Odaberite Tamno da biste ovo promijenili."
+  },
+  "whyOwn": {
+    "message": "Ova stranica ima vlastitu tamnu temu."
+  },
+  "whyPrivate": {
+    "message": "Privatni prozor: ova se stranica ne sprema."
+  },
+  "whyPage": {
+    "message": "Preglednici ne dopuštaju proširenjima da mijenjaju ovu stranicu."
+  },
+  "blocked": {
+    "message": "Preglednik blokira Shadeflip na ovoj stranici."
+  },
+  "blockedSome": {
+    "message": "Preglednik blokira Shadeflip na nekim stranicama."
+  },
+  "allow": {
+    "message": "Dopusti"
+  },
+  "optPageMenu": {
+    "message": "Shadeflip u izborniku desnog klika na stranicama"
+  },
+  "globalTitle": {
+    "message": "Opća postavka"
+  },
+  "globalLight": {
+    "message": "Posvjetljuje sva web-mjesta osim onih u nastavku."
+  },
+  "globalDark": {
+    "message": "Potamnjuje sva web-mjesta osim onih u nastavku."
+  },
+  "globalNone": {
+    "message": "Shadeflip mijenja samo web-mjesta u nastavku."
+  },
+  "onlyBelow": {
+    "message": "Samo ona u nastavku"
+  },
+  "isOn": {
+    "message": "Shadeflip je uključen."
+  },
+  "isOff": {
+    "message": "Shadeflip je isključen."
+  },
+  "stateOn": {
+    "message": "Uključeno"
+  },
+  "turnOn": {
+    "message": "Uključi"
+  },
+  "siteTitle": {
+    "message": "Postavke web-mjesta"
+  },
+  "siteHelp": {
+    "message": "Za ova web-mjesta opća postavka ne vrijedi."
+  },
+  "siteSwitch": {
+    "message": "Ako koristite vlastiti prekidač svijetlo/tamno na web-mjestu, ovdje prelazi na Isključeno."
+  },
+  "levelTitle": {
+    "message": "Koliko je tamno Tamno?"
+  },
+  "levelHelp": {
+    "message": "Za web-mjesta bez vlastite tamne teme."
+  },
+  "levelBlackHelp": {
+    "message": "Potpuno crno"
+  },
+  "levelDimHelp": {
+    "message": "Gotovo crno"
+  },
+  "levelSoftHelp": {
+    "message": "Tamnosivo"
+  },
+  "pageMenuTitle": {
+    "message": "Izbornik desnog klika"
+  },
+  "rateTitle": {
+    "message": "Sviđa li vam se Shadeflip?"
+  },
+  "rateHelp": {
+    "message": "Ocjena pomaže drugima da ga pronađu."
+  },
+  "noteOff": {
+    "message": "Shadeflip ne mijenja ovo web-mjesto."
+  },
+  "noteLight": {
+    "message": "Drži ovo web-mjesto svijetlim."
+  },
+  "noteDark": {
+    "message": "Drži ovo web-mjesto tamnim."
+  },
+  "optFollow": {
+    "message": "Prati $1"
   },
   "lang": {
     "message": "hr"

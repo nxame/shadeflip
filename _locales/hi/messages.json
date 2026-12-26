@@ -14,27 +14,6 @@
   "optTitle": {
     "message": "Shadeflip सेटिंग"
   },
-  "optElsewhere": {
-    "message": "बाकी सभी साइटें"
-  },
-  "optElsewhereHelp": {
-    "message": "उन साइटों के लिए जो नीचे की सूची में नहीं हैं।"
-  },
-  "optModeOff": {
-    "message": "बंद: साइटों को जैसी हैं वैसी रहने दें"
-  },
-  "optModeDark": {
-    "message": "हर जगह डार्क"
-  },
-  "optModeLight": {
-    "message": "हर जगह लाइट"
-  },
-  "optSites": {
-    "message": "साइटें"
-  },
-  "optSitesHelp": {
-    "message": "किसी साइट की अपनी सेटिंग को हमेशा प्राथमिकता मिलती है। किसी साइट को जोड़ने के लिए उस पर टूलबार बटन पर क्लिक करें। अगर आप साइट का अपना लाइट/डार्क स्विच इस्तेमाल करते हैं, तो यहाँ वह बंद पर सेट हो जाती है।"
-  },
   "stateDark": {
     "message": "डार्क"
   },
@@ -56,9 +35,6 @@
   "optShortcut": {
     "message": "शॉर्टकट"
   },
-  "optShortcutText": {
-    "message": "$1 मौजूदा साइट को लाइट, डार्क और बंद के बीच बदलता है।"
-  },
   "optChangeShortcut": {
     "message": "शॉर्टकट बदलें"
   },
@@ -67,12 +43,6 @@
   },
   "optShortcutHelp": {
     "message": "about:addons खोलें, गियर आइकन पर क्लिक करें, फिर \"एक्सटेंशन शॉर्टकट प्रबंधित करें\" चुनें।"
-  },
-  "optAbout": {
-    "message": "जानकारी"
-  },
-  "optRateText": {
-    "message": "अगर Shadeflip आपके काम आता है, तो रेटिंग से दूसरे लोगों को इसे खोजने में मदद मिलती है।"
   },
   "optRateLink": {
     "message": "Shadeflip को रेट करें"
@@ -86,11 +56,119 @@
   "optFixTranslation": {
     "message": "अनुवाद ठीक करें"
   },
-  "tipState": {
-    "message": "Shadeflip: $1 अभी $2 पर है। $3 के लिए क्लिक करें।"
-  },
   "tipUnsaved": {
     "message": "Shadeflip: यह साइट सेव नहीं हो सकी। सूची भर गई हो सकती है (512 साइटें)।"
+  },
+  "settings": {
+    "message": "सेटिंग"
+  },
+  "darkness": {
+    "message": "गहराई"
+  },
+  "levelBlack": {
+    "message": "काला"
+  },
+  "levelDim": {
+    "message": "मद्धम"
+  },
+  "levelSoft": {
+    "message": "हल्का"
+  },
+  "whyPick": {
+    "message": "इसे बदलने के लिए डार्क चुनें।"
+  },
+  "whyOwn": {
+    "message": "इस साइट की अपनी डार्क थीम है।"
+  },
+  "whyPrivate": {
+    "message": "निजी विंडो: यह साइट सेव नहीं होती।"
+  },
+  "whyPage": {
+    "message": "ब्राउज़र एक्सटेंशन को यह पेज बदलने नहीं देते।"
+  },
+  "blocked": {
+    "message": "आपका ब्राउज़र इस साइट पर Shadeflip को ब्लॉक कर रहा है।"
+  },
+  "blockedSome": {
+    "message": "आपका ब्राउज़र कुछ साइटों पर Shadeflip को ब्लॉक कर रहा है।"
+  },
+  "allow": {
+    "message": "अनुमति दें"
+  },
+  "optPageMenu": {
+    "message": "पेज के राइट-क्लिक मेन्यू में Shadeflip"
+  },
+  "globalTitle": {
+    "message": "ग्लोबल सेटिंग"
+  },
+  "globalLight": {
+    "message": "नीचे दी गई साइटों को छोड़कर सभी वेबसाइटें लाइट करता है।"
+  },
+  "globalDark": {
+    "message": "नीचे दी गई साइटों को छोड़कर सभी वेबसाइटें डार्क करता है।"
+  },
+  "globalNone": {
+    "message": "Shadeflip सिर्फ़ नीचे दी गई साइटें बदलता है।"
+  },
+  "onlyBelow": {
+    "message": "सिर्फ़ नीचे की साइटें"
+  },
+  "isOn": {
+    "message": "Shadeflip चालू है।"
+  },
+  "isOff": {
+    "message": "Shadeflip बंद है।"
+  },
+  "stateOn": {
+    "message": "चालू"
+  },
+  "turnOn": {
+    "message": "चालू करें"
+  },
+  "siteTitle": {
+    "message": "साइट सेटिंग"
+  },
+  "siteHelp": {
+    "message": "इन साइटों पर ग्लोबल सेटिंग लागू नहीं होती।"
+  },
+  "siteSwitch": {
+    "message": "अगर आप साइट का अपना लाइट/डार्क स्विच इस्तेमाल करते हैं, तो यहाँ वह बंद पर सेट हो जाती है।"
+  },
+  "levelTitle": {
+    "message": "डार्क कितना डार्क?"
+  },
+  "levelHelp": {
+    "message": "उन साइटों के लिए जिनकी अपनी डार्क थीम नहीं है।"
+  },
+  "levelBlackHelp": {
+    "message": "पूरा काला"
+  },
+  "levelDimHelp": {
+    "message": "लगभग काला"
+  },
+  "levelSoftHelp": {
+    "message": "गहरा ग्रे"
+  },
+  "pageMenuTitle": {
+    "message": "राइट-क्लिक मेन्यू"
+  },
+  "rateTitle": {
+    "message": "क्या आपको Shadeflip पसंद है?"
+  },
+  "rateHelp": {
+    "message": "रेटिंग से दूसरे लोगों को इसे खोजने में मदद मिलती है।"
+  },
+  "noteOff": {
+    "message": "Shadeflip इस साइट में कुछ नहीं बदलता।"
+  },
+  "noteLight": {
+    "message": "इस साइट को लाइट रखता है।"
+  },
+  "noteDark": {
+    "message": "इस साइट को डार्क रखता है।"
+  },
+  "optFollow": {
+    "message": "$1 को फ़ॉलो करें"
   },
   "lang": {
     "message": "hi"

@@ -14,27 +14,6 @@
   "optTitle": {
     "message": "Настройки Shadeflip"
   },
-  "optElsewhere": {
-    "message": "На остальных сайтах"
-  },
-  "optElsewhereHelp": {
-    "message": "Для сайтов, которых нет в списке ниже."
-  },
-  "optModeOff": {
-    "message": "Выключено: оставлять сайты как есть"
-  },
-  "optModeDark": {
-    "message": "Тёмный везде"
-  },
-  "optModeLight": {
-    "message": "Светлый везде"
-  },
-  "optSites": {
-    "message": "Сайты"
-  },
-  "optSitesHelp": {
-    "message": "Настройка сайта всегда важнее. Чтобы добавить сайт, нажмите на нём кнопку на панели инструментов. Если вы пользуетесь собственным переключателем светлой и тёмной темы на сайте, здесь он получает значение «Выключено»."
-  },
   "stateDark": {
     "message": "Тёмный"
   },
@@ -56,9 +35,6 @@
   "optShortcut": {
     "message": "Сочетание клавиш"
   },
-  "optShortcutText": {
-    "message": "$1 переключает текущий сайт между режимами Светлый, Тёмный и Выключено."
-  },
   "optChangeShortcut": {
     "message": "Изменить сочетание"
   },
@@ -67,12 +43,6 @@
   },
   "optShortcutHelp": {
     "message": "Откройте about:addons, нажмите на шестерёнку, затем «Управление горячими клавишами расширений»."
-  },
-  "optAbout": {
-    "message": "О расширении"
-  },
-  "optRateText": {
-    "message": "Если Shadeflip вам полезен, оценка поможет другим его найти."
   },
   "optRateLink": {
     "message": "Оценить Shadeflip"
@@ -86,11 +56,119 @@
   "optFixTranslation": {
     "message": "Исправить перевод"
   },
-  "tipState": {
-    "message": "Shadeflip: $1, режим: $2. Нажмите, чтобы выбрать: $3."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: не удалось сохранить этот сайт. Возможно, список заполнен (512 сайтов)."
+  },
+  "settings": {
+    "message": "Настройки"
+  },
+  "darkness": {
+    "message": "Темнота"
+  },
+  "levelBlack": {
+    "message": "Чёрный"
+  },
+  "levelDim": {
+    "message": "Тусклый"
+  },
+  "levelSoft": {
+    "message": "Мягкий"
+  },
+  "whyPick": {
+    "message": "Чтобы изменить, выберите «Тёмный»."
+  },
+  "whyOwn": {
+    "message": "У этого сайта есть своя тёмная тема."
+  },
+  "whyPrivate": {
+    "message": "Приватное окно: этот сайт не сохраняется."
+  },
+  "whyPage": {
+    "message": "Браузеры не дают расширениям менять эту страницу."
+  },
+  "blocked": {
+    "message": "Браузер блокирует Shadeflip на этом сайте."
+  },
+  "blockedSome": {
+    "message": "Браузер блокирует Shadeflip на некоторых сайтах."
+  },
+  "allow": {
+    "message": "Разрешить"
+  },
+  "optPageMenu": {
+    "message": "Shadeflip в меню правой кнопки на страницах"
+  },
+  "globalTitle": {
+    "message": "Общая настройка"
+  },
+  "globalLight": {
+    "message": "Делает светлыми все сайты, кроме сайтов ниже."
+  },
+  "globalDark": {
+    "message": "Делает тёмными все сайты, кроме сайтов ниже."
+  },
+  "globalNone": {
+    "message": "Shadeflip меняет только сайты ниже."
+  },
+  "onlyBelow": {
+    "message": "Только сайты ниже"
+  },
+  "isOn": {
+    "message": "Shadeflip включён."
+  },
+  "isOff": {
+    "message": "Shadeflip выключен."
+  },
+  "stateOn": {
+    "message": "Включено"
+  },
+  "turnOn": {
+    "message": "Включить"
+  },
+  "siteTitle": {
+    "message": "Настройки сайтов"
+  },
+  "siteHelp": {
+    "message": "На эти сайты общая настройка не действует."
+  },
+  "siteSwitch": {
+    "message": "Если вы пользуетесь собственным переключателем светлой и тёмной темы на сайте, здесь он получает значение «Выключено»."
+  },
+  "levelTitle": {
+    "message": "Насколько тёмный «Тёмный»?"
+  },
+  "levelHelp": {
+    "message": "Для сайтов, у которых нет своей тёмной темы."
+  },
+  "levelBlackHelp": {
+    "message": "Чисто чёрный"
+  },
+  "levelDimHelp": {
+    "message": "Почти чёрный"
+  },
+  "levelSoftHelp": {
+    "message": "Тёмно-серый"
+  },
+  "pageMenuTitle": {
+    "message": "Меню правой кнопки"
+  },
+  "rateTitle": {
+    "message": "Нравится Shadeflip?"
+  },
+  "rateHelp": {
+    "message": "Оценка поможет другим его найти."
+  },
+  "noteOff": {
+    "message": "Shadeflip не меняет этот сайт."
+  },
+  "noteLight": {
+    "message": "Держит этот сайт светлым."
+  },
+  "noteDark": {
+    "message": "Держит этот сайт тёмным."
+  },
+  "optFollow": {
+    "message": "Читать $1"
   },
   "lang": {
     "message": "ru"

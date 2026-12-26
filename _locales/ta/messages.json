@@ -14,27 +14,6 @@
   "optTitle": {
     "message": "Shadeflip அமைப்புகள்"
   },
-  "optElsewhere": {
-    "message": "மற்ற எல்லா தளங்களும்"
-  },
-  "optElsewhereHelp": {
-    "message": "கீழே உள்ள பட்டியலில் இல்லாத தளங்களுக்கு."
-  },
-  "optModeOff": {
-    "message": "ஆஃப்: தளங்களை அப்படியே விடு"
-  },
-  "optModeDark": {
-    "message": "எல்லா இடத்திலும் டார்க்"
-  },
-  "optModeLight": {
-    "message": "எல்லா இடத்திலும் லைட்"
-  },
-  "optSites": {
-    "message": "தளங்கள்"
-  },
-  "optSitesHelp": {
-    "message": "ஒரு தளத்தின் சொந்த அமைப்புக்கே எப்போதும் முன்னுரிமை. ஒரு தளத்தைச் சேர்க்க, அந்தத் தளத்தில் கருவிப்பட்டி பொத்தானைக் கிளிக் செய்யவும். தளத்தின் சொந்த லைட்/டார்க் சுவிட்சைப் பயன்படுத்தினால், இங்கே அது ஆஃப் என அமைக்கப்படும்."
-  },
   "stateDark": {
     "message": "டார்க்"
   },
@@ -56,9 +35,6 @@
   "optShortcut": {
     "message": "குறுக்குவழி"
   },
-  "optShortcutText": {
-    "message": "$1 தற்போதைய தளத்தை லைட், டார்க், ஆஃப் ஆகியவற்றுக்கு இடையே மாற்றும்."
-  },
   "optChangeShortcut": {
     "message": "குறுக்குவழியை மாற்று"
   },
@@ -67,12 +43,6 @@
   },
   "optShortcutHelp": {
     "message": "about:addons ஐத் திறந்து, கியர் ஐகானைக் கிளிக் செய்து, பின்னர் \"நீட்சி குறுக்குவழிகளை நிர்வகி\" என்பதைத் தேர்ந்தெடுக்கவும்."
-  },
-  "optAbout": {
-    "message": "பற்றி"
-  },
-  "optRateText": {
-    "message": "Shadeflip உங்களுக்குப் பயனுள்ளதாக இருந்தால், ஒரு மதிப்பீடு மற்றவர்கள் அதைக் கண்டறிய உதவும்."
   },
   "optRateLink": {
     "message": "Shadeflip ஐ மதிப்பிடு"
@@ -86,11 +56,119 @@
   "optFixTranslation": {
     "message": "மொழிபெயர்ப்பைத் திருத்து"
   },
-  "tipState": {
-    "message": "Shadeflip: $1 இப்போது $2 நிலையில் உள்ளது. $3 க்கு கிளிக் செய்யவும்."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: இந்தத் தளத்தைச் சேமிக்க முடியவில்லை. பட்டியல் நிரம்பியிருக்கலாம் (512 தளங்கள்)."
+  },
+  "settings": {
+    "message": "அமைப்புகள்"
+  },
+  "darkness": {
+    "message": "இருள்"
+  },
+  "levelBlack": {
+    "message": "கருப்பு"
+  },
+  "levelDim": {
+    "message": "மங்கல்"
+  },
+  "levelSoft": {
+    "message": "மென்மை"
+  },
+  "whyPick": {
+    "message": "இதை மாற்ற டார்க் என்பதைத் தேர்ந்தெடுக்கவும்."
+  },
+  "whyOwn": {
+    "message": "இந்தத் தளத்திற்கு சொந்த டார்க் தீம் உள்ளது."
+  },
+  "whyPrivate": {
+    "message": "தனிப்பட்ட சாளரம்: இந்தத் தளம் சேமிக்கப்படாது."
+  },
+  "whyPage": {
+    "message": "இந்தப் பக்கத்தை மாற்ற உலாவிகள் நீட்டிப்புகளை அனுமதிப்பதில்லை."
+  },
+  "blocked": {
+    "message": "உங்கள் உலாவி இந்தத் தளத்தில் Shadeflip ஐத் தடுக்கிறது."
+  },
+  "blockedSome": {
+    "message": "உங்கள் உலாவி சில தளங்களில் Shadeflip ஐத் தடுக்கிறது."
+  },
+  "allow": {
+    "message": "அனுமதி"
+  },
+  "optPageMenu": {
+    "message": "பக்கங்களின் வலது கிளிக் மெனுவில் Shadeflip"
+  },
+  "globalTitle": {
+    "message": "பொது அமைப்பு"
+  },
+  "globalLight": {
+    "message": "கீழுள்ள தளங்களைத் தவிர எல்லா இணையதளங்களையும் லைட் ஆக்கும்."
+  },
+  "globalDark": {
+    "message": "கீழுள்ள தளங்களைத் தவிர எல்லா இணையதளங்களையும் டார்க் ஆக்கும்."
+  },
+  "globalNone": {
+    "message": "Shadeflip கீழுள்ள தளங்களை மட்டும் மாற்றும்."
+  },
+  "onlyBelow": {
+    "message": "கீழுள்ளவை மட்டும்"
+  },
+  "isOn": {
+    "message": "Shadeflip ஆனில் உள்ளது."
+  },
+  "isOff": {
+    "message": "Shadeflip ஆஃபில் உள்ளது."
+  },
+  "stateOn": {
+    "message": "ஆன்"
+  },
+  "turnOn": {
+    "message": "ஆன் செய்"
+  },
+  "siteTitle": {
+    "message": "தள அமைப்புகள்"
+  },
+  "siteHelp": {
+    "message": "இந்தத் தளங்களுக்குப் பொது அமைப்பு பொருந்தாது."
+  },
+  "siteSwitch": {
+    "message": "தளத்தின் சொந்த லைட்/டார்க் சுவிட்சைப் பயன்படுத்தினால், இங்கே அது ஆஃப் என அமைக்கப்படும்."
+  },
+  "levelTitle": {
+    "message": "டார்க் எவ்வளவு டார்க்?"
+  },
+  "levelHelp": {
+    "message": "சொந்த டார்க் தீம் இல்லாத தளங்களுக்கு."
+  },
+  "levelBlackHelp": {
+    "message": "முழுக் கருப்பு"
+  },
+  "levelDimHelp": {
+    "message": "கிட்டத்தட்ட கருப்பு"
+  },
+  "levelSoftHelp": {
+    "message": "அடர் சாம்பல்"
+  },
+  "pageMenuTitle": {
+    "message": "வலது கிளிக் மெனு"
+  },
+  "rateTitle": {
+    "message": "Shadeflip பிடித்திருக்கிறதா?"
+  },
+  "rateHelp": {
+    "message": "ஒரு மதிப்பீடு மற்றவர்கள் அதைக் கண்டறிய உதவும்."
+  },
+  "noteOff": {
+    "message": "Shadeflip இந்தத் தளத்தை மாற்றாது."
+  },
+  "noteLight": {
+    "message": "இந்தத் தளத்தை லைட்டாக வைக்கும்."
+  },
+  "noteDark": {
+    "message": "இந்தத் தளத்தை டார்க்காக வைக்கும்."
+  },
+  "optFollow": {
+    "message": "$1 ஐப் பின்தொடர்"
   },
   "lang": {
     "message": "ta"

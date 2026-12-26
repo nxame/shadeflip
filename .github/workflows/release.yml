@@ -8,13 +8,34 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  release:
+  # npm packages run only here, where they can't write to the repository or
+  # touch the zip.
+  lint:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+
+      - name: Lint for Firefox
+        run: npx -y web-ext@8.10.0 lint --source-dir . --ignore-files "site/**" ".github/**" CLAUDE.md README.md CONTRIBUTING.md
+
+  release:
+    needs: lint
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
 
       - name: Read version
         env:
@@ -31,18 +52,12 @@ jobs:
           fi
           echo "VERSION=$version" >> "$GITHUB_ENV"
 
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
-        with:
-          node-version: 22
-
-      - name: Lint for Firefox
-        run: npx -y web-ext@8 lint --source-dir . --ignore-files "site/**" ".github/**" CLAUDE.md README.md CONTRIBUTING.md
-
       - name: Build zip
         run: |
           zip -r -X "shadeflip-$VERSION.zip" \
             manifest.json background.js content.js flip.css \
-            options.html options.js icons _locales LICENSE
+            options.html options.css options.js popup.html popup.css popup.js \
+            ui.js scene.js look.css fonts icons _locales LICENSE
 
       - name: Publish release
         env:

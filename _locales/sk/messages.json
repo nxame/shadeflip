@@ -14,27 +14,6 @@
   "optTitle": {
     "message": "Nastavenia Shadeflip"
   },
-  "optElsewhere": {
-    "message": "Všade inde"
-  },
-  "optElsewhereHelp": {
-    "message": "Pre weby, ktoré nie sú v zozname nižšie."
-  },
-  "optModeOff": {
-    "message": "Vypnuté: nechať weby tak, ako sú"
-  },
-  "optModeDark": {
-    "message": "Tmavý všade"
-  },
-  "optModeLight": {
-    "message": "Svetlý všade"
-  },
-  "optSites": {
-    "message": "Weby"
-  },
-  "optSitesHelp": {
-    "message": "Nastavenie webu má vždy prednosť. Web pridáte kliknutím na tlačidlo na paneli. Keď použijete vlastný prepínač svetlý/tmavý na webe, nastaví sa tu na Vypnuté."
-  },
   "stateDark": {
     "message": "Tmavý"
   },
@@ -56,9 +35,6 @@
   "optShortcut": {
     "message": "Skratka"
   },
-  "optShortcutText": {
-    "message": "$1 prepína aktuálny web medzi Svetlý, Tmavý a Vypnuté."
-  },
   "optChangeShortcut": {
     "message": "Zmeniť skratku"
   },
@@ -67,12 +43,6 @@
   },
   "optShortcutHelp": {
     "message": "Otvorte about:addons, kliknite na ozubené koliesko a potom na „Spravovať skratky rozšírení“."
-  },
-  "optAbout": {
-    "message": "O rozšírení"
-  },
-  "optRateText": {
-    "message": "Ak je vám Shadeflip užitočný, hodnotenie pomôže ostatným nájsť ho."
   },
   "optRateLink": {
     "message": "Ohodnotiť Shadeflip"
@@ -86,11 +56,119 @@
   "optFixTranslation": {
     "message": "Opraviť preklad"
   },
-  "tipState": {
-    "message": "Shadeflip: $1 má nastavené $2. Kliknutím zvolíte $3."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: tento web sa nepodarilo uložiť. Zoznam môže byť plný (512 webov)."
+  },
+  "settings": {
+    "message": "Nastavenia"
+  },
+  "darkness": {
+    "message": "Tmavosť"
+  },
+  "levelBlack": {
+    "message": "Čierna"
+  },
+  "levelDim": {
+    "message": "Tlmená"
+  },
+  "levelSoft": {
+    "message": "Jemná"
+  },
+  "whyPick": {
+    "message": "Ak to chcete zmeniť, vyberte Tmavý."
+  },
+  "whyOwn": {
+    "message": "Tento web má vlastný tmavý motív."
+  },
+  "whyPrivate": {
+    "message": "Súkromné okno: táto stránka sa neukladá."
+  },
+  "whyPage": {
+    "message": "Prehliadače nedovoľujú rozšíreniam meniť túto stránku."
+  },
+  "blocked": {
+    "message": "Prehliadač na tejto stránke blokuje Shadeflip."
+  },
+  "blockedSome": {
+    "message": "Prehliadač na niektorých stránkach blokuje Shadeflip."
+  },
+  "allow": {
+    "message": "Povoliť"
+  },
+  "optPageMenu": {
+    "message": "Shadeflip v ponuke pravého tlačidla na stránkach"
+  },
+  "globalTitle": {
+    "message": "Globálne nastavenie"
+  },
+  "globalLight": {
+    "message": "Zosvetlí všetky weby okrem tých nižšie."
+  },
+  "globalDark": {
+    "message": "Stmaví všetky weby okrem tých nižšie."
+  },
+  "globalNone": {
+    "message": "Shadeflip mení len weby nižšie."
+  },
+  "onlyBelow": {
+    "message": "Len weby nižšie"
+  },
+  "isOn": {
+    "message": "Shadeflip je zapnutý."
+  },
+  "isOff": {
+    "message": "Shadeflip je vypnutý."
+  },
+  "stateOn": {
+    "message": "Zapnuté"
+  },
+  "turnOn": {
+    "message": "Zapnúť"
+  },
+  "siteTitle": {
+    "message": "Nastavenia webov"
+  },
+  "siteHelp": {
+    "message": "Pre tieto weby globálne nastavenie neplatí."
+  },
+  "siteSwitch": {
+    "message": "Keď použijete vlastný prepínač svetlý/tmavý na webe, nastaví sa tu na Vypnuté."
+  },
+  "levelTitle": {
+    "message": "Aký tmavý je Tmavý?"
+  },
+  "levelHelp": {
+    "message": "Pre weby, ktoré nemajú vlastný tmavý motív."
+  },
+  "levelBlackHelp": {
+    "message": "Čisto čierna"
+  },
+  "levelDimHelp": {
+    "message": "Takmer čierna"
+  },
+  "levelSoftHelp": {
+    "message": "Tmavosivá"
+  },
+  "pageMenuTitle": {
+    "message": "Ponuka pravého tlačidla"
+  },
+  "rateTitle": {
+    "message": "Páči sa vám Shadeflip?"
+  },
+  "rateHelp": {
+    "message": "Hodnotenie pomôže ostatným nájsť ho."
+  },
+  "noteOff": {
+    "message": "Shadeflip tento web nemení."
+  },
+  "noteLight": {
+    "message": "Drží tento web svetlý."
+  },
+  "noteDark": {
+    "message": "Drží tento web tmavý."
+  },
+  "optFollow": {
+    "message": "Sledovať $1"
   },
   "lang": {
     "message": "sk"

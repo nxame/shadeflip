@@ -14,27 +14,6 @@
   "optTitle": {
     "message": "Nastavitve za Shadeflip"
   },
-  "optElsewhere": {
-    "message": "Povsod drugod"
-  },
-  "optElsewhereHelp": {
-    "message": "Za spletna mesta, ki niso na spodnjem seznamu."
-  },
-  "optModeOff": {
-    "message": "Izklopljeno: pusti spletna mesta, kot so"
-  },
-  "optModeDark": {
-    "message": "Temno povsod"
-  },
-  "optModeLight": {
-    "message": "Svetlo povsod"
-  },
-  "optSites": {
-    "message": "Spletna mesta"
-  },
-  "optSitesHelp": {
-    "message": "Nastavitev spletnega mesta ima vedno prednost. Na spletnem mestu kliknite gumb v orodni vrstici, da ga dodate. Če uporabite lastno stikalo svetlo/temno na spletnem mestu, se tukaj nastavi na Izklopljeno."
-  },
   "stateDark": {
     "message": "Temno"
   },
@@ -56,9 +35,6 @@
   "optShortcut": {
     "message": "Bližnjica"
   },
-  "optShortcutText": {
-    "message": "$1 preklaplja trenutno spletno mesto med Svetlo, Temno in Izklopljeno."
-  },
   "optChangeShortcut": {
     "message": "Spremeni bližnjico"
   },
@@ -67,12 +43,6 @@
   },
   "optShortcutHelp": {
     "message": "Odprite about:addons, kliknite zobnik in nato »Upravljanje bližnjic razširitev«."
-  },
-  "optAbout": {
-    "message": "O razširitvi"
-  },
-  "optRateText": {
-    "message": "Če vam Shadeflip koristi, ocena pomaga drugim, da ga najdejo."
   },
   "optRateLink": {
     "message": "Ocenite Shadeflip"
@@ -86,11 +56,119 @@
   "optFixTranslation": {
     "message": "Popravite prevod"
   },
-  "tipState": {
-    "message": "Shadeflip: $1 je nastavljeno na $2. Kliknite za $3."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: tega spletnega mesta ni bilo mogoče shraniti. Seznam je morda poln (512 spletnih mest)."
+  },
+  "settings": {
+    "message": "Nastavitve"
+  },
+  "darkness": {
+    "message": "Temnost"
+  },
+  "levelBlack": {
+    "message": "Črna"
+  },
+  "levelDim": {
+    "message": "Zatemnjena"
+  },
+  "levelSoft": {
+    "message": "Mehka"
+  },
+  "whyPick": {
+    "message": "Za spremembo izberite Temno."
+  },
+  "whyOwn": {
+    "message": "To mesto ima lastno temno temo."
+  },
+  "whyPrivate": {
+    "message": "Zasebno okno: to spletno mesto se ne shrani."
+  },
+  "whyPage": {
+    "message": "Brskalniki razširitvam ne dovolijo spreminjati te strani."
+  },
+  "blocked": {
+    "message": "Brskalnik na tem spletnem mestu blokira Shadeflip."
+  },
+  "blockedSome": {
+    "message": "Brskalnik na nekaterih spletnih mestih blokira Shadeflip."
+  },
+  "allow": {
+    "message": "Dovoli"
+  },
+  "optPageMenu": {
+    "message": "Shadeflip v meniju desnega klika na straneh"
+  },
+  "globalTitle": {
+    "message": "Splošna nastavitev"
+  },
+  "globalLight": {
+    "message": "Posvetli vsa spletna mesta, razen spodnjih."
+  },
+  "globalDark": {
+    "message": "Potemni vsa spletna mesta, razen spodnjih."
+  },
+  "globalNone": {
+    "message": "Shadeflip spreminja le spodnja mesta."
+  },
+  "onlyBelow": {
+    "message": "Samo spodnja mesta"
+  },
+  "isOn": {
+    "message": "Shadeflip je vklopljen."
+  },
+  "isOff": {
+    "message": "Shadeflip je izklopljen."
+  },
+  "stateOn": {
+    "message": "Vklopljeno"
+  },
+  "turnOn": {
+    "message": "Vklopi"
+  },
+  "siteTitle": {
+    "message": "Nastavitve mest"
+  },
+  "siteHelp": {
+    "message": "Za ta mesta splošna nastavitev ne velja."
+  },
+  "siteSwitch": {
+    "message": "Če uporabite lastno stikalo svetlo/temno na spletnem mestu, se tukaj nastavi na Izklopljeno."
+  },
+  "levelTitle": {
+    "message": "Kako temno je Temno?"
+  },
+  "levelHelp": {
+    "message": "Za mesta brez lastne temne teme."
+  },
+  "levelBlackHelp": {
+    "message": "Povsem črna"
+  },
+  "levelDimHelp": {
+    "message": "Skoraj črna"
+  },
+  "levelSoftHelp": {
+    "message": "Temno siva"
+  },
+  "pageMenuTitle": {
+    "message": "Meni desnega klika"
+  },
+  "rateTitle": {
+    "message": "Vam je Shadeflip všeč?"
+  },
+  "rateHelp": {
+    "message": "Ocena pomaga drugim, da ga najdejo."
+  },
+  "noteOff": {
+    "message": "Shadeflip tega mesta ne spreminja."
+  },
+  "noteLight": {
+    "message": "Ohranja to mesto svetlo."
+  },
+  "noteDark": {
+    "message": "Ohranja to mesto temno."
+  },
+  "optFollow": {
+    "message": "Sledite $1"
   },
   "lang": {
     "message": "sl"

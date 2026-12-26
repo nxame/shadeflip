@@ -14,27 +14,6 @@
   "optTitle": {
     "message": "Nastavení Shadeflip"
   },
-  "optElsewhere": {
-    "message": "Všude jinde"
-  },
-  "optElsewhereHelp": {
-    "message": "Pro weby, které nejsou v seznamu níže."
-  },
-  "optModeOff": {
-    "message": "Vypnuto: nechat weby tak, jak jsou"
-  },
-  "optModeDark": {
-    "message": "Tmavý všude"
-  },
-  "optModeLight": {
-    "message": "Světlý všude"
-  },
-  "optSites": {
-    "message": "Weby"
-  },
-  "optSitesHelp": {
-    "message": "Nastavení webu má vždy přednost. Web přidáte kliknutím na tlačítko na liště. Když použijete vlastní přepínač světlý/tmavý na webu, nastaví se tady na Vypnuto."
-  },
   "stateDark": {
     "message": "Tmavý"
   },
@@ -56,9 +35,6 @@
   "optShortcut": {
     "message": "Zkratka"
   },
-  "optShortcutText": {
-    "message": "$1 přepíná aktuální web mezi Světlý, Tmavý a Vypnuto."
-  },
   "optChangeShortcut": {
     "message": "Změnit zkratku"
   },
@@ -67,12 +43,6 @@
   },
   "optShortcutHelp": {
     "message": "Otevřete about:addons, klikněte na ozubené kolo a pak na „Správa klávesových zkratek rozšíření“."
-  },
-  "optAbout": {
-    "message": "O rozšíření"
-  },
-  "optRateText": {
-    "message": "Pokud je vám Shadeflip užitečný, hodnocení pomůže ostatním ho najít."
   },
   "optRateLink": {
     "message": "Ohodnotit Shadeflip"
@@ -86,11 +56,119 @@
   "optFixTranslation": {
     "message": "Opravit překlad"
   },
-  "tipState": {
-    "message": "Shadeflip: $1 má nastaveno $2. Kliknutím zvolíte $3."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: tento web se nepodařilo uložit. Seznam může být plný (512 webů)."
+  },
+  "settings": {
+    "message": "Nastavení"
+  },
+  "darkness": {
+    "message": "Tmavost"
+  },
+  "levelBlack": {
+    "message": "Černá"
+  },
+  "levelDim": {
+    "message": "Tlumená"
+  },
+  "levelSoft": {
+    "message": "Jemná"
+  },
+  "whyPick": {
+    "message": "Chcete-li to změnit, vyberte Tmavý."
+  },
+  "whyOwn": {
+    "message": "Tento web má vlastní tmavý motiv."
+  },
+  "whyPrivate": {
+    "message": "Anonymní okno: tento web se neukládá."
+  },
+  "whyPage": {
+    "message": "Prohlížeče nedovolují rozšířením měnit tuto stránku."
+  },
+  "blocked": {
+    "message": "Prohlížeč na tomto webu blokuje Shadeflip."
+  },
+  "blockedSome": {
+    "message": "Prohlížeč na některých webech blokuje Shadeflip."
+  },
+  "allow": {
+    "message": "Povolit"
+  },
+  "optPageMenu": {
+    "message": "Shadeflip v nabídce pravého tlačítka na stránkách"
+  },
+  "globalTitle": {
+    "message": "Globální nastavení"
+  },
+  "globalLight": {
+    "message": "Zesvětlí všechny weby kromě těch níže."
+  },
+  "globalDark": {
+    "message": "Ztmaví všechny weby kromě těch níže."
+  },
+  "globalNone": {
+    "message": "Shadeflip mění jen weby níže."
+  },
+  "onlyBelow": {
+    "message": "Jen weby níže"
+  },
+  "isOn": {
+    "message": "Shadeflip je zapnutý."
+  },
+  "isOff": {
+    "message": "Shadeflip je vypnutý."
+  },
+  "stateOn": {
+    "message": "Zapnuto"
+  },
+  "turnOn": {
+    "message": "Zapnout"
+  },
+  "siteTitle": {
+    "message": "Nastavení webů"
+  },
+  "siteHelp": {
+    "message": "Pro tyto weby globální nastavení neplatí."
+  },
+  "siteSwitch": {
+    "message": "Když použijete vlastní přepínač světlý/tmavý na webu, nastaví se tady na Vypnuto."
+  },
+  "levelTitle": {
+    "message": "Jak tmavý je Tmavý?"
+  },
+  "levelHelp": {
+    "message": "Pro weby, které nemají vlastní tmavý motiv."
+  },
+  "levelBlackHelp": {
+    "message": "Čistě černá"
+  },
+  "levelDimHelp": {
+    "message": "Téměř černá"
+  },
+  "levelSoftHelp": {
+    "message": "Tmavě šedá"
+  },
+  "pageMenuTitle": {
+    "message": "Nabídka pravého tlačítka"
+  },
+  "rateTitle": {
+    "message": "Líbí se vám Shadeflip?"
+  },
+  "rateHelp": {
+    "message": "Hodnocení pomůže ostatním ho najít."
+  },
+  "noteOff": {
+    "message": "Shadeflip tento web nemění."
+  },
+  "noteLight": {
+    "message": "Drží tento web světlý."
+  },
+  "noteDark": {
+    "message": "Drží tento web tmavý."
+  },
+  "optFollow": {
+    "message": "Sledovat $1"
   },
   "lang": {
     "message": "cs"

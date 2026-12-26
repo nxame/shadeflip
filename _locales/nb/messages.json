@@ -14,27 +14,6 @@
   "optTitle": {
     "message": "Innstillinger for Shadeflip"
   },
-  "optElsewhere": {
-    "message": "Alle andre steder"
-  },
-  "optElsewhereHelp": {
-    "message": "For nettsteder som ikke står i listen nedenfor."
-  },
-  "optModeOff": {
-    "message": "Av: la nettsteder være som de er"
-  },
-  "optModeDark": {
-    "message": "Mørk overalt"
-  },
-  "optModeLight": {
-    "message": "Lys overalt"
-  },
-  "optSites": {
-    "message": "Nettsteder"
-  },
-  "optSitesHelp": {
-    "message": "Et nettsteds egen innstilling gjelder alltid først. Klikk på knappen i verktøylinjen på et nettsted for å legge det til. Hvis du bruker nettstedets egen lys/mørk-bryter, settes det til Av her."
-  },
   "stateDark": {
     "message": "Mørk"
   },
@@ -56,9 +35,6 @@
   "optShortcut": {
     "message": "Hurtigtast"
   },
-  "optShortcutText": {
-    "message": "$1 bytter det gjeldende nettstedet mellom Lys, Mørk og Av."
-  },
   "optChangeShortcut": {
     "message": "Endre hurtigtast"
   },
@@ -67,12 +43,6 @@
   },
   "optShortcutHelp": {
     "message": "Åpne about:addons, klikk på tannhjulet og deretter på «Behandle snarveier for utvidelser»."
-  },
-  "optAbout": {
-    "message": "Om"
-  },
-  "optRateText": {
-    "message": "Hvis du har nytte av Shadeflip, hjelper en vurdering andre med å finne det."
   },
   "optRateLink": {
     "message": "Vurder Shadeflip"
@@ -86,11 +56,119 @@
   "optFixTranslation": {
     "message": "Rett en oversettelse"
   },
-  "tipState": {
-    "message": "Shadeflip: $1 er satt til $2. Klikk for $3."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: kunne ikke lagre dette nettstedet. Listen kan være full (512 nettsteder)."
+  },
+  "settings": {
+    "message": "Innstillinger"
+  },
+  "darkness": {
+    "message": "Mørkhet"
+  },
+  "levelBlack": {
+    "message": "Svart"
+  },
+  "levelDim": {
+    "message": "Dempet"
+  },
+  "levelSoft": {
+    "message": "Myk"
+  },
+  "whyPick": {
+    "message": "Velg Mørk for å endre dette."
+  },
+  "whyOwn": {
+    "message": "Nettstedet har sitt eget mørke tema."
+  },
+  "whyPrivate": {
+    "message": "Privat vindu: dette nettstedet lagres ikke."
+  },
+  "whyPage": {
+    "message": "Nettlesere lar ikke utvidelser endre denne siden."
+  },
+  "blocked": {
+    "message": "Nettleseren blokkerer Shadeflip på dette nettstedet."
+  },
+  "blockedSome": {
+    "message": "Nettleseren blokkerer Shadeflip på noen nettsteder."
+  },
+  "allow": {
+    "message": "Tillat"
+  },
+  "optPageMenu": {
+    "message": "Shadeflip i høyreklikkmenyen på sider"
+  },
+  "globalTitle": {
+    "message": "Global innstilling"
+  },
+  "globalLight": {
+    "message": "Gjør alle nettsteder lyse, bortsett fra dem nedenfor."
+  },
+  "globalDark": {
+    "message": "Gjør alle nettsteder mørke, bortsett fra dem nedenfor."
+  },
+  "globalNone": {
+    "message": "Shadeflip endrer bare nettstedene nedenfor."
+  },
+  "onlyBelow": {
+    "message": "Bare dem nedenfor"
+  },
+  "isOn": {
+    "message": "Shadeflip er på."
+  },
+  "isOff": {
+    "message": "Shadeflip er av."
+  },
+  "stateOn": {
+    "message": "På"
+  },
+  "turnOn": {
+    "message": "Slå på"
+  },
+  "siteTitle": {
+    "message": "Innstillinger for nettsteder"
+  },
+  "siteHelp": {
+    "message": "Disse nettstedene følger ikke den globale innstillingen."
+  },
+  "siteSwitch": {
+    "message": "Hvis du bruker nettstedets egen lys/mørk-bryter, settes det til Av her."
+  },
+  "levelTitle": {
+    "message": "Hvor mørk er Mørk?"
+  },
+  "levelHelp": {
+    "message": "Brukes på nettsteder uten eget mørkt tema."
+  },
+  "levelBlackHelp": {
+    "message": "Helt svart"
+  },
+  "levelDimHelp": {
+    "message": "Nesten svart"
+  },
+  "levelSoftHelp": {
+    "message": "Mørkegrå"
+  },
+  "pageMenuTitle": {
+    "message": "Høyreklikkmeny"
+  },
+  "rateTitle": {
+    "message": "Liker du Shadeflip?"
+  },
+  "rateHelp": {
+    "message": "En vurdering hjelper andre med å finne det."
+  },
+  "noteOff": {
+    "message": "Shadeflip endrer ikke dette nettstedet."
+  },
+  "noteLight": {
+    "message": "Holder nettstedet lyst."
+  },
+  "noteDark": {
+    "message": "Holder nettstedet mørkt."
+  },
+  "optFollow": {
+    "message": "Følg $1"
   },
   "lang": {
     "message": "nb"

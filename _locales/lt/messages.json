@@ -14,27 +14,6 @@
   "optTitle": {
     "message": "Shadeflip nustatymai"
   },
-  "optElsewhere": {
-    "message": "Visur kitur"
-  },
-  "optElsewhereHelp": {
-    "message": "Svetainėms, kurių nėra toliau pateiktame sąraše."
-  },
-  "optModeOff": {
-    "message": "Išjungta: palikti svetaines tokias, kokios yra"
-  },
-  "optModeDark": {
-    "message": "Tamsus visur"
-  },
-  "optModeLight": {
-    "message": "Šviesus visur"
-  },
-  "optSites": {
-    "message": "Svetainės"
-  },
-  "optSitesHelp": {
-    "message": "Svetainės nustatymas visada turi pirmenybę. Norėdami pridėti svetainę, joje spustelėkite įrankių juostos mygtuką. Jei naudojate pačios svetainės šviesaus ir tamsaus režimo jungiklį, čia ji nustatoma į Išjungta."
-  },
   "stateDark": {
     "message": "Tamsus"
   },
@@ -56,9 +35,6 @@
   "optShortcut": {
     "message": "Spartusis klavišas"
   },
-  "optShortcutText": {
-    "message": "$1 perjungia dabartinę svetainę tarp Šviesus, Tamsus ir Išjungta."
-  },
   "optChangeShortcut": {
     "message": "Keisti spartųjį klavišą"
   },
@@ -67,12 +43,6 @@
   },
   "optShortcutHelp": {
     "message": "Atverkite about:addons, spustelėkite krumpliaratį, tada „Tvarkyti priedų sparčiuosius klavišus“."
-  },
-  "optAbout": {
-    "message": "Apie"
-  },
-  "optRateText": {
-    "message": "Jei Shadeflip jums naudingas, įvertinimas padeda kitiems jį rasti."
   },
   "optRateLink": {
     "message": "Įvertinti Shadeflip"
@@ -86,11 +56,119 @@
   "optFixTranslation": {
     "message": "Pataisyti vertimą"
   },
-  "tipState": {
-    "message": "Shadeflip: $1 nustatyta $2. Spustelėkite, kad būtų $3."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: šios svetainės išsaugoti nepavyko. Sąrašas gali būti pilnas (512 svetainių)."
+  },
+  "settings": {
+    "message": "Nustatymai"
+  },
+  "darkness": {
+    "message": "Tamsumas"
+  },
+  "levelBlack": {
+    "message": "Juoda"
+  },
+  "levelDim": {
+    "message": "Blausi"
+  },
+  "levelSoft": {
+    "message": "Švelni"
+  },
+  "whyPick": {
+    "message": "Norėdami tai pakeisti, pasirinkite „Tamsus“."
+  },
+  "whyOwn": {
+    "message": "Ši svetainė turi savo tamsią temą."
+  },
+  "whyPrivate": {
+    "message": "Privatus langas: ši svetainė neįrašoma."
+  },
+  "whyPage": {
+    "message": "Naršyklės neleidžia plėtiniams keisti šio puslapio."
+  },
+  "blocked": {
+    "message": "Naršyklė blokuoja Shadeflip šioje svetainėje."
+  },
+  "blockedSome": {
+    "message": "Naršyklė blokuoja Shadeflip kai kuriose svetainėse."
+  },
+  "allow": {
+    "message": "Leisti"
+  },
+  "optPageMenu": {
+    "message": "Shadeflip puslapių dešiniojo klavišo meniu"
+  },
+  "globalTitle": {
+    "message": "Bendras nustatymas"
+  },
+  "globalLight": {
+    "message": "Visas svetaines padaro šviesias, išskyrus toliau nurodytas."
+  },
+  "globalDark": {
+    "message": "Visas svetaines padaro tamsias, išskyrus toliau nurodytas."
+  },
+  "globalNone": {
+    "message": "Shadeflip keičia tik toliau nurodytas svetaines."
+  },
+  "onlyBelow": {
+    "message": "Tik toliau nurodytos"
+  },
+  "isOn": {
+    "message": "Shadeflip įjungtas."
+  },
+  "isOff": {
+    "message": "Shadeflip išjungtas."
+  },
+  "stateOn": {
+    "message": "Įjungta"
+  },
+  "turnOn": {
+    "message": "Įjungti"
+  },
+  "siteTitle": {
+    "message": "Svetainių nustatymai"
+  },
+  "siteHelp": {
+    "message": "Šioms svetainėms bendras nustatymas negalioja."
+  },
+  "siteSwitch": {
+    "message": "Jei naudojate pačios svetainės šviesaus ir tamsaus režimo jungiklį, čia ji nustatoma į Išjungta."
+  },
+  "levelTitle": {
+    "message": "Kiek tamsus yra Tamsus?"
+  },
+  "levelHelp": {
+    "message": "Svetainėms, kurios neturi savo tamsios temos."
+  },
+  "levelBlackHelp": {
+    "message": "Visiškai juoda"
+  },
+  "levelDimHelp": {
+    "message": "Beveik juoda"
+  },
+  "levelSoftHelp": {
+    "message": "Tamsiai pilka"
+  },
+  "pageMenuTitle": {
+    "message": "Dešiniojo klavišo meniu"
+  },
+  "rateTitle": {
+    "message": "Ar patinka Shadeflip?"
+  },
+  "rateHelp": {
+    "message": "Įvertinimas padeda kitiems jį rasti."
+  },
+  "noteOff": {
+    "message": "Shadeflip šios svetainės nekeičia."
+  },
+  "noteLight": {
+    "message": "Palaiko šią svetainę šviesią."
+  },
+  "noteDark": {
+    "message": "Palaiko šią svetainę tamsią."
+  },
+  "optFollow": {
+    "message": "Sekti $1"
   },
   "lang": {
     "message": "lt"

@@ -14,27 +14,6 @@
   "optTitle": {
     "message": "Cài đặt Shadeflip"
   },
-  "optElsewhere": {
-    "message": "Mọi nơi khác"
-  },
-  "optElsewhereHelp": {
-    "message": "Dành cho các trang không có trong danh sách bên dưới."
-  },
-  "optModeOff": {
-    "message": "Tắt: để nguyên các trang"
-  },
-  "optModeDark": {
-    "message": "Tối ở mọi nơi"
-  },
-  "optModeLight": {
-    "message": "Sáng ở mọi nơi"
-  },
-  "optSites": {
-    "message": "Trang web"
-  },
-  "optSitesHelp": {
-    "message": "Cài đặt riêng của một trang luôn được ưu tiên. Nhấp vào nút trên thanh công cụ khi đang ở một trang để thêm trang đó. Nếu bạn dùng nút sáng/tối của chính trang đó, ở đây trang sẽ chuyển thành Tắt."
-  },
   "stateDark": {
     "message": "Tối"
   },
@@ -56,9 +35,6 @@
   "optShortcut": {
     "message": "Phím tắt"
   },
-  "optShortcutText": {
-    "message": "$1 chuyển trang hiện tại qua Sáng, Tối và Tắt."
-  },
   "optChangeShortcut": {
     "message": "Đổi phím tắt"
   },
@@ -67,12 +43,6 @@
   },
   "optShortcutHelp": {
     "message": "Mở about:addons, nhấp vào biểu tượng bánh răng, rồi chọn \"Quản lý phím tắt của tiện ích\"."
-  },
-  "optAbout": {
-    "message": "Giới thiệu"
-  },
-  "optRateText": {
-    "message": "Nếu Shadeflip hữu ích với bạn, một đánh giá sẽ giúp người khác tìm thấy nó."
   },
   "optRateLink": {
     "message": "Đánh giá Shadeflip"
@@ -86,11 +56,119 @@
   "optFixTranslation": {
     "message": "Sửa bản dịch"
   },
-  "tipState": {
-    "message": "Shadeflip: $1 đang là $2. Nhấp để chuyển sang $3."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: không lưu được trang này. Danh sách có thể đã đầy (512 trang)."
+  },
+  "settings": {
+    "message": "Cài đặt"
+  },
+  "darkness": {
+    "message": "Độ tối"
+  },
+  "levelBlack": {
+    "message": "Đen"
+  },
+  "levelDim": {
+    "message": "Mờ"
+  },
+  "levelSoft": {
+    "message": "Dịu"
+  },
+  "whyPick": {
+    "message": "Chọn Tối để thay đổi mục này."
+  },
+  "whyOwn": {
+    "message": "Trang web này có giao diện tối riêng."
+  },
+  "whyPrivate": {
+    "message": "Cửa sổ riêng tư: trang web này không được lưu."
+  },
+  "whyPage": {
+    "message": "Trình duyệt không cho tiện ích thay đổi trang này."
+  },
+  "blocked": {
+    "message": "Trình duyệt đang chặn Shadeflip trên trang web này."
+  },
+  "blockedSome": {
+    "message": "Trình duyệt đang chặn Shadeflip trên một số trang web."
+  },
+  "allow": {
+    "message": "Cho phép"
+  },
+  "optPageMenu": {
+    "message": "Shadeflip trong menu chuột phải trên trang"
+  },
+  "globalTitle": {
+    "message": "Cài đặt chung"
+  },
+  "globalLight": {
+    "message": "Chuyển mọi trang web sang sáng, trừ các trang bên dưới."
+  },
+  "globalDark": {
+    "message": "Chuyển mọi trang web sang tối, trừ các trang bên dưới."
+  },
+  "globalNone": {
+    "message": "Shadeflip chỉ thay đổi các trang bên dưới."
+  },
+  "onlyBelow": {
+    "message": "Chỉ trang bên dưới"
+  },
+  "isOn": {
+    "message": "Shadeflip đang bật."
+  },
+  "isOff": {
+    "message": "Shadeflip đang tắt."
+  },
+  "stateOn": {
+    "message": "Bật"
+  },
+  "turnOn": {
+    "message": "Bật lên"
+  },
+  "siteTitle": {
+    "message": "Cài đặt theo trang"
+  },
+  "siteHelp": {
+    "message": "Các trang này không theo cài đặt chung."
+  },
+  "siteSwitch": {
+    "message": "Nếu bạn dùng nút sáng/tối của chính trang đó, ở đây trang sẽ chuyển thành Tắt."
+  },
+  "levelTitle": {
+    "message": "Tối đến mức nào?"
+  },
+  "levelHelp": {
+    "message": "Dùng cho trang không có giao diện tối riêng."
+  },
+  "levelBlackHelp": {
+    "message": "Đen tuyền"
+  },
+  "levelDimHelp": {
+    "message": "Gần như đen"
+  },
+  "levelSoftHelp": {
+    "message": "Xám đậm"
+  },
+  "pageMenuTitle": {
+    "message": "Menu chuột phải"
+  },
+  "rateTitle": {
+    "message": "Bạn thích Shadeflip không?"
+  },
+  "rateHelp": {
+    "message": "Một đánh giá sẽ giúp người khác tìm thấy nó."
+  },
+  "noteOff": {
+    "message": "Shadeflip không thay đổi trang này."
+  },
+  "noteLight": {
+    "message": "Giữ trang này sáng."
+  },
+  "noteDark": {
+    "message": "Giữ trang này tối."
+  },
+  "optFollow": {
+    "message": "Theo dõi $1"
   },
   "lang": {
     "message": "vi"

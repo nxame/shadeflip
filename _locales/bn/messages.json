@@ -14,27 +14,6 @@
   "optTitle": {
     "message": "Shadeflip সেটিংস"
   },
-  "optElsewhere": {
-    "message": "বাকি সব সাইট"
-  },
-  "optElsewhereHelp": {
-    "message": "যেসব সাইট নিচের তালিকায় নেই সেগুলোর জন্য।"
-  },
-  "optModeOff": {
-    "message": "বন্ধ: সাইট যেমন আছে তেমনই থাকুক"
-  },
-  "optModeDark": {
-    "message": "সব জায়গায় ডার্ক"
-  },
-  "optModeLight": {
-    "message": "সব জায়গায় লাইট"
-  },
-  "optSites": {
-    "message": "সাইট"
-  },
-  "optSitesHelp": {
-    "message": "কোনো সাইটের নিজস্ব সেটিং সবসময় অগ্রাধিকার পায়। কোনো সাইট যোগ করতে সেই সাইটে টুলবার বোতামে ক্লিক করুন। সাইটের নিজস্ব লাইট/ডার্ক সুইচ ব্যবহার করলে এখানে সেটি বন্ধ হিসেবে সেট হয়।"
-  },
   "stateDark": {
     "message": "ডার্ক"
   },
@@ -56,9 +35,6 @@
   "optShortcut": {
     "message": "শর্টকাট"
   },
-  "optShortcutText": {
-    "message": "$1 বর্তমান সাইটকে লাইট, ডার্ক ও বন্ধের মধ্যে বদলায়।"
-  },
   "optChangeShortcut": {
     "message": "শর্টকাট বদলান"
   },
@@ -67,12 +43,6 @@
   },
   "optShortcutHelp": {
     "message": "about:addons খুলুন, গিয়ার আইকনে ক্লিক করুন, তারপর \"এক্সটেনশন শর্টকাট পরিচালনা করুন\" বেছে নিন।"
-  },
-  "optAbout": {
-    "message": "পরিচিতি"
-  },
-  "optRateText": {
-    "message": "Shadeflip আপনার কাজে লাগলে একটি রেটিং অন্যদের এটি খুঁজে পেতে সাহায্য করে।"
   },
   "optRateLink": {
     "message": "Shadeflip রেট করুন"
@@ -86,11 +56,119 @@
   "optFixTranslation": {
     "message": "অনুবাদ ঠিক করুন"
   },
-  "tipState": {
-    "message": "Shadeflip: $1 এখন $2। $3-এর জন্য ক্লিক করুন।"
-  },
   "tipUnsaved": {
     "message": "Shadeflip: এই সাইটটি সেভ করা যায়নি। তালিকা পূর্ণ হয়ে থাকতে পারে (512টি সাইট)।"
+  },
+  "settings": {
+    "message": "সেটিংস"
+  },
+  "darkness": {
+    "message": "গাঢ়তা"
+  },
+  "levelBlack": {
+    "message": "কালো"
+  },
+  "levelDim": {
+    "message": "মৃদু"
+  },
+  "levelSoft": {
+    "message": "নরম"
+  },
+  "whyPick": {
+    "message": "এটি বদলাতে ডার্ক বেছে নিন।"
+  },
+  "whyOwn": {
+    "message": "এই সাইটের নিজস্ব ডার্ক থিম আছে।"
+  },
+  "whyPrivate": {
+    "message": "প্রাইভেট উইন্ডো: এই সাইটটি সেভ হয় না।"
+  },
+  "whyPage": {
+    "message": "ব্রাউজার এক্সটেনশনকে এই পেজ বদলাতে দেয় না।"
+  },
+  "blocked": {
+    "message": "আপনার ব্রাউজার এই সাইটে Shadeflip ব্লক করছে।"
+  },
+  "blockedSome": {
+    "message": "আপনার ব্রাউজার কিছু সাইটে Shadeflip ব্লক করছে।"
+  },
+  "allow": {
+    "message": "অনুমতি দিন"
+  },
+  "optPageMenu": {
+    "message": "পেজের রাইট-ক্লিক মেনুতে Shadeflip"
+  },
+  "globalTitle": {
+    "message": "গ্লোবাল সেটিং"
+  },
+  "globalLight": {
+    "message": "নিচের সাইটগুলো বাদে সব ওয়েবসাইট লাইট করে।"
+  },
+  "globalDark": {
+    "message": "নিচের সাইটগুলো বাদে সব ওয়েবসাইট ডার্ক করে।"
+  },
+  "globalNone": {
+    "message": "Shadeflip শুধু নিচের সাইটগুলো বদলায়।"
+  },
+  "onlyBelow": {
+    "message": "শুধু নিচের সাইট"
+  },
+  "isOn": {
+    "message": "Shadeflip চালু আছে।"
+  },
+  "isOff": {
+    "message": "Shadeflip বন্ধ আছে।"
+  },
+  "stateOn": {
+    "message": "চালু"
+  },
+  "turnOn": {
+    "message": "চালু করুন"
+  },
+  "siteTitle": {
+    "message": "সাইট সেটিং"
+  },
+  "siteHelp": {
+    "message": "এই সাইটগুলোতে গ্লোবাল সেটিং খাটে না।"
+  },
+  "siteSwitch": {
+    "message": "সাইটের নিজস্ব লাইট/ডার্ক সুইচ ব্যবহার করলে এখানে সেটি বন্ধ হিসেবে সেট হয়।"
+  },
+  "levelTitle": {
+    "message": "ডার্ক কতটা ডার্ক?"
+  },
+  "levelHelp": {
+    "message": "যেসব সাইটের নিজস্ব ডার্ক থিম নেই সেগুলোর জন্য।"
+  },
+  "levelBlackHelp": {
+    "message": "পুরো কালো"
+  },
+  "levelDimHelp": {
+    "message": "প্রায় কালো"
+  },
+  "levelSoftHelp": {
+    "message": "গাঢ় ধূসর"
+  },
+  "pageMenuTitle": {
+    "message": "রাইট-ক্লিক মেনু"
+  },
+  "rateTitle": {
+    "message": "Shadeflip ভালো লাগছে?"
+  },
+  "rateHelp": {
+    "message": "একটি রেটিং অন্যদের এটি খুঁজে পেতে সাহায্য করে।"
+  },
+  "noteOff": {
+    "message": "Shadeflip এই সাইটে কিছু বদলায় না।"
+  },
+  "noteLight": {
+    "message": "এই সাইট লাইট রাখে।"
+  },
+  "noteDark": {
+    "message": "এই সাইট ডার্ক রাখে।"
+  },
+  "optFollow": {
+    "message": "$1-কে ফলো করুন"
   },
   "lang": {
     "message": "bn"

@@ -14,27 +14,6 @@
   "optTitle": {
     "message": "Ρυθμίσεις Shadeflip"
   },
-  "optElsewhere": {
-    "message": "Παντού αλλού"
-  },
-  "optElsewhereHelp": {
-    "message": "Για ιστότοπους που δεν είναι στην παρακάτω λίστα."
-  },
-  "optModeOff": {
-    "message": "Ανενεργό: άφησε τους ιστότοπους όπως είναι"
-  },
-  "optModeDark": {
-    "message": "Σκούρο παντού"
-  },
-  "optModeLight": {
-    "message": "Φωτεινό παντού"
-  },
-  "optSites": {
-    "message": "Ιστότοποι"
-  },
-  "optSitesHelp": {
-    "message": "Η ρύθμιση ενός ιστότοπου έχει πάντα προτεραιότητα. Κάντε κλικ στο κουμπί της γραμμής εργαλείων σε έναν ιστότοπο για να τον προσθέσετε. Αν χρησιμοποιήσετε τον διακόπτη φωτεινό/σκούρο του ίδιου του ιστότοπου, εδώ γίνεται Ανενεργό."
-  },
   "stateDark": {
     "message": "Σκούρο"
   },
@@ -56,9 +35,6 @@
   "optShortcut": {
     "message": "Συντόμευση"
   },
-  "optShortcutText": {
-    "message": "$1 αλλάζει τον τρέχοντα ιστότοπο μεταξύ Φωτεινό, Σκούρο και Ανενεργό."
-  },
   "optChangeShortcut": {
     "message": "Αλλαγή συντόμευσης"
   },
@@ -67,12 +43,6 @@
   },
   "optShortcutHelp": {
     "message": "Ανοίξτε το about:addons, κάντε κλικ στο γρανάζι και μετά «Διαχείριση συντομεύσεων επεκτάσεων»."
-  },
-  "optAbout": {
-    "message": "Σχετικά"
-  },
-  "optRateText": {
-    "message": "Αν το Shadeflip σάς είναι χρήσιμο, μια βαθμολογία βοηθά άλλους να το βρουν."
   },
   "optRateLink": {
     "message": "Βαθμολογήστε το Shadeflip"
@@ -86,11 +56,119 @@
   "optFixTranslation": {
     "message": "Διορθώστε μια μετάφραση"
   },
-  "tipState": {
-    "message": "Shadeflip: το $1 είναι σε $2. Κάντε κλικ για $3."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: δεν ήταν δυνατή η αποθήκευση αυτού του ιστότοπου. Η λίστα ίσως είναι γεμάτη (512 ιστότοποι)."
+  },
+  "settings": {
+    "message": "Ρυθμίσεις"
+  },
+  "darkness": {
+    "message": "Σκοτεινότητα"
+  },
+  "levelBlack": {
+    "message": "Μαύρο"
+  },
+  "levelDim": {
+    "message": "Χαμηλό"
+  },
+  "levelSoft": {
+    "message": "Απαλό"
+  },
+  "whyPick": {
+    "message": "Επιλέξτε Σκούρο για να το αλλάξετε."
+  },
+  "whyOwn": {
+    "message": "Αυτός ο ιστότοπος έχει δικό του σκούρο θέμα."
+  },
+  "whyPrivate": {
+    "message": "Ιδιωτικό παράθυρο: αυτός ο ιστότοπος δεν αποθηκεύεται."
+  },
+  "whyPage": {
+    "message": "Τα προγράμματα περιήγησης δεν επιτρέπουν σε επεκτάσεις να αλλάξουν αυτή τη σελίδα."
+  },
+  "blocked": {
+    "message": "Το πρόγραμμα περιήγησης αποκλείει το Shadeflip σε αυτόν τον ιστότοπο."
+  },
+  "blockedSome": {
+    "message": "Το πρόγραμμα περιήγησης αποκλείει το Shadeflip σε ορισμένους ιστότοπους."
+  },
+  "allow": {
+    "message": "Να επιτρέπεται"
+  },
+  "optPageMenu": {
+    "message": "Το Shadeflip στο μενού δεξιού κλικ στις σελίδες"
+  },
+  "globalTitle": {
+    "message": "Γενική ρύθμιση"
+  },
+  "globalLight": {
+    "message": "Κάνει φωτεινούς όλους τους ιστότοπους, εκτός από τους παρακάτω."
+  },
+  "globalDark": {
+    "message": "Κάνει σκούρους όλους τους ιστότοπους, εκτός από τους παρακάτω."
+  },
+  "globalNone": {
+    "message": "Το Shadeflip αλλάζει μόνο τους παρακάτω ιστότοπους."
+  },
+  "onlyBelow": {
+    "message": "Μόνο οι παρακάτω"
+  },
+  "isOn": {
+    "message": "Το Shadeflip είναι ενεργό."
+  },
+  "isOff": {
+    "message": "Το Shadeflip είναι ανενεργό."
+  },
+  "stateOn": {
+    "message": "Ενεργό"
+  },
+  "turnOn": {
+    "message": "Ενεργοποίηση"
+  },
+  "siteTitle": {
+    "message": "Ρυθμίσεις ιστότοπων"
+  },
+  "siteHelp": {
+    "message": "Για αυτούς τους ιστότοπους δεν ισχύει η γενική ρύθμιση."
+  },
+  "siteSwitch": {
+    "message": "Αν χρησιμοποιήσετε τον διακόπτη φωτεινό/σκούρο του ίδιου του ιστότοπου, εδώ γίνεται Ανενεργό."
+  },
+  "levelTitle": {
+    "message": "Πόσο σκούρο είναι το Σκούρο;"
+  },
+  "levelHelp": {
+    "message": "Για ιστότοπους χωρίς δικό τους σκούρο θέμα."
+  },
+  "levelBlackHelp": {
+    "message": "Απόλυτο μαύρο"
+  },
+  "levelDimHelp": {
+    "message": "Σχεδόν μαύρο"
+  },
+  "levelSoftHelp": {
+    "message": "Σκούρο γκρι"
+  },
+  "pageMenuTitle": {
+    "message": "Μενού δεξιού κλικ"
+  },
+  "rateTitle": {
+    "message": "Σας αρέσει το Shadeflip;"
+  },
+  "rateHelp": {
+    "message": "Μια βαθμολογία βοηθά άλλους να το βρουν."
+  },
+  "noteOff": {
+    "message": "Το Shadeflip δεν αλλάζει αυτόν τον ιστότοπο."
+  },
+  "noteLight": {
+    "message": "Κρατά τον ιστότοπο φωτεινό."
+  },
+  "noteDark": {
+    "message": "Κρατά τον ιστότοπο σκούρο."
+  },
+  "optFollow": {
+    "message": "Ακολουθήστε: $1"
   },
   "lang": {
     "message": "el"

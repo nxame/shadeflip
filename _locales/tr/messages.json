@@ -14,27 +14,6 @@
   "optTitle": {
     "message": "Shadeflip ayarları"
   },
-  "optElsewhere": {
-    "message": "Diğer her yerde"
-  },
-  "optElsewhereHelp": {
-    "message": "Aşağıdaki listede olmayan siteler için."
-  },
-  "optModeOff": {
-    "message": "Kapalı: siteleri olduğu gibi bırak"
-  },
-  "optModeDark": {
-    "message": "Her yerde koyu"
-  },
-  "optModeLight": {
-    "message": "Her yerde açık"
-  },
-  "optSites": {
-    "message": "Siteler"
-  },
-  "optSitesHelp": {
-    "message": "Bir sitenin kendi ayarı her zaman önceliklidir. Eklemek için sitedeyken araç çubuğundaki düğmeye tıklayın. Sitenin kendi açık/koyu düğmesini kullanırsanız burada Kapalı olarak ayarlanır."
-  },
   "stateDark": {
     "message": "Koyu"
   },
@@ -56,9 +35,6 @@
   "optShortcut": {
     "message": "Kısayol"
   },
-  "optShortcutText": {
-    "message": "$1 geçerli siteyi Açık, Koyu ve Kapalı arasında değiştirir."
-  },
   "optChangeShortcut": {
     "message": "Kısayolu değiştir"
   },
@@ -67,12 +43,6 @@
   },
   "optShortcutHelp": {
     "message": "about:addons sayfasını açın, dişli simgesine, ardından \"Uzantı kısayollarını yönet\" seçeneğine tıklayın."
-  },
-  "optAbout": {
-    "message": "Hakkında"
-  },
-  "optRateText": {
-    "message": "Shadeflip işinize yarıyorsa bir puan başkalarının onu bulmasına yardımcı olur."
   },
   "optRateLink": {
     "message": "Shadeflip'i puanla"
@@ -86,11 +56,119 @@
   "optFixTranslation": {
     "message": "Bir çeviriyi düzelt"
   },
-  "tipState": {
-    "message": "Shadeflip: $1 şu an $2. $3 için tıklayın."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: bu site kaydedilemedi. Liste dolmuş olabilir (512 site)."
+  },
+  "settings": {
+    "message": "Ayarlar"
+  },
+  "darkness": {
+    "message": "Koyuluk"
+  },
+  "levelBlack": {
+    "message": "Siyah"
+  },
+  "levelDim": {
+    "message": "Loş"
+  },
+  "levelSoft": {
+    "message": "Yumuşak"
+  },
+  "whyPick": {
+    "message": "Bunu değiştirmek için Koyu seçin."
+  },
+  "whyOwn": {
+    "message": "Bu sitenin kendi koyu teması var."
+  },
+  "whyPrivate": {
+    "message": "Gizli pencere: bu site kaydedilmez."
+  },
+  "whyPage": {
+    "message": "Tarayıcılar uzantıların bu sayfayı değiştirmesine izin vermez."
+  },
+  "blocked": {
+    "message": "Tarayıcınız bu sitede Shadeflip'i engelliyor."
+  },
+  "blockedSome": {
+    "message": "Tarayıcınız bazı sitelerde Shadeflip'i engelliyor."
+  },
+  "allow": {
+    "message": "İzin ver"
+  },
+  "optPageMenu": {
+    "message": "Sayfalardaki sağ tık menüsünde Shadeflip"
+  },
+  "globalTitle": {
+    "message": "Genel ayar"
+  },
+  "globalLight": {
+    "message": "Aşağıdaki siteler dışında tüm web sitelerini açık yapar."
+  },
+  "globalDark": {
+    "message": "Aşağıdaki siteler dışında tüm web sitelerini koyu yapar."
+  },
+  "globalNone": {
+    "message": "Shadeflip yalnızca aşağıdaki siteleri değiştirir."
+  },
+  "onlyBelow": {
+    "message": "Yalnızca aşağıdakiler"
+  },
+  "isOn": {
+    "message": "Shadeflip çalışıyor."
+  },
+  "isOff": {
+    "message": "Shadeflip kapalı."
+  },
+  "stateOn": {
+    "message": "Etkin"
+  },
+  "turnOn": {
+    "message": "Etkinleştir"
+  },
+  "siteTitle": {
+    "message": "Site ayarları"
+  },
+  "siteHelp": {
+    "message": "Genel ayar bu siteler için geçerli değildir."
+  },
+  "siteSwitch": {
+    "message": "Sitenin kendi açık/koyu düğmesini kullanırsanız burada Kapalı olarak ayarlanır."
+  },
+  "levelTitle": {
+    "message": "Koyu ne kadar koyu?"
+  },
+  "levelHelp": {
+    "message": "Kendi koyu teması olmayan siteler için."
+  },
+  "levelBlackHelp": {
+    "message": "Tam siyah"
+  },
+  "levelDimHelp": {
+    "message": "Neredeyse siyah"
+  },
+  "levelSoftHelp": {
+    "message": "Koyu gri"
+  },
+  "pageMenuTitle": {
+    "message": "Sağ tık menüsü"
+  },
+  "rateTitle": {
+    "message": "Shadeflip'i beğendiniz mi?"
+  },
+  "rateHelp": {
+    "message": "Bir puan başkalarının onu bulmasına yardımcı olur."
+  },
+  "noteOff": {
+    "message": "Shadeflip bu siteyi değiştirmez."
+  },
+  "noteLight": {
+    "message": "Bu siteyi açık renkte tutar."
+  },
+  "noteDark": {
+    "message": "Bu siteyi koyu renkte tutar."
+  },
+  "optFollow": {
+    "message": "$1 hesabını takip et"
   },
   "lang": {
     "message": "tr"

@@ -1,0 +1,70 @@
+/* The look shared by the menu and the settings page. It follows what is
+   picked: data-s on the root is light, dark or off. */
+@font-face { font-family: Archivo; src: url(fonts/archivo.woff2) format("woff2"); font-weight: 400 720; }
+:root {
+  --ink: #14171d; --dim: #414752; --on: #14171d; --why: #7c1a0c; --deep: #dfe2e7;
+  --word: linear-gradient(100deg, #0d1c3f 59.3%, #3a9bff 59.4%, #2460a8);
+  color-scheme: light;
+  font: 400 15px/1.5 system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+:root.archivo { font-family: Archivo, system-ui, sans-serif; }
+[data-s=light] { --ink: #0d1c3f; --dim: #35476f; --on: #0f4aa8; --why: #8f1f0f; --deep: #e6f2ff; }
+[data-s=dark] {
+  --ink: #eef5ff; --dim: #b4c4e4; --on: #ffe3b0; --why: #ffd27a; --deep: #050b1d;
+  --word: linear-gradient(100deg, #eef5ff 59.3%, #3a9bff 59.4%, #7dbbff);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+body { position: relative; margin: 0; font: inherit; background: var(--deep); color: var(--ink); transition: background .7s, color .5s; }
+button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+button:disabled { cursor: default; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 6px; }
+
+/* The scene: sky, disc and water, drawn by scene.js. */
+#sky { position: absolute; inset: 0 0 auto; width: 100%; height: 340px; -webkit-mask: linear-gradient(#000 77%, #0000 91%); mask: linear-gradient(#000 77%, #0000 91%); }
+#disc { position: relative; display: block; width: 200px; height: 200px; margin: 10px auto 0; border-radius: 50%; cursor: grab; touch-action: none; }
+#disc:active { cursor: grabbing; }
+#disc:focus-visible { border-radius: 50%; }
+#disc:disabled { cursor: default; }
+/* Without WebGL: a still disc. */
+.flat #sky { display: none; }
+.flat #disc { background: radial-gradient(circle, #2b2f38 0 60px, #0000 61px), radial-gradient(circle, #aab0bb 0 66px, #0000 67px); }
+.flat [data-s=light] #disc { background: radial-gradient(circle, #fff2d6 0 60px, #0000 61px), radial-gradient(circle, #86aede 0 66px, #0000 67px); }
+.flat [data-s=dark] #disc { background: radial-gradient(circle at 44% 50%, #0a0f1e 0 54px, #0000 55px), radial-gradient(circle, #ffe3b0 0 60px, #0000 61px), radial-gradient(circle, #2f4f92 0 66px, #0000 67px); }
+
+.word { display: block; width: 112px; height: 22px; background: var(--word); -webkit-mask: url(icons/logo.svg) 0 0 / 100% 100% no-repeat; mask: url(icons/logo.svg) 0 0 / 100% 100% no-repeat; }
+
+/* Light, Dark, Off in large type, with a glow that moves to the picked one. */
+.modes { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); padding-bottom: 12px; user-select: none; }
+.modes button { min-height: 44px; padding: 0 5px; font-size: 22px; line-height: 1.15; font-weight: 560; color: var(--dim); white-space: nowrap; transition: color .3s; }
+.modes button:hover:enabled, .modes [aria-pressed=true] { color: var(--ink); }
+.modes [aria-pressed=true] { font-weight: 720; }
+.modes::after { content: ""; position: absolute; inset: auto 0 11px; height: 1px; background: currentColor; opacity: .2; }
+.modes i { position: absolute; bottom: 10px; left: 0; width: 33.33%; height: 3px; border-radius: 3px; background: radial-gradient(closest-side, var(--on), #0000); transition: transform .55s cubic-bezier(.3, 1.3, .5, 1); }
+[data-s=dark] .modes i { transform: translateX(100%); }
+[data-s=off] .modes i { transform: translateX(200%); }
+
+/* Small choices: a moon or a dot, and a word. */
+.pick { display: flex; flex-wrap: wrap; gap: 0 18px; }
+.pick button { display: flex; align-items: center; gap: 7px; min-height: 44px; color: var(--dim); text-align: start; transition: color .2s; }
+.pick button:hover:enabled:not([aria-disabled=true]), .pick [aria-pressed=true] { color: var(--ink); }
+.pick [aria-pressed=true] { font-weight: 680; }
+.pick button:disabled, .pick [aria-disabled=true] { opacity: .55; }
+.pick svg { flex: none; width: 20px; height: 20px; overflow: visible; }
+.pick circle { fill: #0a0f1e; stroke: currentColor; stroke-width: 1.4; }
+.pick path { fill: #ffe3b0; }
+.pick [aria-pressed=true] svg { filter: drop-shadow(0 0 6px var(--on)); }
+
+.note { margin: 0; font-size: 14px; color: var(--dim); }
+.why { font-weight: 560; color: var(--why); }
+.keys { display: inline-flex; flex-wrap: wrap; gap: 5px; }
+kbd { display: grid; place-items: center; min-width: 30px; height: 29px; padding: 0 8px; border-radius: 7px; background: linear-gradient(#34363d, #15161a); box-shadow: inset 0 1px #ffffff40, 0 2px 0 #000, 0 3px 7px #0006; color: #fff; font: 600 14px/1 system-ui, sans-serif; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (forced-colors: active) {
+  .word { forced-color-adjust: none; background: CanvasText; }
+  [aria-pressed=true] { text-decoration: underline; }
+}

@@ -14,27 +14,6 @@
   "optTitle": {
     "message": "Shadeflip సెట్టింగ్‌లు"
   },
-  "optElsewhere": {
-    "message": "మిగతా అన్ని సైట్‌లు"
-  },
-  "optElsewhereHelp": {
-    "message": "కింది జాబితాలో లేని సైట్‌ల కోసం."
-  },
-  "optModeOff": {
-    "message": "ఆఫ్: సైట్‌లను ఉన్నట్లే ఉంచు"
-  },
-  "optModeDark": {
-    "message": "అన్నిచోట్లా డార్క్"
-  },
-  "optModeLight": {
-    "message": "అన్నిచోట్లా లైట్"
-  },
-  "optSites": {
-    "message": "సైట్‌లు"
-  },
-  "optSitesHelp": {
-    "message": "సైట్ సొంత సెట్టింగ్‌కే ఎప్పుడూ ప్రాధాన్యత. సైట్‌ను జోడించడానికి ఆ సైట్‌లో టూల్‌బార్ బటన్‌ను క్లిక్ చేయండి. సైట్ సొంత లైట్/డార్క్ స్విచ్‌ను వాడితే, ఇక్కడ అది ఆఫ్‌గా సెట్ అవుతుంది."
-  },
   "stateDark": {
     "message": "డార్క్"
   },
@@ -56,9 +35,6 @@
   "optShortcut": {
     "message": "షార్ట్‌కట్"
   },
-  "optShortcutText": {
-    "message": "$1 ప్రస్తుత సైట్‌ను లైట్, డార్క్, ఆఫ్ మధ్య మారుస్తుంది."
-  },
   "optChangeShortcut": {
     "message": "షార్ట్‌కట్ మార్చు"
   },
@@ -67,12 +43,6 @@
   },
   "optShortcutHelp": {
     "message": "about:addons తెరిచి, గేర్ చిహ్నాన్ని క్లిక్ చేసి, తర్వాత \"ఎక్స్‌టెన్షన్ షార్ట్‌కట్‌లను నిర్వహించు\" ఎంచుకోండి."
-  },
-  "optAbout": {
-    "message": "గురించి"
-  },
-  "optRateText": {
-    "message": "Shadeflip మీకు ఉపయోగపడితే, రేటింగ్ ఇతరులు దీన్ని కనుగొనడానికి సహాయపడుతుంది."
   },
   "optRateLink": {
     "message": "Shadeflip కు రేటింగ్ ఇవ్వండి"
@@ -86,11 +56,119 @@
   "optFixTranslation": {
     "message": "అనువాదాన్ని సరిచేయండి"
   },
-  "tipState": {
-    "message": "Shadeflip: $1 ఇప్పుడు $2 లో ఉంది. $3 కోసం క్లిక్ చేయండి."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: ఈ సైట్‌ను సేవ్ చేయడం కుదరలేదు. జాబితా నిండి ఉండవచ్చు (512 సైట్‌లు)."
+  },
+  "settings": {
+    "message": "సెట్టింగ్‌లు"
+  },
+  "darkness": {
+    "message": "ముదురుతనం"
+  },
+  "levelBlack": {
+    "message": "నలుపు"
+  },
+  "levelDim": {
+    "message": "మసక"
+  },
+  "levelSoft": {
+    "message": "మృదువు"
+  },
+  "whyPick": {
+    "message": "దీన్ని మార్చడానికి డార్క్ ఎంచుకోండి."
+  },
+  "whyOwn": {
+    "message": "ఈ సైట్‌కు సొంత డార్క్ థీమ్ ఉంది."
+  },
+  "whyPrivate": {
+    "message": "ప్రైవేట్ విండో: ఈ సైట్ సేవ్ కాదు."
+  },
+  "whyPage": {
+    "message": "ఈ పేజీని మార్చడానికి బ్రౌజర్‌లు ఎక్స్‌టెన్షన్‌లను అనుమతించవు."
+  },
+  "blocked": {
+    "message": "మీ బ్రౌజర్ ఈ సైట్‌లో Shadeflipను బ్లాక్ చేస్తోంది."
+  },
+  "blockedSome": {
+    "message": "మీ బ్రౌజర్ కొన్ని సైట్‌లలో Shadeflipను బ్లాక్ చేస్తోంది."
+  },
+  "allow": {
+    "message": "అనుమతించండి"
+  },
+  "optPageMenu": {
+    "message": "పేజీల రైట్-క్లిక్ మెనూలో Shadeflip"
+  },
+  "globalTitle": {
+    "message": "గ్లోబల్ సెట్టింగ్"
+  },
+  "globalLight": {
+    "message": "కింది సైట్‌లు తప్ప అన్ని వెబ్‌సైట్‌లను లైట్ చేస్తుంది."
+  },
+  "globalDark": {
+    "message": "కింది సైట్‌లు తప్ప అన్ని వెబ్‌సైట్‌లను డార్క్ చేస్తుంది."
+  },
+  "globalNone": {
+    "message": "Shadeflip కింది సైట్‌లను మాత్రమే మారుస్తుంది."
+  },
+  "onlyBelow": {
+    "message": "కింది సైట్‌లు మాత్రమే"
+  },
+  "isOn": {
+    "message": "Shadeflip ఆన్‌లో ఉంది."
+  },
+  "isOff": {
+    "message": "Shadeflip ఆఫ్‌లో ఉంది."
+  },
+  "stateOn": {
+    "message": "ఆన్"
+  },
+  "turnOn": {
+    "message": "ఆన్ చేయండి"
+  },
+  "siteTitle": {
+    "message": "సైట్ సెట్టింగ్‌లు"
+  },
+  "siteHelp": {
+    "message": "ఈ సైట్‌లకు గ్లోబల్ సెట్టింగ్ వర్తించదు."
+  },
+  "siteSwitch": {
+    "message": "సైట్ సొంత లైట్/డార్క్ స్విచ్‌ను వాడితే, ఇక్కడ అది ఆఫ్‌గా సెట్ అవుతుంది."
+  },
+  "levelTitle": {
+    "message": "డార్క్ ఎంత డార్క్?"
+  },
+  "levelHelp": {
+    "message": "సొంత డార్క్ థీమ్ లేని సైట్‌ల కోసం."
+  },
+  "levelBlackHelp": {
+    "message": "పూర్తి నలుపు"
+  },
+  "levelDimHelp": {
+    "message": "దాదాపు నలుపు"
+  },
+  "levelSoftHelp": {
+    "message": "ముదురు బూడిద"
+  },
+  "pageMenuTitle": {
+    "message": "రైట్-క్లిక్ మెనూ"
+  },
+  "rateTitle": {
+    "message": "Shadeflip నచ్చిందా?"
+  },
+  "rateHelp": {
+    "message": "రేటింగ్ ఇతరులు దీన్ని కనుగొనడానికి సహాయపడుతుంది."
+  },
+  "noteOff": {
+    "message": "Shadeflip ఈ సైట్‌ను మార్చదు."
+  },
+  "noteLight": {
+    "message": "ఈ సైట్‌ను లైట్‌గా ఉంచుతుంది."
+  },
+  "noteDark": {
+    "message": "ఈ సైట్‌ను డార్క్‌గా ఉంచుతుంది."
+  },
+  "optFollow": {
+    "message": "$1 ను ఫాలో చేయండి"
   },
   "lang": {
     "message": "te"

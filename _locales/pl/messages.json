@@ -14,27 +14,6 @@
   "optTitle": {
     "message": "Ustawienia Shadeflip"
   },
-  "optElsewhere": {
-    "message": "Wszędzie indziej"
-  },
-  "optElsewhereHelp": {
-    "message": "Dla witryn, których nie ma na liście poniżej."
-  },
-  "optModeOff": {
-    "message": "Wyłączony: zostaw witryny bez zmian"
-  },
-  "optModeDark": {
-    "message": "Ciemny wszędzie"
-  },
-  "optModeLight": {
-    "message": "Jasny wszędzie"
-  },
-  "optSites": {
-    "message": "Witryny"
-  },
-  "optSitesHelp": {
-    "message": "Ustawienie witryny zawsze ma pierwszeństwo. Kliknij przycisk na pasku narzędzi na witrynie, aby ją dodać. Jeśli użyjesz własnego przełącznika jasny/ciemny witryny, tutaj zostanie ustawiona na Wyłączony."
-  },
   "stateDark": {
     "message": "Ciemny"
   },
@@ -56,9 +35,6 @@
   "optShortcut": {
     "message": "Skrót"
   },
-  "optShortcutText": {
-    "message": "$1 przełącza bieżącą witrynę między Jasny, Ciemny i Wyłączony."
-  },
   "optChangeShortcut": {
     "message": "Zmień skrót"
   },
@@ -67,12 +43,6 @@
   },
   "optShortcutHelp": {
     "message": "Otwórz about:addons, kliknij koło zębate, a potem „Zarządzaj skrótami rozszerzeń”."
-  },
-  "optAbout": {
-    "message": "Informacje"
-  },
-  "optRateText": {
-    "message": "Jeśli Shadeflip Ci się przydaje, ocena pomoże innym go znaleźć."
   },
   "optRateLink": {
     "message": "Oceń Shadeflip"
@@ -86,11 +56,119 @@
   "optFixTranslation": {
     "message": "Popraw tłumaczenie"
   },
-  "tipState": {
-    "message": "Shadeflip: $1 ma ustawienie $2. Kliknij, aby wybrać $3."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: nie udało się zapisać tej witryny. Lista może być pełna (512 witryn)."
+  },
+  "settings": {
+    "message": "Ustawienia"
+  },
+  "darkness": {
+    "message": "Ciemność"
+  },
+  "levelBlack": {
+    "message": "Czarny"
+  },
+  "levelDim": {
+    "message": "Przygaszony"
+  },
+  "levelSoft": {
+    "message": "Łagodny"
+  },
+  "whyPick": {
+    "message": "Wybierz Ciemny, aby to zmienić."
+  },
+  "whyOwn": {
+    "message": "Ta strona ma własny ciemny motyw."
+  },
+  "whyPrivate": {
+    "message": "Okno prywatne: ta strona nie jest zapisywana."
+  },
+  "whyPage": {
+    "message": "Przeglądarki nie pozwalają rozszerzeniom zmieniać tej strony."
+  },
+  "blocked": {
+    "message": "Przeglądarka blokuje Shadeflip na tej stronie."
+  },
+  "blockedSome": {
+    "message": "Przeglądarka blokuje Shadeflip na niektórych stronach."
+  },
+  "allow": {
+    "message": "Zezwól"
+  },
+  "optPageMenu": {
+    "message": "Shadeflip w menu prawego przycisku na stronach"
+  },
+  "globalTitle": {
+    "message": "Ustawienie ogólne"
+  },
+  "globalLight": {
+    "message": "Rozjaśnia wszystkie witryny oprócz tych poniżej."
+  },
+  "globalDark": {
+    "message": "Przyciemnia wszystkie witryny oprócz tych poniżej."
+  },
+  "globalNone": {
+    "message": "Shadeflip zmienia tylko witryny poniżej."
+  },
+  "onlyBelow": {
+    "message": "Tylko witryny poniżej"
+  },
+  "isOn": {
+    "message": "Shadeflip jest włączony."
+  },
+  "isOff": {
+    "message": "Shadeflip jest wyłączony."
+  },
+  "stateOn": {
+    "message": "Włączone"
+  },
+  "turnOn": {
+    "message": "Włącz"
+  },
+  "siteTitle": {
+    "message": "Ustawienia witryn"
+  },
+  "siteHelp": {
+    "message": "Tych witryn nie dotyczy ustawienie ogólne."
+  },
+  "siteSwitch": {
+    "message": "Jeśli użyjesz własnego przełącznika jasny/ciemny witryny, tutaj zostanie ustawiona na Wyłączony."
+  },
+  "levelTitle": {
+    "message": "Jak ciemny jest Ciemny?"
+  },
+  "levelHelp": {
+    "message": "Dla witryn, które nie mają własnego ciemnego motywu."
+  },
+  "levelBlackHelp": {
+    "message": "Czysta czerń"
+  },
+  "levelDimHelp": {
+    "message": "Prawie czarny"
+  },
+  "levelSoftHelp": {
+    "message": "Ciemnoszary"
+  },
+  "pageMenuTitle": {
+    "message": "Menu prawego przycisku"
+  },
+  "rateTitle": {
+    "message": "Podoba Ci się Shadeflip?"
+  },
+  "rateHelp": {
+    "message": "Ocena pomoże innym go znaleźć."
+  },
+  "noteOff": {
+    "message": "Shadeflip nie zmienia tej witryny."
+  },
+  "noteLight": {
+    "message": "Utrzymuje tę witrynę jasną."
+  },
+  "noteDark": {
+    "message": "Utrzymuje tę witrynę ciemną."
+  },
+  "optFollow": {
+    "message": "Obserwuj $1"
   },
   "lang": {
     "message": "pl"

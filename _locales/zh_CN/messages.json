@@ -14,27 +14,6 @@
   "optTitle": {
     "message": "Shadeflip 设置"
   },
-  "optElsewhere": {
-    "message": "其他所有网站"
-  },
-  "optElsewhereHelp": {
-    "message": "适用于不在下方列表中的网站。"
-  },
-  "optModeOff": {
-    "message": "关闭：保持网站原样"
-  },
-  "optModeDark": {
-    "message": "全部深色"
-  },
-  "optModeLight": {
-    "message": "全部浅色"
-  },
-  "optSites": {
-    "message": "网站"
-  },
-  "optSitesHelp": {
-    "message": "网站自己的设置始终优先。在某个网站上点击工具栏按钮即可添加该网站。如果使用网站自带的浅色/深色开关，这里会将其设为关闭。"
-  },
   "stateDark": {
     "message": "深色"
   },
@@ -56,9 +35,6 @@
   "optShortcut": {
     "message": "快捷键"
   },
-  "optShortcutText": {
-    "message": "$1 可让当前网站在浅色、深色和关闭之间切换。"
-  },
   "optChangeShortcut": {
     "message": "更改快捷键"
   },
@@ -67,12 +43,6 @@
   },
   "optShortcutHelp": {
     "message": "打开 about:addons，点击齿轮图标，然后选择“管理扩展快捷键”。"
-  },
-  "optAbout": {
-    "message": "关于"
-  },
-  "optRateText": {
-    "message": "如果 Shadeflip 对你有用，评分可以帮助其他人找到它。"
   },
   "optRateLink": {
     "message": "为 Shadeflip 评分"
@@ -86,11 +56,119 @@
   "optFixTranslation": {
     "message": "修正翻译"
   },
-  "tipState": {
-    "message": "Shadeflip：$1 当前为$2。点击切换为$3。"
-  },
   "tipUnsaved": {
     "message": "Shadeflip：无法保存此网站。列表可能已满（512 个网站）。"
+  },
+  "settings": {
+    "message": "设置"
+  },
+  "darkness": {
+    "message": "深浅"
+  },
+  "levelBlack": {
+    "message": "纯黑"
+  },
+  "levelDim": {
+    "message": "暗淡"
+  },
+  "levelSoft": {
+    "message": "柔和"
+  },
+  "whyPick": {
+    "message": "选择“深色”后才能更改。"
+  },
+  "whyOwn": {
+    "message": "此网站自带深色主题。"
+  },
+  "whyPrivate": {
+    "message": "隐私窗口：不会保存此网站。"
+  },
+  "whyPage": {
+    "message": "浏览器不允许扩展程序更改此页面。"
+  },
+  "blocked": {
+    "message": "浏览器阻止了 Shadeflip 在此网站上运行。"
+  },
+  "blockedSome": {
+    "message": "浏览器阻止了 Shadeflip 在部分网站上运行。"
+  },
+  "allow": {
+    "message": "允许"
+  },
+  "optPageMenu": {
+    "message": "网页右键菜单中的 Shadeflip"
+  },
+  "globalTitle": {
+    "message": "全局设置"
+  },
+  "globalLight": {
+    "message": "将所有网站变为浅色，下方网站除外。"
+  },
+  "globalDark": {
+    "message": "将所有网站变为深色，下方网站除外。"
+  },
+  "globalNone": {
+    "message": "Shadeflip 只更改下方的网站。"
+  },
+  "onlyBelow": {
+    "message": "仅下方网站"
+  },
+  "isOn": {
+    "message": "Shadeflip 已开启。"
+  },
+  "isOff": {
+    "message": "Shadeflip 已关闭。"
+  },
+  "stateOn": {
+    "message": "开启"
+  },
+  "turnOn": {
+    "message": "开启"
+  },
+  "siteTitle": {
+    "message": "网站设置"
+  },
+  "siteHelp": {
+    "message": "这些网站不受全局设置影响。"
+  },
+  "siteSwitch": {
+    "message": "如果使用网站自带的浅色/深色开关，这里会将其设为关闭。"
+  },
+  "levelTitle": {
+    "message": "深色有多深？"
+  },
+  "levelHelp": {
+    "message": "用于没有自带深色主题的网站。"
+  },
+  "levelBlackHelp": {
+    "message": "纯黑"
+  },
+  "levelDimHelp": {
+    "message": "接近黑色"
+  },
+  "levelSoftHelp": {
+    "message": "深灰"
+  },
+  "pageMenuTitle": {
+    "message": "右键菜单"
+  },
+  "rateTitle": {
+    "message": "喜欢 Shadeflip 吗？"
+  },
+  "rateHelp": {
+    "message": "评分能帮助其他人找到它。"
+  },
+  "noteOff": {
+    "message": "Shadeflip 不更改此网站。"
+  },
+  "noteLight": {
+    "message": "让此网站保持浅色。"
+  },
+  "noteDark": {
+    "message": "让此网站保持深色。"
+  },
+  "optFollow": {
+    "message": "关注 $1"
   },
   "lang": {
     "message": "zh-CN"

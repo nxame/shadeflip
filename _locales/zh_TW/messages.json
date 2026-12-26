@@ -14,27 +14,6 @@
   "optTitle": {
     "message": "Shadeflip 設定"
   },
-  "optElsewhere": {
-    "message": "其他所有網站"
-  },
-  "optElsewhereHelp": {
-    "message": "適用於不在下方清單中的網站。"
-  },
-  "optModeOff": {
-    "message": "關閉：讓網站維持原樣"
-  },
-  "optModeDark": {
-    "message": "全部深色"
-  },
-  "optModeLight": {
-    "message": "全部淺色"
-  },
-  "optSites": {
-    "message": "網站"
-  },
-  "optSitesHelp": {
-    "message": "網站自己的設定一律優先。在某個網站上點選工具列按鈕即可新增該網站。如果使用網站內建的淺色/深色開關，這裡會將它設為關閉。"
-  },
   "stateDark": {
     "message": "深色"
   },
@@ -56,9 +35,6 @@
   "optShortcut": {
     "message": "快速鍵"
   },
-  "optShortcutText": {
-    "message": "$1 可讓目前的網站在淺色、深色和關閉之間切換。"
-  },
   "optChangeShortcut": {
     "message": "變更快速鍵"
   },
@@ -67,12 +43,6 @@
   },
   "optShortcutHelp": {
     "message": "開啟 about:addons，點選齒輪圖示，然後選擇「管理擴充套件快速鍵」。"
-  },
-  "optAbout": {
-    "message": "關於"
-  },
-  "optRateText": {
-    "message": "如果 Shadeflip 對你有幫助，評分可以讓其他人更容易找到它。"
   },
   "optRateLink": {
     "message": "為 Shadeflip 評分"
@@ -86,11 +56,119 @@
   "optFixTranslation": {
     "message": "修正翻譯"
   },
-  "tipState": {
-    "message": "Shadeflip：$1 目前為$2。點選即可切換為$3。"
-  },
   "tipUnsaved": {
     "message": "Shadeflip：無法儲存此網站。清單可能已滿（512 個網站）。"
+  },
+  "settings": {
+    "message": "設定"
+  },
+  "darkness": {
+    "message": "深淺"
+  },
+  "levelBlack": {
+    "message": "純黑"
+  },
+  "levelDim": {
+    "message": "暗淡"
+  },
+  "levelSoft": {
+    "message": "柔和"
+  },
+  "whyPick": {
+    "message": "選擇「深色」後才能變更。"
+  },
+  "whyOwn": {
+    "message": "此網站有內建深色主題。"
+  },
+  "whyPrivate": {
+    "message": "私密視窗：不會儲存此網站。"
+  },
+  "whyPage": {
+    "message": "瀏覽器不允許擴充功能變更此頁面。"
+  },
+  "blocked": {
+    "message": "瀏覽器封鎖了 Shadeflip 在此網站上執行。"
+  },
+  "blockedSome": {
+    "message": "瀏覽器封鎖了 Shadeflip 在部分網站上執行。"
+  },
+  "allow": {
+    "message": "允許"
+  },
+  "optPageMenu": {
+    "message": "網頁右鍵選單中的 Shadeflip"
+  },
+  "globalTitle": {
+    "message": "全域設定"
+  },
+  "globalLight": {
+    "message": "將所有網站變為淺色，下方網站除外。"
+  },
+  "globalDark": {
+    "message": "將所有網站變為深色，下方網站除外。"
+  },
+  "globalNone": {
+    "message": "Shadeflip 只變更下方的網站。"
+  },
+  "onlyBelow": {
+    "message": "僅下方網站"
+  },
+  "isOn": {
+    "message": "Shadeflip 已開啟。"
+  },
+  "isOff": {
+    "message": "Shadeflip 已關閉。"
+  },
+  "stateOn": {
+    "message": "開啟"
+  },
+  "turnOn": {
+    "message": "開啟"
+  },
+  "siteTitle": {
+    "message": "網站設定"
+  },
+  "siteHelp": {
+    "message": "這些網站不受全域設定影響。"
+  },
+  "siteSwitch": {
+    "message": "如果使用網站內建的淺色/深色開關，這裡會將它設為關閉。"
+  },
+  "levelTitle": {
+    "message": "深色有多深？"
+  },
+  "levelHelp": {
+    "message": "用於沒有自帶深色主題的網站。"
+  },
+  "levelBlackHelp": {
+    "message": "純黑"
+  },
+  "levelDimHelp": {
+    "message": "接近黑色"
+  },
+  "levelSoftHelp": {
+    "message": "深灰"
+  },
+  "pageMenuTitle": {
+    "message": "右鍵選單"
+  },
+  "rateTitle": {
+    "message": "喜歡 Shadeflip 嗎？"
+  },
+  "rateHelp": {
+    "message": "評分能幫助其他人找到它。"
+  },
+  "noteOff": {
+    "message": "Shadeflip 不變更此網站。"
+  },
+  "noteLight": {
+    "message": "讓此網站保持淺色。"
+  },
+  "noteDark": {
+    "message": "讓此網站保持深色。"
+  },
+  "optFollow": {
+    "message": "追蹤 $1"
   },
   "lang": {
     "message": "zh-TW"

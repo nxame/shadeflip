@@ -14,27 +14,6 @@
   "optTitle": {
     "message": "การตั้งค่า Shadeflip"
   },
-  "optElsewhere": {
-    "message": "ที่อื่นทั้งหมด"
-  },
-  "optElsewhereHelp": {
-    "message": "สำหรับเว็บไซต์ที่ไม่อยู่ในรายการด้านล่าง"
-  },
-  "optModeOff": {
-    "message": "ปิด: ปล่อยเว็บไซต์ไว้ตามเดิม"
-  },
-  "optModeDark": {
-    "message": "มืดทุกที่"
-  },
-  "optModeLight": {
-    "message": "สว่างทุกที่"
-  },
-  "optSites": {
-    "message": "เว็บไซต์"
-  },
-  "optSitesHelp": {
-    "message": "การตั้งค่าของเว็บไซต์มีความสำคัญก่อนเสมอ คลิกปุ่มบนแถบเครื่องมือขณะอยู่ในเว็บไซต์เพื่อเพิ่มเว็บไซต์นั้น หากคุณใช้สวิตช์สว่าง/มืดของเว็บไซต์เอง ที่นี่จะถูกตั้งเป็น ปิด"
-  },
   "stateDark": {
     "message": "มืด"
   },
@@ -56,9 +35,6 @@
   "optShortcut": {
     "message": "ปุ่มลัด"
   },
-  "optShortcutText": {
-    "message": "$1 สลับเว็บไซต์ปัจจุบันระหว่าง สว่าง มืด และ ปิด"
-  },
   "optChangeShortcut": {
     "message": "เปลี่ยนปุ่มลัด"
   },
@@ -67,12 +43,6 @@
   },
   "optShortcutHelp": {
     "message": "เปิด about:addons คลิกไอคอนรูปเฟือง แล้วเลือก \"จัดการทางลัดส่วนขยาย\""
-  },
-  "optAbout": {
-    "message": "เกี่ยวกับ"
-  },
-  "optRateText": {
-    "message": "หาก Shadeflip มีประโยชน์กับคุณ การให้คะแนนช่วยให้คนอื่นค้นพบได้"
   },
   "optRateLink": {
     "message": "ให้คะแนน Shadeflip"
@@ -86,11 +56,119 @@
   "optFixTranslation": {
     "message": "แก้ไขคำแปล"
   },
-  "tipState": {
-    "message": "Shadeflip: $1 ตั้งเป็น $2 คลิกเพื่อเปลี่ยนเป็น $3"
-  },
   "tipUnsaved": {
     "message": "Shadeflip: บันทึกเว็บไซต์นี้ไม่ได้ รายการอาจเต็มแล้ว (512 เว็บไซต์)"
+  },
+  "settings": {
+    "message": "การตั้งค่า"
+  },
+  "darkness": {
+    "message": "ความมืด"
+  },
+  "levelBlack": {
+    "message": "ดำ"
+  },
+  "levelDim": {
+    "message": "สลัว"
+  },
+  "levelSoft": {
+    "message": "นุ่มนวล"
+  },
+  "whyPick": {
+    "message": "เลือกมืดเพื่อเปลี่ยนค่านี้"
+  },
+  "whyOwn": {
+    "message": "เว็บไซต์นี้มีธีมมืดของตัวเอง"
+  },
+  "whyPrivate": {
+    "message": "หน้าต่างส่วนตัว: ไม่มีการบันทึกเว็บไซต์นี้"
+  },
+  "whyPage": {
+    "message": "เบราว์เซอร์ไม่อนุญาตให้ส่วนขยายเปลี่ยนหน้านี้"
+  },
+  "blocked": {
+    "message": "เบราว์เซอร์ของคุณบล็อก Shadeflip บนเว็บไซต์นี้"
+  },
+  "blockedSome": {
+    "message": "เบราว์เซอร์ของคุณบล็อก Shadeflip บนบางเว็บไซต์"
+  },
+  "allow": {
+    "message": "อนุญาต"
+  },
+  "optPageMenu": {
+    "message": "Shadeflip ในเมนูคลิกขวาบนหน้าเว็บ"
+  },
+  "globalTitle": {
+    "message": "การตั้งค่าทั่วไป"
+  },
+  "globalLight": {
+    "message": "ทำให้ทุกเว็บไซต์สว่าง ยกเว้นเว็บไซต์ด้านล่าง"
+  },
+  "globalDark": {
+    "message": "ทำให้ทุกเว็บไซต์มืด ยกเว้นเว็บไซต์ด้านล่าง"
+  },
+  "globalNone": {
+    "message": "Shadeflip เปลี่ยนเฉพาะเว็บไซต์ด้านล่าง"
+  },
+  "onlyBelow": {
+    "message": "เฉพาะด้านล่าง"
+  },
+  "isOn": {
+    "message": "Shadeflip เปิดอยู่"
+  },
+  "isOff": {
+    "message": "Shadeflip ปิดอยู่"
+  },
+  "stateOn": {
+    "message": "เปิด"
+  },
+  "turnOn": {
+    "message": "เปิดใช้"
+  },
+  "siteTitle": {
+    "message": "การตั้งค่าของเว็บไซต์"
+  },
+  "siteHelp": {
+    "message": "เว็บไซต์เหล่านี้ไม่ใช้การตั้งค่าทั่วไป"
+  },
+  "siteSwitch": {
+    "message": "หากคุณใช้สวิตช์สว่าง/มืดของเว็บไซต์เอง ที่นี่จะถูกตั้งเป็น ปิด"
+  },
+  "levelTitle": {
+    "message": "มืดแค่ไหน?"
+  },
+  "levelHelp": {
+    "message": "สำหรับเว็บไซต์ที่ไม่มีธีมมืดของตัวเอง"
+  },
+  "levelBlackHelp": {
+    "message": "ดำสนิท"
+  },
+  "levelDimHelp": {
+    "message": "เกือบดำ"
+  },
+  "levelSoftHelp": {
+    "message": "เทาเข้ม"
+  },
+  "pageMenuTitle": {
+    "message": "เมนูคลิกขวา"
+  },
+  "rateTitle": {
+    "message": "ชอบ Shadeflip ไหม?"
+  },
+  "rateHelp": {
+    "message": "การให้คะแนนช่วยให้คนอื่นค้นพบได้"
+  },
+  "noteOff": {
+    "message": "Shadeflip ไม่เปลี่ยนเว็บไซต์นี้"
+  },
+  "noteLight": {
+    "message": "ทำให้เว็บไซต์นี้สว่างเสมอ"
+  },
+  "noteDark": {
+    "message": "ทำให้เว็บไซต์นี้มืดเสมอ"
+  },
+  "optFollow": {
+    "message": "ติดตาม $1"
   },
   "lang": {
     "message": "th"

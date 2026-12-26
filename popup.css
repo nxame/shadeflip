@@ -1,0 +1,22 @@
+body { width: 360px; overflow-x: hidden; user-select: none; }
+header { position: relative; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 18px 20px 0; height: 63px; font-size: 13.5px; color: var(--dim); }
+header > div { display: grid; gap: 5px; }
+#host { line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#settings { flex: none; line-height: 22px; }
+#settings:hover { color: var(--ink); }
+main { position: relative; padding: 22px 20px 14px; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 0 14px; min-height: 46px; font-size: 14.5px; }
+.row > span:first-child { color: var(--dim); }
+.row .pick { justify-content: flex-end; }
+#note { padding: 2px 0 6px; text-align: center; }
+.paused .row:not(.foot) { display: none; }
+#turn-on, #allow { display: block; min-height: 40px; margin: 2px auto 8px; padding: 0 20px; border-radius: 20px; background: var(--ink); color: var(--deep); font-weight: 650; }
+#private { text-align: end; }
+.row .pick button { min-height: 36px; }
+.foot { margin-top: 0; font-size: 13.5px; }
+.short { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.foot .keys { flex: none; }
+#set-keys { min-height: 29px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.foot a:hover { color: var(--ink); }
+/* Firefox for Android opens the menu as a page. */
+@media (min-width: 420px) { body { margin: 0 auto; } }

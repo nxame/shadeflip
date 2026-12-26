@@ -3,12 +3,25 @@ html[data-shadeflip] {
   filter: invert(1) hue-rotate(180deg) !important;
 }
 /* Page had no background at all: paint the default one so it flips too. */
-html[data-shadeflip="canvas"] {
+html[data-shadeflip~="canvas"] {
   background-color: Canvas !important;
 }
 /* Flip media back so photos and video look normal. */
 html[data-shadeflip] :is(img, video, canvas, iframe, embed, object, svg image, [style*="background-image"]) {
   filter: invert(1) hue-rotate(180deg) !important;
+}
+/* Dim and Soft: a softer black. Media gets the contrast back that the page loses. */
+html[data-shadeflip~="dim"] {
+  filter: invert(.94) hue-rotate(180deg) !important;
+}
+html[data-shadeflip~="soft"] {
+  filter: invert(.88) hue-rotate(180deg) !important;
+}
+html[data-shadeflip~="dim"] :is(img, video, canvas, iframe, embed, object, svg image, [style*="background-image"]) {
+  filter: invert(1) contrast(1.1364) hue-rotate(180deg) !important;
+}
+html[data-shadeflip~="soft"] :is(img, video, canvas, iframe, embed, object, svg image, [style*="background-image"]) {
+  filter: invert(1) contrast(1.3158) hue-rotate(180deg) !important;
 }
 /* ...but not twice when nested inside something already flipped back. */
 html[data-shadeflip] :is([style*="background-image"], iframe, object) :is(img, video, canvas, iframe, embed, object, svg image, [style*="background-image"]),

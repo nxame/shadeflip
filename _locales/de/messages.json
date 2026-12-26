@@ -14,27 +14,6 @@
   "optTitle": {
     "message": "Shadeflip-Einstellungen"
   },
-  "optElsewhere": {
-    "message": "Überall sonst"
-  },
-  "optElsewhereHelp": {
-    "message": "Für Websites, die nicht in der Liste unten stehen."
-  },
-  "optModeOff": {
-    "message": "Aus: Websites unverändert lassen"
-  },
-  "optModeDark": {
-    "message": "Überall dunkel"
-  },
-  "optModeLight": {
-    "message": "Überall hell"
-  },
-  "optSites": {
-    "message": "Websites"
-  },
-  "optSitesHelp": {
-    "message": "Die Einstellung einer Website hat immer Vorrang. Klicke auf einer Website auf die Schaltfläche in der Symbolleiste, um sie hinzuzufügen. Wenn du den eigenen Hell-Dunkel-Schalter einer Website benutzt, wird sie hier auf Aus gestellt."
-  },
   "stateDark": {
     "message": "Dunkel"
   },
@@ -56,9 +35,6 @@
   "optShortcut": {
     "message": "Tastenkürzel"
   },
-  "optShortcutText": {
-    "message": "$1 schaltet die aktuelle Website zwischen Hell, Dunkel und Aus um."
-  },
   "optChangeShortcut": {
     "message": "Tastenkürzel ändern"
   },
@@ -67,12 +43,6 @@
   },
   "optShortcutHelp": {
     "message": "Öffne about:addons, klicke auf das Zahnrad und dann auf „Tastenkombinationen von Erweiterungen verwalten“."
-  },
-  "optAbout": {
-    "message": "Über"
-  },
-  "optRateText": {
-    "message": "Wenn dir Shadeflip nützt, hilft eine Bewertung anderen, es zu finden."
   },
   "optRateLink": {
     "message": "Shadeflip bewerten"
@@ -86,11 +56,119 @@
   "optFixTranslation": {
     "message": "Übersetzung korrigieren"
   },
-  "tipState": {
-    "message": "Shadeflip: $1 ist auf $2 gestellt. Klicken für $3."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: Diese Website konnte nicht gespeichert werden. Die Liste ist vielleicht voll (512 Websites)."
+  },
+  "settings": {
+    "message": "Einstellungen"
+  },
+  "darkness": {
+    "message": "Dunkelheit"
+  },
+  "levelBlack": {
+    "message": "Schwarz"
+  },
+  "levelDim": {
+    "message": "Gedimmt"
+  },
+  "levelSoft": {
+    "message": "Sanft"
+  },
+  "whyPick": {
+    "message": "Wähle Dunkel, um das zu ändern."
+  },
+  "whyOwn": {
+    "message": "Diese Website hat ein eigenes dunkles Design."
+  },
+  "whyPrivate": {
+    "message": "Privates Fenster: Diese Website wird nicht gespeichert."
+  },
+  "whyPage": {
+    "message": "Browser lassen Erweiterungen diese Seite nicht ändern."
+  },
+  "blocked": {
+    "message": "Dein Browser blockiert Shadeflip auf dieser Website."
+  },
+  "blockedSome": {
+    "message": "Dein Browser blockiert Shadeflip auf einigen Websites."
+  },
+  "allow": {
+    "message": "Erlauben"
+  },
+  "optPageMenu": {
+    "message": "Shadeflip im Rechtsklickmenü auf Seiten"
+  },
+  "globalTitle": {
+    "message": "Globale Einstellung"
+  },
+  "globalLight": {
+    "message": "Macht alle Websites hell, außer den Websites unten."
+  },
+  "globalDark": {
+    "message": "Macht alle Websites dunkel, außer den Websites unten."
+  },
+  "globalNone": {
+    "message": "Shadeflip ändert nur die Websites unten."
+  },
+  "onlyBelow": {
+    "message": "Nur Websites unten"
+  },
+  "isOn": {
+    "message": "Shadeflip ist an."
+  },
+  "isOff": {
+    "message": "Shadeflip ist aus."
+  },
+  "stateOn": {
+    "message": "An"
+  },
+  "turnOn": {
+    "message": "Einschalten"
+  },
+  "siteTitle": {
+    "message": "Einstellungen pro Website"
+  },
+  "siteHelp": {
+    "message": "Für diese Websites gilt die globale Einstellung nicht."
+  },
+  "siteSwitch": {
+    "message": "Wenn du den eigenen Hell-Dunkel-Schalter einer Website benutzt, wird sie hier auf Aus gestellt."
+  },
+  "levelTitle": {
+    "message": "Wie dunkel ist Dunkel?"
+  },
+  "levelHelp": {
+    "message": "Für Websites ohne eigenes dunkles Design."
+  },
+  "levelBlackHelp": {
+    "message": "Reines Schwarz"
+  },
+  "levelDimHelp": {
+    "message": "Fast schwarz"
+  },
+  "levelSoftHelp": {
+    "message": "Dunkelgrau"
+  },
+  "pageMenuTitle": {
+    "message": "Rechtsklickmenü"
+  },
+  "rateTitle": {
+    "message": "Gefällt dir Shadeflip?"
+  },
+  "rateHelp": {
+    "message": "Eine Bewertung hilft anderen, es zu finden."
+  },
+  "noteOff": {
+    "message": "Shadeflip ändert diese Website nicht."
+  },
+  "noteLight": {
+    "message": "Hält diese Website hell."
+  },
+  "noteDark": {
+    "message": "Hält diese Website dunkel."
+  },
+  "optFollow": {
+    "message": "$1 folgen"
   },
   "lang": {
     "message": "de"

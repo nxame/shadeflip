@@ -14,27 +14,6 @@
   "optTitle": {
     "message": "Inställningar för Shadeflip"
   },
-  "optElsewhere": {
-    "message": "Alla andra webbplatser"
-  },
-  "optElsewhereHelp": {
-    "message": "För webbplatser som inte finns i listan nedan."
-  },
-  "optModeOff": {
-    "message": "Av: lämna webbplatser som de är"
-  },
-  "optModeDark": {
-    "message": "Mörkt överallt"
-  },
-  "optModeLight": {
-    "message": "Ljust överallt"
-  },
-  "optSites": {
-    "message": "Webbplatser"
-  },
-  "optSitesHelp": {
-    "message": "En webbplats egen inställning gäller alltid först. Klicka på knappen i verktygsfältet på en webbplats för att lägga till den. Om du använder webbplatsens egen ljus/mörk-knapp ställs den in på Av här."
-  },
   "stateDark": {
     "message": "Mörkt"
   },
@@ -56,9 +35,6 @@
   "optShortcut": {
     "message": "Kortkommando"
   },
-  "optShortcutText": {
-    "message": "$1 växlar den aktuella webbplatsen mellan Ljust, Mörkt och Av."
-  },
   "optChangeShortcut": {
     "message": "Ändra kortkommando"
   },
@@ -67,12 +43,6 @@
   },
   "optShortcutHelp": {
     "message": "Öppna about:addons, klicka på kugghjulet och sedan på \"Hantera kortkommandon för tillägg\"."
-  },
-  "optAbout": {
-    "message": "Om"
-  },
-  "optRateText": {
-    "message": "Om du har nytta av Shadeflip hjälper ett betyg andra att hitta det."
   },
   "optRateLink": {
     "message": "Betygsätt Shadeflip"
@@ -86,11 +56,119 @@
   "optFixTranslation": {
     "message": "Rätta en översättning"
   },
-  "tipState": {
-    "message": "Shadeflip: $1 är inställd på $2. Klicka för $3."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: det gick inte att spara den här webbplatsen. Listan kan vara full (512 webbplatser)."
+  },
+  "settings": {
+    "message": "Inställningar"
+  },
+  "darkness": {
+    "message": "Mörker"
+  },
+  "levelBlack": {
+    "message": "Svart"
+  },
+  "levelDim": {
+    "message": "Dämpat"
+  },
+  "levelSoft": {
+    "message": "Mjukt"
+  },
+  "whyPick": {
+    "message": "Välj Mörkt för att ändra detta."
+  },
+  "whyOwn": {
+    "message": "Webbplatsen har ett eget mörkt tema."
+  },
+  "whyPrivate": {
+    "message": "Privat fönster: den här webbplatsen sparas inte."
+  },
+  "whyPage": {
+    "message": "Webbläsare låter inte tillägg ändra den här sidan."
+  },
+  "blocked": {
+    "message": "Webbläsaren blockerar Shadeflip på den här webbplatsen."
+  },
+  "blockedSome": {
+    "message": "Webbläsaren blockerar Shadeflip på vissa webbplatser."
+  },
+  "allow": {
+    "message": "Tillåt"
+  },
+  "optPageMenu": {
+    "message": "Shadeflip i högerklicksmenyn på sidor"
+  },
+  "globalTitle": {
+    "message": "Global inställning"
+  },
+  "globalLight": {
+    "message": "Gör alla webbplatser ljusa, utom dem nedanför."
+  },
+  "globalDark": {
+    "message": "Gör alla webbplatser mörka, utom dem nedanför."
+  },
+  "globalNone": {
+    "message": "Shadeflip ändrar bara webbplatserna nedanför."
+  },
+  "onlyBelow": {
+    "message": "Bara dem nedanför"
+  },
+  "isOn": {
+    "message": "Shadeflip är på."
+  },
+  "isOff": {
+    "message": "Shadeflip är av."
+  },
+  "stateOn": {
+    "message": "På"
+  },
+  "turnOn": {
+    "message": "Slå på"
+  },
+  "siteTitle": {
+    "message": "Inställningar per webbplats"
+  },
+  "siteHelp": {
+    "message": "De här webbplatserna följer inte den globala inställningen."
+  },
+  "siteSwitch": {
+    "message": "Om du använder webbplatsens egen ljus/mörk-knapp ställs den in på Av här."
+  },
+  "levelTitle": {
+    "message": "Hur mörkt är Mörkt?"
+  },
+  "levelHelp": {
+    "message": "För webbplatser utan eget mörkt tema."
+  },
+  "levelBlackHelp": {
+    "message": "Helt svart"
+  },
+  "levelDimHelp": {
+    "message": "Nästan svart"
+  },
+  "levelSoftHelp": {
+    "message": "Mörkgrått"
+  },
+  "pageMenuTitle": {
+    "message": "Högerklicksmeny"
+  },
+  "rateTitle": {
+    "message": "Gillar du Shadeflip?"
+  },
+  "rateHelp": {
+    "message": "Ett betyg hjälper andra att hitta det."
+  },
+  "noteOff": {
+    "message": "Shadeflip ändrar inte den här webbplatsen."
+  },
+  "noteLight": {
+    "message": "Håller webbplatsen ljus."
+  },
+  "noteDark": {
+    "message": "Håller webbplatsen mörk."
+  },
+  "optFollow": {
+    "message": "Följ $1"
   },
   "lang": {
     "message": "sv"

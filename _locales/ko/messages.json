@@ -14,27 +14,6 @@
   "optTitle": {
     "message": "Shadeflip 설정"
   },
-  "optElsewhere": {
-    "message": "그 밖의 모든 사이트"
-  },
-  "optElsewhereHelp": {
-    "message": "아래 목록에 없는 사이트에 적용됩니다."
-  },
-  "optModeOff": {
-    "message": "끔: 사이트를 그대로 두기"
-  },
-  "optModeDark": {
-    "message": "모두 다크"
-  },
-  "optModeLight": {
-    "message": "모두 라이트"
-  },
-  "optSites": {
-    "message": "사이트"
-  },
-  "optSitesHelp": {
-    "message": "사이트별 설정이 항상 우선합니다. 추가하려면 해당 사이트에서 도구 모음 버튼을 클릭하세요. 사이트 자체의 라이트/다크 스위치를 사용하면 여기서는 끔으로 설정됩니다."
-  },
   "stateDark": {
     "message": "다크"
   },
@@ -56,9 +35,6 @@
   "optShortcut": {
     "message": "단축키"
   },
-  "optShortcutText": {
-    "message": "$1 키로 현재 사이트를 라이트, 다크, 끔 순서로 전환합니다."
-  },
   "optChangeShortcut": {
     "message": "단축키 변경"
   },
@@ -67,12 +43,6 @@
   },
   "optShortcutHelp": {
     "message": "about:addons를 열고 톱니바퀴 아이콘을 클릭한 다음 \"확장 기능 단축키 관리\"를 선택하세요."
-  },
-  "optAbout": {
-    "message": "정보"
-  },
-  "optRateText": {
-    "message": "Shadeflip이 유용하다면 평점을 남겨 주세요. 다른 사람들이 찾는 데 도움이 됩니다."
   },
   "optRateLink": {
     "message": "Shadeflip 평가하기"
@@ -86,11 +56,119 @@
   "optFixTranslation": {
     "message": "번역 수정"
   },
-  "tipState": {
-    "message": "Shadeflip: $1은(는) $2 상태입니다. 클릭하면 $3(으)로 바뀝니다."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: 이 사이트를 저장하지 못했습니다. 목록이 가득 찼을 수 있습니다(512개 사이트)."
+  },
+  "settings": {
+    "message": "설정"
+  },
+  "darkness": {
+    "message": "어둡기"
+  },
+  "levelBlack": {
+    "message": "검정"
+  },
+  "levelDim": {
+    "message": "어둡게"
+  },
+  "levelSoft": {
+    "message": "부드럽게"
+  },
+  "whyPick": {
+    "message": "변경하려면 다크를 선택하세요."
+  },
+  "whyOwn": {
+    "message": "이 사이트에는 자체 다크 테마가 있습니다."
+  },
+  "whyPrivate": {
+    "message": "시크릿 창: 이 사이트는 저장되지 않습니다."
+  },
+  "whyPage": {
+    "message": "브라우저는 확장 프로그램이 이 페이지를 변경하지 못하게 합니다."
+  },
+  "blocked": {
+    "message": "브라우저가 이 사이트에서 Shadeflip을 차단하고 있습니다."
+  },
+  "blockedSome": {
+    "message": "브라우저가 일부 사이트에서 Shadeflip을 차단하고 있습니다."
+  },
+  "allow": {
+    "message": "허용"
+  },
+  "optPageMenu": {
+    "message": "페이지 우클릭 메뉴의 Shadeflip"
+  },
+  "globalTitle": {
+    "message": "전체 설정"
+  },
+  "globalLight": {
+    "message": "아래 사이트를 제외한 모든 웹사이트를 라이트로 바꿉니다."
+  },
+  "globalDark": {
+    "message": "아래 사이트를 제외한 모든 웹사이트를 다크로 바꿉니다."
+  },
+  "globalNone": {
+    "message": "Shadeflip은 아래 사이트만 바꿉니다."
+  },
+  "onlyBelow": {
+    "message": "아래 사이트만"
+  },
+  "isOn": {
+    "message": "Shadeflip이 켜져 있습니다."
+  },
+  "isOff": {
+    "message": "Shadeflip이 꺼져 있습니다."
+  },
+  "stateOn": {
+    "message": "켬"
+  },
+  "turnOn": {
+    "message": "켜기"
+  },
+  "siteTitle": {
+    "message": "사이트별 설정"
+  },
+  "siteHelp": {
+    "message": "이 사이트에는 전체 설정이 적용되지 않습니다."
+  },
+  "siteSwitch": {
+    "message": "사이트 자체의 라이트/다크 스위치를 사용하면 여기서는 끔으로 설정됩니다."
+  },
+  "levelTitle": {
+    "message": "다크는 얼마나 어둡게?"
+  },
+  "levelHelp": {
+    "message": "자체 다크 테마가 없는 사이트에 사용됩니다."
+  },
+  "levelBlackHelp": {
+    "message": "완전한 검정"
+  },
+  "levelDimHelp": {
+    "message": "거의 검정"
+  },
+  "levelSoftHelp": {
+    "message": "진한 회색"
+  },
+  "pageMenuTitle": {
+    "message": "우클릭 메뉴"
+  },
+  "rateTitle": {
+    "message": "Shadeflip이 마음에 드시나요?"
+  },
+  "rateHelp": {
+    "message": "평점은 다른 사람들이 찾는 데 도움이 됩니다."
+  },
+  "noteOff": {
+    "message": "Shadeflip이 이 사이트를 바꾸지 않습니다."
+  },
+  "noteLight": {
+    "message": "이 사이트를 라이트로 유지합니다."
+  },
+  "noteDark": {
+    "message": "이 사이트를 다크로 유지합니다."
+  },
+  "optFollow": {
+    "message": "$1 팔로우"
   },
   "lang": {
     "message": "ko"

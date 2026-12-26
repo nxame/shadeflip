@@ -14,27 +14,6 @@
   "optTitle": {
     "message": "Shadeflipin asetukset"
   },
-  "optElsewhere": {
-    "message": "Kaikki muut sivustot"
-  },
-  "optElsewhereHelp": {
-    "message": "Sivustoille, jotka eivät ole alla olevassa luettelossa."
-  },
-  "optModeOff": {
-    "message": "Pois: jätä sivustot ennalleen"
-  },
-  "optModeDark": {
-    "message": "Tumma kaikkialla"
-  },
-  "optModeLight": {
-    "message": "Vaalea kaikkialla"
-  },
-  "optSites": {
-    "message": "Sivustot"
-  },
-  "optSitesHelp": {
-    "message": "Sivuston oma asetus on aina etusijalla. Lisää sivusto napsauttamalla sillä työkalupalkin painiketta. Jos käytät sivuston omaa vaalea/tumma-kytkintä, sivusto asetetaan täällä tilaan Pois."
-  },
   "stateDark": {
     "message": "Tumma"
   },
@@ -56,9 +35,6 @@
   "optShortcut": {
     "message": "Pikanäppäin"
   },
-  "optShortcutText": {
-    "message": "$1 vaihtaa nykyisen sivuston tilojen Vaalea, Tumma ja Pois välillä."
-  },
   "optChangeShortcut": {
     "message": "Vaihda pikanäppäin"
   },
@@ -67,12 +43,6 @@
   },
   "optShortcutHelp": {
     "message": "Avaa about:addons, napsauta hammasratasta ja valitse sitten ”Hallitse laajennusten pikanäppäimiä”."
-  },
-  "optAbout": {
-    "message": "Tietoja"
-  },
-  "optRateText": {
-    "message": "Jos Shadeflipistä on sinulle hyötyä, arvio auttaa muita löytämään sen."
   },
   "optRateLink": {
     "message": "Arvioi Shadeflip"
@@ -86,11 +56,119 @@
   "optFixTranslation": {
     "message": "Korjaa käännös"
   },
-  "tipState": {
-    "message": "Shadeflip: $1 on tilassa $2. Napsauta: $3."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: tätä sivustoa ei voitu tallentaa. Luettelo voi olla täynnä (512 sivustoa)."
+  },
+  "settings": {
+    "message": "Asetukset"
+  },
+  "darkness": {
+    "message": "Tummuus"
+  },
+  "levelBlack": {
+    "message": "Musta"
+  },
+  "levelDim": {
+    "message": "Himmeä"
+  },
+  "levelSoft": {
+    "message": "Pehmeä"
+  },
+  "whyPick": {
+    "message": "Muuta tätä valitsemalla Tumma."
+  },
+  "whyOwn": {
+    "message": "Sivustolla on oma tumma teema."
+  },
+  "whyPrivate": {
+    "message": "Yksityinen ikkuna: tätä sivustoa ei tallenneta."
+  },
+  "whyPage": {
+    "message": "Selaimet eivät anna laajennusten muuttaa tätä sivua."
+  },
+  "blocked": {
+    "message": "Selaimesi estää Shadeflipin tällä sivustolla."
+  },
+  "blockedSome": {
+    "message": "Selaimesi estää Shadeflipin joillakin sivustoilla."
+  },
+  "allow": {
+    "message": "Salli"
+  },
+  "optPageMenu": {
+    "message": "Shadeflip sivujen hiiren kakkospainikkeen valikossa"
+  },
+  "globalTitle": {
+    "message": "Yleinen asetus"
+  },
+  "globalLight": {
+    "message": "Muuttaa kaikki sivustot vaaleiksi, paitsi alla olevat."
+  },
+  "globalDark": {
+    "message": "Muuttaa kaikki sivustot tummiksi, paitsi alla olevat."
+  },
+  "globalNone": {
+    "message": "Shadeflip muuttaa vain alla olevia sivustoja."
+  },
+  "onlyBelow": {
+    "message": "Vain alla olevat"
+  },
+  "isOn": {
+    "message": "Shadeflip on päällä."
+  },
+  "isOff": {
+    "message": "Shadeflip on pois päältä."
+  },
+  "stateOn": {
+    "message": "Päällä"
+  },
+  "turnOn": {
+    "message": "Ota käyttöön"
+  },
+  "siteTitle": {
+    "message": "Sivustojen asetukset"
+  },
+  "siteHelp": {
+    "message": "Yleinen asetus ei koske näitä sivustoja."
+  },
+  "siteSwitch": {
+    "message": "Jos käytät sivuston omaa vaalea/tumma-kytkintä, sivusto asetetaan täällä tilaan Pois."
+  },
+  "levelTitle": {
+    "message": "Kuinka tumma on Tumma?"
+  },
+  "levelHelp": {
+    "message": "Sivustoille, joilla ei ole omaa tummaa teemaa."
+  },
+  "levelBlackHelp": {
+    "message": "Täysin musta"
+  },
+  "levelDimHelp": {
+    "message": "Melkein musta"
+  },
+  "levelSoftHelp": {
+    "message": "Tummanharmaa"
+  },
+  "pageMenuTitle": {
+    "message": "Kakkospainikkeen valikko"
+  },
+  "rateTitle": {
+    "message": "Pidätkö Shadeflipistä?"
+  },
+  "rateHelp": {
+    "message": "Arvio auttaa muita löytämään sen."
+  },
+  "noteOff": {
+    "message": "Shadeflip ei muuta tätä sivustoa."
+  },
+  "noteLight": {
+    "message": "Pitää sivuston vaaleana."
+  },
+  "noteDark": {
+    "message": "Pitää sivuston tummana."
+  },
+  "optFollow": {
+    "message": "Seuraa: $1"
   },
   "lang": {
     "message": "fi"

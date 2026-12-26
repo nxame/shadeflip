@@ -14,27 +14,6 @@
   "optTitle": {
     "message": "Налаштування Shadeflip"
   },
-  "optElsewhere": {
-    "message": "На решті сайтів"
-  },
-  "optElsewhereHelp": {
-    "message": "Для сайтів, яких немає у списку нижче."
-  },
-  "optModeOff": {
-    "message": "Вимкнено: залишати сайти як є"
-  },
-  "optModeDark": {
-    "message": "Темний всюди"
-  },
-  "optModeLight": {
-    "message": "Світлий всюди"
-  },
-  "optSites": {
-    "message": "Сайти"
-  },
-  "optSitesHelp": {
-    "message": "Налаштування сайту завжди має перевагу. Щоб додати сайт, натисніть на ньому кнопку на панелі інструментів. Якщо ви користуєтеся власним перемикачем світлої й темної теми на сайті, тут він отримує значення «Вимкнено»."
-  },
   "stateDark": {
     "message": "Темний"
   },
@@ -56,9 +35,6 @@
   "optShortcut": {
     "message": "Комбінація клавіш"
   },
-  "optShortcutText": {
-    "message": "$1 перемикає поточний сайт між режимами Світлий, Темний і Вимкнено."
-  },
   "optChangeShortcut": {
     "message": "Змінити комбінацію"
   },
@@ -67,12 +43,6 @@
   },
   "optShortcutHelp": {
     "message": "Відкрийте about:addons, натисніть на шестірню, потім «Керувати комбінаціями клавіш розширень»."
-  },
-  "optAbout": {
-    "message": "Про розширення"
-  },
-  "optRateText": {
-    "message": "Якщо Shadeflip вам корисний, оцінка допоможе іншим його знайти."
   },
   "optRateLink": {
     "message": "Оцінити Shadeflip"
@@ -86,11 +56,119 @@
   "optFixTranslation": {
     "message": "Виправити переклад"
   },
-  "tipState": {
-    "message": "Shadeflip: $1, режим: $2. Натисніть, щоб вибрати: $3."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: не вдалося зберегти цей сайт. Можливо, список заповнений (512 сайтів)."
+  },
+  "settings": {
+    "message": "Налаштування"
+  },
+  "darkness": {
+    "message": "Темнота"
+  },
+  "levelBlack": {
+    "message": "Чорний"
+  },
+  "levelDim": {
+    "message": "Тьмяний"
+  },
+  "levelSoft": {
+    "message": "М’який"
+  },
+  "whyPick": {
+    "message": "Щоб змінити, виберіть «Темний»."
+  },
+  "whyOwn": {
+    "message": "Цей сайт має власну темну тему."
+  },
+  "whyPrivate": {
+    "message": "Приватне вікно: цей сайт не зберігається."
+  },
+  "whyPage": {
+    "message": "Браузери не дозволяють розширенням змінювати цю сторінку."
+  },
+  "blocked": {
+    "message": "Браузер блокує Shadeflip на цьому сайті."
+  },
+  "blockedSome": {
+    "message": "Браузер блокує Shadeflip на деяких сайтах."
+  },
+  "allow": {
+    "message": "Дозволити"
+  },
+  "optPageMenu": {
+    "message": "Shadeflip у меню правої кнопки на сторінках"
+  },
+  "globalTitle": {
+    "message": "Загальне налаштування"
+  },
+  "globalLight": {
+    "message": "Робить світлими всі сайти, крім сайтів нижче."
+  },
+  "globalDark": {
+    "message": "Робить темними всі сайти, крім сайтів нижче."
+  },
+  "globalNone": {
+    "message": "Shadeflip змінює лише сайти нижче."
+  },
+  "onlyBelow": {
+    "message": "Лише сайти нижче"
+  },
+  "isOn": {
+    "message": "Shadeflip увімкнено."
+  },
+  "isOff": {
+    "message": "Shadeflip вимкнено."
+  },
+  "stateOn": {
+    "message": "Увімкнено"
+  },
+  "turnOn": {
+    "message": "Увімкнути"
+  },
+  "siteTitle": {
+    "message": "Налаштування сайтів"
+  },
+  "siteHelp": {
+    "message": "На ці сайти загальне налаштування не діє."
+  },
+  "siteSwitch": {
+    "message": "Якщо ви користуєтеся власним перемикачем світлої й темної теми на сайті, тут він отримує значення «Вимкнено»."
+  },
+  "levelTitle": {
+    "message": "Наскільки темний «Темний»?"
+  },
+  "levelHelp": {
+    "message": "Для сайтів, які не мають власної темної теми."
+  },
+  "levelBlackHelp": {
+    "message": "Чисто чорний"
+  },
+  "levelDimHelp": {
+    "message": "Майже чорний"
+  },
+  "levelSoftHelp": {
+    "message": "Темно-сірий"
+  },
+  "pageMenuTitle": {
+    "message": "Меню правої кнопки"
+  },
+  "rateTitle": {
+    "message": "Подобається Shadeflip?"
+  },
+  "rateHelp": {
+    "message": "Оцінка допоможе іншим його знайти."
+  },
+  "noteOff": {
+    "message": "Shadeflip не змінює цей сайт."
+  },
+  "noteLight": {
+    "message": "Тримає цей сайт світлим."
+  },
+  "noteDark": {
+    "message": "Тримає цей сайт темним."
+  },
+  "optFollow": {
+    "message": "Стежити за $1"
   },
   "lang": {
     "message": "uk"

@@ -14,27 +14,6 @@
   "optTitle": {
     "message": "Mga setting ng Shadeflip"
   },
-  "optElsewhere": {
-    "message": "Sa lahat ng iba pa"
-  },
-  "optElsewhereHelp": {
-    "message": "Para sa mga site na wala sa listahan sa ibaba."
-  },
-  "optModeOff": {
-    "message": "Naka-off: hayaan ang mga site kung ano sila"
-  },
-  "optModeDark": {
-    "message": "Madilim kahit saan"
-  },
-  "optModeLight": {
-    "message": "Maliwanag kahit saan"
-  },
-  "optSites": {
-    "message": "Mga site"
-  },
-  "optSitesHelp": {
-    "message": "Laging nauuna ang sariling setting ng isang site. I-click ang button sa toolbar habang nasa isang site para idagdag ito. Kapag ginamit mo ang sariling maliwanag/madilim na switch ng site, nagiging Naka-off ito rito."
-  },
   "stateDark": {
     "message": "Madilim"
   },
@@ -56,9 +35,6 @@
   "optShortcut": {
     "message": "Shortcut"
   },
-  "optShortcutText": {
-    "message": "Inililipat ng $1 ang kasalukuyang site sa Maliwanag, Madilim at Naka-off."
-  },
   "optChangeShortcut": {
     "message": "Palitan ang shortcut"
   },
@@ -67,12 +43,6 @@
   },
   "optShortcutHelp": {
     "message": "Buksan ang about:addons, i-click ang gear icon, pagkatapos ay \"Manage Extension Shortcuts\"."
-  },
-  "optAbout": {
-    "message": "Tungkol dito"
-  },
-  "optRateText": {
-    "message": "Kung nakakatulong sa iyo ang Shadeflip, nakakatulong ang rating para mahanap ito ng iba."
   },
   "optRateLink": {
     "message": "I-rate ang Shadeflip"
@@ -86,11 +56,119 @@
   "optFixTranslation": {
     "message": "Ayusin ang isang salin"
   },
-  "tipState": {
-    "message": "Shadeflip: $2 ang $1. I-click para sa $3."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: hindi na-save ang site na ito. Maaaring puno na ang listahan (512 site)."
+  },
+  "settings": {
+    "message": "Mga Setting"
+  },
+  "darkness": {
+    "message": "Dilim"
+  },
+  "levelBlack": {
+    "message": "Itim"
+  },
+  "levelDim": {
+    "message": "Malamlam"
+  },
+  "levelSoft": {
+    "message": "Malambot"
+  },
+  "whyPick": {
+    "message": "Piliin ang Madilim para baguhin ito."
+  },
+  "whyOwn": {
+    "message": "May sariling dark theme ang site na ito."
+  },
+  "whyPrivate": {
+    "message": "Pribadong window: hindi sine-save ang site na ito."
+  },
+  "whyPage": {
+    "message": "Hindi pinapayagan ng mga browser na baguhin ng extension ang page na ito."
+  },
+  "blocked": {
+    "message": "Bina-block ng browser mo ang Shadeflip sa site na ito."
+  },
+  "blockedSome": {
+    "message": "Bina-block ng browser mo ang Shadeflip sa ilang site."
+  },
+  "allow": {
+    "message": "Payagan"
+  },
+  "optPageMenu": {
+    "message": "Shadeflip sa right-click menu ng mga page"
+  },
+  "globalTitle": {
+    "message": "Pangkalahatang setting"
+  },
+  "globalLight": {
+    "message": "Ginagawang maliwanag ang lahat ng website, maliban sa mga site sa ibaba."
+  },
+  "globalDark": {
+    "message": "Ginagawang madilim ang lahat ng website, maliban sa mga site sa ibaba."
+  },
+  "globalNone": {
+    "message": "Ang mga site sa ibaba lang ang binabago ng Shadeflip."
+  },
+  "onlyBelow": {
+    "message": "Mga site sa ibaba lang"
+  },
+  "isOn": {
+    "message": "Naka-on ang Shadeflip."
+  },
+  "isOff": {
+    "message": "Naka-off ang Shadeflip."
+  },
+  "stateOn": {
+    "message": "Naka-on"
+  },
+  "turnOn": {
+    "message": "I-on"
+  },
+  "siteTitle": {
+    "message": "Mga setting ng site"
+  },
+  "siteHelp": {
+    "message": "Hindi sumusunod ang mga site na ito sa pangkalahatang setting."
+  },
+  "siteSwitch": {
+    "message": "Kapag ginamit mo ang sariling maliwanag/madilim na switch ng site, nagiging Naka-off ito rito."
+  },
+  "levelTitle": {
+    "message": "Gaano kadilim ang Madilim?"
+  },
+  "levelHelp": {
+    "message": "Para sa mga site na walang sariling dark theme."
+  },
+  "levelBlackHelp": {
+    "message": "Purong itim"
+  },
+  "levelDimHelp": {
+    "message": "Halos itim"
+  },
+  "levelSoftHelp": {
+    "message": "Madilim na gray"
+  },
+  "pageMenuTitle": {
+    "message": "Right-click menu"
+  },
+  "rateTitle": {
+    "message": "Gusto mo ba ang Shadeflip?"
+  },
+  "rateHelp": {
+    "message": "Nakakatulong ang rating para mahanap ito ng iba."
+  },
+  "noteOff": {
+    "message": "Hindi binabago ng Shadeflip ang site na ito."
+  },
+  "noteLight": {
+    "message": "Pinananatiling maliwanag ang site na ito."
+  },
+  "noteDark": {
+    "message": "Pinananatiling madilim ang site na ito."
+  },
+  "optFollow": {
+    "message": "I-follow ang $1"
   },
   "lang": {
     "message": "fil"

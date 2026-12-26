@@ -14,27 +14,6 @@
   "optTitle": {
     "message": "Shadeflip iestatījumi"
   },
-  "optElsewhere": {
-    "message": "Visur citur"
-  },
-  "optElsewhereHelp": {
-    "message": "Vietnēm, kuru nav zemāk esošajā sarakstā."
-  },
-  "optModeOff": {
-    "message": "Izslēgts: atstāt vietnes, kādas tās ir"
-  },
-  "optModeDark": {
-    "message": "Tumšs visur"
-  },
-  "optModeLight": {
-    "message": "Gaišs visur"
-  },
-  "optSites": {
-    "message": "Vietnes"
-  },
-  "optSitesHelp": {
-    "message": "Vietnes iestatījumam vienmēr ir priekšroka. Lai pievienotu vietni, tajā noklikšķiniet uz rīkjoslas pogas. Ja izmantojat pašas vietnes gaišā un tumšā režīma slēdzi, šeit tā tiek iestatīta uz Izslēgts."
-  },
   "stateDark": {
     "message": "Tumšs"
   },
@@ -56,9 +35,6 @@
   "optShortcut": {
     "message": "Īsinājumtaustiņš"
   },
-  "optShortcutText": {
-    "message": "$1 pārslēdz pašreizējo vietni starp Gaišs, Tumšs un Izslēgts."
-  },
   "optChangeShortcut": {
     "message": "Mainīt īsinājumtaustiņu"
   },
@@ -67,12 +43,6 @@
   },
   "optShortcutHelp": {
     "message": "Atveriet about:addons, noklikšķiniet uz zobrata un pēc tam uz “Pārvaldīt paplašinājumu īsinājumtaustiņus”."
-  },
-  "optAbout": {
-    "message": "Par"
-  },
-  "optRateText": {
-    "message": "Ja Shadeflip jums noder, vērtējums palīdz citiem to atrast."
   },
   "optRateLink": {
     "message": "Novērtēt Shadeflip"
@@ -86,11 +56,119 @@
   "optFixTranslation": {
     "message": "Labot tulkojumu"
   },
-  "tipState": {
-    "message": "Shadeflip: $1 ir iestatīts uz $2. Noklikšķiniet, lai izvēlētos $3."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: šo vietni neizdevās saglabāt. Saraksts var būt pilns (512 vietnes)."
+  },
+  "settings": {
+    "message": "Iestatījumi"
+  },
+  "darkness": {
+    "message": "Tumšums"
+  },
+  "levelBlack": {
+    "message": "Melns"
+  },
+  "levelDim": {
+    "message": "Blāvs"
+  },
+  "levelSoft": {
+    "message": "Maigs"
+  },
+  "whyPick": {
+    "message": "Lai to mainītu, izvēlieties “Tumšs”."
+  },
+  "whyOwn": {
+    "message": "Šai vietnei ir savs tumšais motīvs."
+  },
+  "whyPrivate": {
+    "message": "Privāts logs: šī vietne netiek saglabāta."
+  },
+  "whyPage": {
+    "message": "Pārlūki neļauj paplašinājumiem mainīt šo lapu."
+  },
+  "blocked": {
+    "message": "Pārlūks bloķē Shadeflip šajā vietnē."
+  },
+  "blockedSome": {
+    "message": "Pārlūks bloķē Shadeflip dažās vietnēs."
+  },
+  "allow": {
+    "message": "Atļaut"
+  },
+  "optPageMenu": {
+    "message": "Shadeflip lapu labā klikšķa izvēlnē"
+  },
+  "globalTitle": {
+    "message": "Kopējais iestatījums"
+  },
+  "globalLight": {
+    "message": "Padara gaišas visas vietnes, izņemot tālāk norādītās."
+  },
+  "globalDark": {
+    "message": "Padara tumšas visas vietnes, izņemot tālāk norādītās."
+  },
+  "globalNone": {
+    "message": "Shadeflip maina tikai tālāk norādītās vietnes."
+  },
+  "onlyBelow": {
+    "message": "Tikai tālāk norādītās"
+  },
+  "isOn": {
+    "message": "Shadeflip ir ieslēgts."
+  },
+  "isOff": {
+    "message": "Shadeflip ir izslēgts."
+  },
+  "stateOn": {
+    "message": "Ieslēgts"
+  },
+  "turnOn": {
+    "message": "Ieslēgt"
+  },
+  "siteTitle": {
+    "message": "Vietņu iestatījumi"
+  },
+  "siteHelp": {
+    "message": "Uz šīm vietnēm kopējais iestatījums neattiecas."
+  },
+  "siteSwitch": {
+    "message": "Ja izmantojat pašas vietnes gaišā un tumšā režīma slēdzi, šeit tā tiek iestatīta uz Izslēgts."
+  },
+  "levelTitle": {
+    "message": "Cik tumšs ir Tumšs?"
+  },
+  "levelHelp": {
+    "message": "Vietnēm, kurām nav sava tumšā motīva."
+  },
+  "levelBlackHelp": {
+    "message": "Pilnīgi melns"
+  },
+  "levelDimHelp": {
+    "message": "Gandrīz melns"
+  },
+  "levelSoftHelp": {
+    "message": "Tumši pelēks"
+  },
+  "pageMenuTitle": {
+    "message": "Labā klikšķa izvēlne"
+  },
+  "rateTitle": {
+    "message": "Vai patīk Shadeflip?"
+  },
+  "rateHelp": {
+    "message": "Vērtējums palīdz citiem to atrast."
+  },
+  "noteOff": {
+    "message": "Shadeflip šo vietni nemaina."
+  },
+  "noteLight": {
+    "message": "Tur šo vietni gaišu."
+  },
+  "noteDark": {
+    "message": "Tur šo vietni tumšu."
+  },
+  "optFollow": {
+    "message": "Sekot $1"
   },
   "lang": {
     "message": "lv"

@@ -14,27 +14,6 @@
   "optTitle": {
     "message": "Definições do Shadeflip"
   },
-  "optElsewhere": {
-    "message": "Nos restantes sites"
-  },
-  "optElsewhereHelp": {
-    "message": "Para sites que não estão na lista abaixo."
-  },
-  "optModeOff": {
-    "message": "Desativado: deixar os sites como estão"
-  },
-  "optModeDark": {
-    "message": "Escuro em todos"
-  },
-  "optModeLight": {
-    "message": "Claro em todos"
-  },
-  "optSites": {
-    "message": "Sites"
-  },
-  "optSitesHelp": {
-    "message": "A definição de um site tem sempre prioridade. Clique no botão da barra de ferramentas num site para o adicionar. Se usar o botão claro/escuro do próprio site, ele passa aqui para Desativado."
-  },
   "stateDark": {
     "message": "Escuro"
   },
@@ -56,9 +35,6 @@
   "optShortcut": {
     "message": "Atalho"
   },
-  "optShortcutText": {
-    "message": "$1 alterna o site atual entre Claro, Escuro e Desativado."
-  },
   "optChangeShortcut": {
     "message": "Alterar atalho"
   },
@@ -67,12 +43,6 @@
   },
   "optShortcutHelp": {
     "message": "Abra about:addons, clique na roda dentada e depois em \"Gerir atalhos de extensões\"."
-  },
-  "optAbout": {
-    "message": "Acerca de"
-  },
-  "optRateText": {
-    "message": "Se o Shadeflip lhe for útil, uma avaliação ajuda outras pessoas a encontrá-lo."
   },
   "optRateLink": {
     "message": "Avaliar o Shadeflip"
@@ -86,11 +56,119 @@
   "optFixTranslation": {
     "message": "Corrigir uma tradução"
   },
-  "tipState": {
-    "message": "Shadeflip: $1 está em $2. Clique para $3."
-  },
   "tipUnsaved": {
     "message": "Shadeflip: não foi possível guardar este site. A lista pode estar cheia (512 sites)."
+  },
+  "settings": {
+    "message": "Definições"
+  },
+  "darkness": {
+    "message": "Escuridão"
+  },
+  "levelBlack": {
+    "message": "Preto"
+  },
+  "levelDim": {
+    "message": "Ténue"
+  },
+  "levelSoft": {
+    "message": "Suave"
+  },
+  "whyPick": {
+    "message": "Escolha Escuro para alterar isto."
+  },
+  "whyOwn": {
+    "message": "Este site tem um tema escuro próprio."
+  },
+  "whyPrivate": {
+    "message": "Janela privada: este site não é guardado."
+  },
+  "whyPage": {
+    "message": "Os navegadores não deixam as extensões alterar esta página."
+  },
+  "blocked": {
+    "message": "O navegador está a bloquear o Shadeflip neste site."
+  },
+  "blockedSome": {
+    "message": "O navegador está a bloquear o Shadeflip em alguns sites."
+  },
+  "allow": {
+    "message": "Permitir"
+  },
+  "optPageMenu": {
+    "message": "Shadeflip no menu do botão direito nas páginas"
+  },
+  "globalTitle": {
+    "message": "Definição global"
+  },
+  "globalLight": {
+    "message": "Põe todos os sites claros, exceto os sites abaixo."
+  },
+  "globalDark": {
+    "message": "Põe todos os sites escuros, exceto os sites abaixo."
+  },
+  "globalNone": {
+    "message": "O Shadeflip só altera os sites abaixo."
+  },
+  "onlyBelow": {
+    "message": "Só os sites abaixo"
+  },
+  "isOn": {
+    "message": "O Shadeflip está ativado."
+  },
+  "isOff": {
+    "message": "O Shadeflip está desativado."
+  },
+  "stateOn": {
+    "message": "Ativado"
+  },
+  "turnOn": {
+    "message": "Ativar"
+  },
+  "siteTitle": {
+    "message": "Definições por site"
+  },
+  "siteHelp": {
+    "message": "Estes sites não seguem a definição global."
+  },
+  "siteSwitch": {
+    "message": "Se usar o botão claro/escuro do próprio site, ele passa aqui para Desativado."
+  },
+  "levelTitle": {
+    "message": "Quão escuro é o Escuro?"
+  },
+  "levelHelp": {
+    "message": "Para sites que não têm um tema escuro próprio."
+  },
+  "levelBlackHelp": {
+    "message": "Preto puro"
+  },
+  "levelDimHelp": {
+    "message": "Quase preto"
+  },
+  "levelSoftHelp": {
+    "message": "Cinzento-escuro"
+  },
+  "pageMenuTitle": {
+    "message": "Menu do botão direito"
+  },
+  "rateTitle": {
+    "message": "Gosta do Shadeflip?"
+  },
+  "rateHelp": {
+    "message": "Uma avaliação ajuda outras pessoas a encontrá-lo."
+  },
+  "noteOff": {
+    "message": "O Shadeflip não altera este site."
+  },
+  "noteLight": {
+    "message": "Mantém este site claro."
+  },
+  "noteDark": {
+    "message": "Mantém este site escuro."
+  },
+  "optFollow": {
+    "message": "Seguir $1"
   },
   "lang": {
     "message": "pt-PT"

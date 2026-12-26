@@ -14,12 +14,17 @@
   const CACHE = 'c:' + host;  // storage.local: how the site was last brought to
                               // its setting, kept only for sites with their own
 
+  // invert() amounts for Black, Dim and Soft. flip.css has the same numbers.
+  const LEVELS = [1, .94, .88];
+
   // Private window: changes last for the tab, nothing is saved.
   const isPrivate = !!api.extension?.inIncognitoContext;
 
   let want = 'off';       // what the user asked for on this site
   let mode = 'off';       // the setting for sites without their own
   let held = false;       // changed in a private window: ignore saved settings
+  let paused = false;     // Shadeflip is off on all sites; settings are kept
+  let level = 0;          // how dark an inverted page gets: index into LEVELS
   let ownSetting = false; // this site has its own entry, not just the default
   let how = '';           // what worked last: "" nothing needed or not known,
                           // "x" invert, "os" or an attribute change (JSON)
@@ -40,6 +45,8 @@
   const attr = 'data-' + Array.from(crypto.getRandomValues(new Uint8Array(10)), (n) => String.fromCharCode(97 + n % 26)).join('');
   let css = '';         // flip rules: "" | "asked" | "in"
   let standing = false;
+  let stepped = false;  // the shortcut was used on this page
+  let told = '';        // last state sent to background.js
   const opposite = (look) => (look === 'dark' ? 'light' : 'dark');
   const quiet = () => watch.takeRecords(); // our change, not the page's
 
@@ -182,6 +189,42 @@
     });
   }
 
+  // Names of attributes that can hold a theme. Others are left alone.
+  const THEME = /^(?!on)(class|data-[\w-]+|[\w-]*(dark|light|night|day|theme|mode|scheme|appearance|skin)[\w-]*)$/i;
+
+  // The usual names sites key their themes on.
+  function usual() {
+    const o = opposite(want);
+    const ids = [[0, 'class', [[o], [want]]]];
+    for (const name of ['data-theme', 'data-bs-theme', 'data-color-mode', 'data-color-scheme', 'data-mode']) ids.push([0, name, want]);
+    if (want === 'dark') ids.push([0, 'dark', '']);
+    ids.push([1, 'class', [[o], [want]]]);
+    return ids.map((id) => JSON.stringify(id));
+  }
+
+  // Changes that may be kept for the next visit. A short fixed list, about a
+  // hundred for each look, so a page can't leave an ID of its own with us.
+  // Private windows use only the usual ones. Other themes are found again
+  // after each load.
+  const NAMES = ['data-theme', 'data-bs-theme', 'data-color-mode', 'data-color-scheme', 'data-mode', 'data-scheme', 'data-appearance', 'theme', 'mode', 'color-scheme'];
+  function keepable(id) {
+    if (id === 'x' || id === 'os' || usual().includes(id)) return true;
+    if (isPrivate) return false;
+    const o = opposite(want);
+    const words = want === 'dark' ? ['dark', 'night'] : ['light', 'day'];
+    const ids = [[0, o, null]];
+    for (const i of [0, 1]) {
+      for (const w of words) for (const name of NAMES) ids.push([i, name, w]);
+      for (const w of words) {
+        for (const s of ['*', 'theme-*', 'mode-*', '*-theme', '*-mode', 'skin-theme-clientpref-*']) {
+          const put = s.replace('*', w), gone = s.replace('*', o);
+          ids.push([i, 'class', [[], [put]]], [i, 'class', [[gone], [put]]], [i, 'class', [[gone], []]]);
+        }
+      }
+    }
+    return ids.some((x) => JSON.stringify(x) === id);
+  }
+
   // One change to the page's own theme. `id` is "os" or JSON [body?, name,
   // value]: an attribute on <html> or <body> to set (null: remove), or for
   // "class" the [names to drop, names to add].
@@ -190,7 +233,7 @@
       if (id === 'os') return os();
       const [i, name, value] = JSON.parse(id);
       const el = i ? document.body : root;
-      if (!el) return false;
+      if (!el || !THEME.test(name)) return false;
       if (name === 'class') {
         const gone = value[0].filter((t) => el.classList.contains(t));
         const put = value[1].filter((t) => !el.classList.contains(t));
@@ -247,10 +290,7 @@
       }
     }
     for (const id of named()) ids.add(id);
-    add(0, 'class', [[o], [want]]);
-    for (const name of ['data-theme', 'data-bs-theme', 'data-color-mode', 'data-color-scheme', 'data-mode']) add(0, name, want);
-    if (want === 'dark') add(0, 'dark', '');
-    add(1, 'class', [[o], [want]]);
+    for (const id of usual()) ids.add(id);
     return ids;
   }
 
@@ -261,7 +301,7 @@
   function standIn(on) {
     if (on === standing) return;
     standing = on;
-    root.style.setProperty('filter', on ? 'invert(1) hue-rotate(180deg)' : '', on ? 'important' : '');
+    root.style.setProperty('filter', on ? `invert(${want === 'dark' ? LEVELS[level] : 1}) hue-rotate(180deg)` : '', on ? 'important' : '');
     if (!on && !root.style.length) root.removeAttribute('style');
     quiet();
   }
@@ -271,7 +311,7 @@
     // once per flip: afterwards flip.css's own paint would be in the way.
     if (!(on && flipped && canvasOnly)) canvasOnly = on && !!document.body && !bg(root) && !bg(document.body);
     flipped = on;
-    if (on) root.setAttribute(attr, canvasOnly ? 'canvas' : '');
+    if (on) root.setAttribute(attr, [canvasOnly && 'canvas', want === 'dark' && ['', 'dim', 'soft'][level]].filter(Boolean).join(' '));
     else root.removeAttribute(attr);
     if (on && !css) {
       css = 'asked';
@@ -286,30 +326,49 @@
 
   // --- deciding --------------------------------------------------------------
 
-  // What the next press of the button gives: Light, Dark, Off, in that order,
-  // skipping a Light that would change nothing on a page that is light as is.
-  const next = (shown) => (want === 'light' ? 'dark' : want === 'dark' ? 'off' : shown === 'light' ? 'dark' : 'light');
+  // What the next press of the shortcut gives: Light, Dark, Off, in that order.
+  // The first press on a page that is light as is skips the Light that would
+  // change nothing.
+  const next = () => (want === 'light' ? 'dark' : want === 'dark' ? 'off'
+    : !stepped && document.body && look() === 'light' ? 'dark' : 'light');
 
-  function report(shown) {
-    api.runtime.sendMessage({ type: 'state', host, want, next: next(shown) }).catch(() => {});
+  // For the toolbar button and the menus. `flipped` tells them whether the
+  // Darkness levels do anything here.
+  const state = () => ({ host, want, flipped, isPrivate, level, paused });
+
+  function report() {
+    const now = { type: 'state', ...state() };
+    if (told === (told = JSON.stringify(now))) return; // nothing new
+    api.runtime.sendMessage(now).catch(() => {});
   }
 
+  // Kept in memory by background.js until the tab closes.
+  const hold = (value) => api.runtime.sendMessage({ type: 'hold', host, want: value }).catch(() => {});
+
   function remember() {
-    if (isPrivate || held) return;
-    const value = ownSetting && want !== 'off' && how ? want + ':' + how : undefined;
+    if (isPrivate || held || paused) return;
+    const value = ownSetting && want !== 'off' && how && keepable(how) ? want + ':' + how : undefined;
     if (value === cached) return;
     cached = value;
     if (value) api.storage.local.set({ [CACHE]: value });
     else api.storage.local.remove(CACHE);
   }
 
-  function save() {
-    if (isPrivate) return (held = true);
+  // `resume`: turn Shadeflip on again too, in the same write.
+  function save(resume) {
+    const on = resume && { paused: false };
+    if (isPrivate) held = true;
+    if (held) {
+      hold(want);
+      if (on) api.storage.sync.set(on).catch(() => {});
+      return;
+    }
     ownSetting = want !== 'off' || mode !== 'off';
     // Off needs an entry only to hold out against "Dark/Light everywhere".
-    (ownSetting ? api.storage.sync.set({ [SITE]: want }) : api.storage.sync.remove(SITE)).catch(() => {
+    (ownSetting ? api.storage.sync.set({ [SITE]: want, ...on }) : api.storage.sync.remove(SITE)).catch(() => {
       // Full list (512 items) or too many changes a minute.
-      api.runtime.sendMessage({ type: 'state', host, want, unsaved: true }).catch(() => {});
+      told = '';
+      api.runtime.sendMessage({ type: 'state', ...state(), unsaved: true }).catch(() => {});
     });
   }
 
@@ -331,7 +390,7 @@
       invert(false);
       last = look();
       remember();
-      return report(last);
+      return report();
     }
 
     if (l !== want && done) {
@@ -360,7 +419,7 @@
     invert(l !== want);
     last = l;
     remember();
-    report(want);
+    report();
   }
 
   // A new setting: start over from the page as the site gives it.
@@ -377,19 +436,24 @@
   let timer, timer2;
   const later = (ms = 250) => { clearTimeout(timer); timer = setTimeout(settle, ms); };
 
+  const askHeld = () => api.runtime.sendMessage({ type: 'held', host }).catch(() => null);
+
   const ready = (async () => {
+    const before = isPrivate && askHeld();
     const [sync, local] = await Promise.all([
-      api.storage.sync.get([SITE, 'mode']),
+      api.storage.sync.get([SITE, 'mode', 'level', 'paused']),
       api.storage.local.get(CACHE),
     ]);
+    level = LEVELS[sync.level] ? sync.level : 0;
     ownSetting = SITE in sync;
     mode = sync.mode ?? 'off';
-    want = sync[SITE] ?? mode;
+    paused = !!sync.paused;
+    want = paused ? 'off' : sync[SITE] ?? mode;
     // Early, from what worked last time, to avoid a flash before the page renders.
     cached = local[CACHE];
     const [w, ...rest] = (cached ?? '').split(':');
     if (want !== 'off') {
-      if (rest.length && w === want) how = rest.join(':');
+      if (rest.length && w === want && keepable(rest.join(':'))) how = rest.join(':');
       if (how === 'x' || (!rest.length && w && w !== want)) invert(true); // 1.0.2 kept the page's look
       else if (how && use(how) !== false) done = how;
     }
@@ -399,6 +463,15 @@
       settle();
     }
     if (document.readyState !== 'complete') addEventListener('load', () => later(100), { once: true });
+
+    // Set in this private window, before a reload.
+    const now = await before;
+    if (!now) return;
+    held = true;
+    if (!paused && now !== want) {
+      want = now;
+      reset();
+    }
   })();
 
   // Pages that switch their own theme (attribute changes on html or body).
@@ -420,33 +493,64 @@
   }, true);
 
   // Someone else removed our attribute (e.g. a framework rewrote <html>).
+  // A page that keeps doing it gets slower answers, so the tab can't hang.
+  let again = 0, timer3;
   new MutationObserver(() => {
-    if (flipped && !root.hasAttribute(attr)) invert(true);
+    if (!flipped || root.hasAttribute(attr)) return;
+    if (++again <= 10) return invert(true);
+    clearTimeout(timer3);
+    timer3 = setTimeout(() => flipped && invert(true), 500);
   }).observe(root, { attributes: true, attributeFilter: [attr] });
 
   api.storage.onChanged.addListener((changes, area) => {
-    if (area !== 'sync' || !(SITE in changes || 'mode' in changes)) return;
-    api.storage.sync.get([SITE, 'mode']).then((s) => {
+    if (area !== 'sync') return;
+    if ('level' in changes) {
+      const now = changes.level.newValue;
+      level = LEVELS[now] ? now : 0;
+      if (flipped) invert(true);
+      report();
+    }
+    if (!(SITE in changes || 'mode' in changes || 'paused' in changes)) return;
+    Promise.all([api.storage.sync.get([SITE, 'mode', 'paused']), held && askHeld()]).then(([s, forTab]) => {
       mode = s.mode ?? 'off';
-      if (held) return;
-      ownSetting = SITE in s;
-      const now = s[SITE] ?? mode;
-      if (now === want) return remember();
+      paused = !!s.paused;
+      if (!held) ownSetting = SITE in s;
+      const now = paused ? 'off' : (held && forTab) || (s[SITE] ?? mode);
+      if (now === want) {
+        remember();
+        return report();
+      }
       want = now;
       reset();
     });
   });
 
-  // Toolbar click / shortcut: step this site to its next setting.
+  // From the shortcut and the menus. "toggle" steps this site to its next
+  // setting; "set" picks one; "get" only asks. While Shadeflip is off on all
+  // sites, "set" does nothing and "toggle" turns it on again: a site with a
+  // setting of its own gets that back, and the next press steps it. The menu
+  // names the site it shows: if the tab has moved on to another one, nothing
+  // changes.
+  const act = (msg) => ready.then(async () => {
+    const resume = paused && msg.type === 'toggle';
+    if (resume && ((held && await askHeld()) || SITE in await api.storage.sync.get(SITE))) {
+      await api.storage.sync.remove('paused'); // onChanged does the rest
+      return state();
+    }
+    if (msg.type !== 'get' && (!paused || resume) && (msg.host ?? host) === host) {
+      const before = want;
+      paused = false;
+      if (msg.type === 'toggle') { want = next(); stepped = true; }
+      else if (['light', 'dark', 'off'].includes(msg.want)) want = msg.want;
+      save(resume);
+      if (want !== before) reset();
+      else report();
+    }
+    return state();
+  });
   api.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
-    if (msg?.type !== 'toggle') return;
-    ready.then(() => {
-      const l = document.body ? look() : 'light';
-      want = next(want === 'off' ? l : want);
-      save();
-      reset();
-      sendResponse(want);
-    });
+    if (!['toggle', 'set', 'get'].includes(msg?.type)) return;
+    act(msg).then(sendResponse);
     return true; // async response
   });
 })();
