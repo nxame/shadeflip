@@ -86,6 +86,15 @@
   "whyPage": {
     "message": "瀏覽器不允許擴充功能變更此頁面。"
   },
+  "blocked": {
+    "message": "瀏覽器封鎖了 Shadeflip 在此網站上執行。"
+  },
+  "blockedSome": {
+    "message": "瀏覽器封鎖了 Shadeflip 在部分網站上執行。"
+  },
+  "allow": {
+    "message": "允許"
+  },
   "optPageMenu": {
     "message": "網頁右鍵選單中的 Shadeflip"
   },

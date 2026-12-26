@@ -166,8 +166,10 @@ function check({ want = 'off', flipped = false, level = 0, paused = false }) {
     const { pageMenu = true } = await api.storage.local.get('pageMenu');
     const set = (id, change) => Promise.resolve(api.contextMenus.update(id, change)).catch(() => {});
     for (const p of pageMenu ? ['b', 'p'] : ['b']) {
+      // Chrome always ticks one of a radio group, so for no tick: plain items.
+      await Promise.all(WANTS.map((w) => set(`${p}:${w}`, { type: want ? 'radio' : 'normal' })));
       await Promise.all([
-        ...WANTS.map((w) => set(`${p}:${w}`, { checked: w === want, enabled: !paused })),
+        ...WANTS.map((w) => set(`${p}:${w}`, { ...(want && { checked: w === want }), enabled: !paused })),
         ...[0, 1, 2].map((l) => set(`${p}:${l}`, { checked: l === level })),
         set(`${p}:level`, { enabled: want === 'dark' && flipped }),
       ]);
@@ -176,12 +178,23 @@ function check({ want = 'off', flipped = false, level = 0, paused = false }) {
 }
 async function ask() {
   const [tab] = await api.tabs.query({ active: true, lastFocusedWindow: true });
-  if (tab) check(await api.tabs.sendMessage(tab.id, { type: 'get' }, { frameId: 0 }).catch(() => null) ?? {});
+  if (!tab) return;
+  const state = await api.tabs.sendMessage(tab.id, { type: 'get' }, { frameId: 0 }).catch(() => null);
+  // Where the browser keeps Shadeflip out, nobody can tell what is set: no tick.
+  check(state ?? (await api.permissions.contains({ origins: ['<all_urls>'] }) ? {} : { want: '' }));
 }
+// The browser lets Shadeflip in: start in the tabs that are open already.
+api.permissions.onAdded.addListener(async () => {
+  const tabs = await api.tabs.query({ url: WEB, discarded: false });
+  await Promise.all(tabs.map((tab) => send(tab, { type: 'get' })));
+  ask();
+});
+api.permissions.onRemoved.addListener(ask);
 
 api.runtime.onStartup.addListener(menu);
 if (api.contextMenus) {
   api.tabs.onActivated.addListener(ask);
+  api.tabs.onUpdated.addListener((_id, change, tab) => { if (change.status === 'complete' && tab.active) ask(); });
   api.windows?.onFocusChanged.addListener((id) => { if (id !== api.windows.WINDOW_ID_NONE) ask(); });
   api.contextMenus.onClicked.addListener(async (info, tab) => {
     const id = String(info.menuItemId);

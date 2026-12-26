@@ -86,6 +86,15 @@
   "whyPage": {
     "message": "Brauserid ei luba laiendustel seda lehte muuta."
   },
+  "blocked": {
+    "message": "Brauser blokeerib sellel saidil Shadeflipi."
+  },
+  "blockedSome": {
+    "message": "Brauser blokeerib mõnel saidil Shadeflipi."
+  },
+  "allow": {
+    "message": "Luba"
+  },
   "optPageMenu": {
     "message": "Shadeflip lehtede paremklõpsumenüüs"
   },

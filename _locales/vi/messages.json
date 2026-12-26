@@ -86,6 +86,15 @@
   "whyPage": {
     "message": "Trình duyệt không cho tiện ích thay đổi trang này."
   },
+  "blocked": {
+    "message": "Trình duyệt đang chặn Shadeflip trên trang web này."
+  },
+  "blockedSome": {
+    "message": "Trình duyệt đang chặn Shadeflip trên một số trang web."
+  },
+  "allow": {
+    "message": "Cho phép"
+  },
   "optPageMenu": {
     "message": "Shadeflip trong menu chuột phải trên trang"
   },

@@ -86,6 +86,15 @@
   "whyPage": {
     "message": "Prohlížeče nedovolují rozšířením měnit tuto stránku."
   },
+  "blocked": {
+    "message": "Prohlížeč na tomto webu blokuje Shadeflip."
+  },
+  "blockedSome": {
+    "message": "Prohlížeč na některých webech blokuje Shadeflip."
+  },
+  "allow": {
+    "message": "Povolit"
+  },
   "optPageMenu": {
     "message": "Shadeflip v nabídce pravého tlačítka na stránkách"
   },

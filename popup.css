@@ -10,7 +10,7 @@ main { position: relative; padding: 22px 20px 14px; }
 .row .pick { justify-content: flex-end; }
 #note { padding: 2px 0 6px; text-align: center; }
 .paused .row:not(.foot) { display: none; }
-#turn-on { display: block; min-height: 40px; margin: 2px auto 8px; padding: 0 20px; border-radius: 20px; background: var(--ink); color: var(--deep); font-weight: 650; }
+#turn-on, #allow { display: block; min-height: 40px; margin: 2px auto 8px; padding: 0 20px; border-radius: 20px; background: var(--ink); color: var(--deep); font-weight: 650; }
 #private { text-align: end; }
 .row .pick button { min-height: 36px; }
 .foot { margin-top: 0; font-size: 13.5px; }

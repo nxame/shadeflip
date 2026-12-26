@@ -86,6 +86,15 @@
   "whyPage": {
     "message": "Preglednici ne dopuštaju proširenjima da mijenjaju ovu stranicu."
   },
+  "blocked": {
+    "message": "Preglednik blokira Shadeflip na ovoj stranici."
+  },
+  "blockedSome": {
+    "message": "Preglednik blokira Shadeflip na nekim stranicama."
+  },
+  "allow": {
+    "message": "Dopusti"
+  },
   "optPageMenu": {
     "message": "Shadeflip u izborniku desnog klika na stranicama"
   },

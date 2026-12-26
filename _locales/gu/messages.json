@@ -86,6 +86,15 @@
   "whyPage": {
     "message": "બ્રાઉઝર એક્સ્ટેન્શનને આ પેજ બદલવા દેતા નથી."
   },
+  "blocked": {
+    "message": "તમારું બ્રાઉઝર આ સાઇટ પર Shadeflip ને બ્લૉક કરે છે."
+  },
+  "blockedSome": {
+    "message": "તમારું બ્રાઉઝર કેટલીક સાઇટ પર Shadeflip ને બ્લૉક કરે છે."
+  },
+  "allow": {
+    "message": "મંજૂરી આપો"
+  },
   "optPageMenu": {
     "message": "પેજના રાઇટ-ક્લિક મેનૂમાં Shadeflip"
   },

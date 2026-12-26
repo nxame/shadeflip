@@ -86,6 +86,15 @@
   "whyPage": {
     "message": "浏览器不允许扩展程序更改此页面。"
   },
+  "blocked": {
+    "message": "浏览器阻止了 Shadeflip 在此网站上运行。"
+  },
+  "blockedSome": {
+    "message": "浏览器阻止了 Shadeflip 在部分网站上运行。"
+  },
+  "allow": {
+    "message": "允许"
+  },
   "optPageMenu": {
     "message": "网页右键菜单中的 Shadeflip"
   },

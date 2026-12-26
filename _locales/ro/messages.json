@@ -86,6 +86,15 @@
   "whyPage": {
     "message": "Browserele nu lasă extensiile să modifice această pagină."
   },
+  "blocked": {
+    "message": "Browserul blochează Shadeflip pe acest site."
+  },
+  "blockedSome": {
+    "message": "Browserul blochează Shadeflip pe unele site-uri."
+  },
+  "allow": {
+    "message": "Permite"
+  },
   "optPageMenu": {
     "message": "Shadeflip în meniul de clic dreapta din pagini"
   },

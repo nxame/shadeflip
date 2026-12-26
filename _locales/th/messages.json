@@ -86,6 +86,15 @@
   "whyPage": {
     "message": "เบราว์เซอร์ไม่อนุญาตให้ส่วนขยายเปลี่ยนหน้านี้"
   },
+  "blocked": {
+    "message": "เบราว์เซอร์ของคุณบล็อก Shadeflip บนเว็บไซต์นี้"
+  },
+  "blockedSome": {
+    "message": "เบราว์เซอร์ของคุณบล็อก Shadeflip บนบางเว็บไซต์"
+  },
+  "allow": {
+    "message": "อนุญาต"
+  },
   "optPageMenu": {
     "message": "Shadeflip ในเมนูคลิกขวาบนหน้าเว็บ"
   },

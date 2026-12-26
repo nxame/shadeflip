@@ -86,6 +86,15 @@
   "whyPage": {
     "message": "Els navegadors no deixen que les extensions canviïn aquesta pàgina."
   },
+  "blocked": {
+    "message": "El navegador bloqueja Shadeflip en aquest lloc."
+  },
+  "blockedSome": {
+    "message": "El navegador bloqueja Shadeflip en alguns llocs."
+  },
+  "allow": {
+    "message": "Permet"
+  },
   "optPageMenu": {
     "message": "Shadeflip al menú del botó dret de les pàgines"
   },

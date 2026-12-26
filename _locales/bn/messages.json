@@ -86,6 +86,15 @@
   "whyPage": {
     "message": "ব্রাউজার এক্সটেনশনকে এই পেজ বদলাতে দেয় না।"
   },
+  "blocked": {
+    "message": "আপনার ব্রাউজার এই সাইটে Shadeflip ব্লক করছে।"
+  },
+  "blockedSome": {
+    "message": "আপনার ব্রাউজার কিছু সাইটে Shadeflip ব্লক করছে।"
+  },
+  "allow": {
+    "message": "অনুমতি দিন"
+  },
   "optPageMenu": {
     "message": "পেজের রাইট-ক্লিক মেনুতে Shadeflip"
   },

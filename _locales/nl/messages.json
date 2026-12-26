@@ -86,6 +86,15 @@
   "whyPage": {
     "message": "Browsers laten extensies deze pagina niet wijzigen."
   },
+  "blocked": {
+    "message": "Je browser blokkeert Shadeflip op deze site."
+  },
+  "blockedSome": {
+    "message": "Je browser blokkeert Shadeflip op sommige sites."
+  },
+  "allow": {
+    "message": "Toestaan"
+  },
   "optPageMenu": {
     "message": "Shadeflip in het rechtermuisknopmenu op pagina's"
   },

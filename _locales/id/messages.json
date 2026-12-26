@@ -86,6 +86,15 @@
   "whyPage": {
     "message": "Browser tidak mengizinkan ekstensi mengubah halaman ini."
   },
+  "blocked": {
+    "message": "Browser memblokir Shadeflip di situs ini."
+  },
+  "blockedSome": {
+    "message": "Browser memblokir Shadeflip di beberapa situs."
+  },
+  "allow": {
+    "message": "Izinkan"
+  },
   "optPageMenu": {
     "message": "Shadeflip di menu klik kanan pada halaman"
   },

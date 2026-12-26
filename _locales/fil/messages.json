@@ -86,6 +86,15 @@
   "whyPage": {
     "message": "Hindi pinapayagan ng mga browser na baguhin ng extension ang page na ito."
   },
+  "blocked": {
+    "message": "Bina-block ng browser mo ang Shadeflip sa site na ito."
+  },
+  "blockedSome": {
+    "message": "Bina-block ng browser mo ang Shadeflip sa ilang site."
+  },
+  "allow": {
+    "message": "Payagan"
+  },
   "optPageMenu": {
     "message": "Shadeflip sa right-click menu ng mga page"
   },

@@ -95,6 +95,18 @@
   "whyPage": {
     "message": "Browsers don't let extensions change this page."
   },
+  "blocked": {
+    "message": "Your browser is blocking Shadeflip on this site.",
+    "description": "In the menu, when the browser has not given Shadeflip access to the site."
+  },
+  "blockedSome": {
+    "message": "Your browser is blocking Shadeflip on some sites.",
+    "description": "The same on the settings page, which is not about one site."
+  },
+  "allow": {
+    "message": "Allow",
+    "description": "Button next to both. Opens the browser's own question."
+  },
   "optPageMenu": {
     "message": "Shadeflip in the right-click menu on pages"
   },

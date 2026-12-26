@@ -86,6 +86,15 @@
   "whyPage": {
     "message": "Selaimet eivät anna laajennusten muuttaa tätä sivua."
   },
+  "blocked": {
+    "message": "Selaimesi estää Shadeflipin tällä sivustolla."
+  },
+  "blockedSome": {
+    "message": "Selaimesi estää Shadeflipin joillakin sivustoilla."
+  },
+  "allow": {
+    "message": "Salli"
+  },
   "optPageMenu": {
     "message": "Shadeflip sivujen hiiren kakkospainikkeen valikossa"
   },

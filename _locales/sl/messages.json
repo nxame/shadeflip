@@ -86,6 +86,15 @@
   "whyPage": {
     "message": "Brskalniki razširitvam ne dovolijo spreminjati te strani."
   },
+  "blocked": {
+    "message": "Brskalnik na tem spletnem mestu blokira Shadeflip."
+  },
+  "blockedSome": {
+    "message": "Brskalnik na nekaterih spletnih mestih blokira Shadeflip."
+  },
+  "allow": {
+    "message": "Dovoli"
+  },
   "optPageMenu": {
     "message": "Shadeflip v meniju desnega klika na straneh"
   },

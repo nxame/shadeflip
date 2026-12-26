@@ -113,6 +113,10 @@ $('shortcuts').onclick = async (e) => {
     || 'Open about:addons, click the gear icon, then "Manage Extension Shortcuts".';
   $('shortcut-help').hidden = false;
 };
+const checkAccess = async () => { $('blocked').hidden = await allowed('<all_urls>'); };
+api.permissions.onAdded.addListener(checkAccess);
+api.permissions.onRemoved.addListener(checkAccess);
+checkAccess();
 addEventListener('focus', () => showKeys($('shortcut'))); // back from changing it
 
 api.storage.onChanged.addListener((_, area) => (area === 'sync' || area === 'local') && render());

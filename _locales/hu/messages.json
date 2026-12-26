@@ -86,6 +86,15 @@
   "whyPage": {
     "message": "A böngészők nem engedik, hogy bővítmények módosítsák ezt az oldalt."
   },
+  "blocked": {
+    "message": "A böngésző blokkolja a Shadeflipet ezen a webhelyen."
+  },
+  "blockedSome": {
+    "message": "A böngésző blokkolja a Shadeflipet néhány webhelyen."
+  },
+  "allow": {
+    "message": "Engedélyezés"
+  },
   "optPageMenu": {
     "message": "Shadeflip az oldalak jobb gombos menüjében"
   },

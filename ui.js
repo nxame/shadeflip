@@ -26,6 +26,10 @@ $('rate').href = firefox
   ? 'https://addons.mozilla.org/firefox/addon/shadeflip/reviews/'
   : 'https://chromewebstore.google.com/detail/shadeflip/nbdfmpknchaboakjefemnlkfffjohkjk/reviews';
 
+// The browser can keep Shadeflip off some or all sites. Has it access there?
+const allowed = (origin) => api.permissions.contains({ origins: [origin] }).catch(() => true);
+$('allow').onclick = () => api.permissions.request({ origins: ['<all_urls>'] }).catch(() => {});
+
 const WANTS = ['light', 'dark', 'off'];
 
 // A row of buttons, <button data-v="...">, of which one is picked.

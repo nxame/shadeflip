@@ -86,6 +86,15 @@
   "whyPage": {
     "message": "Браузери не дозволяють розширенням змінювати цю сторінку."
   },
+  "blocked": {
+    "message": "Браузер блокує Shadeflip на цьому сайті."
+  },
+  "blockedSome": {
+    "message": "Браузер блокує Shadeflip на деяких сайтах."
+  },
+  "allow": {
+    "message": "Дозволити"
+  },
   "optPageMenu": {
     "message": "Shadeflip у меню правої кнопки на сторінках"
   },

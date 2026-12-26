@@ -4,6 +4,7 @@ let tab;
 let page = null; // what content.js last said, null where Shadeflip can't work
 let level = 0;
 let paused = false; // Shadeflip is off on all sites
+let blocked = false; // the browser keeps Shadeflip off this site
 
 const modes = choices('modes', (want) => change({ want }));
 const levels = choices('level', (v) => {
@@ -41,11 +42,13 @@ function show() {
   $('disc').disabled = none;
   levels(own ? -1 : level, none, want !== 'dark' || own);
   if (paused) note(t('isOff') || 'Shadeflip is off.', true);
+  else if (blocked) note(t('blocked') || 'Your browser is blocking Shadeflip on this site.', true);
   else if (!page) note(t('whyPage') || "Browsers don't let extensions change this page.", true);
   else note(own ? t('whyOwn') || 'This site has its own dark theme.' : NOTES[want]);
   $('turn-on').hidden = !paused;
+  $('allow').hidden = paused || !blocked;
   document.body.classList.toggle('paused', paused);
-  $('private').hidden = !page?.isPrivate;
+  $('private').hidden = blocked || !page?.isPrivate; // no room for both
 }
 
 const ask = (msg) => api.runtime.sendMessage({ type: 'send', tabId: tab.id, msg }).catch(() => null);
@@ -73,6 +76,12 @@ api.storage.onChanged.addListener((changes, area) => {
   show(); // the page sends its new state by itself
 });
 
+async function checkAccess() {
+  const { protocol, hostname } = new URL(tab.url ?? 'about:blank');
+  blocked = /^https?:$/.test(protocol) && !await allowed(`${protocol}//${hostname}/*`);
+}
+api.permissions.onAdded.addListener(() => checkAccess().then(show));
+
 $('settings').onclick = async () => {
   await api.runtime.openOptionsPage();
   close();
@@ -93,6 +102,6 @@ $('set-keys').onclick = async () => {
   tab = tabs[0];
   level = [0, 1, 2].includes(sync.level) ? sync.level : 0;
   paused = !!sync.paused;
-  page = await ask({ type: 'get' }) ?? null;
+  [page] = await Promise.all([ask({ type: 'get' }), checkAccess()]);
   show();
 })();
