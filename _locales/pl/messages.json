@@ -122,6 +122,9 @@
   "siteHelp": {
     "message": "Tych witryn nie dotyczy ustawienie ogólne."
   },
+  "siteSwitch": {
+    "message": "Jeśli użyjesz własnego przełącznika jasny/ciemny witryny, tutaj zostanie ustawiona na Wyłączony."
+  },
   "levelTitle": {
     "message": "Jak ciemny jest Ciemny?"
   },

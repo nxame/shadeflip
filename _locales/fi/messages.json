@@ -122,6 +122,9 @@
   "siteHelp": {
     "message": "Yleinen asetus ei koske näitä sivustoja."
   },
+  "siteSwitch": {
+    "message": "Jos käytät sivuston omaa vaalea/tumma-kytkintä, sivusto asetetaan täällä tilaan Pois."
+  },
   "levelTitle": {
     "message": "Kuinka tumma on Tumma?"
   },

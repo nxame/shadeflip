@@ -122,6 +122,9 @@
   "siteHelp": {
     "message": "Questi siti non seguono l'impostazione globale."
   },
+  "siteSwitch": {
+    "message": "Se usi l'interruttore chiaro/scuro del sito, qui passa a Disattivato."
+  },
   "levelTitle": {
     "message": "Quanto è scuro Scuro?"
   },

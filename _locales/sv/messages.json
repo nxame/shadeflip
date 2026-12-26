@@ -122,6 +122,9 @@
   "siteHelp": {
     "message": "De här webbplatserna följer inte den globala inställningen."
   },
+  "siteSwitch": {
+    "message": "Om du använder webbplatsens egen ljus/mörk-knapp ställs den in på Av här."
+  },
   "levelTitle": {
     "message": "Hur mörkt är Mörkt?"
   },

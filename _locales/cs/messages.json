@@ -122,6 +122,9 @@
   "siteHelp": {
     "message": "Pro tyto weby globální nastavení neplatí."
   },
+  "siteSwitch": {
+    "message": "Když použijete vlastní přepínač světlý/tmavý na webu, nastaví se tady na Vypnuto."
+  },
   "levelTitle": {
     "message": "Jak tmavý je Tmavý?"
   },

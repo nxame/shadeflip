@@ -64,6 +64,7 @@ form { display: flex; gap: 12px; padding-top: 16px; border-top: 1px solid var(--
 input { flex: 1; height: 46px; padding: 0 16px; border: 1px solid color-mix(in srgb, var(--ink) 50%, #0000); border-radius: 14px; background: #0000; color: inherit; font: inherit; }
 input::placeholder { color: var(--dim); opacity: 1; }
 .go { display: grid; place-items: center; min-height: 46px; padding: 0 22px; border-radius: 14px; background: var(--ink); color: var(--deep); font-weight: 680; text-align: center; text-decoration: none; }
+#site-text { margin-bottom: 0; }
 #add-error { margin: 12px 0 0; color: var(--why); }
 
 /* How dark: a small page in each of the three. */

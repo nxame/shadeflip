@@ -122,6 +122,9 @@
   "siteHelp": {
     "message": "Hindi sumusunod ang mga site na ito sa pangkalahatang setting."
   },
+  "siteSwitch": {
+    "message": "Kapag ginamit mo ang sariling maliwanag/madilim na switch ng site, nagiging Naka-off ito rito."
+  },
   "levelTitle": {
     "message": "Gaano kadilim ang Madilim?"
   },

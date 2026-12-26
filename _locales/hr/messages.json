@@ -122,6 +122,9 @@
   "siteHelp": {
     "message": "Za ova web-mjesta opća postavka ne vrijedi."
   },
+  "siteSwitch": {
+    "message": "Ako koristite vlastiti prekidač svijetlo/tamno na web-mjestu, ovdje prelazi na Isključeno."
+  },
   "levelTitle": {
     "message": "Koliko je tamno Tamno?"
   },

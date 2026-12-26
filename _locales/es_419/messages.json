@@ -122,6 +122,9 @@
   "siteHelp": {
     "message": "Estos sitios no siguen la configuración global."
   },
+  "siteSwitch": {
+    "message": "Si usas el interruptor claro/oscuro del propio sitio, aquí pasa a Desactivado."
+  },
   "levelTitle": {
     "message": "¿Qué tan oscuro es Oscuro?"
   },

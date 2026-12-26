@@ -135,6 +135,9 @@
   "siteHelp": {
     "message": "These sites ignore the global setting."
   },
+  "siteSwitch": {
+    "message": "Using a site's own light or dark switch sets it to Off here."
+  },
   "levelTitle": {
     "message": "How dark is Dark?",
     "description": "\"Dark\" is the state name."

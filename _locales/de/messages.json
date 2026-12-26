@@ -122,6 +122,9 @@
   "siteHelp": {
     "message": "Für diese Websites gilt die globale Einstellung nicht."
   },
+  "siteSwitch": {
+    "message": "Wenn du den eigenen Hell-Dunkel-Schalter einer Website benutzt, wird sie hier auf Aus gestellt."
+  },
   "levelTitle": {
     "message": "Wie dunkel ist Dunkel?"
   },

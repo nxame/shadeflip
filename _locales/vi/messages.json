@@ -122,6 +122,9 @@
   "siteHelp": {
     "message": "Các trang này không theo cài đặt chung."
   },
+  "siteSwitch": {
+    "message": "Nếu bạn dùng nút sáng/tối của chính trang đó, ở đây trang sẽ chuyển thành Tắt."
+  },
   "levelTitle": {
     "message": "Tối đến mức nào?"
   },

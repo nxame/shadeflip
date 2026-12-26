@@ -14,7 +14,8 @@ site.
 Click the toolbar button and drag the moon over the sun, or pick Light, Dark
 or Off below it. To skip the menu, press
 <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> (<kbd>⌥⇧D</kbd> on a Mac) and the
-current site steps through Light, Dark and Off. Other sites stay as they were.
+current site steps through Light, Dark and Off. On a page that is already light,
+the first press goes to Dark. Other sites stay as they were.
 
 - **Per site.** Each exact hostname keeps its own choice (`mail.example.com` and
   `news.example.com` are separate).
@@ -156,13 +157,12 @@ Sites without a setting leave nothing behind. Flips made in
 private windows are kept in memory
 (`storage.session`) until the tab closes and are never saved.
 
-The shortcut is `_execute_action`, the browser's own "click the button"
-command, so shortcuts people have set stay. A click opens the menu, and the
-shortcut must not. Firefox shows the keys to the page first, so `content.js`
-takes them there. In Chrome `content.js` tells `background.js` when Alt, Ctrl or
-Command is held, and a click that arrives then steps the site. When the page
-doesn't have the keyboard (the address bar, for example), the shortcut opens
-the menu.
+What starts an action is kept apart from the action itself. In `background.js`,
+`ACTIONS` has `theme` (step the site) and `popup` (open the menu), and `TRIGGERS`
+says which one a click and the shortcut start. To change that, change the name
+there. The shortcut is a command of its own, `flip`. Up to 1.1.0 it was
+`_execute_action`, the browser's own "click the button" command, so people who
+update may have to set their keys once.
 
 `flip.css` isn't added to every page. When a page needs flipping, the content
 script makes up a random attribute name for that page load, sets it on

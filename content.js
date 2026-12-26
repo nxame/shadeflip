@@ -45,6 +45,7 @@
   const attr = 'data-' + Array.from(crypto.getRandomValues(new Uint8Array(10)), (n) => String.fromCharCode(97 + n % 26)).join('');
   let css = '';         // flip rules: "" | "asked" | "in"
   let standing = false;
+  let stepped = false;  // the shortcut was used on this page
   let told = '';        // last state sent to background.js
   const opposite = (look) => (look === 'dark' ? 'light' : 'dark');
   const quiet = () => watch.takeRecords(); // our change, not the page's
@@ -325,8 +326,11 @@
 
   // --- deciding --------------------------------------------------------------
 
-  // What the next press of the shortcut gives.
-  const next = () => ({ off: 'light', light: 'dark', dark: 'off' })[want];
+  // What the next press of the shortcut gives: Light, Dark, Off, in that order.
+  // The first press on a page that is light as is skips the Light that would
+  // change nothing.
+  const next = () => (want === 'light' ? 'dark' : want === 'dark' ? 'off'
+    : !stepped && document.body && look() === 'light' ? 'dark' : 'light');
 
   // For the toolbar button and the menus. `flipped` tells them whether the
   // Darkness levels do anything here.
@@ -530,7 +534,7 @@
     if (msg.type !== 'get' && (!paused || resume) && (msg.host ?? host) === host) {
       const before = want;
       paused = false;
-      if (msg.type === 'toggle') want = next();
+      if (msg.type === 'toggle') { want = next(); stepped = true; }
       else if (['light', 'dark', 'off'].includes(msg.want)) want = msg.want;
       save(resume);
       if (want !== before) reset();
@@ -543,39 +547,4 @@
     act(msg).then(sendResponse);
     return true; // async response
   });
-
-  // --- the shortcut ----------------------------------------------------------
-
-  // To the browser the shortcut is a click on the toolbar button, and a click
-  // opens the menu. Firefox shows the keys to the page first, so take them here.
-  if (api.runtime.getURL('').startsWith('moz-extension:')) {
-    const CODES = { Comma: 188, Period: 190, Space: 32, PageUp: 33, PageDown: 34, End: 35, Home: 36, Left: 37, Up: 38, Right: 39, Down: 40, Insert: 45, Delete: 46 };
-    const mac = navigator.platform.startsWith('Mac');
-    let keys = [];
-    const ask = () => api.runtime.sendMessage({ type: 'keys' }).then((s) => (keys = s ? s.split('+') : []), () => {});
-    ask();
-    document.addEventListener('visibilitychange', () => document.hidden || ask()); // it may have been changed
-    addEventListener('keydown', (e) => {
-      const key = keys.at(-1);
-      if (!key || !e.isTrusted) return;
-      const code = CODES[key] ?? (/^F\d+$/.test(key) ? 111 + +key.slice(1) : key.charCodeAt(0));
-      const has = (...names) => names.some((n) => keys.includes(n));
-      if (e.keyCode !== code || (key.length > 1 && !CODES[key] && !/^F\d+$/.test(key))
-        || e.altKey !== has('Alt') || e.shiftKey !== has('Shift')
-        || e.ctrlKey !== (mac ? has('MacCtrl') : has('Ctrl')) || e.metaKey !== (mac && has('Ctrl', 'Command'))) return;
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      if (!e.repeat) act({ type: 'toggle' });
-    }, true);
-  } else {
-    // Chrome keeps the last key to itself, but shows the page the ones held
-    // with it. background.js then knows that a "click" is the shortcut.
-    const tell = (e) => {
-      if (!e.isTrusted || !['Alt', 'Shift', 'Control', 'Meta'].includes(e.key)) return;
-      const down = e.type === 'keydown' && (e.altKey || e.ctrlKey || e.metaKey);
-      api.runtime.sendMessage({ type: 'held-keys', down }).catch(() => {});
-    };
-    addEventListener('keydown', tell, true);
-    addEventListener('keyup', tell, true);
-  }
 })();

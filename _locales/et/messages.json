@@ -122,6 +122,9 @@
   "siteHelp": {
     "message": "Nendele saitidele üldine seade ei kehti."
   },
+  "siteSwitch": {
+    "message": "Kui kasutad saidi enda heleda/tumeda lülitit, seatakse see siin olekusse Väljas."
+  },
   "levelTitle": {
     "message": "Kui tume on Tume?"
   },

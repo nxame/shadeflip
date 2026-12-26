@@ -122,6 +122,9 @@
   "siteHelp": {
     "message": "Ces sites ne suivent pas le réglage global."
   },
+  "siteSwitch": {
+    "message": "Si vous utilisez le bouton clair/sombre d'un site, il passe ici sur Désactivé."
+  },
   "levelTitle": {
     "message": "Sombre à quel point ?"
   },

@@ -122,6 +122,9 @@
   "siteHelp": {
     "message": "Genel ayar bu siteler için geçerli değildir."
   },
+  "siteSwitch": {
+    "message": "Sitenin kendi açık/koyu düğmesini kullanırsanız burada Kapalı olarak ayarlanır."
+  },
   "levelTitle": {
     "message": "Koyu ne kadar koyu?"
   },

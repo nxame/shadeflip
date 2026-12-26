@@ -122,6 +122,9 @@
   "siteHelp": {
     "message": "Uz šīm vietnēm kopējais iestatījums neattiecas."
   },
+  "siteSwitch": {
+    "message": "Ja izmantojat pašas vietnes gaišā un tumšā režīma slēdzi, šeit tā tiek iestatīta uz Izslēgts."
+  },
   "levelTitle": {
     "message": "Cik tumšs ir Tumšs?"
   },

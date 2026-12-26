@@ -122,6 +122,9 @@
   "siteHelp": {
     "message": "Situs ini tidak mengikuti pengaturan global."
   },
+  "siteSwitch": {
+    "message": "Jika Anda memakai tombol terang/gelap milik situs itu sendiri, di sini situs tersebut menjadi Nonaktif."
+  },
   "levelTitle": {
     "message": "Seberapa gelap Gelap itu?"
   },

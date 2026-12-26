@@ -122,6 +122,9 @@
   "siteHelp": {
     "message": "Za ta mesta splošna nastavitev ne velja."
   },
+  "siteSwitch": {
+    "message": "Če uporabite lastno stikalo svetlo/temno na spletnem mestu, se tukaj nastavi na Izklopljeno."
+  },
   "levelTitle": {
     "message": "Kako temno je Temno?"
   },

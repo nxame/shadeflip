@@ -122,6 +122,9 @@
   "siteHelp": {
     "message": "Šioms svetainėms bendras nustatymas negalioja."
   },
+  "siteSwitch": {
+    "message": "Jei naudojate pačios svetainės šviesaus ir tamsaus režimo jungiklį, čia ji nustatoma į Išjungta."
+  },
   "levelTitle": {
     "message": "Kiek tamsus yra Tamsus?"
   },

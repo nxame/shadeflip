@@ -122,6 +122,9 @@
   "siteHelp": {
     "message": "Aceste site-uri nu urmează setarea globală."
   },
+  "siteSwitch": {
+    "message": "Dacă folosești comutatorul luminos/întunecat al site-ului, aici trece pe Oprit."
+  },
   "levelTitle": {
     "message": "Cât de întunecat e Întunecat?"
   },

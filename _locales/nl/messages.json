@@ -122,6 +122,9 @@
   "siteHelp": {
     "message": "Voor deze sites geldt de algemene instelling niet."
   },
+  "siteSwitch": {
+    "message": "Als je de eigen licht/donker-schakelaar van een site gebruikt, staat die hier op Uit."
+  },
   "levelTitle": {
     "message": "Hoe donker is Donker?"
   },

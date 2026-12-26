@@ -122,6 +122,9 @@
   "siteHelp": {
     "message": "这些网站不受全局设置影响。"
   },
+  "siteSwitch": {
+    "message": "如果使用网站自带的浅色/深色开关，这里会将其设为关闭。"
+  },
   "levelTitle": {
     "message": "深色有多深？"
   },

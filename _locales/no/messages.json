@@ -122,6 +122,9 @@
   "siteHelp": {
     "message": "Disse nettstedene følger ikke den globale innstillingen."
   },
+  "siteSwitch": {
+    "message": "Hvis du bruker nettstedets egen lys/mørk-bryter, settes det til Av her."
+  },
   "levelTitle": {
     "message": "Hvor mørk er Mørk?"
   },

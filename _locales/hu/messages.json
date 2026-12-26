@@ -122,6 +122,9 @@
   "siteHelp": {
     "message": "Ezekre a webhelyekre nem vonatkozik az általános beállítás."
   },
+  "siteSwitch": {
+    "message": "Ha a webhely saját világos/sötét kapcsolóját használod, itt Ki állapotba kerül."
+  },
   "levelTitle": {
     "message": "Mennyire sötét a Sötét?"
   },

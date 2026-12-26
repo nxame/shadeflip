@@ -122,6 +122,9 @@
   "siteHelp": {
     "message": "Aquests llocs no segueixen la configuració global."
   },
+  "siteSwitch": {
+    "message": "Si fas servir l'interruptor clar/fosc del mateix lloc, aquí passa a Desactivat."
+  },
   "levelTitle": {
     "message": "Com de fosc és Fosc?"
   },

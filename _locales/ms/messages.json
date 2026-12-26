@@ -122,6 +122,9 @@
   "siteHelp": {
     "message": "Laman ini tidak mengikut tetapan global."
   },
+  "siteSwitch": {
+    "message": "Jika anda menggunakan suis cerah/gelap laman itu sendiri, di sini ia ditetapkan kepada Mati."
+  },
   "levelTitle": {
     "message": "Segelap mana Gelap?"
   },

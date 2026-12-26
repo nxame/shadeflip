@@ -21,21 +21,32 @@ async function send(tab, msg) {
   }
 }
 const WANTS = ['light', 'dark', 'off'];
-const toggle = (tab) => send(tab, { type: 'toggle' });
 
-// A click on the toolbar button opens the menu (popup.html, in the manifest).
-// The shortcut is `_execute_action`, which browsers treat as that same click.
-// In Firefox content.js takes the keys before that happens. In Chrome the
-// click comes here instead, and content.js has said if keys are held.
-let keysAt = 0;
-if (!api.runtime.getURL('').startsWith('moz-extension:') && api.action.openPopup) {
-  api.action.setPopup({ popup: '' });
-  api.action.onClicked.addListener((tab) => {
-    if (Date.now() - keysAt < 2000) return toggle(tab);
+// --- triggers and actions ----------------------------------------------------
+
+// What Shadeflip can do, and what starts it. To give a trigger another action,
+// change its name in TRIGGERS; nothing else has to change.
+const ACTIONS = {
+  theme: (tab) => send(tab, { type: 'toggle' }),
+  popup: () => {
     api.action.setPopup({ popup: 'popup.html' });
-    api.action.openPopup().catch(() => {}).then(() => api.action.setPopup({ popup: '' }));
-  });
-}
+    return api.action.openPopup().catch(() => {}).then(setClick);
+  },
+};
+const TRIGGERS = {
+  click: 'popup',
+  shortcut: 'theme',
+};
+const run = (trigger, tab) => ACTIONS[TRIGGERS[trigger]](tab);
+
+// The shortcut is a command of its own, "flip" in the manifest.
+api.commands?.onCommand.addListener((command, tab) => { if (command === 'flip') run('shortcut', tab); });
+
+// With a popup set, the browser opens it on a click by itself. Without one, the
+// click comes to onClicked.
+const setClick = () => api.action.setPopup({ popup: TRIGGERS.click === 'popup' ? 'popup.html' : '' });
+api.action.onClicked.addListener((tab) => run('click', tab));
+setClick();
 
 // --- private windows ---------------------------------------------------------
 
@@ -71,14 +82,6 @@ api.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     return true; // async response
   }
 
-  if (msg?.type === 'held-keys') {
-    keysAt = msg.down ? Date.now() : 0;
-    return;
-  }
-  if (msg?.type === 'keys') {
-    (api.commands?.getAll() ?? Promise.resolve([])).then((all) => sendResponse(all.find((c) => c.name === '_execute_action')?.shortcut ?? ''));
-    return true;
-  }
   if (msg?.type === 'held') {
     held(sender.tab.id).then((sites) => sendResponse(Object.hasOwn(sites, host) ? sites[host] : null));
     return true;

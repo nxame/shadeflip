@@ -60,7 +60,7 @@ included yet.
   needed.
 - Test in both Firefox and a Chromium browser. The README has the steps to
   load the folder locally.
-- Test the menu, and the click and the shortcut without it.
+- Test the menu and the shortcut.
 - Check a page with its own dark theme, a page with none, and a page with a
   large dark banner or video player.
 
