@@ -327,9 +327,8 @@
 
   // --- deciding --------------------------------------------------------------
 
-  // What the next press of the button gives: Light, Dark, Off, in that order,
-  // skipping a Light that would change nothing on a page that is light as is.
-  const next = (shown) => (want === 'light' ? 'dark' : want === 'dark' ? 'off' : shown === 'light' ? 'dark' : 'light');
+  // What the next press of the shortcut gives.
+  const next = () => ({ off: 'light', light: 'dark', dark: 'off' })[want];
 
   // For the toolbar button and the menus. `flipped` tells them whether the
   // Darkness levels do anything here.
@@ -553,7 +552,7 @@
       if (msg.type !== 'get' && (!paused || resume) && (msg.host ?? host) === host) {
         const before = want;
         paused = false;
-        if (msg.type === 'toggle') want = next(want === 'off' ? (document.body ? look() : 'light') : want);
+        if (msg.type === 'toggle') want = next();
         else if (['light', 'dark', 'off'].includes(msg.want)) want = msg.want;
         if (typeof msg.held === 'boolean' && msg.held !== held && !isPrivate) {
           held = msg.held;
