@@ -68,6 +68,11 @@ flipped back so they look normal. Dim and Soft invert a little less, `.94` and
 If you use a site's own light or dark switch and it moves the page away from
 your Shadeflip choice, Shadeflip sets that site to Off.
 
+Browsers let you keep an extension off some or all sites. Where yours blocks
+Shadeflip, the menu says so and has an **Allow** button, which opens the
+browser's own question. The right-click menu then ticks none of Light, Dark
+and Off.
+
 ## Settings
 
 Click **Settings** in the menu, or right-click the toolbar button and choose
@@ -75,6 +80,7 @@ Click **Settings** in the menu, or right-click the toolbar button and choose
 
 - **Shadeflip is on / off:** off means no site is changed, whatever is set
   below. Turn it on again here, in the menu or with the shortcut.
+- **Allow:** shown only when your browser blocks Shadeflip on some sites.
 - **Global setting:** Light or Dark for all websites, or only the sites in the
   list (default).
 - **Site settings:** the sites you've set, with Light, Dark or Off. A site's

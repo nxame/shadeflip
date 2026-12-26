@@ -28,10 +28,11 @@ stores and the browser show:
 | `actionTitle` | The toolbar button's tooltip before a site is set | Keep it short |
 | `commandDescription` | The shortcut's label on the browser's shortcuts page | Keep it short |
 
-The rest is the settings page (entries starting with `opt`, `global`, `site`
-or `rate`), the menu (`settings`, `darkness`, `turnOn`, and entries starting
-with `level`, `note` or `why`), the state names (entries starting
-with `state` or `is`) and a tooltip (`tipUnsaved`). Keep `$1` in the text as it
+The rest is the settings page (`blockedSome`, and entries starting with `opt`,
+`global`, `site` or `rate`), the menu (`settings`, `darkness`, `turnOn`,
+`blocked`, `allow`, and entries starting with `level`, `note` or `why`), the
+state names (entries starting with `state` or `is`) and a tooltip
+(`tipUnsaved`). Keep `$1` in the text as it
 is. The extension puts an account name there.
 Leave `lang` alone: it is the language code of the file.
 
