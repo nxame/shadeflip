@@ -104,7 +104,7 @@ api.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       : msg.paused ? t('isOff') || 'Shadeflip is off.'
         : `Shadeflip: ${host}, ${name[msg.want]}`,
   })?.catch(() => {}); // the tab may be gone by now
-  if (sender.tab.active) check(msg);
+  if (sender.tab.active) ask(); // it may be in a window behind
 });
 
 api.runtime.onInstalled.addListener(async () => {
