@@ -527,10 +527,16 @@
 
   // From the shortcut and the menus. "toggle" steps this site to its next
   // setting; "set" picks one; "get" only asks. While Shadeflip is off on all
-  // sites, "toggle" turns it on again and "set" does nothing. The menu names
-  // the site it shows: if the tab has moved on to another one, nothing changes.
-  const act = (msg) => ready.then(() => {
+  // sites, "set" does nothing and "toggle" turns it on again: a site with a
+  // setting of its own gets that back, and the next press steps it. The menu
+  // names the site it shows: if the tab has moved on to another one, nothing
+  // changes.
+  const act = (msg) => ready.then(async () => {
     const resume = paused && msg.type === 'toggle';
+    if (resume && ((held && await askHeld()) || SITE in await api.storage.sync.get(SITE))) {
+      await api.storage.sync.remove('paused'); // onChanged does the rest
+      return state();
+    }
     if (msg.type !== 'get' && (!paused || resume) && (msg.host ?? host) === host) {
       const before = want;
       paused = false;
