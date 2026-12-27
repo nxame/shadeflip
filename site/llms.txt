@@ -5,15 +5,17 @@
 Facts:
 
 - Name: Shadeflip - Dark Mode & Light Mode. Short name: Shadeflip.
-- Current version: 1.1.0 (10 December 2026).
+- Current version: 2.0.0 (27 December 2026).
 - Price: free. License: BSD 3-Clause. Author: Adrian Noel (@theadriannoel).
-- One click on the toolbar button, or Alt+Shift+D (Option+Shift+D on a Mac), steps the current site through Light, Dark and Off. The toolbar icon shows the setting.
+- The toolbar button opens a menu with Light, Dark and Off for the current site. Alt+Shift+D (Option+Shift+D on a Mac) steps the site through the three without the menu. The toolbar icon shows the setting.
+- Pages Shadeflip inverts have three levels of dark: Black, Dim and Soft.
+- The same choices are in the right-click menu on pages and on the toolbar button. One switch turns Shadeflip off on all sites and keeps the list.
 - If a site has its own dark or light theme, Shadeflip switches to it. If the site has only one look, Shadeflip inverts the page's colors and keeps photos and video in their real colors.
-- Each exact hostname has its own setting. A default for all other sites can be Off, Dark everywhere or Light everywhere.
+- Each exact hostname has its own setting. A global setting can turn all other websites dark or light, or leave them alone.
 - Using a site's own light or dark switch sets that site to Off in Shadeflip.
 - No account, no analytics, no network requests. Settings stay in the browser's extension storage. Sites that are only visited are never recorded.
 - Compared with Dark Reader: Shadeflip uses a site's own dark or light theme first and is set per site. Dark Reader recolors every site with its own engine and has brightness, contrast and font controls.
-- The name, summary, tooltips and settings page are translated into more than 40 languages. It follows the browser's language.
+- The name, summary, menu and settings page are translated into more than 40 languages. It follows the browser's language.
 - Requires Firefox 140 or newer (Firefox for Android 142 or newer) or a Chromium browser.
 
 ## Pages
