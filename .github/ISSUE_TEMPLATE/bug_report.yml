@@ -1,0 +1,40 @@
+name: Bug report
+description: A site looks wrong, or something in Shadeflip doesn't work
+body:
+  - type: input
+    id: site
+    attributes:
+      label: Site address
+      description: The page where it happens. Leave it out if it happens everywhere.
+      placeholder: https://example.com/page
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Shadeflip version
+      description: Shown on the browser's extensions page.
+    validations:
+      required: true
+  - type: dropdown
+    id: setting
+    attributes:
+      label: What was the site set to?
+      options:
+        - Light
+        - Dark
+        - "Off"
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened, and what did you expect?
+      description: Add the steps to reproduce it, and a screenshot if you can.
+    validations:
+      required: true

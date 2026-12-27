@@ -1,13 +1,21 @@
-# Security Policy
+# Security policy
 
-## Supported Versions
-Currently supported versions with security updates.
+## Supported versions
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 1.1.x   | :white_check_mark: |
-| 1.0.0   | :x:                |
+Security fixes go into the latest release. Browsers update the extension
+automatically, so check that you have the latest version before
+reporting.
 
-## Reporting a Vulnerability
+## Report a vulnerability
 
-Submit an issue here on github, we will respond back within 90 days.
+Don't open a public issue.
+[Report it privately on GitHub](https://github.com/nxame/shadeflip/security/advisories/new),
+or email support@shadeflip.com if you don't have a GitHub account.
+
+Include:
+
+- what an attacker could do
+- the steps to reproduce it
+- your browser and the Shadeflip version
+
+We reply within 90 days.

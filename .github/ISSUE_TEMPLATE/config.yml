@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Help
+    url: https://shadeflip.com/support.html
+    about: Common problems and how to fix them.
+  - name: Security problem
+    url: https://github.com/nxame/shadeflip/security/advisories/new
+    about: Report it in private, not in a public issue.
