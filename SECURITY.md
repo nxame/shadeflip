@@ -9,7 +9,7 @@ reporting.
 ## Report a vulnerability
 
 Don't open a public issue.
-[Report it privately on GitHub](https://github.com/nxame/shadeflip/security/advisories/new),
+[Report it privately on GitHub](https://github.com/shadeflip/shadeflip/security/advisories/new),
 or email support@shadeflip.com if you don't have a GitHub account.
 
 Include:

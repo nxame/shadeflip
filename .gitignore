@@ -17,9 +17,6 @@ npm-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# Wrangler
-.wrangler/
-
 # Builds and packages
 web-ext-artifacts/
 dist/

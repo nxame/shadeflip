@@ -19,9 +19,7 @@ passes on clicks and shortcuts, and the menu and settings page show the state.
 | `fonts/` | Archivo, cut down to Western European letters, and its licence |
 | `icons/` | Store icons, and a toolbar icon for each state |
 | `_locales/` | The extension's text in each language |
-| `site/` | The website, not part of the extension |
-| `wrangler.jsonc` | Cloudflare hosting for the website |
-| `.github/workflows/` | The release build, and IndexNow for the website |
+| `.github/workflows/` | The release build |
 
 ## How a page is changed
 

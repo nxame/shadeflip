@@ -9,7 +9,7 @@ browser extension for Chrome, Firefox, Edge, Brave and other Chromium
 browsers. It uses a site's own dark theme when it has one, and remembers each
 site.
 
-![The same example.com article in light and in dark, with the shortcut Alt or Option + Shift + D](site/screenshot-1280x800.jpg)
+![The same example.com article in light and in dark, with the shortcut Alt or Option + Shift + D](.github/screenshot.jpg)
 
 Click the toolbar button and drag the moon over the sun, or pick Light, Dark
 or Off below it. To skip the menu, press
@@ -46,7 +46,7 @@ Website: [shadeflip.com](https://shadeflip.com) ·
 - **Firefox (desktop and Android):** from
   [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/shadeflip/).
 - **Any browser, manually:** download `shadeflip-<version>.zip` from
-  [Releases](https://github.com/nxame/shadeflip/releases), unzip it, and load
+  [Releases](https://github.com/shadeflip/shadeflip/releases), unzip it, and load
   the unzipped folder as described under
   [Load the extension](CONTRIBUTING.md#load-the-extension).
 

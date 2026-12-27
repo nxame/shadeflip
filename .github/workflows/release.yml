@@ -25,7 +25,7 @@ jobs:
           node-version: 22
 
       - name: Lint for Firefox
-        run: npx -y web-ext@8.10.0 lint --source-dir . --ignore-files "site/**" ".github/**" "*.md"
+        run: npx -y web-ext@8.10.0 lint --source-dir . --ignore-files ".github/**" "*.md"
 
   release:
     needs: lint
