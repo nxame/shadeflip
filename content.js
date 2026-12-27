@@ -454,7 +454,7 @@
     const [w, ...rest] = (cached ?? '').split(':');
     if (want !== 'off') {
       if (rest.length && w === want && keepable(rest.join(':'))) how = rest.join(':');
-      if (how === 'x' || (!rest.length && w && w !== want)) invert(true); // 1.0.2 kept the page's look
+      if (how === 'x' || (!rest.length && w && w !== want)) invert(true); // older caches hold only the page's look
       else if (how && use(how) !== false) done = how;
     }
     if (document.readyState === 'loading') {

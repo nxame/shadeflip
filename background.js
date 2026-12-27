@@ -112,7 +112,7 @@ api.runtime.onInstalled.addListener(async () => {
   // any that earlier versions saved for every site visited.
   const [sync, local] = await Promise.all([api.storage.sync.get(null), api.storage.local.get(null)]);
   const stale = Object.keys(local).filter((k) => k.startsWith('c:') && !(('s:' + k.slice(2)) in sync));
-  api.storage.local.remove([...stale, 'attr']); // attr: a 1.0.2 test build's name
+  api.storage.local.remove([...stale, 'attr']); // attr: no longer used
   // Off means something only against "all websites light" or "dark".
   if (!sync.mode || sync.mode === 'off') {
     api.storage.sync.remove(Object.keys(sync).filter((k) => k.startsWith('s:') && sync[k] === 'off'));
