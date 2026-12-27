@@ -10,24 +10,26 @@ By taking part you agree to the [code of conduct](CODE_OF_CONDUCT.md).
 - [Set up](#set-up)
 - [Make a change](#make-a-change)
 - [Translate](#translate)
-- [Work on the website](#work-on-the-website)
 - [Release](#release)
 
 ## Report a bug
 
-[Open an issue](https://github.com/nxame/shadeflip/issues/new/choose) and fill
+[Open an issue](https://github.com/shadeflip/shadeflip/issues/new/choose) and fill
 in the form. The site's address and your browser's version help most. Report
 security problems in private, as described in [SECURITY.md](SECURITY.md).
+
+The website, [shadeflip.com](https://shadeflip.com), has
+[its own repository](https://github.com/shadeflip/shadeflip.com).
 
 ## Set up
 
 ```sh
-git clone https://github.com/nxame/shadeflip.git
+git clone https://github.com/shadeflip/shadeflip.git
 cd shadeflip
 ```
 
-To run the extension you need only a browser. The lint and the website preview
-use `npx`, which comes with [Node.js](https://nodejs.org).
+To run the extension you need only a browser. The linter runs with
+`npx`, which comes with [Node.js](https://nodejs.org).
 
 ### Load the extension
 
@@ -88,7 +90,7 @@ browser:
 Then run the linter:
 
 ```sh
-npx web-ext lint --ignore-files "site/**" ".github/**" "*.md"
+npx web-ext lint --ignore-files ".github/**" "*.md"
 ```
 
 It gives one expected warning, about `background.service_worker`. Chromium
@@ -109,7 +111,7 @@ needs that key and Firefox ignores it.
 Each language has one file, `_locales/<code>/messages.json`.
 `_locales/en/messages.json` is the original. You can edit a file on GitHub with
 the pencil icon and propose the change from there. If you'd rather not edit a
-file, [open an issue](https://github.com/nxame/shadeflip/issues/new/choose) with
+file, [open an issue](https://github.com/shadeflip/shadeflip/issues/new/choose) with
 the current text and yours.
 
 - Change only the text in `"message"`.
@@ -132,26 +134,6 @@ the English. To see where one is used, search the code for its name.
 To add a language, open an issue first. The folder name has to be one of the
 [codes Chrome accepts](https://developer.chrome.com/docs/extensions/reference/api/i18n#locales).
 Right-to-left languages are not supported yet.
-
-## Work on the website
-
-[shadeflip.com](https://shadeflip.com) is the static files in `site/`. English
-pages are at the top level and translations are in a folder per language, with
-the same file names. A change to an English page usually needs the same change
-in the translations.
-
-When you change a page's text, update its `dateModified` and its `lastmod` in
-`sitemap.xml`.
-
-Preview it locally:
-
-```sh
-npx wrangler dev
-```
-
-Cloudflare deploys `site/` when a change reaches `main`, using
-`wrangler.jsonc`. The IndexNow workflow then tells search engines which pages
-changed.
 
 ## Release
 
@@ -177,12 +159,7 @@ This part is for maintainers.
 4. Upload the zip to
    [Firefox Add-ons](https://addons.mozilla.org/developers/) and the
    [Chrome Web Store](https://chrome.google.com/webstore/devconsole).
-5. Update the website, in all languages:
-   - a new entry in `changelog.html`, with `id="v<version>"` on its heading
-   - the version, link and date in the footer, `<p class="ver">`
-   - `softwareVersion` in `index.html` and `text.html`
-   - the version in `llms.txt`
-   - pages that describe something the release changed
+5. Update [the website](https://github.com/shadeflip/shadeflip.com).
 
 ## License
 
